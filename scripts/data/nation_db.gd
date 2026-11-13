@@ -1,11 +1,11 @@
 class_name NationDB
 extends RefCounted
 ## The nations the program knows: the ones in the unit files plus the ones added in the program ("New nation...",
-## NationDialog). An added nation is kept in data/custom/nations.json (user://custom_units/nations.json exported):
-##   {"nations": [{"name": "French", "label": "France", "prefix": "france", "color": "#2a4f9a"}]}
+## NationDialog). An added nation is kept in data/nations.json (user://custom_units/nations.json exported):
+##   {"nations": [{"name": "French", "label": "France", "prefix": "french", "color": "#2a4f9a"}]}
 ## name   = the nation as written in unit files ("American", "WestGerman" ...)
 ## label  = how it is shown (RulesDB.nation_label falls back to it)
-## prefix = file prefix of its unit / custom / formation files (france_units.json ...)
+## prefix = name of its folder data/<prefix>/ and prefix of its unit / custom / formation files
 ## color  = the colour of its cards (CardTile.nation_color_for falls back to it)
 
 const FILE_NAME := "nations.json"
@@ -14,10 +14,10 @@ static var _loaded: bool = false
 static var _added: Dictionary = {}          # name -> {"name", "label", "prefix", "color"}
 
 
-## nations.json lives next to the custom card files (UnitDatabase.custom_dir(); the smoke test redirects that folder
-## with UnitDatabase.custom_dir_override).
+## Where nations.json is written (UnitDatabase.nations_file(); the smoke test redirects it with
+## UnitDatabase.custom_dir_override).
 static func _path() -> String:
-	return UnitDatabase.custom_dir().path_join(FILE_NAME)
+	return UnitDatabase.nations_file()
 
 
 static func _ensure() -> void:
@@ -27,7 +27,7 @@ static func _ensure() -> void:
 	_added.clear()
 	var paths: Array = [_path()]
 	if UnitDatabase.custom_dir_override == "":
-		paths = [UnitDatabase.CUSTOM_DIR.path_join(FILE_NAME), UnitDatabase.CUSTOM_USER_DIR.path_join(FILE_NAME)]
+		paths = [UnitDatabase.DATA_DIR.path_join(FILE_NAME), UnitDatabase.CUSTOM_USER_DIR.path_join(FILE_NAME)]
 		if not OS.has_feature("editor"):
 			paths.reverse()                       # exported: the user:// copy wins
 	for p: String in paths:

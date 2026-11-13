@@ -81,7 +81,7 @@ func _add_model_row(grid: GridContainer, u: UnitInstance, m: TeamState) -> void:
 	grid.add_child(name_lbl)
 
 	if m.mounted():
-		grid.add_child(UIUtil.label("carried: moves with %s" % m.carrier.code, Color(0.10, 0.37, 0.66)))
+		grid.add_child(UIUtil.label(Lang.t("carried: moves with %s") % m.carrier.code, Color(0.10, 0.37, 0.66)))
 		grid.add_child(UIUtil.label(""))
 		grid.add_child(UIUtil.label(""))
 	else:
@@ -107,7 +107,7 @@ func _add_model_row(grid: GridContainer, u: UnitInstance, m: TeamState) -> void:
 
 		var cross_box: HBoxContainer = UIUtil.hbox(6)
 		var cross_btn: Button = Button.new()
-		cross_btn.text = "Cross (%s)" % TYRules.needed_text(TYRules.cross_number(u))
+		cross_btn.text = Lang.t("Cross (%s)") % TYRules.needed_text(TYRules.cross_number(u))
 		cross_btn.tooltip_text = "Cross Check when the model enters or starts in Difficult Going. A fail = Bogged Down until its next turn."
 		cross_btn.disabled = not can_move
 		var cross_result: Label = UIUtil.label("")
@@ -133,7 +133,7 @@ func _show_distance(u: UnitInstance, m: TeamState, lbl: Label) -> void:
 		lbl.text = "-"
 		return
 	var limit: int = u.movement_limit(m.move_mode)
-	lbl.text = ("%d cm (no limit)" % m.move_distance) if limit < 0 else ("%d / %d cm" % [m.move_distance, limit])
+	lbl.text = (Lang.t("%d cm (no limit)") % m.move_distance) if limit < 0 else ("%d / %d cm" % [m.move_distance, limit])
 
 
 func _on_mode(idx: int, u: UnitInstance, m: TeamState, slider: HSlider, dist_lbl: Label) -> void:
@@ -147,7 +147,7 @@ func _on_mode(idx: int, u: UnitInstance, m: TeamState, slider: HSlider, dist_lbl
 	u.sync_movement()
 	_show_distance(u, m, dist_lbl)
 	var note: String = " (Dash: cannot Shoot or Assault)" if idx >= UnitInstance.MoveMode.TERRAIN_DASH else ""
-	state.log_line("%s %s moves: %s%s" % [state.tag(u), TYRules.esc(m.code), UnitInstance.MOVE_NAMES[idx], note])
+	state.log_line(Lang.t("%s %s moves: %s%s") % [state.tag(u), TYRules.esc(m.code), UnitInstance.MOVE_NAMES[idx], note])
 	state.touch()
 
 
@@ -164,32 +164,32 @@ func _on_all_mode(idx: int, u: UnitInstance) -> void:
 			m.move_mode = idx
 			m.move_distance = mini(m.move_distance, u.slider_limit(idx)) if idx != UnitInstance.MoveMode.HALTED else 0
 	u.sync_movement()
-	state.log_line("%s moves: %s (all models)" % [state.tag(u), UnitInstance.MOVE_NAMES[idx]])
+	state.log_line(Lang.t("%s moves: %s (all models)") % [state.tag(u), UnitInstance.MOVE_NAMES[idx]])
 	state.touch()
 	rebuild.call_deferred()
 
 
 func _on_cross(u: UnitInstance, m: TeamState, result: Label) -> void:
-	var r: Dictionary = await TYRules.roll_test(TYRules.cross_number(u), "Cross Check for %s (%s)" % [m.code, u.label])
+	var r: Dictionary = await TYRules.roll_test(TYRules.cross_number(u), Lang.t("Cross Check for %s (%s)") % [m.code, u.label])
 	var who: String = "%s %s" % [state.tag(u), TYRules.esc(m.code)]
 	if u.order == "cross_here" and u.data.cross_skill > 0:
-		who += " (Cross Here order: Cross number reduced by 1)"
+		who += Lang.t(" (Cross Here order: Cross number reduced by 1)")
 	if r["auto"]:
 		result.text = "Auto: no roll"
 		UIUtil.set_color(result, UIUtil.GOOD)
-		state.log_line("%s Cross test: Auto (no roll needed)" % who)
+		state.log_line(Lang.t("%s Cross test: Auto (no roll needed)") % who)
 		return
 	if r["ok"]:
-		result.text = "%d vs %s: crossed" % [r["roll"], TYRules.needed_text(r["needed"])]
+		result.text = Lang.t("%d vs %s: crossed") % [r["roll"], TYRules.needed_text(r["needed"])]
 		UIUtil.set_color(result, UIUtil.GOOD)
-		state.log_line("%s Cross test: rolled %d vs %s -> [color=#1f7a2a][b]crosses[/b][/color]" % [
+		state.log_line(Lang.t("%s Cross test: rolled %d vs %s -> [color=#1f7a2a][b]crosses[/b][/color]") % [
 				who, r["roll"], TYRules.needed_text(r["needed"])])
 	else:
 		m.cross_failed = true
 		u.sync_movement()
-		result.text = "%d vs %s: BOGGED DOWN" % [r["roll"], TYRules.needed_text(r["needed"])]
+		result.text = Lang.t("%d vs %s: BOGGED DOWN") % [r["roll"], TYRules.needed_text(r["needed"])]
 		UIUtil.set_color(result, UIUtil.BAD)
-		state.log_line("%s Cross Check: rolled %d vs %s -> [color=#b02222][b]BOGGED DOWN[/b][/color]: it stops and cannot Move, Shoot or Assault until the start of its next turn, when it frees itself." % [
+		state.log_line(Lang.t("%s Cross Check: rolled %d vs %s -> [color=#b02222][b]BOGGED DOWN[/b][/color]: it stops and cannot Move, Shoot or Assault until the start of its next turn, when it frees itself.") % [
 				who, r["roll"], TYRules.needed_text(r["needed"])])
 		rebuild.call_deferred()
 	state.touch()
@@ -201,16 +201,16 @@ func _on_order(idx: int, u: UnitInstance, test_btn: Button, order_result: Label)
 	order_result.text = ""
 	test_btn.disabled = not (u.order in ["blitz", "follow_me", "dig_in"])
 	if u.order == "cross_here":
-		state.log_line("%s issues Cross Here: teams within 15cm of the Leader reduce their Cross rating by 1 (they cannot Shoot this turn)." % state.tag(u))
+		state.log_line(Lang.t("%s issues Cross Here: teams within 15cm of the Leader reduce their Cross rating by 1 (they cannot Shoot this turn).") % state.tag(u))
 	elif u.order != "":
-		state.log_line("%s issues a Movement Order: %s" % [state.tag(u), str(ORDERS[idx][1])])
+		state.log_line(Lang.t("%s issues a Movement Order: %s") % [state.tag(u), str(ORDERS[idx][1])])
 	state.touch()
 
 
 func _on_order_test(u: UnitInstance, result: Label) -> void:
 	var needed: int = u.data.courage if u.order == "follow_me" else u.data.skill
 	var stat: String = "Courage" if u.order == "follow_me" else "Skill"
-	var r: Dictionary = await TYRules.roll_test(needed, "%s test for the Movement Order of %s" % [stat, u.label])
+	var r: Dictionary = await TYRules.roll_test(needed, Lang.t("%s test for the Movement Order of %s") % [stat, u.label])
 	u.order_failed = not r["ok"]
 	var effect: String = ""
 	match u.order:
@@ -222,12 +222,12 @@ func _on_order_test(u: UnitInstance, result: Label) -> void:
 					else "no extra move; teams that are In Command still cannot Shoot"
 		"dig_in":
 			effect = "Foxholes dug: Bulletproof Cover until the teams Move" if r["ok"] else "failed to dig in"
-			effect += "; either way the teams Shoot with Moving ROF and cannot fire a Bombardment"
+			effect += Lang.t("; either way the teams Shoot with Moving ROF and cannot fire a Bombardment")
 			if r["ok"] and u.is_ground():
 				u.foxholes = true
-	result.text = "%d vs %s: %s" % [r["roll"], TYRules.needed_text(needed), "OK" if r["ok"] else "FAILED"]
+	result.text = Lang.t("%d vs %s: %s") % [r["roll"], TYRules.needed_text(needed), "OK" if r["ok"] else "FAILED"]
 	UIUtil.set_color(result, UIUtil.GOOD if r["ok"] else UIUtil.BAD)
-	state.log_line("%s %s test (%s): rolled %d vs %s -> %s - %s" % [
+	state.log_line(Lang.t("%s %s test (%s): rolled %d vs %s -> %s - %s") % [
 			state.tag(u), stat, str(u.order), r["roll"], TYRules.needed_text(needed),
 			"[color=#1f7a2a]passed[/color]" if r["ok"] else "[color=#b02222]failed[/color]", effect])
 	state.touch()

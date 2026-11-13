@@ -314,7 +314,7 @@ func _option_row(o: UnitOption, index: int) -> Control:
 		row.add_child(radio)
 	row.add_child(_wrap(_label("\n".join(lines), 13, INK, true, HORIZONTAL_ALIGNMENT_LEFT), 120.0))
 	var badge: PanelContainer = _panel(_style(_color, CLEAR, 0, 6, 8, 2),
-			_label("%d POINTS" % o.cost(_dynamic), 12, Color.WHITE, true))
+			_label(Lang.t("%d POINTS") % o.cost(_dynamic), 12, Color.WHITE, true))
 	badge.size_flags_vertical = Control.SIZE_SHRINK_END
 	row.add_child(badge)
 	var frame: PanelContainer = _framed(row, 7, 4, 3)
@@ -449,7 +449,7 @@ func _hit_save_boxes() -> Control:
 
 func _armour_box() -> Control:
 	var v: VBoxContainer = UIUtil.vbox(3)
-	var pill: PanelContainer = UIUtil.paper_frame(_label("IS HIT ON %s" % CardView._stat(unit.is_hit_on), 13, INK, true),
+	var pill: PanelContainer = UIUtil.paper_frame(_label(Lang.t("IS HIT ON %s") % CardView._stat(unit.is_hit_on), 13, INK, true),
 			CLEAR, 10, 10, 2, 0)
 	pill.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	v.add_child(pill)

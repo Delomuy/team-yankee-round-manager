@@ -29,7 +29,7 @@ func setup(u: UnitData, width: float, reason: String = "") -> CardStrip:
 	id_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	v.add_child(id_lbl)
 	add_child(v)
-	tooltip_text = ("NOT AVAILABLE: %s\n\n" % reason if reason != "" else "") + "%s (%s)\nDouble-click to read the card." % [u.display_name, String(u.id)]
+	tooltip_text = (Lang.t("NOT AVAILABLE: %s\n\n") % reason if reason != "" else "") + "%s (%s)\nDouble-click to read the card." % [u.display_name, String(u.id)]
 	return self
 
 

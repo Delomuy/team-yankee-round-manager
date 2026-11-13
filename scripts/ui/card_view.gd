@@ -21,7 +21,7 @@ static func _move(cm: int) -> String:
 		return "Unlimited"
 	if cm <= 0:
 		return "-"
-	return "%d\"/%dcm" % [int(round(cm / 2.5)), cm]
+	return Lang.t("%d\"/%dcm") % [int(round(cm / 2.5)), cm]
 
 
 static func _rof(w: WeaponData, moving: bool) -> String:
@@ -48,9 +48,9 @@ static func build_bbcode(u: UnitData, dynamic: bool = false) -> String:
 		kind += ", " + RulesDB.links(u.special_rules, u.nation)       # clickable: see RulePopup
 	t += "[i]%s[/i]\n" % kind
 	if u.is_attachment:
-		t += "[color=#8a5a00]Attachment: not bought on its own.[/color]\n"
+		t += Lang.t("[color=#8a5a00]Attachment: not bought on its own.[/color]\n")
 	if u.passengers > 0:
-		t += "Carries %d passenger team(s)\n" % u.passengers
+		t += Lang.t("Carries %d passenger team(s)\n") % u.passengers
 	t += "\n"
 
 	t += "[table=5]"
@@ -85,29 +85,29 @@ static func build_bbcode(u: UnitData, dynamic: bool = false) -> String:
 	t += _cells(vals)
 	t += "[/table]\n"
 
-	t += "[b]Weapons[/b]\n[table=7]"
+	t += Lang.t("[b]Weapons[/b]\n[table=7]")
 	t += _cells(["Weapon", "Range", "h. ROF", "m. ROF", "AT", "FP", "Notes"], true)
 	for w in u.weapons:
-		var rng: String = "%dcm" % w.range_cm
+		var rng: String = Lang.t("%dcm") % w.range_cm
 		if w.range_cm_min > 0:
-			rng = "%d-%dcm" % [w.range_cm_min, w.range_cm]
+			rng = Lang.t("%d-%dcm") % [w.range_cm_min, w.range_cm]
 		t += _cells([_esc(w.weapon_name), rng, _rof(w, false), _rof(w, true),
 				str(w.anti_tank) if w.anti_tank > 0 else "-", _stat(w.firepower), RulesDB.links(w.rules, u.nation)])
 	t += "[/table]\n"
 
-	t += "[b]Options[/b]  [color=#6b6b6b](%s points)[/color]\n[table=3]" % ("dynamic" if dynamic else "standard")
+	t += Lang.t("[b]Options[/b]  [color=#6b6b6b](%s points)[/color]\n[table=3]") % ("dynamic" if dynamic else "standard")
 	t += _cells(["Teams", "Models", "Points"], true)
 	for o in u.options:
 		t += _cells([_esc(o.label), str(o.models), "%d" % o.cost(dynamic)])
 	t += "[/table]\n"
 
 	if not u.upgrades.is_empty():
-		t += "[b]Upgrades[/b]\n"
+		t += Lang.t("[b]Upgrades[/b]\n")
 		for i in u.upgrades.size():
 			t += "- %s  [color=#6b6b6b](%s)[/color]\n" % [_esc(str((u.upgrades[i] as Dictionary).get("text", ""))),
 					u.upgrade_price_text(i)]
 	if not u.notes.is_empty():
-		t += "[b]Notes[/b]\n"
+		t += Lang.t("[b]Notes[/b]\n")
 		for n in u.notes:
 			t += "- %s\n" % _esc(n)
 	return t

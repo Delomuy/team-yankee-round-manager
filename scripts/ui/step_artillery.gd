@@ -120,7 +120,7 @@ func build() -> void:
 
 	_spotters = state.friendly_living()
 	for u: UnitInstance in _spotters:
-		_spotter_opt.add_item("%s (Skill %s)" % [u.label, TYRules.needed_text(u.data.skill)])
+		_spotter_opt.add_item(Lang.t("%s (Skill %s)") % [u.label, TYRules.needed_text(u.data.skill)])
 	_refresh()
 
 
@@ -199,20 +199,20 @@ func pick_shooter(u: UnitInstance, m: TeamState) -> String:
 			_shooter_unit = null
 		return ""
 	if not m.is_active():
-		return "%s is %s and cannot bombard." % [m.code, m.status_text().to_lower()]
+		return Lang.t("%s is %s and cannot bombard.") % [m.code, m.status_text().to_lower()]
 	if m.mounted():
-		return "%s is being carried by %s and cannot bombard." % [m.code, m.carrier.code]
+		return Lang.t("%s is being carried by %s and cannot bombard.") % [m.code, m.carrier.code]
 	if bombard_weapons(u, m).is_empty():
-		return "%s has no Artillery or Salvo weapon." % m.code
+		return Lang.t("%s has no Artillery or Salvo weapon.") % m.code
 	var problem: String = Combat.bombard_problem(u)
 	if problem != "":
 		return problem
 	if not m.fired.is_empty():
-		return "%s already fired this turn: a Bombardment is fired instead of its other weapons." % m.code
+		return Lang.t("%s already fired this turn: a Bombardment is fired instead of its other weapons.") % m.code
 	if not _shooters.is_empty():
 		var first: TeamState = _shooters[0]
 		if u != _shooter_unit or m.kind != first.kind:
-			return "Only models of the same kind from the same unit bombard together (%s are %s)." % [_shooter_unit.code, first.kind]
+			return Lang.t("Only models of the same kind from the same unit bombard together (%s are %s).") % [_shooter_unit.code, first.kind]
 	_shooter_unit = u
 	_shooters.append(m)
 	if _shooters.size() == 1:
@@ -233,9 +233,9 @@ func pick_target(u: UnitInstance, m: TeamState) -> String:
 	if u.is_air():
 		return "A Bombardment only hits Tank, Infantry and Landed Aircraft teams, not flying Aircraft."
 	if not m.is_alive():
-		return "%s is already destroyed." % m.code
+		return Lang.t("%s is already destroyed.") % m.code
 	if m.mounted():
-		return "%s is being carried by %s: choose the vehicle." % [m.code, m.carrier.code]
+		return Lang.t("%s is being carried by %s: choose the vehicle.") % [m.code, m.carrier.code]
 	_targets.append(m)
 	return ""
 
@@ -264,8 +264,8 @@ func _refresh() -> void:
 	_fill_weapons()
 	fill_models(_own_box, state.friendly_living(), _shooters, ModelTile.Mark.SHOOTER, _on_own_clicked)
 	fill_models(_enemy_box, state.enemy_living(), _targets, ModelTile.Mark.TARGET, _on_enemy_clicked)
-	_shoot_btn.text = "1. Bombard" if _shooters.is_empty() else "1. Bombard  (%d chosen)" % _shooters.size()
-	_target_btn.text = "3. Choose targets" if _targets.is_empty() else "3. Targets  (%d under Template)" % _targets.size()
+	_shoot_btn.text = "1. Bombard" if _shooters.is_empty() else Lang.t("1. Bombard  (%d chosen)") % _shooters.size()
+	_target_btn.text = "3. Choose targets" if _targets.is_empty() else Lang.t("3. Targets  (%d under Template)") % _targets.size()
 	match _mode:
 		Mode.IDLE:
 			_hint.text = "Press 'Bombard' to start."
@@ -299,7 +299,7 @@ func _fill_weapons() -> void:
 					state_text = "   (ALREADY FIRED)"
 		var cb: CheckBox = ink_check(CheckBox.new())
 		cb.button_group = group
-		cb.text = "%s   %s, Anti-tank %d, Firepower %s%s%s" % [w.weapon_name, "Artillery" if w.artillery else "Salvo", w.anti_tank,
+		cb.text = Lang.t("%s   %s, Anti-tank %d, Firepower %s%s%s") % [w.weapon_name, "Artillery" if w.artillery else "Salvo", w.anti_tank,
 				TYRules.needed_text(w.firepower), ("   " + ", ".join(w.rules)) if not w.rules.is_empty() else "", state_text]
 		cb.set_pressed_no_signal(wi == _weapon)
 		cb.pressed.connect(_on_weapon_chosen.bind(wi))
@@ -319,7 +319,7 @@ func _update_status() -> void:
 		return
 	var a: int = attempt()
 	if a > 0:
-		_range_status.text = "Ranged In on attempt %d (To Hit +%d)" % [a, a - 1]
+		_range_status.text = Lang.t("Ranged In on attempt %d (To Hit +%d)") % [a, a - 1]
 		UIUtil.set_color(_range_status, UIUtil.GOOD)
 	elif a < 0:
 		_range_status.text = "Failed to Range In: no bombardment this turn"
@@ -348,42 +348,42 @@ func _update_preview() -> void:
 	var a: int = attempt()
 	var firing: int = weapons_firing()
 	var mod: int = TYRules.weapons_firing_modifier(firing)
-	var text: String = "[b]1. Weapons firing:[/b] %d, which changes the score to hit by %+d  [color=#555555](1-2 weapons +1, 3-4 none, 5-6 -1, 7 or more -2%s)[/color]\n" % [
+	var text: String = Lang.t("[b]1. Weapons firing:[/b] %d, which changes the score to hit by %+d  [color=#555555](1-2 weapons +1, 3-4 none, 5-6 -1, 7 or more -2%s)[/color]\n") % [
 			firing, mod, "; special rule MLRS: each launcher counts as two" if firing != _shooters.size() else ""]
 	if a <= 0:
 		var sp: UnitInstance = _spotter()
 		var ri: Dictionary = Combat.range_in_needed(sp, _shooter_unit)
 		if int(ri["needed"]) > 0:
-			text += "[b]2. Range In:[/b] [color=#a04000]not done yet.[/color] The Spotting Team gets up to three attempts needing [b]%s[/b] (%s). Ranging In on the 2nd attempt gives +1 to hit, on the 3rd +2.\n" % [
+			text += Lang.t("[b]2. Range In:[/b] [color=#a04000]not done yet.[/color] The Spotting Team gets up to three attempts needing [b]%s[/b] (%s). Ranging In on the 2nd attempt gives +1 to hit, on the 3rd +2.\n") % [
 					TYRules.needed_text(int(ri["needed"])), TYRules.esc(", ".join(ri["parts"]))]
 		else:
-			text += "[b]2. Range In:[/b] [color=#a04000]%s Choose another Spotting Team.[/color]\n" % TYRules.esc(str(ri.get("error", "")))
+			text += Lang.t("[b]2. Range In:[/b] [color=#a04000]%s Choose another Spotting Team.[/color]\n") % TYRules.esc(str(ri.get("error", "")))
 	else:
-		text += "[b]2. Ranged In[/b] on attempt %d%s.\n" % [a, "" if a == 1 else " (+%d to hit)" % (a - 1)]
+		text += Lang.t("[b]2. Ranged In[/b] on attempt %d%s.\n") % [a, "" if a == 1 else Lang.t(" (+%d to hit)") % (a - 1)]
 	if _is_smoke():
-		text += "[b]3. Smoke Bombardment[/b] (special rule): no targets and no Danger Close; a Smoke Screen %dcm long (10cm per weapon). Once per game. It blocks Line of Sight beyond 15cm and gives +1 to hit through it." % (firing * 10)
+		text += Lang.t("[b]3. Smoke Bombardment[/b] (special rule): no targets and no Danger Close; a Smoke Screen %dcm long (10cm per weapon). Once per game. It blocks Line of Sight beyond 15cm and gives +1 to hit through it.") % (firing * 10)
 		_fire_btn.disabled = a <= 0
 		_preview.text = text
 		return
 	if _targets.is_empty():
-		text += "[b]3. Targets:[/b] [color=#a04000]press 'Choose targets' and click every enemy model under the Template.[/color]"
+		text += Lang.t("[b]3. Targets:[/b] [color=#a04000]press 'Choose targets' and click every enemy model under the Template.[/color]")
 		_preview.text = text
 		return
-	text += "[b]3. To hit:[/b] one die for every model under the Template (%d dice):\n" % _targets.size()
+	text += Lang.t("[b]3. To hit:[/b] one die for every model under the Template (%d dice):\n") % _targets.size()
 	for g in _groups():
 		var t: UnitInstance = g[0]
 		var codes: PackedStringArray = []
 		for m: TeamState in g[1]:
 			codes.append(m.code)
 		var th: Dictionary = TYRules.bombard_needed(_shooter_unit, w, t, firing, _ctx(maxi(a, 1), false))
-		var line: String = "      %s (%s): hit on [b]%s[/b]  [color=#555555](%s)[/color]\n" % [TYRules.esc(t.label), ", ".join(codes),
+		var line: String = Lang.t("      %s (%s): hit on [b]%s[/b]  [color=#555555](%s)[/color]\n") % [TYRules.esc(t.label), ", ".join(codes),
 				TYRules.needed_text(int(th["needed"])), TYRules.esc(", ".join(th["parts"]))]
 		if t.uses_armour():
 			var armour: int = TYRules.armour_value(t, "top", w)
-			line += "            each hit: die + Top armour %d against Anti-tank %d (more = no effect, equal = Firepower %s bails out, less = Firepower %s destroys, else bailed out)" % [
+			line += Lang.t("            each hit: die + Top armour %d against Anti-tank %d (more = no effect, equal = Firepower %s bails out, less = Firepower %s destroys, else bailed out)") % [
 					armour, w.anti_tank, TYRules.needed_text(w.firepower), TYRules.needed_text(w.firepower)]
 		else:
-			line += "            each hit: Save %s; in Bulletproof Cover (building, Foxholes) the shooter must also pass Firepower %s. Hit Infantry and Unarmoured units are Pinned Down." % [
+			line += Lang.t("            each hit: Save %s; in Bulletproof Cover (building, Foxholes) the shooter must also pass Firepower %s. Hit Infantry and Unarmoured units are Pinned Down.") % [
 					TYRules.needed_text(t.save_value()), TYRules.needed_text(w.firepower)]
 		text += line + "\n"
 	_fire_btn.disabled = a <= 0
@@ -421,15 +421,15 @@ func range_in() -> void:
 	var w: WeaponData = u.data.weapons[_weapon]
 	for m: TeamState in _shooters:
 		if m.fired.has(_weapon):
-			_warn("%s already bombarded or fired ranging shots with that weapon this turn." % m.code)
+			_warn(Lang.t("%s already bombarded or fired ranging shots with that weapon this turn.") % m.code)
 			return
 	var a: int = 0
 	if _chk_repeat.button_pressed:
 		a = 1
-		state.log_line("%s Repeat Bombardment with %s: it is already Ranged In on its Aiming Point, so it Ranges In at once with no penalty." % [state.tag(u), TYRules.esc(w.weapon_name)])
+		state.log_line(Lang.t("%s Repeat Bombardment with %s: it is already Ranged In on its Aiming Point, so it Ranges In at once with no penalty.") % [state.tag(u), TYRules.esc(w.weapon_name)])
 	elif _chk_skip.button_pressed:
 		a = 1
-		state.log_line("%s bombards with %s without Ranging In (Aircraft)." % [state.tag(u), TYRules.esc(w.weapon_name)])
+		state.log_line(Lang.t("%s bombards with %s without Ranging In (Aircraft).") % [state.tag(u), TYRules.esc(w.weapon_name)])
 	else:
 		var spotter: UnitInstance = _spotter()
 		var ri: Dictionary = Combat.range_in_needed(spotter, u)
@@ -437,7 +437,7 @@ func range_in() -> void:
 			_warn(str(ri.get("error", "This team cannot spot.")))
 			return
 		spotter.spotted_this_turn = true
-		a = await Combat.range_in(state, spotter, int(ri["needed"]), "%s with %s; %s" % [u.label, w.weapon_name, ", ".join(ri["parts"])])
+		a = await Combat.range_in(state, spotter, int(ri["needed"]), Lang.t("%s with %s; %s") % [u.label, w.weapon_name, ", ".join(ri["parts"])])
 		if a == 0:                  # ranging shots only: these models may not Shoot this turn
 			for m: TeamState in _shooters:
 				m.fired[_weapon] = true
@@ -493,7 +493,7 @@ func fire() -> int:
 		destroyed += int(res["destroyed"])
 		bailed += int(res["bailed"])
 	_dice.play_groups(Combat.roll_groups(all_results))
-	_result.text = "%d dice: %d hit(s)  ->  %d destroyed, %d bailed out   (details in the event log)" % [all_results.size(), hits, destroyed, bailed]
+	_result.text = Lang.t("%d dice: %d hit(s)  ->  %d destroyed, %d bailed out   (details in the event log)") % [all_results.size(), hits, destroyed, bailed]
 	_finish()
 	return hits
 

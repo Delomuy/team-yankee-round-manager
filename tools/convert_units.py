@@ -7,18 +7,18 @@ Two input kinds are accepted (detected automatically):
   * text copied from FowList's list view (see parse_text_units below)
 
 Usage (run from anywhere; files are also looked up in the project's data/ folder):
-    python tools/convert_units.py --all                      # every data/*.txt -> data/<name>.json
-    python tools/convert_units.py us_units.txt               # -> data/us_units.json
-    python tools/convert_units.py ussr_units.txt --nation Soviet -o data/ussr_units.json
+    python tools/convert_units.py --all                      # every data/<nation>/*_units.txt -> its .json
+    python tools/convert_units.py us/us_units.txt            # -> data/us/us_units.json
+    python tools/convert_units.py ussr/ussr_units.txt --nation Soviet -o data/ussr/ussr_units.json
 
 Options:
-    --all           convert every data/*.txt into its own .json (one file per nation)
+    --all           convert every data/<nation>/*_units.txt into its own .json (one folder per nation)
     --nation NAME   nation to stamp on units that don't state one (default: guessed from the
                     file name: us_* -> American, ussr_* -> Soviet; extend NATION_BY_PREFIX)
     --append        keep units already in the output file instead of overwriting it
     -v              list every converted unit
     --update-fields only add the army-list fields (max_copies, exclusive_with, formation_only) to every
-                    data/*_units.json; values already there are kept. A normal conversion keeps them too.
+                    data/<nation>/<nation>_units.json; values already there are kept. A normal conversion keeps them too.
 
 Normalisation done for every unit:
     * category  -> "armored" | "ground" | "air"   (original text kept as "unit_type")
@@ -631,7 +631,11 @@ NATION_BY_PREFIX = {"us": "American", "usa": "American", "american": "American",
                     "britain": "British", "uk": "British", "british": "British",
                     "egermany": "EastGerman", "wgermany": "WestGerman",
                     "israel": "Israeli", "israeli": "Israeli",
-                    "sweden": "Swedish", "swedish": "Swedish"}
+                    "sweden": "Swedish", "swedish": "Swedish",
+                    # the nations fetched by tools/fetch_fowlist.py (its NATIONS table)
+                    "anzac": "ANZAC", "canada": "Canadian", "cuba": "Cuban", "czech": "Czechoslovak",
+                    "denmark": "Danish", "french": "French", "finland": "Finnish", "iraq": "Iraqi", "iran": "Iranian",
+                    "netherlands": "Dutch", "norway": "Norwegian", "poland": "Polish", "syria": "Syrian"}
 
 
 def resolve_input(arg):
@@ -796,25 +800,25 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("inputs", nargs="*", help="loose JSON / FowList text files (looked up in data/ too)")
     ap.add_argument("--all", action="store_true",
-                    help="convert every data/*.txt into its own data/<name>.json (one file per nation)")
+                    help="convert every data/<nation>/*_units.txt into its own .json (one folder per nation)")
     ap.add_argument("-o", "--output", help="output file (default: input name with .json)")
     ap.add_argument("--nation", default="", help="nation for units that don't state one (default: guessed from file name)")
     ap.add_argument("--append", action="store_true", help="keep units already in the output file")
     ap.add_argument("-v", "--verbose", action="store_true", help="list every converted unit")
     ap.add_argument("--update-fields", action="store_true",
-                    help="only add max_copies / exclusive_with / formation_only to every data/*_units.json")
+                    help="only add max_copies / exclusive_with / formation_only to every data/<nation>/<nation>_units.json")
     args = ap.parse_args()
 
     if args.update_fields:
-        update_fields(sorted(DATA_DIR.glob("*_units.json")))
+        update_fields(sorted(p for p in DATA_DIR.glob("*/*_units.json") if not p.name.endswith("_custom_units.json")))
         return 0
 
     if args.all:
         if args.inputs or args.output:
             sys.exit("--all can't be combined with input files or -o")
-        txts = sorted(DATA_DIR.glob("*.txt"))
+        txts = sorted(DATA_DIR.glob("*/*_units.txt"))
         if not txts:
-            sys.exit(f"No .txt files found in {DATA_DIR}")
+            sys.exit(f"No <nation>_units.txt files found in the nation folders of {DATA_DIR}")
         jobs = [([t], t.with_suffix(".json")) for t in txts]
     else:
         if not args.inputs:

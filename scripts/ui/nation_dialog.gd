@@ -48,7 +48,7 @@ func _init() -> void:
 	var v: VBoxContainer = UIUtil.vbox(8)
 	v.add_child(g)
 	var note: Label = UIUtil.note("The name is what the cards say in their 'nation' field (no spaces needed, e.g. WestGerman). "
-			+ "Its cards are saved in data/custom/<prefix>_units.json and its formations in data/formations/<prefix>_formation_data.json.")
+			+ "Its files go in the folder data/<prefix>/: cards in <prefix>_custom_units.json, formations in <prefix>_formation_data.json.")
 	note.custom_minimum_size = Vector2(420, 0)
 	v.add_child(note)
 	_status = UIUtil.label("", UIUtil.BAD)

@@ -58,7 +58,7 @@ func place_option(u: UnitInstance, t: TeamState) -> OptionButton:
 			if here:
 				current = choices.size()
 			choices.append(["carrier", c, on_top])
-			opt.add_item("%s %s  (%d free)" % ["On top of" if on_top else "Inside", c.team_name, free])
+			opt.add_item(Lang.t("%s %s  (%d free)") % ["On top of" if on_top else "Inside", c.team_name, free])
 	opt.select(current)
 	opt.tooltip_text = "Where this model is. A Team cannot Mount and Dismount in the same turn, and dismounts before its Transport moves."
 	opt.item_selected.connect(_on_place_chosen.bind(t, choices))
@@ -106,9 +106,9 @@ func fill_models(box: VBoxContainer, units: Array, chosen: Array, mark: int, on_
 	for u: UnitInstance in units:
 		var info: String = u.label
 		if u.moved():
-			info += "   (%s %dcm)" % [UnitInstance.MOVE_NAMES[u.move_mode], u.move_distance]
+			info += Lang.t("   (%s %dcm)") % [UnitInstance.MOVE_NAMES[u.move_mode], u.move_distance]
 		if u.pinned:
-			info += "   PINNED"
+			info += Lang.t("   PINNED")
 		box.add_child(UIUtil.bold_label(info, 12, UIUtil.INK, HORIZONTAL_ALIGNMENT_LEFT))
 		var flow: HFlowContainer = HFlowContainer.new()
 		flow.add_theme_constant_override("h_separation", 5)

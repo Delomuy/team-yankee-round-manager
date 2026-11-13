@@ -69,7 +69,7 @@ func _init() -> void:
 
 ## Redraws both lists.
 func refresh() -> void:
-	_folder_note.text = "Each army is one file NAME_NATION_army.json in %s" % ArmyFiles.folder_global()
+	_folder_note.text = Lang.t("Each army is one file NAME_NATION_army.json in %s") % ArmyFiles.folder_global()
 	UIUtil.clear_children(_players)
 	for i in ArmyManager.roster.size():
 		_players.add_child(_player_row(i))
@@ -87,7 +87,7 @@ func _player_row(i: int) -> Control:
 	var a: Army = ArmyManager.roster[i]
 	var v: VBoxContainer = UIUtil.vbox(2)
 	var row: HBoxContainer = UIUtil.hbox(8)
-	var lbl: Label = UIUtil.bold_label("Player %d: %s (%s)" % [i + 1, a.army_name, RulesDB.nation_label(a.nation)], 14,
+	var lbl: Label = UIUtil.bold_label(Lang.t("Player %d: %s (%s)") % [i + 1, a.army_name, RulesDB.nation_label(a.nation)], 14,
 			UIUtil.INK, HORIZONTAL_ALIGNMENT_LEFT)
 	lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	lbl.clip_text = true
@@ -101,10 +101,10 @@ func _player_row(i: int) -> Control:
 ## "Saved as ...", "Changed since it was saved" or "Not saved yet".
 static func saved_text(a: Army) -> String:
 	if a.is_saved():
-		return "Saved as %s" % a.saved_path.get_file()
+		return Lang.t("Saved as %s") % a.saved_path.get_file()
 	if a.saved_path != "":
-		return "Changed since it was saved (%s)" % a.saved_path.get_file()
-	return "Not saved yet" + ("" if not a.entries.is_empty() else " (no units)")
+		return Lang.t("Changed since it was saved (%s)") % a.saved_path.get_file()
+	return Lang.t("Not saved yet") + ("" if not a.entries.is_empty() else " (no units)")
 
 
 func _file_row(info: Dictionary) -> Control:
@@ -116,7 +116,7 @@ func _file_row(info: Dictionary) -> Control:
 	row.add_child(head)
 	var target: OptionButton = OptionButton.new()
 	for i in ArmyManager.roster.size():
-		target.add_item("as player %d (%s)" % [i + 1, (ArmyManager.roster[i] as Army).army_name])
+		target.add_item(Lang.t("as player %d (%s)") % [i + 1, (ArmyManager.roster[i] as Army).army_name])
 	if ArmyManager.roster.size() < ArmyManager.MAX_PLAYERS:
 		target.add_item("as a new player")
 	target.disabled = str(info["error"]) != ""
@@ -131,8 +131,8 @@ func _file_row(info: Dictionary) -> Control:
 	if str(info["error"]) != "":
 		detail = "%s: %s" % [str(info["file"]), str(info["error"])]
 	else:
-		detail = "%d pts, %d units, %s   -   %s   -   saved %s" % [int(info["points"]), int(info["units"]),
-				("formation: " + str(info["formation"])) if str(info["formation"]) != "" else "no formation",
+		detail = Lang.t("%d pts, %d units, %s   -   %s   -   saved %s") % [int(info["points"]), int(info["units"]),
+				(Lang.t("formation: ") + str(info["formation"])) if str(info["formation"]) != "" else "no formation",
 				str(info["file"]), when]
 	var d: Label = UIUtil.label(detail, UIUtil.BAD if str(info["error"]) != "" else Color(0.3, 0.3, 0.3))
 	d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -147,7 +147,7 @@ func save_player(i: int) -> void:
 	var a: Army = ArmyManager.roster[i]
 	if ArmyFiles.would_replace_other(a):
 		_confirm("Replace saved army",
-				"There is already a saved army called %s.\nReplace it with %s's army?" % [ArmyFiles.file_name(a), a.army_name],
+				Lang.t("There is already a saved army called %s.\nReplace it with %s's army?") % [ArmyFiles.file_name(a), a.army_name],
 				"Replace", _do_save.bind(i))
 		return
 	_do_save(i)
@@ -156,7 +156,7 @@ func save_player(i: int) -> void:
 func _do_save(i: int) -> void:
 	var a: Army = ArmyManager.roster[i]
 	var err: String = ArmyFiles.save(a)
-	_set_status(err if err != "" else "Saved %s's army as %s." % [a.army_name, a.saved_path.get_file()], err != "")
+	_set_status(err if err != "" else Lang.t("Saved %s's army as %s.") % [a.army_name, a.saved_path.get_file()], err != "")
 	refresh()
 	army_saved.emit()
 
@@ -174,9 +174,9 @@ func _on_save_all() -> void:
 			refresh()
 			return
 		done.append(a.army_name)
-	var text: String = "Saved: %s." % ", ".join(done) if not done.is_empty() else "Nothing saved."
+	var text: String = Lang.t("Saved: %s.") % ", ".join(done) if not done.is_empty() else "Nothing saved."
 	if not skipped.is_empty():
-		text += " Not saved, a saved army with the same name and nation exists (use its own Save button to replace it): %s." % ", ".join(skipped)
+		text += Lang.t(" Not saved, a saved army with the same name and nation exists (use its own Save button to replace it): %s.") % ", ".join(skipped)
 	_set_status(text, not skipped.is_empty())
 	refresh()
 
@@ -196,7 +196,7 @@ func load_into(path: String, slot: int) -> void:
 		var old: Army = ArmyManager.roster[slot]
 		if not old.entries.is_empty() and not old.is_saved():
 			_confirm("Replace an army that is not saved",
-					"Player %d's army (%s) has changes that are not saved.\nLoad %s over it anyway?" % [slot + 1, old.army_name, a.army_name],
+					Lang.t("Player %d's army (%s) has changes that are not saved.\nLoad %s over it anyway?") % [slot + 1, old.army_name, a.army_name],
 					"Load anyway", _put.bind(a, slot, res["warnings"]))
 			return
 	_put(a, slot, res["warnings"])
@@ -205,13 +205,13 @@ func load_into(path: String, slot: int) -> void:
 func _put(a: Army, slot: int, warnings: PackedStringArray) -> void:
 	if slot >= ArmyManager.roster.size():
 		if ArmyManager.roster.size() >= ArmyManager.MAX_PLAYERS:
-			_set_status("There are already %d players." % ArmyManager.MAX_PLAYERS, true)
+			_set_status(Lang.t("There are already %d players.") % ArmyManager.MAX_PLAYERS, true)
 			return
 		ArmyManager.roster.append(a)
 		slot = ArmyManager.roster.size() - 1
 	else:
 		ArmyManager.roster[slot] = a
-	var text: String = "Loaded %s as player %d." % [a.army_name, slot + 1]
+	var text: String = Lang.t("Loaded %s as player %d.") % [a.army_name, slot + 1]
 	if not warnings.is_empty():
 		text += " " + " ".join(warnings)
 	_set_status(text, not warnings.is_empty())
@@ -227,7 +227,7 @@ func _on_delete(info: Dictionary) -> void:
 					if a.saved_path == str(info["path"]):
 						a.saved_path = ""
 						a.saved_json = ""
-				_set_status("Deleted %s." % str(info["file"]), false)
+				_set_status(Lang.t("Deleted %s.") % str(info["file"]), false)
 				refresh())
 
 
@@ -258,7 +258,7 @@ func import_from(source: String) -> void:
 		_set_status("That file is already in the saved_army folder.", false)
 		return
 	if FileAccess.file_exists(target):
-		_confirm("Replace saved army", "There is already a saved army called %s.\nReplace it with the imported one?" % target.get_file(),
+		_confirm("Replace saved army", Lang.t("There is already a saved army called %s.\nReplace it with the imported one?") % target.get_file(),
 				"Replace", _do_import.bind(source))
 		return
 	_do_import(source)
@@ -269,7 +269,7 @@ func _do_import(source: String) -> void:
 	if str(r["error"]) != "":
 		_set_status(str(r["error"]), true)
 	else:
-		_set_status("Imported as %s. Load it into a player below." % str(r["path"]).get_file(), false)
+		_set_status(Lang.t("Imported as %s. Load it into a player below.") % str(r["path"]).get_file(), false)
 	refresh()
 
 

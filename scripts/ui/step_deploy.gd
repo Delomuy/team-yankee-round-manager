@@ -10,10 +10,10 @@ var _status: Label
 
 func build() -> void:
 	add_child(UIUtil.heading("Round 0 - set-up: who rides in or on which vehicle"))
-	add_child(UIUtil.note("Drag an infantry model onto a carrier: drop it on the TOP box to ride on the outside (up to %d, not on aircraft), "
-			% TeamState.RIDERS_ON_TOP + "on the BOTTOM box to ride inside (as many as 'Passengers' on the vehicle's card). "
+	add_child(UIUtil.note(Lang.t("Drag an infantry model onto a carrier: drop it on the TOP box to ride on the outside (up to %d, "
+			+ "not on aircraft), on the BOTTOM box to ride inside (as many as 'Passengers' on the vehicle's card). "
 			+ "Drag it back to the infantry box to leave it on foot. When everybody is placed press 'Start round 1'. "
-			+ "Later, models mount and dismount in the Movement step."))
+			+ "Later, models mount and dismount in the Movement step.") % TeamState.RIDERS_ON_TOP))
 	_status = UIUtil.bold_label("", 13, UIUtil.BAD, HORIZONTAL_ALIGNMENT_LEFT)
 	add_child(_status)
 	for p in state.player_count():
@@ -21,7 +21,7 @@ func build() -> void:
 
 
 func _kind(player: int) -> String:
-	return "model_p%d" % player
+	return "model_p%d" % player             # drag-and-drop kind, not a text: never translated
 
 
 func _tile(u: UnitInstance, m: TeamState, player: int, draggable: bool) -> ModelTile:
@@ -101,7 +101,7 @@ func _carrier_box(u: UnitInstance, c: TeamState, player: int) -> Control:
 	v.custom_minimum_size = Vector2(236, 0)
 	if c.rides_on_top_ok and not c.is_aircraft:                # only Armoured Tank Teams carry infantry on top
 		var riders: Array = state.passengers(c, true)
-		var top: Array = _zone(player, "ON TOP  %d / %d" % [riders.size(), TeamState.RIDERS_ON_TOP], Vector2(236, 70),
+		var top: Array = _zone(player, Lang.t("ON TOP  %d / %d") % [riders.size(), TeamState.RIDERS_ON_TOP], Vector2(236, 70),
 				_on_dropped.bind(player, c.code, true))
 		for m: TeamState in riders:
 			(top[1] as Control).add_child(_tile(state.unit_of(m), m, player, true))
@@ -111,7 +111,7 @@ func _carrier_box(u: UnitInstance, c: TeamState, player: int) -> Control:
 	v.add_child(mid)
 	if c.capacity > 0:
 		var inside: Array = state.passengers(c, false)
-		var bottom: Array = _zone(player, "INSIDE  %d / %d" % [inside.size(), c.capacity], Vector2(236, 70),
+		var bottom: Array = _zone(player, Lang.t("INSIDE  %d / %d") % [inside.size(), c.capacity], Vector2(236, 70),
 				_on_dropped.bind(player, c.code, false))
 		for m: TeamState in inside:
 			(bottom[1] as Control).add_child(_tile(state.unit_of(m), m, player, true))

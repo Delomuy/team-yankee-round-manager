@@ -1,0 +1,802 @@
+2S1 Carnation Artillery Battery TCZ116
+Tank Unit, Amphibious, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	24"/60cm 	28"/70cm 	3+
+
+    6x 2S1 Carnation (10 points)
+    3x 2S1 Carnation (5 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+122mm 2A31 howitzer 	88”/220cm 	ARTILLERY 	ARTILLERY 	4 	3+ 	Smoke Bombardment
+122mm 2A31 howitzer Direct fire 	24"/60cm 	1 	1 	21 	2+ 	Brutal, HEAT, Slow Firing, Smoke
+	
+COURAGE 5+
+Morale 4+
+Remount 5+
+SKILL 4+
+Assault 6+
+Counterattack 6+
+IS HIT ON 3+
+FRONT 2
+SIDE 1
+TOP 1
+Dana Sp 152mm Artillery Battery TCZ126
+Tank Unit, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	12"/30cm 	18"/45cm 	36"/90cm 	5+
+
+    6x DANA SP 152mm (12 points)
+    3x DANA SP 152mm (6 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+12.7mm AA MG 	20”/50cm 	3 	2 	4 	5+ 	
+152mm gun-howitzer 	96"/240cm 	ARTILLERY 	ARTILLERY 	4 	2+ 	Autoloader, Smoke Bombardment
+152mm gun-howitzer Direct fire 	24"/60cm 	1 	- 	14 	1+ 	Brutal, Smoke
+	
+COURAGE 5+
+Morale 4+
+Remount 5+
+SKILL 4+
+Assault 6+
+Counterattack 6+
+IS HIT ON 3+
+FRONT 1
+SIDE 1
+TOP 0
+RM-70 Rocket Launcher Battery TCZ117
+Tank Unit
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	10"/25cm 	18"/45cm 	36"/90cm 	4+
+
+    6x RM-70 (10 points)
+    3x RM-70 (5 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+RM-70 rocket launcher 	96"/240cm 	SALVO 	SALVO 	3 	4+ 	Smoke Bombardment
+	
+COURAGE 5+
+Morale 4+
+Remount 5+
+SKILL 4+
+Assault 6+
+Counterattack 6+
+IS HIT ON 3+
+FRONT 1
+SIDE 1
+TOP 0
+BMP-1 OP Observation Post TCZ125
+Independent Tank Unit, Amphibious, Infra-Red (IR), Observer, Scout
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	28"/70cm 	32"/80cm 	3+
+
+    1x BMP-1 OP (1 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 5+
+Morale 4+
+Remount 5+
+SKILL 4+
+Assault 6+
+Counterattack 6+
+IS HIT ON 3+
+FRONT 2
+SIDE 2
+TOP 1
+SA-13 Gopher SAM Platoon TCZ121
+Tank Unit
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	24"/60cm 	28"/70cm 	3+
+
+    2x SA-13 Gopher (2 points)
+    4x SA-13 Gopher (3/dynamic: 4 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+SA-13 Gopher AA missile 	56”/140cm 	2 	- 	- 	4+ 	Guided AA
+	
+COURAGE 5+
+Morale 4+
+Remount 5+
+SKILL 4+
+IS HIT ON 3+
+FRONT 1
+SIDE 1
+TOP 1
+SA-9 Gaskin SAM Platoon TCZ122
+Tank Unit, Amphibious
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	10"/25cm 	18"/45cm 	44"/110cm 	4+
+
+    2x SA-9 Gaskin (1/dynamic: 2 points)
+    4x SA-9 Gaskin (2/dynamic: 3 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+SA-9 Gaskin AA missile 	48”/120cm 	2 	- 	- 	5+ 	Guided AA
+	
+COURAGE 5+
+Morale 4+
+Remount 5+
+SKILL 4+
+IS HIT ON 3+
+FRONT 1
+SIDE 0
+TOP 0
+SA-8 Gecko SAM Platoon TCZ128
+Unarmoured Tank Unit, Amphibious, Thermal Imaging
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	10"/25cm 	16"/40cm 	36"/90cm 	5+
+
+    2x SA-8 Gecko (3/dynamic: 5 points)
+    4x SA-8 Gecko (7/dynamic: 9 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+SA-8 Gecko AA missile 	72”/180cm 	3 	- 	- 	3+ 	Guided AA
+	
+COURAGE 5+
+Morale 4+
+Remount 5+
+SKILL 4+
+IS HIT ON 3+
+Tank 5+
+SU-25 Frogfoot Fighter-Bomber Flight TCZ130
+Strike Aircraft Unit
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+Unlimited 	Unlimited 	Unlimited 	Unlimited 	AUTO
+
+    4x SU-25 Frogfoot (14 points)
+    6x SU-25 Frogfoot (21 points)
+    2x SU-25 Frogfoot (7 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+30mm GSh-30-2 gun 	8”/20cm 	- 	3 	7 	5+ 	Anti-helicopter
+57mm UB-32 rocket launcher 	20”/50cm 	SALVO 	SALVO 	3 	6 	One Shot
+Kh-25 air-ground missile 	8”/20cm - 28”/70cm 	- 	1 	27 	2+ 	Brutal, Guided, HEAT
+	
+COURAGE 4+
+Morale 4+
+SKILL 4+
+IS HIT ON 3+
+Aircraft 4+
+SU-22 Fitter Fighter-Bomber Flight TCZ133
+Strike Aircraft Unit
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+Unlimited 	Unlimited 	Unlimited 	Unlimited 	AUTO
+
+    2x SU-22 Fitter (3 points)
+    4x SU-22 Fitter (6 points)
+    6x SU-22 Fitter (9 points)
+
+    Replace all 240mm S-24 rockets with Kh-25 air-ground missiles for +3 points per two aircraft.
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+240mm S-24 rocket 	14"/35cm 	ARTILLERY 	ARTILLERY 	7 	2+ 	Brutal
+30mm GSh-30-2 gun 	8”/20cm 	- 	3 	7 	5+ 	Anti-helicopter
+57mm UB-32 rocket launcher 	20”/50cm 	SALVO 	SALVO 	3 	6 	One Shot
+Kh-25 air-ground missile 	8”/20cm - 28”/70cm 	- 	1 	27 	2+ 	Brutal, Guided, HEAT
+	
+COURAGE 4+
+Morale 4+
+SKILL 4+
+IS HIT ON 3+
+Aircraft 5+
+MI-24 Hind Attack Helicopter Squadron TCZ123
+Helicopter Aircraft Unit, Passengers 2
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+Unlimited 	Unlimited 	Unlimited 	Unlimited 	AUTO
+
+    4x Mi-24 Hind (10/dynamic: 12 points)
+    2x Mi-24 Hind (5/dynamic: 6 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+12.7mm Yak-B Gatling gun 	8”/20cm 	- 	3 	5 	5+ 	Anti-helicopter
+57mm UB-32 rocket launcher 	20”/50cm 	SALVO 	SALVO 	3 	6 	One Shot
+AT-6 Spiral missile 	8”/20cm - 20”/50cm 	- 	1 	23 	3+ 	Guided, HEAT
+	
+COURAGE 5+
+Morale 4+
+SKILL 4+
+IS HIT ON 3+
+Aircraft 4+
+BMP-1 Scout Platoon TCZ118
+Tank Unit, Amphibious, Infra-Red (IR), Spearhead
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	28"/70cm 	32"/80cm 	3+
+
+    2x BMP-1 Scout (1 points)
+    3x BMP-1 Scout (2 points)
+    4x BMP-1 Scout (3 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+73mm 2A28 gun 	16”/40cm 	1 	1 	12 	3+ 	HEAT
+AT-3 Sagger missile 	16”/40cm - 44”/110cm 	1 	- 	19 	3+ 	Guided, HEAT
+	
+COURAGE 5+
+Morale 4+
+Remount 5+
+SKILL 4+
+Assault 5+
+Counterattack 6+
+IS HIT ON 3+
+FRONT 2
+SIDE 2
+TOP 1
+BRDM-2 Scout Platoon TCZ119
+Tank Unit, Amphibious, Infra-Red (IR), Spearhead
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	10"/25cm 	18"/45cm 	44"/110cm 	4+
+
+    2x BRDM-2 (1 points)
+    4x BRDM-2 (2 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+14.5mm MG 	20”/50cm 	3 	2 	5 	5+ 	
+Additional 7.62mm MG 	16”/40cm 	1 	1 	2 	6 	
+	
+COURAGE 5+
+Morale 4+
+Remount 5+
+SKILL 4+
+Assault 6+
+Counterattack 6+
+IS HIT ON 3+
+FRONT 1
+SIDE 0
+TOP 0
+Spandrel Anti-Tank Platoon TCZ115
+Tank Unit, Amphibious, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	10"/25cm 	18"/45cm 	44"/110cm 	4+
+
+    2x Spandrel (1 points)
+    3x Spandrel (2 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+AT-5 Spandrel missile 	8”/20cm - 48”/120cm 	1 	- 	21 	3+ 	Guided, HEAT
+	
+COURAGE 5+
+Morale 4+
+Remount 5+
+SKILL 4+
+Assault 6+
+Counterattack 6+
+IS HIT ON 3+
+FRONT 1
+SIDE 0
+TOP 0
+MI-24 Hind Assault Landing Company TCZ124
+Infantry Attachment, Landing Company
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	12"/30cm 	12"/30cm 	Auto
+
+    2x Vz. 58 assault rifle team with RPG-75 anti-tank
+    2x RPG-7 anti-tank team (1 points)
+    4x Vz. 58 assault rifle team with RPG-75 anti-tank
+    4x RPG-7 anti-tank team (2 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+RPG-75 anti-tank team 	8"/20cm 	1 	1 	14 	5+ 	Assault +1, Heavy Weapon
+Vz. 58 assault rifle team 	8"/20cm 	3 	3 	1 	6 	Pinned ROF 1
+RPG-7 anti-tank team 	12”/30cm 	1 	1 	17 	4+ 	Assault +1, HEAT, Slow Firing
+	
+COURAGE 5+
+Morale 4+
+Rally 5+
+SKILL 4+
+Assault 5+
+Counterattack 5+
+IS HIT ON 3+
+Infantry 3+
+T-72M Tank Battalion HQ TCZ101a
+Tank Formation, Bazooka Skirts, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	24"/60cm 	28"/70cm 	3+
+
+    1x T-72M (2 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+12.7mm AA MG 	20”/50cm 	3 	2 	4 	5+ 	
+125mm 2A46 gun (T-72M) 	32”/80cm 	1 	1 	21 	2+ 	Brutal, Laser Rangefinder, Stabiliser
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 4+
+Morale 3+
+Remount 5+
+SKILL 3+
+Assault 5+
+Counterattack 4+
+IS HIT ON 3+
+FRONT 15
+SIDE 8
+TOP 2
+T-72M Tank Company TCZ102
+Tank Unit, Bazooka Skirts, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	24"/60cm 	28"/70cm 	3+
+
+    5x T-72M (12 points)
+    6x T-72M (15 points)
+    7x T-72M (18 points)
+    8x T-72M (21 points)
+    9x T-72M (24 points)
+    10x T-72M (27 points)
+    3x T-72M (6 points)
+    4x T-72M (9 points)
+
+    Fit up to three T-72M tanks with Mine Clearing Devices for +1 point.
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+12.7mm AA MG 	20”/50cm 	3 	2 	4 	5+ 	
+125mm 2A46 gun (T-72M) 	32”/80cm 	1 	1 	21 	2+ 	Brutal, Laser Rangefinder, Stabiliser
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 5+
+Morale 4+
+Remount 5+
+SKILL 4+
+Assault 5+
+Counterattack 5+
+IS HIT ON 3+
+FRONT 15
+SIDE 8
+TOP 2
+T-55AM2 Tank Company TCZ110
+Tank Unit, Bazooka Skirts, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	14"/35cm 	20"/50cm 	24"/60cm 	4+
+
+    8x T-55AM2 (10 points)
+    9x T-55AM2 (11 points)
+    10x T-55AM2 (13 points)
+    5x T-55AM2 (5 points)
+    6x T-55AM2 (7 points)
+    7x T-55AM2 (9 points)
+
+    Fit up to three T-55AM2 tanks with Mine Clearing Devices for +1 point.
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+100mm D10-T gun (T-55AM2) 	32”/80cm 	1 	1 	17 	2+ 	Laser Rangefinder, Slow Firing
+12.7mm AA MG 	20”/50cm 	3 	2 	4 	5+ 	
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 5+
+Morale 4+
+Remount 5+
+SKILL 4+
+Assault 5+
+Counterattack 5+
+IS HIT ON 3+
+FRONT 14
+SIDE 9
+TOP 2
+T-72B Tank Company TCZ135
+Tank Unit, ERA, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	24"/60cm 	28"/70cm 	3+
+
+    3x T-72B (12 points)
+    4x T-72B (17/dynamic: 16 points)
+    5x T-72B (23/dynamic: 20 points)
+    6x T-72B (28/dynamic: 24 points)
+    7x T-72B (34/dynamic: 28 points)
+    8x T-72B (39/dynamic: 32 points)
+    9x T-72B (45/dynamic: 36 points)
+    10x T-72B (50/dynamic: 40 points)
+
+    Add AT-8 Songster missiles to all T-72B tanks for +2 points.
+    Fit up to three T-72B tanks with Mine Clearing Devices for +1 point.
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+12.7mm AA MG 	20”/50cm 	3 	2 	4 	5+ 	
+125mm 2A46 gun (T-72B) 	32”/80cm 	1 	1 	22 	2+ 	Brutal, Laser Rangefinder, Stabiliser
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+AT-8 Songster missile 	16”/40cm - 48”/120cm 	1 	1 	21 	3+ 	
+	
+COURAGE 5+
+Morale 4+
+Remount 5+
+SKILL 4+
+Assault 5+
+Counterattack 5+
+IS HIT ON 3+
+FRONT 18
+SIDE 9
+TOP 2
+BMP-1 Motor Rifle Company TCZ104
+Infantry Unit
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	12"/30cm 	12"/30cm 	Auto
+
+    7x Vz. 58 assault rifle team with RPG-75 anti-tank
+    6x RPG-7 anti-tank team
+    2x Vz. 59 LMG team
+    9x BMP-1 (TCZ105) (10 points)
+    10x Vz. 58 assault rifle team with RPG-75 anti-tank
+    9x RPG-7 anti-tank team
+    2x Vz. 59 LMG team
+    12x BMP-1 (TCZ105) (14 points)
+    4x Vz. 58 assault rifle team with RPG-75 anti-tank
+    3x RPG-7 anti-tank team
+    4x BMP-1 (TCZ105) (5 points)
+
+    Add a AGS-17 grenade launcher team & BMP-1 for +1 point.
+    Add a SA-7 Grail AA missile team & BMP-1 for +1 point.
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+RPG-75 anti-tank team 	8"/20cm 	1 	1 	14 	5+ 	Assault +1, Heavy Weapon
+Vz. 58 assault rifle team 	8"/20cm 	3 	3 	1 	6 	Pinned ROF 1
+RPG-7 anti-tank team 	12”/30cm 	1 	1 	17 	4+ 	Assault +1, HEAT, Slow Firing
+Vz. 59 LMG team 	16"/40cm 	7 	4 	2 	6 	Assault +1, Heavy Weapon
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+73mm 2A28 gun 	16”/40cm 	1 	1 	12 	3+ 	HEAT
+AT-3 Sagger missile 	16”/40cm - 44”/110cm 	1 	- 	19 	3+ 	Guided, HEAT
+AGS-17 grenade launcher team 	16”/40cm 	9 	3 	3 	6 	Heavy Weapon
+	
+COURAGE 5+
+Morale 4+
+Rally 5+
+SKILL 4+
+Assault 5+
+Counterattack 5+
+IS HIT ON 3+
+Infantry 3+
+BMP-2 Motor Rifle Company TCZ106
+Infantry Unit
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	12"/30cm 	12"/30cm 	Auto
+
+    7x Vz. 58 assault rifle team with RPG-75 anti-tank
+    6x RPG-7 anti-tank team
+    2x Vz. 59 LMG team
+    9x BMP-2 (TCZ107) (13 points)
+    10x Vz. 58 assault rifle team with RPG-75 anti-tank
+    9x RPG-7 anti-tank team
+    2x Vz. 59 LMG team
+    12x BMP-2 (TCZ107) (18 points)
+    4x Vz. 58 assault rifle team with RPG-75 anti-tank
+    3x RPG-7 anti-tank team
+    4x BMP-2 (TCZ107) (7 points)
+
+    Add a AGS-17 grenade launcher team & BMP-2 for +2 points.
+    Add a SA-7 Grail AA missile team & BMP-2 for +2 points.
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+RPG-75 anti-tank team 	8"/20cm 	1 	1 	14 	5+ 	Assault +1, Heavy Weapon
+Vz. 58 assault rifle team 	8"/20cm 	3 	3 	1 	6 	Pinned ROF 1
+RPG-7 anti-tank team 	12”/30cm 	1 	1 	17 	4+ 	Assault +1, HEAT, Slow Firing
+Vz. 59 LMG team 	16"/40cm 	7 	4 	2 	6 	Assault +1, Heavy Weapon
+30mm 2A42 gun 	20”/50cm 	3 	2 	10 	5+ 	Anti-helicopter, Stabiliser
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+AT-5 Spandrel missile 	8”/20cm - 48”/120cm 	1 	- 	21 	3+ 	Guided, HEAT
+AGS-17 grenade launcher team 	16”/40cm 	9 	3 	3 	6 	Heavy Weapon
+	
+COURAGE 5+
+Morale 4+
+Rally 5+
+SKILL 4+
+Assault 5+
+Counterattack 5+
+IS HIT ON 3+
+Infantry 3+
+ZSU-23-4 Shilka AA Group TCZ120
+Tank Unit
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	14"/35cm 	20"/50cm 	24"/60cm 	3+
+
+    2x ZSU-23-4 Shilka (2 points)
+    4x ZSU-23-4 Shilka (3/dynamic: 4 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+23mm 2A7 AA gun 	20”/50cm 	6 	4 	6 	5+ 	Dedicated AA, Radar
+	
+COURAGE 5+
+Morale 4+
+Remount 5+
+SKILL 4+
+Assault 6+
+Counterattack 6+
+IS HIT ON 3+
+FRONT 1
+SIDE 1
+TOP 1
+M53/59 Praga AA Platoon TCZ129
+Tank Unit
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	10"/25cm 	12"/30cm 	28"/70cm 	5+
+
+    2x M53/59 Praga (1 points)
+    4x M53/59 Praga (2 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+Twin 30mm vz. 53/59 AA gun 	24"/60cm 	4 	2 	7 	5+ 	Dedicated AA, Manual Tracking
+	
+COURAGE 5+
+Morale 4+
+Remount 5+
+SKILL 4+
+Assault 6+
+Counterattack 6+
+IS HIT ON 3+
+FRONT 1
+SIDE 1
+TOP 0
+BMP Motor Rifle Battalion HQ TCZ103a
+Infantry Formation, HQ Transport
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	12"/30cm 	12"/30cm 	Auto
+
+    1x Vz. 58 assault rifle team
+    1x BMP-1 (TCZ105) (1 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+Vz. 58 assault rifle team 	8"/20cm 	3 	3 	1 	6 	Pinned ROF 1
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+73mm 2A28 gun 	16”/40cm 	1 	1 	12 	3+ 	HEAT
+AT-3 Sagger missile 	16”/40cm - 44”/110cm 	1 	- 	19 	3+ 	Guided, HEAT
+	
+COURAGE 4+
+Morale 3+
+Rally 4+
+SKILL 3+
+Assault 5+
+Counterattack 4+
+IS HIT ON 3+
+Infantry 3+
+T-55 Tank Company TCZ131
+Tank Unit, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	14"/35cm 	20"/50cm 	24"/60cm 	4+
+
+    10x T-55 (11 points)
+    5x T-55 (5 points)
+    6x T-55 (6 points)
+    7x T-55 (7 points)
+    8x T-55 (8 points)
+    9x T-55 (9 points)
+
+    Fit up to three T-55 tanks with Mine Clearing Devices for +1 point.
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+100mm D10-T gun (T-55) 	32”/80cm 	1 	1 	17 	2+ 	Slow Firing
+12.7mm AA MG 	20”/50cm 	3 	2 	4 	5+ 	
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 5+
+Morale 4+
+Remount 5+
+SKILL 4+
+Assault 5+
+Counterattack 5+
+IS HIT ON 3+
+FRONT 13
+SIDE 9
+TOP 2
+T-55AM2 Tank Battalion HQ TCZ109a
+Tank Formation, Bazooka Skirts, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	14"/35cm 	20"/50cm 	24"/60cm 	4+
+
+    1x T-55AM2 (1 points)
+
+    Add AT-10 Stabber missile for +1 point.
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+100mm D10-T gun (T-55AM2) 	32”/80cm 	1 	1 	17 	2+ 	Laser Rangefinder, Slow Firing
+12.7mm AA MG 	20”/50cm 	3 	2 	4 	5+ 	
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+AT-10 Stabber missile 	16”/40cm - 48”/120cm 	1 	1 	11 	3+ 	Guided, HEAT
+	
+COURAGE 4+
+Morale 3+
+Remount 5+
+SKILL 3+
+Assault 5+
+Counterattack 4+
+IS HIT ON 3+
+FRONT 14
+SIDE 9
+TOP 2
+T-55AM2 Misile Tank Company TCZ132
+Tank Unit, Bazooka Skirts, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	14"/35cm 	20"/50cm 	24"/60cm 	4+
+
+    7x T-55AM2 (AT-10) (11 points)
+    5x T-55AM2 (AT-10) (7 points)
+    6x T-55AM2 (AT-10) (9 points)
+
+    Fit up to three T-55AM2 tanks with Mine Clearing Devices for +1 point.
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+AT-10 Stabber missile 	16”/40cm - 48”/120cm 	1 	1 	11 	3+ 	Guided, HEAT
+	
+COURAGE 5+
+Morale 4+
+Remount 5+
+SKILL 4+
+Assault 5+
+Counterattack 5+
+IS HIT ON 3+
+FRONT 14
+SIDE 9
+TOP 2
+Wheeled Motor Rifle Company TCZ112
+Infantry Unit
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	12"/30cm 	12"/30cm 	Auto
+
+    10x Vz. 58 assault rifle team with RPG-75 anti-tank
+    9x RPG-7 anti-tank team
+    1x Vz. 59 LMG team
+    11x OT-64 (TCZ114) (13 points)
+    10x Vz. 58 assault rifle team with RPG-75 anti-tank
+    9x RPG-7 anti-tank team
+    1x Vz. 59 LMG team
+    11x BTR-60 (TCZ127) (13 points)
+    4x Vz. 58 assault rifle team with RPG-75 anti-tank
+    3x RPG-7 anti-tank team
+    4x OT-64 (TCZ114) (4 points)
+    4x Vz. 58 assault rifle team with RPG-75 anti-tank
+    3x RPG-7 anti-tank team
+    4x BTR-60 (TCZ127) (4 points)
+    7x Vz. 58 assault rifle team with RPG-75 anti-tank
+    6x RPG-7 anti-tank team
+    1x Vz. 59 LMG team
+    8x OT-64 (TCZ114) (8 points)
+    7x Vz. 58 assault rifle team with RPG-75 anti-tank
+    6x RPG-7 anti-tank team
+    1x Vz. 59 LMG team
+    8x BTR-60 (TCZ127) (8 points)
+
+    Add a AGS-17 grenade launcher team & BTR-60 or OT-64 for +1 point.
+    Add a SA-7 Grail AA missile team & BTR-60 or OT-64 for +1 point.
+    Add up to two AT-4 Spigot missile teams, each with a BTR-60 or OT-64, for +2 points each.
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+RPG-75 anti-tank team 	8"/20cm 	1 	1 	14 	5+ 	Assault +1, Heavy Weapon
+Vz. 58 assault rifle team 	8"/20cm 	3 	3 	1 	6 	Pinned ROF 1
+RPG-7 anti-tank team 	12”/30cm 	1 	1 	17 	4+ 	Assault +1, HEAT, Slow Firing
+Vz. 59 LMG team 	16"/40cm 	7 	4 	2 	6 	Assault +1, Heavy Weapon
+14.5mm MG 	20”/50cm 	3 	2 	5 	5+ 	
+Additional 7.62mm MG 	16”/40cm 	1 	1 	2 	6 	
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+AGS-17 grenade launcher team 	16”/40cm 	9 	3 	3 	6 	Heavy Weapon
+AT-4 Spigot missile team 	8"/20cm - 40"/100cm 	3 	- 	19 	3+ 	Guided, HEAT, Heavy Weapon
+	
+COURAGE 5+
+Morale 4+
+Rally 5+
+SKILL 4+
+Assault 5+
+Counterattack 5+
+IS HIT ON 3+
+Infantry 3+
+Wheeled Motor Rifle Battalion HQ TCZ111a
+Infantry Formation, HQ Transport
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	12"/30cm 	12"/30cm 	Auto
+
+    1x Vz. 58 assault rifle team
+    1x OT-64 (TCZ114) (1 points)
+    1x Vz. 58 assault rifle team
+    1x BTR-60 (TCZ127) (1 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+Vz. 58 assault rifle team 	8"/20cm 	3 	3 	1 	6 	Pinned ROF 1
+14.5mm MG 	20”/50cm 	3 	2 	5 	5+ 	
+Additional 7.62mm MG 	16”/40cm 	1 	1 	2 	6 	
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 4+
+Morale 3+
+Rally 4+
+SKILL 3+
+Assault 5+
+Counterattack 4+
+IS HIT ON 3+
+Infantry 3+
+T-72B Tank Battalion HQ TCZ134
+Tank Formation, ERA, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	24"/60cm 	28"/70cm 	3+
+
+    1x T-72B (5/dynamic: 4 points)
+
+    Add AT-8 Songster missile to T-72B tank for +1 point.
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+12.7mm AA MG 	20”/50cm 	3 	2 	4 	5+ 	
+125mm 2A46 gun (T-72B) 	32”/80cm 	1 	1 	22 	2+ 	Brutal, Laser Rangefinder, Stabiliser
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+AT-8 Songster missile 	16”/40cm - 48”/120cm 	1 	1 	21 	3+ 	
+	
+COURAGE 4+
+Morale 3+
+Remount 5+
+SKILL 3+
+Assault 5+
+Counterattack 4+
+IS HIT ON 3+
+FRONT 18
+SIDE 9
+TOP 2
+BMP-1 Transport TCZ105
+Tank Attachment, Amphibious, Infra-Red (IR), Passengers 2
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	28"/70cm 	32"/80cm 	3+
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+73mm 2A28 gun 	16”/40cm 	1 	1 	12 	3+ 	HEAT
+AT-3 Sagger missile 	16”/40cm - 44”/110cm 	1 	- 	19 	3+ 	Guided, HEAT
+	
+COURAGE 5+
+Morale 4+
+Remount 5+
+SKILL 4+
+Assault 5+
+Counterattack 5+
+IS HIT ON 3+
+FRONT 2
+SIDE 2
+TOP 1
+BMP-2 Transport TCZ107
+Tank Attachment, Amphibious, Infra-Red (IR), Passengers 2
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	24"/60cm 	32"/80cm 	3+
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+30mm 2A42 gun 	20”/50cm 	3 	2 	10 	5+ 	Anti-helicopter, Stabiliser
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+AT-5 Spandrel missile 	8”/20cm - 48”/120cm 	1 	- 	21 	3+ 	Guided, HEAT
+	
+COURAGE 5+
+Morale 4+
+Remount 5+
+SKILL 4+
+Assault 5+
+Counterattack 5+
+IS HIT ON 3+
+FRONT 2
+SIDE 2
+TOP 1
+OT-64 Transport TCZ114
+Tank Attachment, Amphibious, Passengers 2
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	12"/30cm 	18"/45cm 	44"/110cm 	5+
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+14.5mm MG 	20”/50cm 	3 	2 	5 	5+ 	
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 5+
+Morale 4+
+Remount 5+
+SKILL 4+
+Assault 6+
+Counterattack 6+
+IS HIT ON 3+
+FRONT 1
+SIDE 0
+TOP 0
+BTR-60 Transport TCZ127
+Tank Attachment, Amphibious, Passengers 2
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	10"/25cm 	16"/40cm 	36"/90cm 	4+
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+14.5mm MG 	20”/50cm 	3 	2 	5 	5+ 	
+Additional 7.62mm MG 	16”/40cm 	1 	1 	2 	6 	
+	
+COURAGE 5+
+Morale 4+
+Remount 5+
+SKILL 4+
+Assault 6+
+Counterattack 6+
+IS HIT ON 3+
+FRONT 1
+SIDE 0
+TOP 0

@@ -148,19 +148,19 @@ func _can_assault(u: UnitInstance, m: TeamState) -> String:
 	if u.is_unarmoured():
 		return "An Unarmoured Tank cannot Charge into Contact."
 	if not m.is_active():
-		return "%s is %s and cannot assault." % [m.code, m.status_text().to_lower()]
+		return Lang.t("%s is %s and cannot assault.") % [m.code, m.status_text().to_lower()]
 	if m.mounted():
-		return "%s is being carried by %s and cannot assault (Passengers cannot Shoot or Assault)." % [m.code, m.carrier.code]
+		return Lang.t("%s is being carried by %s and cannot assault (Passengers cannot Shoot or Assault).") % [m.code, m.carrier.code]
 	if m.bogged():
-		return "%s is Bogged Down and cannot Assault until its next turn." % m.code
+		return Lang.t("%s is Bogged Down and cannot Assault until its next turn.") % m.code
 	if u.order == "cross_here":
-		return "%s used a Cross Here order: its teams cannot Shoot or Assault this turn." % u.label
+		return Lang.t("%s used a Cross Here order: its teams cannot Shoot or Assault this turn.") % u.label
 	if m.move_mode >= UnitInstance.MoveMode.TERRAIN_DASH:
-		return "%s Dashed this turn and cannot Assault." % m.code
+		return Lang.t("%s Dashed this turn and cannot Assault.") % m.code
 	if u.is_armored() and m.move_distance > TYRules.STAB_LIMIT_CM:
 		for w in u.data.weapons:
 			if TYRules.weapon_has(w, "Stabiliser") or TYRules.weapon_has(w, "Advanced Stabiliser"):
-				return "%s moved more than %dcm with Stabilisers and cannot Assault." % [m.code, TYRules.STAB_LIMIT_CM]
+				return Lang.t("%s moved more than %dcm with Stabilisers and cannot Assault.") % [m.code, TYRules.STAB_LIMIT_CM]
 	return ""
 
 
@@ -177,7 +177,7 @@ func pick_attacker(u: UnitInstance, m: TeamState) -> String:
 	if why != "":
 		return why
 	if not _att_models.is_empty() and u != _att:
-		return "The models of one unit assault together (%s). Finish this assault, then start another." % _att.code
+		return Lang.t("The models of one unit assault together (%s). Finish this assault, then start another.") % _att.code
 	_att = u
 	_att_models.append(m)
 	if _att_models.size() == 1:
@@ -197,11 +197,11 @@ func pick_defender(u: UnitInstance, m: TeamState) -> String:
 	if u.is_air():
 		return "Flying Aircraft play no part in Assaults."
 	if not m.is_alive():
-		return "%s is already destroyed." % m.code
+		return Lang.t("%s is already destroyed.") % m.code
 	if m.mounted():
-		return "%s is being carried by %s: assault the vehicle." % [m.code, m.carrier.code]
+		return Lang.t("%s is being carried by %s: assault the vehicle.") % [m.code, m.carrier.code]
 	if not _def_models.is_empty() and u != _def:
-		return "One assault is fought against the models of one unit (%s)." % _def.code
+		return Lang.t("One assault is fought against the models of one unit (%s).") % _def.code
 	_def = u
 	_def_models.append(m)
 	return ""
@@ -237,8 +237,8 @@ func _refresh() -> void:
 			ModelTile.Mark.TARGET if _swapped else ModelTile.Mark.SHOOTER, _on_own_clicked)
 	fill_models(_enemy_box, state.enemy_living(), _enemy_models(),
 			ModelTile.Mark.SHOOTER if _swapped else ModelTile.Mark.TARGET, _on_enemy_clicked)
-	_att_btn.text = "1. Assaulting models" if _own_models().is_empty() else "1. Assaulting  (%d chosen)" % _own_models().size()
-	_def_btn.text = "2. Defending models" if _enemy_models().is_empty() else "2. Defending  (%d chosen)" % _enemy_models().size()
+	_att_btn.text = "1. Assaulting models" if _own_models().is_empty() else Lang.t("1. Assaulting  (%d chosen)") % _own_models().size()
+	_def_btn.text = "2. Defending models" if _enemy_models().is_empty() else Lang.t("2. Defending  (%d chosen)") % _enemy_models().size()
 	_fill_defensive_weapons()
 	_fill_attack_options()
 	match _mode:
@@ -272,7 +272,7 @@ func _fill_defensive_weapons() -> void:
 		if n == 0:
 			continue
 		var cb: CheckBox = ink_check(CheckBox.new())
-		cb.text = "%s   %d model(s) x ROF %d, Anti-tank %d, Firepower %s" % [w.weapon_name, n, TYRules.effective_rof(_def, w, true),
+		cb.text = Lang.t("%s   %d model(s) x ROF %d, Anti-tank %d, Firepower %s") % [w.weapon_name, n, TYRules.effective_rof(_def, w, true),
 				w.anti_tank, TYRules.needed_text(w.firepower)]
 		cb.button_pressed = ticked.has(i)
 		_def_weapon_box.add_child(cb)
@@ -322,7 +322,7 @@ func _fill_attack_options() -> void:
 			if not has:
 				continue
 			_atk_weapon_idx.append(i)
-			_atk_weapon_opt.add_item("Side armour: %s (AT %d, FP %s)" % [w.weapon_name, w.anti_tank, TYRules.needed_text(w.firepower)])
+			_atk_weapon_opt.add_item(Lang.t("Side armour: %s (AT %d, FP %s)") % [w.weapon_name, w.anti_tank, TYRules.needed_text(w.firepower)])
 	_atk_weapon_opt.select(keep if keep >= 0 and keep < _atk_weapon_opt.item_count else 0)
 
 
@@ -337,15 +337,15 @@ func _update_status() -> void:
 	if _att == null:
 		_status.text = "[color=#444444]No assault yet. One die is rolled for every assaulting model that is still OK; each hit goes on a defending model in contact (infantry and unarmoured vehicles get no save; tanks are hit on Side or Top armour).[/color]"
 		return
-	var t: String = "[b]%s[/b]: %s (%d OK)" % [TYRules.esc(_att.label), _codes(_att_models), _active(_att_models).size()]
+	var t: String = Lang.t("[b]%s[/b]: %s (%d OK)") % [TYRules.esc(_att.label), _codes(_att_models), _active(_att_models).size()]
 	if _def != null:
-		t += "\n%s [b]%s[/b]: %s (%d still OK)" % ["COUNTERATTACKS" if _swapped else "assaults", TYRules.esc(_def.label),
+		t += Lang.t("\n%s [b]%s[/b]: %s (%d still OK)") % ["COUNTERATTACKS" if _swapped else "assaults", TYRules.esc(_def.label),
 				_codes(_def_models), Combat.contact_remaining(_def_models)]
 	if _mode == Mode.FIGHTING:
-		t += "\n[b]Dice:[/b] %d (one per assaulting model that is OK), each hits on %s. Defensive Fire has scored %d hit(s); %d make the assault Fall Back." % [
+		t += Lang.t("\n[b]Dice:[/b] %d (one per assaulting model that is OK), each hits on %s. Defensive Fire has scored %d hit(s); %d make the assault Fall Back.") % [
 				_active(_att_models).size(), TYRules.needed_text(int(_hit_spin.value)), _hits_on_att, 8 if _att.total_teams() >= 12 else 5]
 	if _over:
-		t += "\n[color=#8a5a00][b]This assault is over.[/b][/color]"
+		t += Lang.t("\n[color=#8a5a00][b]This assault is over.[/b][/color]")
 	_status.text = t
 
 
@@ -374,7 +374,7 @@ func charge() -> bool:
 	_hits_on_att = 0
 	_att.assaulted_this_turn = true
 	state.log_line("")
-	state.log_line("[b]%s[/b] (%s) charges into contact with %s (%s)." % [state.tag(_att), _codes(_att_models), state.tag(_def), _codes(_def_models)])
+	state.log_line(Lang.t("[b]%s[/b] (%s) charges into contact with %s (%s).") % [state.tag(_att), _codes(_att_models), state.tag(_def), _codes(_def_models)])
 	state.touch()
 	_refresh()
 	return true
@@ -384,14 +384,14 @@ func _on_charge_cross() -> void:
 	if _att == null:
 		_warn("Choose the assaulting models first.")
 		return
-	var r: Dictionary = await TYRules.roll_test(TYRules.cross_number(_att), "Cross Check for %s charging through Difficult Terrain" % _att.label)
+	var r: Dictionary = await TYRules.roll_test(TYRules.cross_number(_att), Lang.t("Cross Check for %s charging through Difficult Terrain") % _att.label)
 	if r["auto"]:
-		state.log_line("%s crosses Difficult Terrain to charge: Auto." % state.tag(_att))
+		state.log_line(Lang.t("%s crosses Difficult Terrain to charge: Auto.") % state.tag(_att))
 	elif r["ok"]:
-		state.log_line("%s crosses Difficult Terrain to charge: rolled %d vs %s -> [color=#1f7a2a]crosses[/color]" % [
+		state.log_line(Lang.t("%s crosses Difficult Terrain to charge: rolled %d vs %s -> [color=#1f7a2a]crosses[/color]") % [
 				state.tag(_att), r["roll"], TYRules.needed_text(r["needed"])])
 	else:
-		state.log_line("%s crosses Difficult Terrain to charge: rolled %d vs %s -> [color=#b02222]FAILS: falls back 5cm and the charge is stopped[/color]" % [
+		state.log_line(Lang.t("%s crosses Difficult Terrain to charge: rolled %d vs %s -> [color=#b02222]FAILS: falls back 5cm and the charge is stopped[/color]") % [
 				state.tag(_att), r["roll"], TYRules.needed_text(r["needed"])])
 
 
@@ -406,15 +406,15 @@ func _on_scoot() -> void:
 ## pass the teams that did not Move in the Movement Step may Move up to 10cm.
 func shoot_and_scoot(u: UnitInstance) -> bool:
 	if u.order != "":
-		_warn("%s already issued a Movement Order this turn (one per turn)." % u.label)
+		_warn(Lang.t("%s already issued a Movement Order this turn (one per turn).") % u.label)
 		return false
 	if u.assaulted_this_turn:
-		_warn("%s assaulted: Shoot and Scoot is used instead of assaulting." % u.label)
+		_warn(Lang.t("%s assaulted: Shoot and Scoot is used instead of assaulting.") % u.label)
 		return false
 	u.order = "shoot_and_scoot"
-	var r: Dictionary = await TYRules.roll_test(u.data.skill, "Skill test for the Shoot and Scoot order of %s" % u.label)
+	var r: Dictionary = await TYRules.roll_test(u.data.skill, Lang.t("Skill test for the Shoot and Scoot order of %s") % u.label)
 	u.order_failed = not r["ok"]
-	state.log_line("%s Shoot and Scoot order (Skill): rolled %d vs %s -> %s" % [state.tag(u), r["roll"], TYRules.needed_text(u.data.skill),
+	state.log_line(Lang.t("%s Shoot and Scoot order (Skill): rolled %d vs %s -> %s") % [state.tag(u), r["roll"], TYRules.needed_text(u.data.skill),
 			"[color=#1f7a2a]passed[/color]: teams that did not Move in the Movement Step may now Move up to 10cm" if r["ok"]
 			else "[color=#b02222]failed[/color]: the unit stays where it is"])
 	_on_reset()
@@ -439,7 +439,7 @@ func defensive_fire(weapon_indexes: Array) -> int:
 		_warn("A Counterattack has no Defensive Fire.")
 		return 0
 	if _chk_sneak.button_pressed and _def.uses_armour():
-		state.log_line("%s cannot fire Defensive Fire: the Infantry sneaked up on it." % state.tag(_def))
+		state.log_line(Lang.t("%s cannot fire Defensive Fire: the Infantry sneaked up on it.") % state.tag(_def))
 		return 0
 	if weapon_indexes.is_empty():
 		_warn("Tick at least one defending weapon (or skip Defensive Fire).")
@@ -470,7 +470,7 @@ func defensive_fire(weapon_indexes: Array) -> int:
 			if _att.can_be_pinned():
 				_att.pinned = true
 			_over = true
-			state.log_line("[b]%s took %d hits from Defensive Fire: it Falls Back 5cm%s and the assault ends.[/b]" % [
+			state.log_line(Lang.t("[b]%s took %d hits from Defensive Fire: it Falls Back 5cm%s and the assault ends.[/b]") % [
 					state.tag(_att), _hits_on_att, " and is Pinned Down" if _att.pinned else ""])
 	state.touch()
 	_refresh()
@@ -517,23 +517,23 @@ func check_over() -> String:
 		return ""
 	if Combat.contact_remaining(_def_models) == 0:
 		_over = true
-		state.log_line("[b]The assault is over:[/b] every defender in contact is Destroyed or Bailed Out. %s wins; surviving defenders Break Off. The victor may move up to 10cm." % state.tag(_att))
+		state.log_line(Lang.t("[b]The assault is over:[/b] every defender in contact is Destroyed or Bailed Out. %s wins; surviving defenders Break Off. The victor may move up to 10cm.") % state.tag(_att))
 		_refresh()
 		return "won"
 	var need: int = _def.data.counterattack
 	if need <= 0:
 		_over = true
-		state.log_line("%s has no Counterattack rating: it Breaks Off (retires 15cm or is Destroyed). %s may move up to 10cm." % [state.tag(_def), state.tag(_att)])
+		state.log_line(Lang.t("%s has no Counterattack rating: it Breaks Off (retires 15cm or is Destroyed). %s may move up to 10cm.") % [state.tag(_def), state.tag(_att)])
 		_refresh()
 		return "broke_off"
-	var r: Dictionary = await TYRules.roll_test(need, "Counterattack test for %s" % _def.label)
+	var r: Dictionary = await TYRules.roll_test(need, Lang.t("Counterattack test for %s") % _def.label)
 	if not r["ok"]:
 		_over = true
-		state.log_line("%s tests to Counterattack: rolled %d vs %s -> [color=#b02222]fails: Breaks Off[/color] (retires 15cm or is Destroyed). %s may move up to 10cm." % [
+		state.log_line(Lang.t("%s tests to Counterattack: rolled %d vs %s -> [color=#b02222]fails: Breaks Off[/color] (retires 15cm or is Destroyed). %s may move up to 10cm.") % [
 				state.tag(_def), r["roll"], TYRules.needed_text(need), state.tag(_att)])
 		_refresh()
 		return "broke_off"
-	state.log_line("%s tests to Counterattack: rolled %d vs %s -> [color=#1f7a2a][b]COUNTERATTACK![/b][/color] The defenders become the assaulters (no Defensive Fire)." % [
+	state.log_line(Lang.t("%s tests to Counterattack: rolled %d vs %s -> [color=#1f7a2a][b]COUNTERATTACK![/b][/color] The defenders become the assaulters (no Defensive Fire).") % [
 			state.tag(_def), r["roll"], TYRules.needed_text(need)])
 	var old_att: UnitInstance = _att
 	var old_att_models: Array = _att_models

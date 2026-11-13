@@ -12,6 +12,9 @@
 # Personal: the armies saved in the program (remove this line to share them with the repository)
 /saved_army/
 
+# Pages cached by tools/fetch_fowlist.py, its report and the backups it makes
+/fowlist_cache/
+
 # Python and system clutter
 __pycache__/
 *.pyc

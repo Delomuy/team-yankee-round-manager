@@ -1,13 +1,13 @@
 class_name FormationDB
 extends RefCounted
-## The formations of every nation, loaded on first use from res://data/formations/*_formation_data.json
-## (one file per nation, same prefix as the unit file: us_formation_data.json, ussr_formation_data.json ...).
-## The file format is explained in the "_help" list of data/formations/ussr_formation_data.json.
+## The formations of every nation, loaded on first use from res://data/<prefix>/<prefix>_formation_data.json
+## (one file per nation, in the nation's folder next to its unit file: data/ussr/ussr_formation_data.json ...).
+## The file format is explained in the "_help" list of data/ussr/ussr_formation_data.json.
 ## The Formations section (FormationEditor) changes formations with put() / remove() and writes a nation's file with
-## save_nation(). Run from the editor the file in res://data/formations is rewritten; in an exported program the
+## save_nation(). Run from the editor the file in res://data/<prefix> is rewritten; in an exported program the
 ## copy goes to user://formations, which is then read instead of the res:// file of the same name.
 
-const DIR := "res://data/formations"
+const DIR := "res://data"
 const USER_DIR := "user://formations"
 const SUFFIX := "_formation_data.json"
 
@@ -24,17 +24,17 @@ static func _ensure() -> void:
 	if _loaded:
 		return
 	_loaded = true
-	var names: Array = []
-	for d: String in [DIR, USER_DIR]:
-		if DirAccess.dir_exists_absolute(d):
-			for file in DirAccess.get_files_at(d):
-				if file.ends_with(SUFFIX) and not names.has(file):
-					names.append(file)
+	var by_name: Dictionary = {}     # file name -> path
+	for path in UnitDatabase.files_in_nation_dirs(DIR, SUFFIX):
+		by_name[path.get_file()] = path
+	if not OS.has_feature("editor") and DirAccess.dir_exists_absolute(USER_DIR):
+		for file in DirAccess.get_files_at(USER_DIR):
+			if file.ends_with(SUFFIX):
+				by_name[file] = USER_DIR.path_join(file)     # exported: the user:// copy wins
+	var names: Array = by_name.keys()
 	names.sort()
 	for file: String in names:
-		var user_path: String = USER_DIR.path_join(file)
-		var use_user: bool = not OS.has_feature("editor") and FileAccess.file_exists(user_path)
-		load_file(user_path if use_user else DIR.path_join(file))
+		load_file(str(by_name[file]))
 	add_hq_formations()
 
 
@@ -199,16 +199,19 @@ static func file_name(nation: String) -> String:
 	_ensure()
 	if _files.has(nation):
 		return str(_files[nation])
-	var prefix: String = str(UnitDatabase.nation_prefix.get(nation, nation.to_lower().replace(" ", "")))
-	return prefix + SUFFIX
+	return UnitDatabase.prefix_of(nation) + SUFFIX
 
 
-## Where save_nation writes: res:// when run from the Godot editor, user:// in an exported program.
+## Where save_nation writes: res://data/<prefix>/ when run from the Godot editor, user://formations in an exported
+## program.
 static func save_path(nation: String) -> String:
-	var dir: String = DIR if OS.has_feature("editor") else USER_DIR
+	var fname: String = file_name(nation)
+	var dir: String = USER_DIR
 	if save_dir_override != "":
 		dir = save_dir_override
-	return dir.path_join(file_name(nation))
+	elif OS.has_feature("editor"):
+		dir = DIR.path_join(fname.trim_suffix(SUFFIX))
+	return dir.path_join(fname)
 
 
 ## Writes every formation of `nation` to its file. Returns "" or the error text.

@@ -6,13 +6,16 @@ points, and run a battle step by step with every roll made and explained by the 
 **Read this first: test with the real Godot.** The user's Godot 4.7.2 is on this machine (console build, use it for
 headless runs):
 `C:\Users\Public\Documents\Unai\Aplicaciones\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64_console.exe`
-(the `.exe` in the middle is a folder name). The smoke test passes headless (5880 checks, 0 problems, exit code 0,
-2026-11-12; the count varies a little with the random battle). It switches Use formations off for its run (like typed-in dice). It waits a frame between test groups: run in one frame it overflowed Godot's message queue and crashed
+(the `.exe` in the middle is a folder name). The smoke test passes headless (12626 checks with 696 cards in 21 nations, 0 problems, exit code 0,
+2026-11-12, after fetching fowlist.com; the count varies a little with the random battle). It switches Use formations off for its run (like typed-in dice). It waits a frame between test groups: run in one frame it overflowed Godot's message queue and crashed
 (signal 11) after printing "finished" - check the exit code, not only the summary line. It re-seeds the RNG before
 the random battle (frames in between use random numbers; an unlucky battle floods the queue and crashes).
 Its formation / card checks must not depend on formations the user fills in (the user edits those files). The random
 battle draws only cards of the original unit files (`_base_pool` / `_base_nations`): the user's own cards and nations
-(the user added France, 27 cards, 2026-11-12) once sent it down a path that flooded the log and crashed Godot.
+(the user added France, 27 cards, 2026-11-12) once sent it down a path that flooded the log and crashed Godot; it
+also uses only `BATTLE_NATIONS` (the first eight), and its shooting check picks a ground target. It needs a frame
+before `_test_screens` and two before `_test_menu`: with ~700 cards the menu queued over a million deferred calls in
+one frame and crashed Godot (signal 11).
 Layouts have not been checked by eye. Run logs of the user's own sessions are in
 `%APPDATA%\Godot\app_userdata\TY helper\logs\godot.log` - read them when the user reports a bug.
 
@@ -26,7 +29,8 @@ Layouts have not been checked by eye. Run logs of the user's own sessions are in
 | Main scene | `res://scenes/main.tscn` (root script `scripts/ui/main.gd`) |
 | Smoke test | `res://scenes/smoke_test.tscn` (F6). Prints `=== finished: N checks, M problem(s) ===` |
 | Static lint | `python3 tools/gdlint.py .` from the project root. Prints `files N problems M` (**the script is missing from `tools/` as of 2026-11-11**) |
-| Regenerate unit JSON | `python tools/convert_units.py --all` (every `data/*.txt` -> `data/<name>.json`) |
+| Regenerate unit JSON | `python tools/convert_units.py --all` (every `data/<prefix>/*_units.txt` -> its `.json` next to it) |
+| Fetch cards + formations from fowlist.com | `python tools/fetch_fowlist.py [--nations "West German" ...] [--dry-run] [--data DIR]` (see 8. Gotchas) |
 | Regenerate rules JSON | `python tools/extract_special_rules.py` (needs pdfplumber and the Special Rules PDF) |
 
 `tools/gdlint.py` checks bracket balance, that methods called on known classes exist with the right number of
@@ -50,7 +54,11 @@ names the new class fails with "Could not find type" (this is how "armies cannot
 
 - GDScript with **tabs**, static typing everywhere (`var x: int = 0`, typed loops `for u: UnitInstance in list`).
 - **All UI is built in code.** The two `.tscn` files only attach a root script. Do not add scene files for UI.
-- English UI text, plain wording, British rule terms as on the cards (Armour, Stabiliser).
+- English UI text, plain wording, British rule terms as on the cards (Armour, Stabiliser). The English text is the
+  translation key (`Lang`, `lang/<code>.json`): Godot auto-translates Label / Button / tooltip / drop-down / title
+  text that equals a key, so write fixed texts as whole literals (concatenating literals with `+` is fine), and wrap a
+  text that gets numbers with `%` in `tr("...") % [...]`. After adding or changing texts run
+  `python tools/lang_strings.py` (refreshes `lang/en.json`, counts what each language lacks).
 - Every class has a `class_name` and a `##` doc comment at the top saying what it is for.
 - Helpers are static classes (`UIUtil`, `AppTheme`, `Paper`, `TYRules`, `Combat`, `RulesDB`, `ModelWeapons`,
   `ModelIcons`, `CardImages`).
@@ -73,17 +81,25 @@ names the new class fails with "Could not find type" (this is how "armies cannot
 ```
 project.godot                 name "TY helper"; autoloads: UnitDatabase, ArmyManager, DiceInput
 scenes/main.tscn, smoke_test.tscn
-data/<nation>_units.txt       source text copied from FowList (8 nations)
-data/<nation>_units.json      converted cards (252 units), loaded at start
+data/<prefix>/                one folder per nation (21: anzac, britain, belgium, canada, cuba, czech, denmark, french,
+                              finland, wgermany, iraq, iran, israel, netherlands, norway, poland, ussr, sweden, syria,
+                              us, egermany = NATIONS in tools/fetch_fowlist.py), every file named <prefix>_...:
+  <prefix>_units.txt          FowList list text, written by tools/fetch_fowlist.py (was hand-copied for 8 nations)
+  <prefix>_units.json         converted cards (694 + 2 kept old ones), loaded at start
+  <prefix>_custom_units.json  cards made / copied / changed in the Cards tab (override same-id cards; French = only this)
+  <prefix>_formation_data.json  formations of the nation (Soviet: the user's own 13; the rest from fowlist.com)
+data/nations.json             nations added in the program (French)
+lang/<code>.json              one file per language: {"code", "name", "strings": {English text: translation}};
+                              en.json = every text (template, made by tools/lang_strings.py), es.json = Spanish (~150)
 data/rules/special_rules.json 155 special rules extracted from the Special Rules PDF
 data/rules/extra_rules.json   user's own rule descriptions (empty)
 data/model_weapons.json       created at runtime: weapons per kind of model
-data/custom/<prefix>_units.json  cards made / copied / changed in the Cards tab (override same-id cards)
-data/formations/<prefix>_formation_data.json  formations per nation (only ussr: one example so far)
 card_images/                  optional card pictures named <card id>.png
 model_icons/                  optional model icons named <card id>.png or <type letter>.png
 assets/parchment.jpg          background texture
 tools/convert_units.py        FowList text / loose JSON -> units JSON
+tools/fetch_fowlist.py        fowlist.com -> every nation's <prefix>_units.txt / .json and formations (cache: fowlist_cache/)
+tools/lang_strings.py         scans scripts/ for UI texts -> lang/en.json; reports missing texts per language
 tools/extract_special_rules.py  PDF -> special_rules.json
 tools/gdlint.py               the static lint
 scripts/data/                 resources and battle-time objects
@@ -110,18 +126,19 @@ repository private. The README's "How to run" section is written for people who 
 | `ArmoredUnitData`, `GroundUnitData`, `AirUnitData` | Resource | Subclasses: `armour_front/side/top`; transport ids; `aircraft_type` ("helicopter" / "jet") |
 | `WeaponData` | Resource | `range_cm`, `range_cm_min`, `rof_static`, `rof_moving` (0 = cannot fire), `salvo`, `artillery`, `anti_tank`, `firepower`, `rules` |
 | `UnitOption` | Resource | One purchasable size: `label`, `models`, `points`, `points_dynamic`, `composition` = `[{count, name, unit_id?}]` |
-| `UnitDatabase` | autoload | Loads `data/*_units.json`, then the custom cards `data/custom/<prefix>_units.json` (`user://custom_units` exported), which replace same-id cards. `get_unit(id)`, `query(nation, category, include_attachments)`, `get_nations()`, `nation_prefix`. Card editing: `unit_to_dict(u)` (exact reverse of `_build`, smoke-tested on every card), `build_unit(d)`, `save_custom(d)`, `remove_custom(id)` (restores a main card or deletes a new one), `is_custom`, `has_original`, `free_id(id)` (TS123 -> TS123c), `transport_cards()`, `users_of_transport(id)`, signal `cards_changed(id)` (every `CardBrowser` calls `update_card`), `custom_dir_override` (smoke test) |
+| `UnitDatabase` | autoload | Loads `data/<prefix>/<prefix>_units.json` of every nation folder (`files_in_nation_dirs(root, suffix)`, one level deep), then the custom cards `data/<prefix>/<prefix>_custom_units.json` (exported: `user://custom_units/<prefix>_custom_units.json` wins), which replace same-id cards. Nation prefix = the file's `"prefix"` field, else its name. Paths: `nation_dir(prefix)`, `custom_file(prefix)`, `nations_file()`, `prefix_of(nation)`; `custom_dir_override` puts custom files and nations.json in one flat folder (smoke test). `get_unit(id)`, `query(nation, category, include_attachments)`, `get_nations()`, `nation_prefix`. Card editing: `unit_to_dict(u)` (exact reverse of `_build`, smoke-tested on every card), `build_unit(d)`, `save_custom(d)`, `remove_custom(id)` (restores a main card or deletes a new one), `delete_card(id)` (any card: a new one is removed, a main one is hidden - `deleted_ids` id -> nation, written as `"deleted": [ids]` in the nation's custom file and skipped on load, so re-fetching does not bring it back), `restore_deleted(id)`, `is_deleted`, `deleted_cards(nation)`, `is_custom`, `has_original`, `free_id(id)` (TS123 -> TS123c), `transport_cards()`, `users_of_transport(id)`, signal `cards_changed(id)` (every `CardBrowser` calls `update_card`), `custom_dir_override` (smoke test) |
 | `ArmyEntry` | Resource | `unit_id`, `option_index`, `upgrades` = `{upgrade index: quantity}`, `formation` (key, "" = support unit), `slot` ("hq" or slot id). `get_points()` includes upgrades. `key()` identifies identical cards |
 | `Army` | Resource | `army_name`, `nation`, `points_limit`, `entries`, `use_formations`, `formations` = `[{key, formation_id}]`. `add_unit`, `groups()` / `count_of` / `remove_copies` (support units only), `total_points()` (all). Limits: `support_problem(u, n)`, `room_for`, `exclusive_clash`. Formations: `add_formation`, `remove_formation`, `slot_entry`, `slot_problem`, `set_slot`, `clear_slot`, `formation_problems`, `set_use_formations`. `list_problems()` = everything illegal (shown in the editor, blocks *Start battle*) |
-| `NationDB` | static | Nations = the ones with cards + the ones added in the program, kept in `nations.json` next to the custom cards (`UnitDatabase.custom_dir()`; the smoke test redirects it with `custom_dir_override`). `all()` (used by `UnitDatabase.get_nations()`), `add(name, label, prefix, color)`, `add_problem`, `remove` (only without cards), `is_added`, `label` (fallback of `RulesDB.nation_label`), `color` (fallback of `CardTile.nation_color_for`), `prefix_for_name`; registers prefixes in `UnitDatabase.nation_prefix`. UI: `NationDialog.open(host, on_created)` |
+| `NationDB` | static | Nations = the ones with cards + the ones added in the program, kept in `data/nations.json` (`UnitDatabase.nations_file()`; `user://custom_units/nations.json` exported; the smoke test redirects it with `custom_dir_override`). `all()` (used by `UnitDatabase.get_nations()`), `add(name, label, prefix, color)`, `add_problem`, `remove` (only without cards), `is_added`, `label` (fallback of `RulesDB.nation_label`), `color` (fallback of `CardTile.nation_color_for`), `prefix_for_name`; registers prefixes in `UnitDatabase.nation_prefix`. UI: `NationDialog.open(host, on_created)` |
 | `CardTextImport` | static | GDScript port of `parse_text_units` / `classify_upgrade` of `tools/convert_units.py`: `parse(text, nation)` -> `{units, warnings}`; also fills `max_copies` / `exclusive_with` / `formation_only`. Card references may use 1-3 capital letters, like `REF_RE` in `convert_units.py` (fixed 2026-11-12: it used to take only `T` + one letter, so Belgian / Israeli / Swedish infantry had lost its transport link and counted its vehicles as infantry; those three JSON files were regenerated, only 7 infantry cards changed; smoke-tested). Smoke-tested against `ussr_units.txt`. UI: `CardImportDialog` (Cards > Import cards...), saved with `UnitDatabase.save_custom_many` |
 | `ArmyFiles` | static | Saved armies, one file `NAME_NATION_army.json` per army in `res://saved_army` (editor) / `user://saved_army` (exported). `save(army)` (renamed army: old file removed), `load_file(path)` -> `{army, warnings, error}`, `list()`, `import_file(src)`, `delete`, `would_replace_other`, `dir_override` (smoke test). Format = `Army.to_dict()` / `Army.from_dict()` (`"format": "TY helper army"`, upgrades keys as strings, informative `card` / `size` / `points`). `Army.saved_path` + `saved_json` (= `state_key()`, no names / points) give `is_saved()` |
 | `FormationData` | RefCounted | One formation: `id`, `name`, `division` ("" = none), `nation`, `hq`, `slots` = `[{id, group, compulsory, units}]`, `exclusive` = slot-id groups, `notes` (`_` fields kept on save). `full_name()` = "Division - Name" (used in every drop-down), `to_dict`, `duplicate_formation`, `new_slot_id`, `remove_slot`, `problems()` |
-| `FormationDB` | static | Loads `data/formations/*_formation_data.json` on first use, then `add_hq_formations()`: every HQ card (`is_hq()`, not attachments) without a formation gets a blank one (name = `name_from_hq(card name)`, no division, no slots) and the nation file is saved (all 8 nations have files now, 67 formations). `get_formation(id)`, `for_nation(nation)`, `divisions(nation)`. Editing: `new_id`, `put`, `remove`, `save_nation(nation)` (rewrites the nation's file, keeps `_help`; res:// from the editor, `user://formations` exported, which then wins on load), `reload()`, `save_dir_override` (smoke test). File name = `UnitDatabase.nation_prefix[nation]` + `_formation_data.json`. Format documented in the `_help` list of `ussr_formation_data.json` |
+| `FormationDB` | static | Loads `data/<prefix>/<prefix>_formation_data.json` on first use, then `add_hq_formations()`: every HQ card (`is_hq()`, not attachments) without a formation gets a blank one (name = `name_from_hq(card name)`, no division, no slots) and the nation file is saved (all 8 nations have files now, 67 formations). `get_formation(id)`, `for_nation(nation)`, `divisions(nation)`. Editing: `new_id`, `put`, `remove`, `save_nation(nation)` (rewrites the nation's file, keeps `_help`; `res://data/<prefix>/` from the editor, flat `user://formations` exported, which then wins on load), `reload()`, `save_dir_override` (smoke test). File name = `UnitDatabase.prefix_of(nation)` + `_formation_data.json`. Format documented in the `_help` list of `ussr_formation_data.json` |
+| `Lang` | static | Language files `res://lang/<code>.json` (+ `user://lang`). `available()` -> [{code, name}] English first, `apply(code)` builds a `Translation` from the file's `strings` and sets the `TranslationServer` locale (live: controls re-translate), `current()`, `strings_of(code)`. Applied by `main.gd` at start from `AppSettings.language()` |
 | `ArmyManager` | autoload | `roster` (2 to 8 armies built in the Armies tab; a new roster starts with 2: American, Soviet = `DEFAULT_NATIONS`), `armies` (battle slot -> Army), `battle_teams`, `use_dynamic_points`, `spawn_units(slot)` |
 | `UnitInstance` | RefCounted | One unit in a battle: `data`, `option`, `owner_id`, `label`, `code`, `teams` (its models), movement, `pinned`, `foxholes`, `order`, `fired_weapons`, `transport_of` |
 | `TeamState` | RefCounted | **One model** on the table (see 4.3) |
-| `AppSettings` | static | `user://settings.cfg`: `manual_dice()` / `set_manual_dice(on, store)`; game options `hide_hq()` (used by `CardBrowser.refresh`, HQ = `UnitData.is_hq()`; its tick box is in the **Cards tab**, not Settings), `limit_units()` (default on, used by `Army`), `no_morale()` (stored only), `use_formations()` (every army must have a formation: `Army.require_formation`, `ArmyManager.set_player_count`, `ArmyFiles.load_file` refuses, `Army.list_problems`; Settings refuses to tick it while `ArmyManager.armies_blocking_formations()` (no formation + units + not saved), then `apply_use_formations()` closes armies without one and emits `ArmyManager.roster_changed`); title picture `user://title_image.png` (`title_texture`, `set_title_image`, `clear_title_image`); `PROGRAM_NAME` |
+| `AppSettings` | static | `user://settings.cfg`: `manual_dice()` / `set_manual_dice(on, store)`; game options `hide_hq()` (used by `CardBrowser.refresh`, HQ = `UnitData.is_hq()`; its tick box is in the **Cards tab**, not Settings), `limit_units()` (default on, used by `Army`), `no_morale()` (stored only), `use_formations()` (every army must have a formation: `Army.require_formation`, `ArmyManager.set_player_count`, `ArmyFiles.load_file` refuses, `Army.list_problems`; Settings refuses to tick it while `ArmyManager.armies_blocking_formations()` (no formation + units + not saved), then `apply_use_formations()` closes armies without one and emits `ArmyManager.roster_changed`); program settings: `language()` / `set_language(code, store)` (calls `Lang.apply`; section `[program]` of the cfg), title picture `user://title_image.png` (`title_texture`, `set_title_image`, `clear_title_image`); `PROGRAM_NAME` |
 
 Unit JSON shape (one entry of `"units"`):
 
@@ -239,13 +256,13 @@ fastest model. `Combat.plan_models` temporarily swaps in the movement of the fir
 
 `main.gd` opens on `MainMenu` ("TY helper" or the title picture, buttons Cards / Formations / Armies / Battle /
 Test range / Settings). The sections are pages of a `TabContainer` with `tabs_visible = false`, switched by `open_section(name)`;
-a navigation bar (hidden on the menu) leads back. `SettingsScreen` holds the dice-input tick box and the title picture.
+a navigation bar (hidden on the menu) leads back. `SettingsScreen` has two boxes: Game options (dice input, no Morale, limit units, use formations) and Program settings (language drop-down, start menu title picture).
 `DiceInput` (autoload, `scripts/ui/dice_input.gd`) is the exclusive window that asks for dice results.
 The sections:
 
 1. **Cards** — `CardBrowser` (`card_editing = true` only here): filters plus a grid of `CardTile`, *New card...*,
    *Only my cards*. Double-click opens the full `UnitSheet` in a window with *Attach picture*, *Remove picture*,
-   *Weapons per model...*, *Edit card...*, *Copy card...* and, for custom cards, *Restore original* / *Delete card*.
+   *Weapons per model...*, *Edit card...*, *Copy card...*, *Restore original* (changed main cards) and *Delete card...* (every card; `_on_delete_card` asks in a `ConfirmationDialog` via `_confirm`, listing `card_uses`). *Deleted cards...* in the tools row (`_on_deleted_cards`) lists the hidden main cards of the filtered nation with Restore.
    `UnitEditor` (ConfirmationDialog, `Mode { NEW, EDIT, COPY }`, field `edit_mode` - `mode` clashes with Window)
    edits a unit-file dictionary: card / ratings by category / movement / rules / weapons / sizes with model rows
    (`unit_id` = transport card) / transport linking / upgrades. `finish()` fills models, transport_models, labels,
@@ -393,11 +410,14 @@ Transport Aircraft; Bomblets, Minelets, Laser-Guided Projectiles; weapon rules "
 | Formations chosen per army; the global Use formations setting forces one on every army | User request. Ticking it is refused while an army without a formation has unsaved units; saved / empty ones are closed |
 | Saved armies: one JSON per army, `NAME_NATION_army.json` in `saved_army/`; Hide HQ units ticked in the Cards tab | User request. "Saved" = unchanged since the file was written (`state_key`, so the points switch does not count) |
 | With formations, HQ cards only inside their formation; without, HQ cards are normal units | User request |
-| Cards made / changed in the program go to `data/custom/`, not into the main unit files | Regenerating with `convert_units.py` must not wipe them, and a changed main card can be restored. Copies get a free id (TS123c) so ids never repeat (user request) |
+| Cards made / changed in the program go to `<prefix>_custom_units.json`, not into the main unit files | Regenerating with `convert_units.py` must not wipe them, and a changed main card can be restored. Copies get a free id (TS123c) so ids never repeat (user request) |
 | One blank formation per HQ card, made automatically; HQ cards always visible in the Formations section | User request ("each HQ unit corresponds to a different formation"). Blank = no division, no slots |
 | Formations section edits the per-nation JSON files and saves on every change; formations have a `division` | User request ("BTR-60 Motor Rifle Battalion is part of the 228th Guards"). Saving at once means nothing is lost when leaving the screen; the id never changes so saved armies keep their formation |
 | Formations section = nations -> formations -> preview -> editor; the editor also in the Cards tab; greyed cards folded to one line | User request. The preview reuses `FormationScreen` on a scratch army so both screens fold cards the same way |
 | Cards for any nation from FowList text inside the program; nations can be added | User request. Ported `convert_units.py` to GDScript (`CardTextImport`) instead of calling Python, so it works in an exported program |
+| BSData (BattleScribe) integration tried and undone (2026-11-12); data in one folder per nation | User request: BSData has no FowList card ids (TU102 ...), so its cards got made-up ids. All files of a nation live in `data/<prefix>/`; shared files (`rules/`, `nations.json`, `model_weapons.json`) stay in `data/` |
+| Cards and formations of 21 nations fetched from fowlist.com by a tool; the user's filled-in formations and custom cards win | User request (2026-11-12) |
+| Settings = Game options (dice input merged in) + Program settings (language, title picture); one JSON file per language with English texts as keys, loaded into Godot's TranslationServer | User request (2026-11-12): language setting with a file per language, Spanish as proof of concept. Godot's own .po / .csv import was not used so files work the same from res:// and user:// and need no import step |
 | Optional typed-in dice; rolls made awaitable instead of pre-entering dice | User request. Saves / armour / Firepower are asked one hit at a time (their count depends on earlier dice). Closing the dice window rolls the missing dice so a step never hangs half done |
 
 ## 7. Active todo list
@@ -430,9 +450,33 @@ Highest priority first.
     `Combat.fire_weapon` / `bombard_group` / `defensive_fire` once the smoke test's random battle is ported to models.
 12. Performance: `BattleScreen._update_teams()` rebuilds every `ModelTile` on each `state_changed`. Update in place
     if large battles feel slow.
+13. **Spanish** covers the main screens (153 of 386 texts, 2026-11-12; `python tools/lang_strings.py --missing es`).
+    Still English: the card / formation editors, Test range, step panels' notes, and every text built with `%`
+    without `tr()` (card faces "Move / Armour / from N pts", "N card(s)", log lines).
 
 ## 8. Gotchas
 
+- **`tools/fetch_fowlist.py`** (2026-11-12). fowlist.com has no TY data dump (github.com/fowlist/FowList holds only the
+  PHP and a Flames of War SQL file). The tool reads `index.php?pd=TY&ntn=<nation>[&Book=..&nOF=1[&F1=<formation>]]`
+  pages with `html.parser` (the HTML mixes ' and " quotes): Book options, support inputs `Sup-N`, formation buttons
+  `name=F1` (HQ code, name, `div_title` = division), formation boxes `div#F1-Nbox` (heading `<b>`, `blackbox` =
+  compulsory, inputs `name=F1-N` = OR choices; the Headquarters box becomes `hq`). Cards come from
+  `fetchPlatoonDetails.php` (POST `{"codes": [...]}` -> `platoon` stats, `config` sizes, `options`, `weapons` by team
+  name), written as FowList list text and converted with `convert_units.convert_files`. A card belongs to the nation
+  whose own cards use its letters (TB.. British even when ANZAC lists it). Formations merge by HQ: blank or tool-made
+  (`_source` = SOURCE_NOTE) ones are replaced keeping their id; hand-made ones are kept. No exclusive groups on the site.
+  Every page is a plain GET without cookies (a browser session carries the last formation over and hides the
+  formation list); pages are cached by URL. Card data quirks handled: transports list no team (or "BTR-60
+  Transport"), so their weapons come from the name the carrying card gives them ("4x M2 Bradley (TU205)",
+  "with BTR-60 (TIR108)"); second stat cards (TU180z, TB102a) take the main card's other teams; keyword lines
+  missing the unit type get it from `teamType`; "Gun Unit 4+" -> "Gun Save 4+"; "0x" sizes dropped; stat-only
+  non-HQ cards become attachments; team names match case-insensitively. Cards of the old file that the site lacks
+  are kept (TU117a-2 / -3). A card goes to the nation of its letters (`CARD_LETTERS`), so `--nations` runs never
+  copy another nation's card. Unarmed on the site: TB119, TU123a, TU123b, TU183.
+
+- Every nation's files live in `data/<prefix>/` (prefix = `UnitDatabase.prefix_of(nation)`); loaders scan one folder
+  level deep (`UnitDatabase.files_in_nation_dirs`). Exported builds write to flat `user://custom_units` /
+  `user://formations` instead, because res:// is read-only there.
 - `state.touch()` emits `state_changed`, which rebuilds the left column. Do not call it from slider drags.
 - After changing a model's movement call `unit.sync_movement()`.
 - `UnitInstance.alive_teams()` leaves out carried models unless that would leave none.

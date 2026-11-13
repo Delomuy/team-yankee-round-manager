@@ -15,7 +15,7 @@ var _scroll: ScrollContainer
 
 func setup(u: UnitData, option_index: int = 0, upgrades: Dictionary = {}, count: int = 1, add_mode: bool = true) -> UnitEditDialog:
 	unit = u
-	title = ("Add %s" % u.display_name) if add_mode else ("Change %s" % u.display_name)
+	title = (Lang.t("Add %s") % u.display_name) if add_mode else (Lang.t("Change %s") % u.display_name)
 	ok_button_text = "Add to army" if add_mode else "Apply changes"
 	add_cancel_button("Cancel")
 	var room: Vector2 = Vector2(DisplayServer.window_get_size())
@@ -84,11 +84,11 @@ func _update_price() -> void:
 	var n: int = int(_qty.value)
 	var o: UnitOption = unit.get_option(chosen_option())
 	var base: int = o.cost(ArmyManager.use_dynamic_points) if o != null else 0
-	var text: String = "One copy: %d pts" % each
+	var text: String = Lang.t("One copy: %d pts") % each
 	if each != base:
-		text = "One copy: %d + %d upgrades = %d pts" % [base, each - base, each]
+		text = Lang.t("One copy: %d + %d upgrades = %d pts") % [base, each - base, each]
 	if n > 1:
-		text += "      %d copies: %d pts" % [n, each * n]
+		text += Lang.t("      %d copies: %d pts") % [n, each * n]
 	_price.text = text
 
 

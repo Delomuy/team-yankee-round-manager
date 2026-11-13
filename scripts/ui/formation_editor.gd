@@ -187,7 +187,7 @@ func refresh() -> void:
 	_name_edit = null
 	_div_edit = null
 	if _f == null:
-		_body.add_child(UIUtil.bold_label("No formations for %s yet." % RulesDB.nation_label(nation()), 18, UIUtil.INK))
+		_body.add_child(UIUtil.bold_label(Lang.t("No formations for %s yet.") % RulesDB.nation_label(nation()), 18, UIUtil.INK))
 		_body.add_child(UIUtil.note("Press New in the top bar to make one."))
 		return
 
@@ -220,7 +220,7 @@ func refresh() -> void:
 	div_row.add_child(pick)
 	grid.add_child(div_row)
 	_body.add_child(grid)
-	_body.add_child(UIUtil.note("Id: %s   (used inside saved armies; it does not change when the name changes)" % _f.id))
+	_body.add_child(UIUtil.note(Lang.t("Id: %s   (used inside saved armies; it does not change when the name changes)") % _f.id))
 	_problems = UIUtil.label("", UIUtil.BAD)
 	_problems.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_body.add_child(_problems)
@@ -354,7 +354,7 @@ func _slot_box(i: int) -> Control:
 			v.add_child(_or_tag())
 		v.add_child(_card(units[k]))
 		var rm: Button = UIUtil.button("Remove", _on_remove_card.bind(i, k))
-		rm.tooltip_text = "Take %s out of this slot" % units[k]
+		rm.tooltip_text = Lang.t("Take %s out of this slot") % units[k]
 		v.add_child(rm)
 	var hint: Label = UIUtil.label("Drop a card here" if units.is_empty() else "Drop another card here for OR", Color(0.35, 0.35, 0.35))
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -375,7 +375,7 @@ func _card(uid: String) -> Control:
 		var p: PanelContainer = PanelContainer.new()
 		p.add_theme_stylebox_override("panel", AppTheme.box(Color(0.85, 0.84, 0.80), Color(0.6, 0.6, 0.6), 2, 9, 8, 8))
 		p.custom_minimum_size = SLOT_CARD
-		var l: Label = UIUtil.label("%s\n\nno card in the unit data" % uid, Color(0.4, 0.4, 0.4))
+		var l: Label = UIUtil.label(Lang.t("%s\n\nno card in the unit data") % uid, Color(0.4, 0.4, 0.4))
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -403,7 +403,7 @@ func _exclusive_row(gi: int) -> Control:
 	var g: PackedStringArray = _f.exclusive[gi]
 	var row: HFlowContainer = HFlowContainer.new()
 	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(UIUtil.bold_label("Group %d:" % (gi + 1), 14, UIUtil.INK))
+	row.add_child(UIUtil.bold_label(Lang.t("Group %d:") % (gi + 1), 14, UIUtil.INK))
 	for i in _f.slots.size():
 		var sid: String = str(_f.slots[i]["id"])
 		var c: CheckBox = UIUtil.check(_slot_label(i), g.has(sid))
@@ -439,7 +439,7 @@ func _save() -> void:
 		return
 	FormationDB.put(_f)
 	var err: String = FormationDB.save_nation(_f.nation)
-	_status.text = err if err != "" else "Saved to %s" % FormationDB.save_path(_f.nation)
+	_status.text = err if err != "" else Lang.t("Saved to %s") % FormationDB.save_path(_f.nation)
 	UIUtil.set_color(_status, UIUtil.BAD if err != "" else Color(0.35, 0.35, 0.35))
 	formations_changed.emit()
 
@@ -507,13 +507,13 @@ func _on_duplicate() -> void:
 	if _f == null:
 		return
 	var f: FormationData = _f.duplicate_formation()
-	f.name = _f.name + " (copy)"
+	f.name = _f.name + Lang.t(" (copy)")
 	f.id = FormationDB.new_id(f.nation, f.name)
 	FormationDB.put(f)
 	_f = f
 	_save()
 	_fill_formations(f.id)
-	_status.text = "Copy made: %s" % f.full_name()
+	_status.text = Lang.t("Copy made: %s") % f.full_name()
 
 
 func _on_delete() -> void:
@@ -521,7 +521,7 @@ func _on_delete() -> void:
 		return
 	var dlg: ConfirmationDialog = ConfirmationDialog.new()
 	dlg.title = "Delete formation"
-	dlg.dialog_text = "Delete the formation \"%s\"?\nArmies that use it lose their formation." % _f.full_name()
+	dlg.dialog_text = Lang.t("Delete the formation \"%s\"?\nArmies that use it lose their formation.") % _f.full_name()
 	dlg.ok_button_text = "Delete"
 	dlg.confirmed.connect(_delete_current)
 	dlg.confirmed.connect(dlg.queue_free)
@@ -541,7 +541,7 @@ func _delete_current() -> void:
 	var err: String = FormationDB.save_nation(nat)
 	formations_changed.emit()
 	_fill_formations("")
-	_status.text = err if err != "" else "Deleted: %s" % gone
+	_status.text = err if err != "" else Lang.t("Deleted: %s") % gone
 
 
 # ------------------------------------------------------------------ fields
@@ -603,7 +603,7 @@ func set_hq(uid: String) -> void:
 		return
 	_f.hq = uid
 	_changed()
-	_status.text = "HQ set to %s." % _card_name(uid)
+	_status.text = Lang.t("HQ set to %s.") % _card_name(uid)
 
 
 func _on_add_slot() -> void:
@@ -644,12 +644,12 @@ func add_to_slot(i: int, uid: String) -> void:
 		return
 	var units: PackedStringArray = _f.slots[i]["units"]
 	if units.has(uid):
-		_status.text = "%s is already in this slot." % _card_name(uid)
+		_status.text = Lang.t("%s is already in this slot.") % _card_name(uid)
 		return
 	units.append(uid)
 	_f.slots[i]["units"] = units
 	_changed()
-	_status.text = "%s added to slot %d." % [_card_name(uid), i + 1]
+	_status.text = Lang.t("%s added to slot %d.") % [_card_name(uid), i + 1]
 
 
 func _on_remove_card(i: int, k: int) -> void:

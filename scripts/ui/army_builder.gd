@@ -106,7 +106,7 @@ func _build_setup_page() -> void:
 		grid.add_child(UIUtil.bold_label(String(h).to_upper(), 12, AppTheme.BROWN, HORIZONTAL_ALIGNMENT_LEFT))
 	for i in ArmyManager.roster.size():
 		var army: Army = ArmyManager.roster[i]
-		grid.add_child(UIUtil.bold_label("Player %d" % (i + 1), 16, UIUtil.INK, HORIZONTAL_ALIGNMENT_LEFT))
+		grid.add_child(UIUtil.bold_label(Lang.t("Player %d") % (i + 1), 16, UIUtil.INK, HORIZONTAL_ALIGNMENT_LEFT))
 		var name_edit: LineEdit = LineEdit.new()
 		name_edit.text = army.army_name
 		name_edit.custom_minimum_size = Vector2(220, 0)
@@ -154,7 +154,7 @@ func _build_setup_page() -> void:
 	plus.tooltip_text = "Add a player"
 	count_row.add_child(minus)
 	count_row.add_child(plus)
-	count_row.add_child(UIUtil.bold_label("%d players" % ArmyManager.roster.size(), 16, UIUtil.INK, HORIZONTAL_ALIGNMENT_LEFT))
+	count_row.add_child(UIUtil.bold_label(Lang.t("%d players") % ArmyManager.roster.size(), 16, UIUtil.INK, HORIZONTAL_ALIGNMENT_LEFT))
 	body.add_child(count_row)
 	var btns: HBoxContainer = UIUtil.hbox(8)
 	btns.add_child(UIUtil.button("Create armies >", _on_setup_done))
@@ -188,14 +188,14 @@ func _fill_formations(row: Dictionary, army: Army = null) -> void:
 	if not fids.is_empty():
 		opt.select(at if at >= 0 else 0)
 	use.disabled = fids.is_empty()
-	use.tooltip_text = "No formations for %s yet (data/formations)." % RulesDB.nation_label(nation) if fids.is_empty() else ""
+	use.tooltip_text = Lang.t("No formations for %s yet (Formations section).") % RulesDB.nation_label(nation) if fids.is_empty() else ""
 	if fids.is_empty():
 		use.set_pressed_no_signal(false)
 	if AppSettings.use_formations():                 # every army must have a formation: always ticked
 		use.set_pressed_no_signal(not fids.is_empty())
 		use.disabled = true
 		use.tooltip_text = "Settings > Use formations is on: every army has a formation." if not fids.is_empty() \
-				else "%s has no formations, and Settings > Use formations is on: pick another nation." % RulesDB.nation_label(nation)
+				else Lang.t("%s has no formations, and Settings > Use formations is on: pick another nation.") % RulesDB.nation_label(nation)
 	opt.visible = use.button_pressed and not fids.is_empty()
 
 
@@ -215,7 +215,7 @@ func _save_setup() -> void:
 		var army: Army = ArmyManager.roster[i]
 		var row: Dictionary = _setup_rows[i]
 		var nm: String = (row["name"] as LineEdit).text.strip_edges()
-		army.army_name = nm if nm != "" else "Player %d" % (i + 1)
+		army.army_name = nm if nm != "" else Lang.t("Player %d") % (i + 1)
 		army.nation = String(nations[(row["nation"] as OptionButton).selected])
 		army.points_limit = int((row["limit"] as SpinBox).value)
 		var fids: Array = row["fids"]
@@ -310,7 +310,7 @@ func _formation_section(index: int, army: Army) -> Control:
 	else:
 		if f.division != "":
 			v.add_child(UIUtil.label(f.division, AppTheme.BROWN))
-		v.add_child(UIUtil.bold_label("%s   %d pts" % [f.name, army.formation_points(key)], 14, UIUtil.INK, HORIZONTAL_ALIGNMENT_LEFT))
+		v.add_child(UIUtil.bold_label(Lang.t("%s   %d pts") % [f.name, army.formation_points(key)], 14, UIUtil.INK, HORIZONTAL_ALIGNMENT_LEFT))
 		var problems: PackedStringArray = army.formation_problems(key)
 		var state: Label = UIUtil.label("Ready to field." if problems.is_empty() else "Missing: " + "; ".join(problems),
 				UIUtil.GOOD if problems.is_empty() else UIUtil.BAD)
@@ -327,7 +327,7 @@ func _formation_section(index: int, army: Army) -> Control:
 func _save_row(index: int, army: Army) -> Control:
 	var row: HBoxContainer = UIUtil.hbox(8)
 	var b: Button = UIUtil.button("Save army", _saved.save_player.bind(index))
-	b.tooltip_text = "Save to %s" % ArmyFiles.file_name(army)
+	b.tooltip_text = Lang.t("Save to %s") % ArmyFiles.file_name(army)
 	row.add_child(b)
 	var l: Label = UIUtil.label(SavedArmiesPage.saved_text(army), UIUtil.GOOD if army.is_saved() else Color(0.35, 0.35, 0.35))
 	l.custom_minimum_size = Vector2(220, 0)
@@ -369,8 +369,8 @@ func _ask_teams() -> void:
 	dlg.add_cancel_button("Cancel")
 	var v: VBoxContainer = UIUtil.vbox(8)
 	v.add_child(UIUtil.heading("Who fights, and in which team?"))
-	var note: Label = UIUtil.note("Give every player a team. Players with the same team fight together and play their turn together; "
-			+ "every other team is their enemy. 2 to %d players can fight, in at least two teams. Team A plays first, then B, C, D." % BattleState.MAX_PLAYERS)
+	var note: Label = UIUtil.note(Lang.t("Give every player a team. Players with the same team fight together and play their turn together; ")
+			+ Lang.t("every other team is their enemy. 2 to %d players can fight, in at least two teams. Team A plays first, then B, C, D.") % BattleState.MAX_PLAYERS)
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	note.custom_minimum_size = Vector2(460, 0)
 	v.add_child(note)
@@ -381,7 +381,7 @@ func _ask_teams() -> void:
 	grid.add_theme_constant_override("v_separation", 6)
 	for i in ArmyManager.roster.size():
 		var a: Army = ArmyManager.roster[i]
-		grid.add_child(UIUtil.bold_label("%s  (%s, %d pts)" % [a.army_name, RulesDB.nation_label(a.nation), a.total_points()], 14, UIUtil.INK, HORIZONTAL_ALIGNMENT_LEFT))
+		grid.add_child(UIUtil.bold_label(Lang.t("%s  (%s, %d pts)") % [a.army_name, RulesDB.nation_label(a.nation), a.total_points()], 14, UIUtil.INK, HORIZONTAL_ALIGNMENT_LEFT))
 		var opt: OptionButton = OptionButton.new()
 		opt.add_item("Not playing")
 		for t in BattleState.TEAM_NAMES:
@@ -429,7 +429,7 @@ static func battle_problem(players: Array, teams: Array) -> String:
 	if players.size() < 2:
 		return "At least two players must fight."
 	if players.size() > BattleState.MAX_PLAYERS:
-		return "A battle has at most %d players (set the others to 'Not playing')." % BattleState.MAX_PLAYERS
+		return Lang.t("A battle has at most %d players (set the others to 'Not playing').") % BattleState.MAX_PLAYERS
 	var distinct: Dictionary = {}
 	for t in teams:
 		distinct[int(t)] = true
@@ -438,9 +438,9 @@ static func battle_problem(players: Array, teams: Array) -> String:
 	for i in players:
 		var army: Army = ArmyManager.roster[int(i)]
 		if army.entries.is_empty():
-			return "%s has no units yet." % army.army_name
+			return Lang.t("%s has no units yet.") % army.army_name
 		var wrong: PackedStringArray = army.list_problems()
 		if not wrong.is_empty():
-			return "%s's army list is not legal yet: %s. Fix it in the army editor (or untick Settings > Limit unit quantities)." % [
+			return Lang.t("%s's army list is not legal yet: %s. Fix it in the army editor (or untick Settings > Limit unit quantities).") % [
 					army.army_name, ";  ".join(wrong)]
 	return ""

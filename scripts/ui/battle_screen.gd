@@ -114,14 +114,14 @@ func _on_phase_changed() -> void:
 func _update_header() -> void:
 	if state.in_setup():
 		_header.text = "[font_size=22][b]Round 0[/b]  -  [color=#8a5a00]Set-up: transports[/color][/font_size]"
-		_next_btn.text = "Start round 1 (%s plays first)" % state.team_label(state.active_team())
+		_next_btn.text = Lang.t("Start round 1 (%s plays first)") % state.team_label(state.active_team())
 		return
-	_header.text = "[font_size=22][b]Round %d[/b]  -  %s  -  [color=#8a5a00]%s[/color][/font_size]" % [
+	_header.text = Lang.t("[font_size=22][b]Round %d[/b]  -  %s  -  [color=#8a5a00]%s[/color][/font_size]") % [
 			state.round_number, state.team_tag(state.active_team()), state.phase_name()]
 	if state.phase == BattleState.Phase.ASSAULT:
-		_next_btn.text = "End turn (%s plays next)" % state.team_label(state.next_team())
+		_next_btn.text = Lang.t("End turn (%s plays next)") % state.team_label(state.next_team())
 	else:
-		_next_btn.text = "Next step: %s" % BattleState.PHASE_NAMES[state.phase + 1]
+		_next_btn.text = Lang.t("Next step: %s") % BattleState.PHASE_NAMES[state.phase + 1]
 
 
 ## The teams in turn order; the one playing now is highlighted.
@@ -184,7 +184,7 @@ func _update_teams() -> void:
 		var players: Array = state.team_players(team)
 		var v: VBoxContainer = UIUtil.vbox(4)
 		var title: String = BattleState.TEAM_NAMES[team] if players.size() > 1 else str(state.player_names[players[0]])
-		var caption: String = "%s%d pts  -  %d lost" % ["PLAYING NOW  -  " if on else "", state.team_points_total(team), state.team_points_lost(team)]
+		var caption: String = Lang.t("%s%d pts  -  %d lost") % ["PLAYING NOW  -  " if on else "", state.team_points_total(team), state.team_points_lost(team)]
 		v.add_child(UIUtil.title_bar(title, caption, _team_color(team), 17))
 		for p in players:
 			_add_player(v, int(p), players.size() > 1)
@@ -195,14 +195,14 @@ func _add_player(v: VBoxContainer, player: int, show_name: bool) -> void:
 	var color: Color = state.player_color(player)
 	if show_name:
 		v.add_child(UIUtil.title_bar(str(state.player_names[player]),
-				"%d pts  -  %d lost" % [state.points_total(player), state.points_lost(player)], color, 14))
+				Lang.t("%d pts  -  %d lost") % [state.points_total(player), state.points_lost(player)], color, 14))
 	var prefix: String = str(state.player_names[player]) + ": "
 	var list: Array = state.units[player]
 	for i in list.size():
 		var u: UnitInstance = list[i]
 		var extra: String = ""
 		if u.moved() and not u.is_destroyed():
-			extra = "  -  %s %dcm" % [UnitInstance.MOVE_NAMES[u.move_mode], u.move_distance]
+			extra = Lang.t("  -  %s %dcm") % [UnitInstance.MOVE_NAMES[u.move_mode], u.move_distance]
 		var btn: Button = Button.new()                    # the unit's name: click for its models, weapons and icon
 		btn.flat = true
 		btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -259,7 +259,7 @@ func _on_unit_action(action: StringName, u: UnitInstance, r: RichTextLabel) -> v
 		var fd: FileDialog = FileDialog.new()
 		fd.file_mode = FileDialog.FILE_MODE_OPEN_FILE
 		fd.access = FileDialog.ACCESS_FILESYSTEM
-		fd.title = "Choose the icon for the models of %s" % u.data.display_name
+		fd.title = Lang.t("Choose the icon for the models of %s") % u.data.display_name
 		fd.filters = PackedStringArray(["*.png, *.jpg, *.jpeg, *.webp ; Images"])
 		fd.use_native_dialog = true
 		fd.file_selected.connect(_on_icon_chosen.bind(u))
@@ -301,7 +301,7 @@ static func models_bbcode(u: UnitInstance) -> String:
 		if m.mounted():
 			extra = "  [color=#1b5fa8]%s[/color]" % m.place_text()
 		if m.is_vehicle and m.capacity > 0:
-			extra += "  [color=#6b6b6b]carries %d[/color]" % m.capacity
+			extra += Lang.t("  [color=#6b6b6b]carries %d[/color]") % m.capacity
 		t += "[b]%s[/b]  %s  -  %s%s\n" % [m.code, TYRules.esc(m.kind), m.status_text(), extra]
-		t += "      [color=#555555]fires: %s[/color]\n" % (TYRules.esc(", ".join(names)) if not names.is_empty() else "nothing")
+		t += Lang.t("      [color=#555555]fires: %s[/color]\n") % (TYRules.esc(", ".join(names)) if not names.is_empty() else "nothing")
 	return t

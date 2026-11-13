@@ -2,8 +2,9 @@ class_name CardBrowser
 extends HSplitContainer
 ## Every card drawn as a real card in a wrapping grid. A single click highlights a card; a double-click opens the
 ## full unit card in a window, which is also where a picture is attached to the card or removed from it.
-## In the Cards tab (card_editing) there is also "New card..." and the window has Edit card / Copy card /
-## Restore original or Delete card (UnitEditor, saved by UnitDatabase in data/custom).
+## In the Cards tab (card_editing) there is also "New card..." / "Deleted cards..." and the window has Edit card /
+## Copy card / Restore original / Delete card (UnitEditor, saved by UnitDatabase in
+## data/<prefix>/<prefix>_custom_units.json; Delete card asks first).
 ## Other screens (the army editor) add their own pane next to the grid with add_child().
 
 signal unit_selected(unit: UnitData)
@@ -11,6 +12,8 @@ signal unit_activated(unit: UnitData)    # double-click
 signal army_card_returned(payload: Dictionary)   # an army-list card was dragged back onto the grid
 ## "Formation editing" was pressed (Cards tab): main shows the formation editor for that nation.
 signal formation_mode_requested(nation: String)
+## The back button of set_back_text was pressed.
+signal back_requested
 
 const TILE_SIZE := Vector2(220, 310)
 
@@ -47,6 +50,7 @@ var _new_btn: Button
 var _tools: HBoxContainer               # New card / Import cards / New nation / Formation editing (Cards tab only)
 var _mine: CheckBox                     # "Only my cards": the cards made or changed in the program
 var _hide_hq: CheckBox                  # Settings' "Hide HQ units", shown in the Cards tab
+var _back_btn: Button                   # "< All nations" (CardsSection only, see set_back_text)
 
 
 func _init() -> void:
@@ -57,6 +61,9 @@ func _init() -> void:
 	left.size_flags_stretch_ratio = 3.0
 	# one row: nation, type, search (takes the rest), New card
 	var filters: HBoxContainer = UIUtil.hbox(4)
+	_back_btn = UIUtil.button("< All nations", func() -> void: back_requested.emit())
+	_back_btn.visible = false                         # shown by set_back_text (the Cards section's nation page)
+	filters.add_child(_back_btn)
 	_nation_opt = OptionButton.new()
 	_nation_opt.custom_minimum_size = Vector2(150, 0)
 	_cat_opt = UIUtil.option(["All types", "Armored", "Ground", "Air"])
@@ -81,6 +88,9 @@ func _init() -> void:
 	var nat: Button = UIUtil.button("New nation...", func() -> void: NationDialog.open(self, _on_nation_added))
 	nat.tooltip_text = "Add a nation that has no cards yet"
 	_tools.add_child(nat)
+	var deleted: Button = UIUtil.button("Deleted cards...", _on_deleted_cards)
+	deleted.tooltip_text = "Bring back cards of the original files that were deleted (of the nation in the filter)"
+	_tools.add_child(deleted)
 	var gap: Control = Control.new()
 	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_tools.add_child(gap)
@@ -256,9 +266,15 @@ func refresh() -> void:
 	for id in _tiles.keys():
 		var tile: CardTile = _tiles[id]
 		tile.visible = allowed.has(id)
-	_count.text = "%d card(s)" % allowed.size()
+	_count.text = Lang.t("%d card(s)") % allowed.size()
 	if selected != null and not allowed.has(selected.id):
 		_clear_selection()
+
+
+## Shows a back button at the start of the filter row ("" hides it); it emits back_requested.
+func set_back_text(text: String) -> void:
+	_back_btn.text = text
+	_back_btn.visible = text != ""
 
 
 ## Picks a nation in the filter ("" = all nations).
@@ -341,15 +357,19 @@ func open_card(u: UnitData) -> void:
 		edit.tooltip_text = "Change this card. A card from the original files keeps its original: 'Restore original' brings it back."
 		btns.add_child(edit)
 		var copy: Button = UIUtil.button("Copy card...", _on_edit_card.bind(UnitEditor.Mode.COPY))
-		copy.tooltip_text = "Make a new card from this one, with its own id (e.g. %sc)." % String(u.id)
+		copy.tooltip_text = Lang.t("Make a new card from this one, with its own id (e.g. %sc).") % String(u.id)
 		btns.add_child(copy)
 		var id: String = String(u.id)
-		if UnitDatabase.is_custom(id):
-			var undo: Button = UIUtil.button("Restore original" if UnitDatabase.has_original(id) else "Delete card",
-					_on_remove_card)
-			undo.tooltip_text = "Throw away your changes and use the card from the original files again." \
-					if UnitDatabase.has_original(id) else "Delete this card (it was made in the program)."
+		if UnitDatabase.is_custom(id) and UnitDatabase.has_original(id):
+			var undo: Button = UIUtil.button("Restore original", _on_restore_card)
+			undo.tooltip_text = "Throw away your changes and use the card from the original files again."
 			btns.add_child(undo)
+		var del: Button = UIUtil.button("Delete card...", _on_delete_card)
+		if UnitDatabase.has_original(id):
+			del.tooltip_text = "Delete this card (asks first). A card of the original files can be brought back with 'Deleted cards...' under the filters."
+		else:
+			del.tooltip_text = "Delete this card (asks first). It was made in the program, so this cannot be undone."
+		btns.add_child(del)
 	v.add_child(btns)
 	_card_hint = UIUtil.note("")
 	_card_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -397,7 +417,7 @@ func _on_import_cards() -> void:
 	var d: CardImportDialog = CardImportDialog.open(self, _current_nation())
 	d.imported.connect(func(ids: PackedStringArray) -> void:
 		_refresh_nations()
-		_count.text = "Imported %d card(s). " % ids.size() + _count.text)
+		_count.text = Lang.t("Imported %d card(s). ") % ids.size() + _count.text)
 
 
 ## A nation was added: list it in the filter and pick it.
@@ -442,27 +462,88 @@ func _on_card_saved(id: String, mode: int) -> void:
 		open_card(u)
 
 
-## "Restore original" (a changed card from the main files) or "Delete card" (a card made in the program).
-func _on_remove_card() -> void:
+## "Restore original": throws away the changes to a card of the main files (asks first).
+func _on_restore_card() -> void:
 	if _card_unit == null:
 		return
 	var id: String = String(_card_unit.id)
-	var restore: bool = UnitDatabase.has_original(id)
+	_confirm("Restore original", "Throw away your changes to %s (%s) and use the original card again?"
+			% [_card_unit.display_name, id], "Restore", func() -> void: UnitDatabase.remove_custom(id))
+
+
+## "Delete card...": asks first, naming the formations, armies and cards that still use it.
+func _on_delete_card() -> void:
+	if _card_unit == null:
+		return
+	var id: String = String(_card_unit.id)
+	var text: String = Lang.t("Delete the card %s (%s)?") % [_card_unit.display_name, id]
+	if UnitDatabase.has_original(id):
+		text += Lang.t("\n\nIt comes from the original card files: it is hidden, not erased, and 'Deleted cards...' ") \
+				+ Lang.t("(under the filters) brings it back.") + (" Your changes to it are lost." if UnitDatabase.is_custom(id) else "")
+	else:
+		text += Lang.t("\n\nYou made it in the program, so this cannot be undone.")
+	var uses: PackedStringArray = card_uses(id)
+	if not uses.is_empty():
+		text += Lang.t("\n\nIt is still used by:\n- ") + "\n- ".join(uses) + Lang.t("\nThose will show it as a missing card.")
+	_confirm("Delete card", text, "Delete", func() -> void:
+		var err: String = UnitDatabase.delete_card(id)
+		if err != "":
+			_count.text = err)
+
+
+## A yes / no window; `on_yes` runs only when the user presses `yes_text`.
+func _confirm(title: String, text: String, yes_text: String, on_yes: Callable) -> ConfirmationDialog:
 	var dlg: ConfirmationDialog = ConfirmationDialog.new()
-	dlg.title = "Restore original" if restore else "Delete card"
-	var text: String = ("Throw away your changes to %s (%s) and use the original card again?" if restore
-			else "Delete the card %s (%s)? This cannot be undone.") % [_card_unit.display_name, id]
-	if not restore:
-		var uses: PackedStringArray = card_uses(id)
-		if not uses.is_empty():
-			text += "\n\nIt is still used by:\n- " + "\n- ".join(uses)
+	dlg.title = title
 	dlg.dialog_text = text
-	dlg.ok_button_text = "Restore" if restore else "Delete"
-	dlg.confirmed.connect(func() -> void: UnitDatabase.remove_custom(id))
+	dlg.dialog_autowrap = true
+	dlg.min_size = Vector2i(460, 0)
+	dlg.ok_button_text = yes_text
+	dlg.confirmed.connect(on_yes)
 	dlg.confirmed.connect(dlg.queue_free)
 	dlg.canceled.connect(dlg.queue_free)
 	add_child(dlg)
 	dlg.popup_centered()
+	return dlg
+
+
+## "Deleted cards...": the deleted cards of the original files (of the nation in the filter), each with Restore.
+func _on_deleted_cards() -> void:
+	var nation: String = _current_nation()
+	var dlg: AcceptDialog = AcceptDialog.new()
+	dlg.title = Lang.t("Deleted cards") + (" - %s" % RulesDB.nation_label(nation) if nation != "" else "")
+	dlg.ok_button_text = "Close"
+	var room: Vector2 = get_viewport().get_visible_rect().size
+	var scroll: ScrollContainer = ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.custom_minimum_size = Vector2(520, 360)
+	var list: VBoxContainer = UIUtil.vbox(4)
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(list)
+	dlg.add_child(scroll)
+	var fill: Callable = func(fill_again: Callable) -> void:
+		for c in list.get_children():
+			c.queue_free()
+		var cards: Array = UnitDatabase.deleted_cards(nation)
+		if cards.is_empty():
+			list.add_child(UIUtil.note(Lang.t("No deleted cards%s.") % (Lang.t(" for %s") % RulesDB.nation_label(nation) if nation != "" else "")))
+		for c: Dictionary in cards:
+			var row: HBoxContainer = UIUtil.hbox(6)
+			var lbl: Label = UIUtil.label("%s  %s  (%s)" % [c["id"], c["name"], RulesDB.nation_label(str(c["nation"]))])
+			lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			row.add_child(lbl)
+			var cid: String = str(c["id"])
+			row.add_child(UIUtil.button("Restore", func() -> void:
+				UnitDatabase.restore_deleted(cid)
+				fill_again.call(fill_again)))
+			list.add_child(row)
+	fill.call(fill)
+	add_child(dlg)
+	dlg.confirmed.connect(dlg.queue_free)
+	dlg.canceled.connect(dlg.queue_free)
+	dlg.popup_centered()
+	UIUtil.fit_popup(dlg, scroll, list, room.y - 220.0)
 
 
 ## Where a card is used: formations, the armies being built and cards that ride in it (for the delete warning).
@@ -474,14 +555,14 @@ static func card_uses(id: String) -> PackedStringArray:
 			if (s["units"] as PackedStringArray).has(id):
 				named = true
 		if named:
-			out.append("formation %s" % f.full_name())
+			out.append(Lang.t("formation %s") % f.full_name())
 	for a: Army in ArmyManager.roster:
 		for e: ArmyEntry in a.entries:
 			if String(e.unit_id) == id:
-				out.append("army %s" % a.army_name)
+				out.append(Lang.t("army %s") % a.army_name)
 				break
 	for uid in UnitDatabase.users_of_transport(id):
-		out.append("card %s (its transport)" % uid)
+		out.append(Lang.t("card %s (its transport)") % uid)
 	return out
 
 
@@ -506,7 +587,7 @@ func _fill_card() -> void:
 	sheet.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_card_box.add_child(sheet)
 	var has_pic: bool = CardImages.get_texture(id) != null
-	_card_hint.text = "" if has_pic else "No picture yet. Press 'Attach picture...' or drop an image file onto the window (saved as %s/%s.png)." % [CardImages.save_dir(), id]
+	_card_hint.text = "" if has_pic else Lang.t("No picture yet. Press 'Attach picture...' or drop an image file onto the window (saved as %s/%s.png).") % [CardImages.save_dir(), id]
 	_remove_btn.disabled = not has_pic
 
 
@@ -536,7 +617,7 @@ func _set_picture(path: String) -> void:
 	var err: Error = CardImages.set_image(String(_card_unit.id), path)
 	_after_picture_change()
 	if err != OK:
-		_card_hint.text = "Could not use that file as a picture (error %d). Try a PNG, JPG or WEBP image." % err
+		_card_hint.text = Lang.t("Could not use that file as a picture (error %d). Try a PNG, JPG or WEBP image.") % err
 
 
 func _on_remove_pressed() -> void:

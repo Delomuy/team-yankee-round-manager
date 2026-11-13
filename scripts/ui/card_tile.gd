@@ -42,6 +42,30 @@ static func nation_color_for(nation: String) -> Color:
 			return Color.html("#2f7a9a")
 		"Swedish":
 			return Color.html("#3a6fb0")
+		"ANZAC":
+			return Color.html("#8a6a3a")
+		"Canadian":
+			return Color.html("#a33a3a")
+		"Cuban":
+			return Color.html("#3a5a9a")
+		"Czechoslovak":
+			return Color.html("#4a6a8a")
+		"Danish":
+			return Color.html("#b04a4a")
+		"Finnish":
+			return Color.html("#5a7a9a")
+		"Iraqi":
+			return Color.html("#7a6a4a")
+		"Iranian":
+			return Color.html("#3a7a5a")
+		"Dutch":
+			return Color.html("#c0702a")
+		"Norwegian":
+			return Color.html("#8a3a4a")
+		"Polish":
+			return Color.html("#9a4a5a")
+		"Syrian":
+			return Color.html("#6a5a4a")
 	var added: Dictionary = NationDB.color(nation)     # a nation added in the program
 	if bool(added["ok"]):
 		return added["color"]
@@ -148,15 +172,15 @@ func setup(u: UnitData, p_size: Vector2) -> void:
 	# ---- stats
 	var move: String = "Move unlimited"
 	if u.tactical != UnitData.AUTO:
-		move = "Move %s/%s/%s/%scm" % [_cm(u.tactical), _cm(u.terrain_dash), _cm(u.cross_dash), _cm(u.road_dash)]
+		move = Lang.t("Move %s/%s/%s/%scm") % [_cm(u.tactical), _cm(u.terrain_dash), _cm(u.cross_dash), _cm(u.road_dash)]
 	box.add_child(_small(move, fs, Color(0.12, 0.12, 0.12), inner_w))
 	var prot: String = ""
 	if u.get("armour_front") != null and not u.unit_type.to_lower().contains("unarmoured"):
-		prot = "Armour %s/%s/%s" % [str(u.get("armour_front")), str(u.get("armour_side")), str(u.get("armour_top"))]
+		prot = Lang.t("Armour %s/%s/%s") % [str(u.get("armour_front")), str(u.get("armour_side")), str(u.get("armour_top"))]
 	else:
-		prot = "Save %s" % _plus(u.save)
-	box.add_child(_small("%s   Hit on %s" % [prot, _plus(u.is_hit_on)], fs, Color(0.12, 0.12, 0.12), inner_w))
-	box.add_child(_small("Skill %s  Courage %s  Cross %s" % [_plus(u.skill), _plus(u.courage), _plus(u.cross_skill)], fs, Color(0.12, 0.12, 0.12), inner_w))
+		prot = Lang.t("Save %s") % _plus(u.save)
+	box.add_child(_small(Lang.t("%s   Hit on %s") % [prot, _plus(u.is_hit_on)], fs, Color(0.12, 0.12, 0.12), inner_w))
+	box.add_child(_small(Lang.t("Skill %s  Courage %s  Cross %s") % [_plus(u.skill), _plus(u.courage), _plus(u.cross_skill)], fs, Color(0.12, 0.12, 0.12), inner_w))
 
 	# ---- footer
 	_footer = _small("", fs, Color(0.50, 0.30, 0.0), inner_w)
@@ -253,7 +277,7 @@ func _small(text: String, font_size: int, color: Color, width: float) -> Label:
 func _tooltip() -> String:
 	var t: String = "%s (%s)\n%s" % [unit.display_name, String(unit.id), unit.unit_type]
 	for w in unit.weapons:
-		t += "\n- %s  AT %d  FP %s" % [w.weapon_name, w.anti_tank, _plus(w.firepower)]
+		t += Lang.t("\n- %s  AT %d  FP %s") % [w.weapon_name, w.anti_tank, _plus(w.firepower)]
 	return t
 
 
@@ -289,7 +313,7 @@ func set_selected(on: bool) -> void:
 ## tooltip. The card still receives clicks; the screen decides what a click does.
 func set_greyed(on: bool, reason: String = "") -> void:
 	modulate = Color(0.55, 0.55, 0.55, 0.65) if on else Color.WHITE
-	tooltip_text = ("NOT AVAILABLE: %s\n\n" % reason if on and reason != "" else "") + _tooltip()
+	tooltip_text = (Lang.t("NOT AVAILABLE: %s\n\n") % reason if on and reason != "" else "") + _tooltip()
 
 
 func refresh_image() -> void:
@@ -308,8 +332,8 @@ func refresh_points() -> void:
 	var best_at: int = 0
 	for w in unit.weapons:
 		best_at = maxi(best_at, w.anti_tank)
-	var pts: String = "attachment" if unit.is_attachment else "from %d pts" % unit.min_points(ArmyManager.use_dynamic_points)
-	_footer.text = pts if best_at <= 0 else "%s  |  best AT %d" % [pts, best_at]
+	var pts: String = "attachment" if unit.is_attachment else Lang.t("from %d pts") % unit.min_points(ArmyManager.use_dynamic_points)
+	_footer.text = pts if best_at <= 0 else Lang.t("%s  |  best AT %d") % [pts, best_at]
 
 
 func _gui_input(event: InputEvent) -> void:

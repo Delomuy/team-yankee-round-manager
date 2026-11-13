@@ -12,15 +12,15 @@ var _note: Label
 
 func setup(u: UnitData) -> ModelWeaponsDialog:
 	unit = u
-	title = "Weapons per model - %s" % u.display_name
+	title = Lang.t("Weapons per model - %s") % u.display_name
 	ok_button_text = "Save"
 	add_cancel_button("Cancel")
 	add_button("Back to the automatic guess", false, "auto")
 	custom_action.connect(_on_custom_action)
 	var v: VBoxContainer = UIUtil.vbox(8)
 	v.add_child(UIUtil.heading(u.display_name))
-	_note = UIUtil.note("Tick the weapons each kind of model can fire. In battle a weapon is fired only by the models that have it. "
-			+ "Saved in %s." % ModelWeapons.save_path())
+	_note = UIUtil.note(Lang.t("Tick the weapons each kind of model can fire. In battle a weapon is fired only by the models that have it. ")
+			+ Lang.t("Saved in %s.") % ModelWeapons.save_path())
 	_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_note.custom_minimum_size = Vector2(600, 0)
 	v.add_child(_note)

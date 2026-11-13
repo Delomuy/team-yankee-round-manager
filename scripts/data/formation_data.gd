@@ -1,6 +1,6 @@
 class_name FormationData
 extends RefCounted
-## One formation of a nation, read from data/formations/<prefix>_formation_data.json (see FormationDB):
+## One formation of a nation, read from data/<prefix>/<prefix>_formation_data.json (see FormationDB):
 ## an HQ card and the slots of the formation diagram. Each slot holds one unit chosen from its `units` (the OR
 ## choices); `compulsory` slots must be filled to field the formation. `exclusive` lists groups of slot ids of
 ## which only one may be filled. `division` is the division the formation belongs to (e.g. "228th Guards").

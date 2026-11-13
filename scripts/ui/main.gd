@@ -14,13 +14,13 @@ var _menu: MainMenu
 var _builder: ArmyBuilderScreen
 var _battle: Control = null
 var _formations_dirty: bool = false             # formations were edited since the Armies section was last shown
-var _cards: CardBrowser
-var _cards_formations: FormationEditor          # the Cards tab's "Formation editing" mode
+var _cards: CardsSection                        # nation cards, the card list and its "Formation editing" mode
 var _formations: FormationsSection
 
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	Lang.apply(AppSettings.language())             # Settings > Program settings > Language (lang/<code>.json)
 	theme = AppTheme.build()                       # parchment look for the whole interface
 	get_window().theme = theme                     # also popups added straight to the window (confirmations ...)
 	get_window().title = AppSettings.PROGRAM_NAME
@@ -55,25 +55,11 @@ func _ready() -> void:
 	_menu.open_requested.connect(open_section)
 	_tabs.add_child(_menu)
 
-	# Cards: the card list, and its "Formation editing" mode (a formation editor next to the same kind of card grid)
-	var cards_page: VBoxContainer = UIUtil.vbox(0)
-	cards_page.name = "Cards"
-	_cards = CardBrowser.new()
-	_cards.name = "CardList"
-	_cards.card_editing = true                        # New card, Import cards, New nation, Edit / Copy / Delete
-	_cards.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_cards.formation_mode_requested.connect(_on_formation_mode)
-	cards_page.add_child(_cards)
-	_cards_formations = FormationEditor.new()
-	_cards_formations.name = "CardFormationEditor"
-	_cards_formations.visible = false
-	_cards_formations.set_back_text("< Back to the cards")
-	_cards_formations.back_requested.connect(func() -> void:
-		_cards_formations.visible = false
-		_cards.visible = true)
-	_cards_formations.formations_changed.connect(func() -> void: _formations_dirty = true)
-	cards_page.add_child(_cards_formations)
-	_tabs.add_child(cards_page)
+	# Cards: nation cards -> the card list of a nation (or all) -> its "Formation editing" mode
+	_cards = CardsSection.new()
+	_cards.name = "Cards"
+	_cards.formations_changed.connect(func() -> void: _formations_dirty = true)
+	_tabs.add_child(_cards)
 
 	_formations = FormationsSection.new()            # nations -> formations -> preview -> editor
 	_formations.name = "Formations"
@@ -107,19 +93,14 @@ func open_section(section: String) -> void:
 	if section == "Armies" and _formations_dirty:
 		_formations_dirty = false
 		_builder.formations_changed()
+	if section == "Cards":
+		_cards.refresh_page()                       # counts may have changed (cards made, imported or deleted)
 	if section == "Formations":
 		_formations.refresh_page()                  # formations or nations may have changed in the Cards tab
 	_tabs.current_tab = idx
 	_nav_frame.visible = section != "Menu"
 	for s in _nav_buttons:
 		(_nav_buttons[s] as Button).set_pressed_no_signal(s == section)
-
-
-## Cards > "Formation editing": the formation editor takes the place of the card list (Back returns to it).
-func _on_formation_mode(nation: String) -> void:
-	_cards.visible = false
-	_cards_formations.visible = true
-	_cards_formations.open_for(nation if nation != "" else _cards_formations.nation())
 
 
 func _placeholder() -> Control:

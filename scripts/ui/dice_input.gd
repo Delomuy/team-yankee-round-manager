@@ -28,10 +28,10 @@ func ask(count: int, what: String, needed: int = 0) -> Array:
 	_count = count
 	var need: String = ""
 	if needed > 6:
-		need = "\nNeeds a 6, then %d+ on a second roll." % (needed - 2)
+		need = Lang.t("\nNeeds a 6, then %d+ on a second roll.") % (needed - 2)
 	elif needed > 0:
-		need = "\nEach die needs %d+ (a %d or more passes)." % [needed, needed]
-	_what.text = "%s%s\nEnter %d result%s." % [what if what != "" else "Dice roll", need, count, "" if count == 1 else "s"]
+		need = Lang.t("\nEach die needs %d+ (a %d or more passes).") % [needed, needed]
+	_what.text = Lang.t("%s%s\nEnter %d result%s.") % [what if what != "" else "Dice roll", need, count, "" if count == 1 else "s"]
 	_field.text = ""
 	_update()
 	_open = true
@@ -94,9 +94,9 @@ func _values() -> Array:
 func _update() -> void:
 	var n: int = _values().size()
 	if n > _count:
-		_status.text = "%d results entered but only %d dice were rolled: remove %d." % [n, _count, n - _count]
+		_status.text = Lang.t("%d results entered but only %d dice were rolled: remove %d.") % [n, _count, n - _count]
 	else:
-		_status.text = "%d of %d entered." % [n, _count]
+		_status.text = Lang.t("%d of %d entered.") % [n, _count]
 	_dialog.get_ok_button().disabled = n != _count
 
 

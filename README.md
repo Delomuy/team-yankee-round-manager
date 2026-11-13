@@ -23,14 +23,15 @@ To get later changes, press **Fetch origin / Pull** in GitHub Desktop (or downlo
 
 What the repository does **not** contain: the rulebook files the program was written from (the Special Rules PDF, the
 Quick Reference and the rulebook text, in `relevant docs/` on the author's computer) and the author's saved armies.
-The program does not need them. The cards (`data/`), the special rule descriptions (`data/rules/`), the formations
-(`data/formations/`), the cards and nations made in the program (`data/custom/`) and the card pictures
-(`card_images/`) are included.
+The program does not need them. The cards and formations (one folder per nation in `data/`, including the cards and
+nations made in the program), the special rule descriptions (`data/rules/`) and the card pictures (`card_images/`)
+are included.
 
 ### Making a ready-made program (for the author)
 
 In Godot: **Editor > Manage Export Templates > Download and Install** (once), then **Project > Export > Add... >
-Windows Desktop**, tick *Embed PCK*, and **Export Project** into an `export/` folder (it is left out of the repository).
+Windows Desktop**, tick *Embed PCK*, on the *Resources* tab put `*.json, *.txt` in *Filters to export non-resource
+files* (the cards, formations, rules and `lang/` language files), and **Export Project** into an `export/` folder (it is left out of the repository).
 Zip the `.exe` and attach it to a new release on GitHub (*Releases > Draft a new release*).
 
 ## Using the program
@@ -54,7 +55,9 @@ to another section.
 
 ## Settings
 
-Settings are saved at once (in `user://settings.cfg`) and kept for the next start.
+Settings are saved at once (in `user://settings.cfg`) and kept for the next start. The page has two boxes.
+
+### Game options
 
 * **Type in every dice result myself (roll real dice).** When ticked, every roll the program would make - to hit,
   saves, armour saves, Firepower, Remount, Rally, Strike Aircraft arrival, Cross Checks, Movement Order and Shoot and
@@ -76,6 +79,35 @@ Settings are saved at once (in `user://settings.cfg`) and kept for the next star
   be ticked when no army without a formation has units that are not saved; the message names them. Save them first
   (Armies > Saved armies). When it is ticked, the armies without a formation are closed (they stay in their saved
   files) and new empty ones take their place if fewer than two players are left.
+
+### Program settings
+
+* **Language.** The drop-down lists every language file in the `lang` folder; the program switches at once (a few
+  texts only change when their screen is opened again or after a restart). English is the language of the code;
+  **Español** is a first translation of the main screens (menu, navigation, Settings, Cards, Armies, saved armies,
+  Formations, the battle screen and the dice window). Card names, special rules and other card data stay as they are.
+* **Start menu title.** *Choose picture...* shows a picture (PNG, JPG or WEBP) on the start menu instead of the name
+  "TY helper"; *Remove picture* brings the name back. The picture is stored as `user://title_image.png`.
+
+### Language files
+
+One file per language, `lang/<code>.json`:
+
+```json
+{"code": "es", "name": "Español", "strings": {"Cards": "Cartas", "Program settings": "Ajustes del programa"}}
+```
+
+The keys are the English texts exactly as the program shows them; a text that is not in the file stays English.
+`lang/en.json` lists every text and is the template for a new language: copy it to `<code>.json`, set `code` and
+`name` and translate the texts. After changing texts in the code, refresh it and see what each language still lacks:
+
+```bash
+python tools/lang_strings.py
+```
+
+`--missing es` lists the Spanish texts still to translate. Texts the code builds with numbers in them ("from 3 pts",
+"605 card(s)") are only translated where the code passes them through `tr()`. In an exported program, extra language
+files can be put in `user://lang`.
 
 ## Saving and loading armies
 
@@ -176,12 +208,12 @@ Deleting such a formation brings it back blank at the next start.
 * **Only one of (exclusive slots)** - *+ Add group*, then tick the slots of which only one may be filled.
 
 Double-click a card in a slot to see the full card. Red text under the name lists anything to check (no HQ, a slot
-without cards, a card id that is not in the unit data). Every change is saved at once to the nation's file in
-`data/formations/` (in an exported program to `user://formations/`, which is then used instead).
+without cards, a card id that is not in the unit data). Every change is saved at once to the nation's formation file in
+its folder `data/<nation>/` (in an exported program to `user://formations/`, which is then used instead).
 
 ## Unit limits and formations in the data
 
-Every unit in `data/*_units.json` has three hand-editable fields:
+Every unit in `data/<nation>/<nation>_units.json` has three hand-editable fields:
 
 ```json
 "max_copies": 2,             // times the unit may be taken outside formations (2 for artillery / AA, 1 for the rest)
@@ -193,23 +225,26 @@ They were added with `python tools/convert_units.py --update-fields` (artillery 
 weapon; AA = a name with AA / SAM / Anti-Aircraft / Flak / Air Defence, or only Dedicated AA / Guided AA weapons;
 aircraft and HQ cards are never counted as either). Converting the cards again keeps the values you edited.
 
-Formations live in `data/formations/<prefix>_formation_data.json`, one file per nation with the same prefix as the
-unit file (`us_formation_data.json`, `ussr_formation_data.json` ...). `ussr_formation_data.json` holds a complete
+Formations live in `data/<prefix>/<prefix>_formation_data.json`, one file per nation in its folder next to the
+unit file (`data/us/us_formation_data.json`, `data/ussr/ussr_formation_data.json` ...). `ussr_formation_data.json` holds a complete
 example (the BTR-60 Motor Rifle Battalion of the 228th Guards) and a `_help` list explaining every field: the name,
 the optional `division`, the HQ card, the slots (group,
 compulsory or optional, the card ids that may fill it) and `exclusive` groups of slots of which only one may be filled.
 A unit that can be taken three times is three slots. Card ids that are not in the unit data yet are shown as
 "no card" and cannot be chosen (TS128 BRDM-2 Recon in the example). The Formations section writes these files for
 you; editing them by hand still works.
-* **Start menu title.** *Choose picture...* shows a picture (PNG, JPG or WEBP) on the start menu instead of the name
-  "TY helper"; *Remove picture* brings the name back. The picture is stored as `user://title_image.png`.
 
 ## Folder layout
 
-    data/      one <nation>_units.txt (FowList copy) and one generated <nation>_units.json per nation
-    data/rules special_rules.json (generated from the Special Rules PDF) and extra_rules.json (your own descriptions)
-    data/custom      <nation>_units.json: the cards you made, copied or changed in the Cards tab
-    data/formations  <nation>_formation_data.json: the formations (made in the Formations section)
+    data/<nation>/   one folder per nation, named by its prefix (us, ussr, britain, wgermany, french ...):
+                       <nation>_units.txt             the FowList copy
+                       <nation>_units.json            the cards made from it (tools/convert_units.py)
+                       <nation>_custom_units.json     the cards you made, copied or changed in the Cards tab
+                       <nation>_formation_data.json   the formations (made in the Formations section)
+                     A nation made in the program has only the files it needs (France: custom cards and formations).
+    data/nations.json  the nations added in the program
+    lang/            one file per language: en.json (every text, the template) and es.json (Spanish)
+    data/rules/      special_rules.json (generated from the Special Rules PDF) and extra_rules.json (your own descriptions)
     saved_army/      NAME_NATION_army.json: the saved armies (Armies > Saved armies)
     tools/     convert_units.py  (python tools/convert_units.py --all) and extract_special_rules.py (the rules PDF -> JSON)
     scripts/data      cards, armies, unit instances (UnitInstance = a unit on the table, with its teams)
@@ -221,6 +256,28 @@ you; editing them by hand still works.
     assets/           parchment.jpg, the background of the cards
     card_images/      optional card pictures, one file per card id (TU102.png, TS114a.jpg ...)
 
+## Fetching cards and formations from fowlist.com
+
+`tools/fetch_fowlist.py` reads the cards and formations of every Team Yankee nation on
+[fowlist.com](https://fowlist.com/ty/index.php?pd=TY) (ANZAC, American, Belgian, British, Canadian, Cuban,
+Czechoslovak, Danish, Dutch, East German, Finnish, French, Iranian, Iraqi, Israeli, Norwegian, Polish, Soviet, Swedish,
+Syrian, West German) and writes them into the nation folders:
+
+```bash
+python tools/fetch_fowlist.py
+```
+
+* `data/<nation>/<nation>_units.txt` and `_units.json` - every card of the nation's books, the transports and the cards
+  its options name. The army-list fields you edited (max copies, exclusive with, formation only) are kept.
+* `data/<nation>/<nation>_formation_data.json` - the formations: compulsory (black) and optional boxes, their heading
+  and their OR choices. A formation you made or filled in yourself is **kept**; blank ones are filled in; new ones are
+  added. "Only one of" groups are not shown on the site, so add those yourself in the Formations section.
+* Your own cards (`_custom_units.json`) are never touched and still win over the fetched ones.
+
+`--nations Canadian Dutch` fetches only those (names as on the site), `--dry-run` only reports, `--refresh` asks the site
+again. Pages are cached in `fowlist_cache/` (with `report.txt` of the last run, and a copy of every file it replaced in
+`fowlist_cache/backup/`), so running it again is quick and does not load the site.
+
 ## Importing cards and adding nations
 
 In the **Cards** section, under the filters:
@@ -231,10 +288,10 @@ In the **Cards** section, under the filters:
   or *replaces yours*) and anything the reader was unsure about. Untick what you do not want and press **Import
   ticked cards**. The reading rules are the ones of `tools/convert_units.py` (sizes with `(N points)` or
   `(14/dynamic: 13 points)`, a transport written `(TS126)` after its size line, options paid once / each / per model,
-  HQs made of several stat cards ...); `data/ussr_units.txt` is a complete example. Card ids can start with any 1 to 3
+  HQs made of several stat cards ...); `data/ussr/ussr_units.txt` is a complete example. Card ids can start with any 1 to 3
   capital letters, so a new nation can have its own (e.g. FR101).
 * **New nation...** adds a nation: the name the cards use, the name shown, the file prefix of its files and the colour
-  of its cards. It is kept in `data/custom/nations.json` and appears in every nation list (cards, card editor, import,
+  of its cards. It is kept in `data/nations.json`, its files go in the folder `data/<prefix>/`, and it appears in every nation list (cards, card editor, import,
   Formations, Armies). The card editor and the import window have the same button.
 * **Formation editing** opens the formation editor (see the Formations section above).
 
@@ -246,8 +303,12 @@ In the **Cards** tab:
 * Double-click a card, then **Edit card...** changes it, or **Copy card...** makes a new card from it. A copy gets a
   free id straight away (TS123 -> **TS123c**, then TS123c2 ...) and you can change it in the *Card id* box. An id
   that is already used is refused, so two cards never share an id. The copy also gets the original's picture.
-* A changed card from the original files gets **Restore original** in its window (throws your changes away). A card
-  you made gets **Delete card** (it warns when a formation, an army or another card still uses it).
+* A changed card from the original files gets **Restore original** in its window (throws your changes away).
+* Every card has **Delete card...**. A window asks first and names the formations, armies and cards that still use
+  it; nothing is deleted until you press *Delete*. A card you made is gone for good. A card from the original files is
+  only hidden (its id is listed under `"deleted"` in `data/<nation>/<nation>_custom_units.json`, so fetching or
+  converting the cards again does not bring it back): **Deleted cards...** under the filters lists the deleted cards
+  of the nation in the filter, each with **Restore**.
 * *Only my cards* (under the search box) shows just the cards you made or changed.
 
 The card editor has these parts:
@@ -272,7 +333,7 @@ size** puts that many vehicles into every size (adjust each size afterwards). On
 this transport* lists who uses it, and **Link to unit** gives it to another unit (one vehicle per size; set the right
 number in that unit's card).
 
-Your cards are saved in `data/custom/<nation>_units.json` (in an exported program `user://custom_units`). They are
+Your cards are saved in `data/<nation>/<nation>_custom_units.json` (in an exported program `user://custom_units`). They are
 read after the original card files and replace a card with the same id, so running `tools/convert_units.py` again
 never loses them.
 
@@ -522,7 +583,10 @@ and where it comes from (general rule, or the nation's own rule, with the PDF pa
 
 ## Adding a nation
 
-1. Copy the FowList text into `data/<name>_units.txt`.
+A nation on fowlist.com: add it to `NATIONS` in `tools/fetch_fowlist.py` and run that tool. Otherwise:
+
+1. Make the folder `data/<name>/` and copy the FowList text into `data/<name>/<name>_units.txt`.
+   (Or use **Import cards...** and **New nation...** in the Cards tab, no Python needed.)
 2. Add the prefix to `NATION_BY_PREFIX` in `tools/convert_units.py` (or pass `--nation`).
 3. `python tools/convert_units.py --all` and read the warnings.
 

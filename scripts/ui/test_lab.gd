@@ -266,7 +266,7 @@ func apply_preset(side: int, preset_name: String) -> void:
 func _on_copy_card(side: int, edit: LineEdit) -> void:
 	var u: UnitData = UnitDatabase.get_unit(StringName(edit.text.strip_edges()))
 	if u == null:
-		_status.text = "There is no card with the id '%s' (the id is shown on every card, e.g. TU102)." % edit.text.strip_edges()
+		_status.text = Lang.t("There is no card with the id '%s' (the id is shown on every card, e.g. TU102).") % edit.text.strip_edges()
 		return
 	_status.text = ""
 	set_config(side, config_from_card(u))
@@ -411,7 +411,7 @@ func start_test(step: int, active: int) -> BattleState:
 		units.append(UnitInstance.new(data, data.options[0], side))
 	state = BattleState.new()
 	state.setup_units(["A: " + units[0].data.display_name, "B: " + units[1].data.display_name], [0, 1], [[units[0]], [units[1]]], ["#1f4f9a", "#a82a1a"])
-	state.log_line("[color=#1b5fa8][b]Test range.[/b] Start: %s, %s plays. Every roll and every special rule that is applied is written here.[/color]" % [
+	state.log_line(Lang.t("[color=#1b5fa8][b]Test range.[/b] Start: %s, %s plays. Every roll and every special rule that is applied is written here.[/color]") % [
 			STEPS[step], "A" if active == 0 else "B"])
 	if step > 0:
 		state.next_phase()                           # round 0 -> round 1, A's Starting Step

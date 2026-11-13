@@ -1,0 +1,16 @@
+{
+ "TU143a": {
+  "HMMWV-M2": [
+   ".50 cal AA MG"
+  ],
+  "HMMWV-MK19": [
+   "40mm grenade launcher"
+  ],
+  "HMMWV-TOW": [
+   "TOW-2 missile"
+  ],
+  "HMMWV-TOW-2": [
+   "Improved TOW missile"
+  ]
+ }
+}

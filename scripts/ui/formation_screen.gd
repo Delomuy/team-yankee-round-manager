@@ -153,13 +153,13 @@ func refresh() -> void:
 		return
 	var f: FormationData = _army.main_formation()
 	var key: String = _army.main_formation_key()
-	_title.text = ("%s  -  formation preview" % RulesDB.nation_label(_army.nation)) if _preview else "%s  -  formation" % _army.army_name
+	_title.text = (Lang.t("%s  -  formation preview") % RulesDB.nation_label(_army.nation)) if _preview else Lang.t("%s  -  formation") % _army.army_name
 	if f == null:
 		_points.text = ""
-		_problems.text = "There are no formations for %s yet (data/formations)." % RulesDB.nation_label(_army.nation)
+		_problems.text = Lang.t("There are no formations for %s yet (Formations section).") % RulesDB.nation_label(_army.nation)
 		return
-	_points.text = ("Chosen: %d pts" % _army.formation_points(key)) if _preview else \
-			"Formation %d pts   Army %d pts" % [_army.formation_points(key), _army.total_points()]
+	_points.text = (Lang.t("Chosen: %d pts") % _army.formation_points(key)) if _preview else \
+			Lang.t("Formation %d pts   Army %d pts") % [_army.formation_points(key), _army.total_points()]
 	var problems: PackedStringArray = _army.formation_problems(key)
 	_problems.text = "" if problems.is_empty() else "Missing: " + "; ".join(problems)
 	_problems.visible = not problems.is_empty()
@@ -203,8 +203,8 @@ func _slot_column(key: String, slot_id: String, group: String, choices: PackedSt
 		tile.set_selected(chosen)
 		if chosen:
 			var o: UnitOption = e.get_option()
-			tile.set_footer("%s  -  %d pts" % [o.label if o != null else "?", e.get_points()],
-					"Chosen. Click to change the size and upgrades%s." % ("" if compulsory else " or to remove it"))
+			tile.set_footer(Lang.t("%s  -  %d pts") % [o.label if o != null else "?", e.get_points()],
+					Lang.t("Chosen. Click to change the size and upgrades%s.") % ("" if compulsory else " or to remove it"))
 		tile.clicked.connect(_on_card_clicked.bind(key, slot_id, compulsory))
 		tile.activated.connect(func(cu: UnitData) -> void: CardView.popup(cu, self))
 		v.add_child(tile)
@@ -303,12 +303,12 @@ func _missing_card(uid: String) -> Control:
 	var p: PanelContainer = PanelContainer.new()
 	p.add_theme_stylebox_override("panel", AppTheme.box(Color(0.85, 0.84, 0.80), Color(0.6, 0.6, 0.6), 2, 9, 8, 8))
 	p.custom_minimum_size = CARD
-	var l: Label = UIUtil.label("%s\n\nno card in the unit data yet" % uid, Color(0.4, 0.4, 0.4))
+	var l: Label = UIUtil.label(Lang.t("%s\n\nno card in the unit data yet") % uid, Color(0.4, 0.4, 0.4))
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	p.add_child(l)
-	p.tooltip_text = "Card %s is named in the formation file but is not in data/*_units.json." % uid
+	p.tooltip_text = Lang.t("Card %s is named in the formation file but is not in data/*_units.json.") % uid
 	return p
 
 
@@ -332,7 +332,7 @@ func _on_card_clicked(u: UnitData, key: String, slot_id: String, compulsory: boo
 	if _army.set_slot(key, slot_id, u.id, 0) == null:
 		_status.text = _army.slot_problem(key, slot_id, u.id)
 	else:
-		_status.text = "%s added to the formation." % u.display_name
+		_status.text = Lang.t("%s added to the formation.") % u.display_name
 		_remember_pick(key, slot_id, u)
 	refresh()
 
@@ -354,14 +354,14 @@ func _open_card(key: String, slot_id: String, u: UnitData, option_index: int, up
 
 func _on_card_applied(option_index: int, upgrades: Dictionary, _count: int, key: String, slot_id: String, u: UnitData) -> void:
 	_army.set_slot(key, slot_id, u.id, option_index, upgrades)
-	_status.text = "%s changed." % u.display_name
+	_status.text = Lang.t("%s changed.") % u.display_name
 	refresh()
 
 
 func _on_card_action(action: StringName, dlg: UnitEditDialog, key: String, slot_id: String, u: UnitData) -> void:
 	if action == &"remove":
 		_army.clear_slot(key, slot_id)
-		_status.text = "%s removed from the formation." % u.display_name
+		_status.text = Lang.t("%s removed from the formation.") % u.display_name
 		dlg.hide()
 		dlg.queue_free()
 		refresh()
@@ -375,7 +375,7 @@ func _on_formation_chosen(idx: int) -> void:
 	if old != null and old.id == fid:
 		return
 	_army.set_main_formation(fid)
-	_status.text = "Formation changed to %s (the units of the old formation were removed)." % _form_opt.get_item_text(idx)
+	_status.text = Lang.t("Formation changed to %s (the units of the old formation were removed).") % _form_opt.get_item_text(idx)
 	refresh()
 
 

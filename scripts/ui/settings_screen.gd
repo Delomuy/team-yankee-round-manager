@@ -1,11 +1,15 @@
 class_name SettingsScreen
 extends MarginContainer
-## The Settings section: typing in dice results by hand, the game options (no Morale, limit unit quantities, use
-## formations) and the picture shown on the start menu instead of the program name. Every change is saved at once
-## (AppSettings). "Hide HQ units" lives in the Cards section (CardBrowser).
+## The Settings section, in two boxes. Game options: typing in dice results by hand, no Morale, limit unit
+## quantities, use formations. Program settings: the language (Lang, one file per language in lang/) and the picture
+## shown on the start menu instead of the program name. Every change is saved at once (AppSettings).
+## "Hide HQ units" lives in the Cards section (CardBrowser).
 
 signal title_changed
 
+var _lang_opt: OptionButton
+var _lang_codes: Array[String] = []
+var _lang_note: Label
 var _chk_manual: CheckBox
 var _chk_no_morale: CheckBox
 var _chk_formations: CheckBox
@@ -24,21 +28,16 @@ func _init() -> void:
 	var col: VBoxContainer = UIUtil.vbox(10)
 	col.add_child(UIUtil.heading("Settings"))
 
-	# ---- dice
-	var dice: VBoxContainer = UIUtil.vbox(6)
-	dice.add_child(UIUtil.bold_label("Dice", 16, UIUtil.INK, HORIZONTAL_ALIGNMENT_LEFT))
-	_chk_manual = _ink(UIUtil.check("Type in every dice result myself (roll real dice)", AppSettings.manual_dice()))
-	_chk_manual.toggled.connect(_on_manual_toggled)
-	dice.add_child(_chk_manual)
-	dice.add_child(UIUtil.note("When ticked, every roll the program makes (to hit, saves, armour, Firepower, Remount, Rally, "
-			+ "Cross Checks, tests, Range In ...) stops and asks for the results you rolled. The window says what the dice "
-			+ "are for and what they need. 'Roll for me' lets the program roll that batch."))
-	col.add_child(UIUtil.paper_frame(dice, AppTheme.EDGE, 8, 12, 10, 2))
-
-	# ---- game options
+	# ---- game options (dice input included)
 	var game: VBoxContainer = UIUtil.vbox(6)
 	game.add_child(UIUtil.bold_label("Game options", 16, UIUtil.INK, HORIZONTAL_ALIGNMENT_LEFT))
-	game.add_child(UIUtil.note("'Hide HQ units' is now a tick box in the Cards section, above the cards."))
+	_chk_manual = _ink(UIUtil.check("Type in every dice result myself (roll real dice)", AppSettings.manual_dice()))
+	_chk_manual.toggled.connect(_on_manual_toggled)
+	game.add_child(_chk_manual)
+	game.add_child(UIUtil.note("When ticked, every roll the program makes (to hit, saves, armour, Firepower, Remount, Rally, "
+			+ "Cross Checks, tests, Range In ...) stops and asks for the results you rolled. The window says what the dice "
+			+ "are for and what they need. 'Roll for me' lets the program roll that batch."))
+	game.add_child(UIUtil.note("'Hide HQ units' is a tick box in the Cards section, above the cards."))
 	_chk_no_morale = _ink(UIUtil.check("Don't use Morale", AppSettings.no_morale()))
 	_chk_no_morale.toggled.connect(_on_no_morale_toggled)
 	game.add_child(_chk_no_morale)
@@ -68,10 +67,27 @@ func _init() -> void:
 			+ "  •  Formation Command: the formation commander only gives leadership bonuses to units of their own formation."))
 	col.add_child(UIUtil.paper_frame(game, AppTheme.EDGE, 8, 12, 10, 2))
 
-	# ---- title picture
+	# ---- program settings: language and the start menu title
 	var title: VBoxContainer = UIUtil.vbox(6)
-	title.add_child(UIUtil.bold_label("Start menu title", 16, UIUtil.INK, HORIZONTAL_ALIGNMENT_LEFT))
-	title.add_child(UIUtil.note("The start menu shows the name \"%s\". Choose a picture to show instead (PNG, JPG or WEBP)." % AppSettings.PROGRAM_NAME))
+	title.add_child(UIUtil.bold_label("Program settings", 16, UIUtil.INK, HORIZONTAL_ALIGNMENT_LEFT))
+	var lang_row: HBoxContainer = UIUtil.hbox(8)
+	lang_row.add_child(UIUtil.label("Language:"))
+	_lang_opt = OptionButton.new()
+	_lang_opt.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED     # language names are shown as they are
+	for l: Dictionary in Lang.available():
+		_lang_opt.add_item(str(l["name"]))
+		_lang_codes.append(str(l["code"]))
+	_lang_opt.select(maxi(_lang_codes.find(AppSettings.language()), 0))
+	_lang_opt.item_selected.connect(_on_language_selected)
+	lang_row.add_child(UIUtil.narrow(_lang_opt, 200))
+	title.add_child(lang_row)
+	_lang_note = UIUtil.note("")
+	title.add_child(_lang_note)
+	title.add_child(UIUtil.note("One file per language in the lang folder (lang/es.json ...): English text -> translation. "
+			+ "To add a language, copy lang/en.json, change its code and name and translate the texts; texts left out stay "
+			+ "in English. Card names, rules and other card data are not translated."))
+	title.add_child(UIUtil.bold_label("Start menu title", 14, UIUtil.INK, HORIZONTAL_ALIGNMENT_LEFT))
+	title.add_child(UIUtil.note(tr("The start menu shows the name \"%s\". Choose a picture to show instead (PNG, JPG or WEBP).") % AppSettings.PROGRAM_NAME))
 	var row: HBoxContainer = UIUtil.hbox(8)
 	row.add_child(UIUtil.button("Choose picture...", _on_choose))
 	row.add_child(UIUtil.button("Remove picture", _on_remove))
@@ -98,7 +114,15 @@ func _show_title() -> void:
 	var tex: Texture2D = AppSettings.title_texture()
 	_title_preview.texture = tex
 	_title_preview.visible = tex != null
-	_title_note.text = "Current title: picture" if tex != null else "Current title: the name \"%s\"" % AppSettings.PROGRAM_NAME
+	_title_note.text = tr("Current title: picture") if tex != null else tr("Current title: the name \"%s\"") % AppSettings.PROGRAM_NAME
+
+
+func _on_language_selected(idx: int) -> void:
+	if idx < 0 or idx >= _lang_codes.size():
+		return
+	AppSettings.set_language(_lang_codes[idx])
+	_show_title()
+	_lang_note.text = tr("Most texts change at once; a few change when their screen is opened again or the program restarts.")
 
 
 ## Dark text on the parchment in every state of a check box.
@@ -135,12 +159,12 @@ func _on_formations_toggled(on: bool) -> void:
 			names.append("%s (%s)" % [a.army_name, SavedArmiesPage.saved_text(a).to_lower()])
 		_chk_formations.set_pressed_no_signal(false)
 		_show_formations_msg("Not switched on. These armies have no formation and units that are not saved: %s. "
-				% ", ".join(names) + "Save them (Armies > Saved armies) or give them a formation first.", true)
+				% ", ".join(names) + Lang.t("Save them (Armies > Saved armies) or give them a formation first."), true)
 		return
 	AppSettings.set_use_formations(true)
 	var closed: PackedStringArray = ArmyManager.apply_use_formations()
-	_show_formations_msg("Switched on." + ("" if closed.is_empty() else
-			" Closed the armies without a formation (they stay in their saved files): %s." % ", ".join(closed)), false)
+	_show_formations_msg(Lang.t("Switched on.") + ("" if closed.is_empty() else
+			Lang.t(" Closed the armies without a formation (they stay in their saved files): %s.") % ", ".join(closed)), false)
 
 
 func _show_formations_msg(text: String, bad: bool) -> void:
@@ -166,7 +190,7 @@ func _on_file_chosen(path: String) -> void:
 	var err: Error = AppSettings.set_title_image(path)
 	_show_title()
 	if err != OK:
-		_title_note.text = "Could not use that file as a picture (error %d)." % err
+		_title_note.text = Lang.t("Could not use that file as a picture (error %d).") % err
 	title_changed.emit()
 
 

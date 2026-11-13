@@ -1,7 +1,8 @@
 class_name AppSettings
 extends RefCounted
-## The user's settings, kept in user://settings.cfg: whether dice results are typed in by the user, the game options
-## (hide HQ cards, no morale, formations) and the optional picture shown on the start menu instead of the program name.
+## The user's settings, kept in user://settings.cfg. Game options: whether dice results are typed in by the user,
+## hide HQ cards, no morale, limit units, formations. Program settings: the language (Lang) and the optional picture
+## shown on the start menu instead of the program name.
 ## Game options: hide_hq() is applied by the card lists (CardBrowser; its tick box is in the Cards section),
 ## limit_units() by the army list (Army). no_morale() is only stored (Morale is not programmed yet).
 ## use_formations() forces a formation on every army (Army.require_formation, ArmyManager.apply_use_formations,
@@ -18,6 +19,7 @@ static var _hide_hq: bool = false
 static var _no_morale: bool = false
 static var _use_formations: bool = false
 static var _limit_units: bool = true
+static var _language: String = "en"
 
 
 static func _ensure() -> void:
@@ -31,6 +33,7 @@ static func _ensure() -> void:
 		_no_morale = bool(cfg.get_value("game", "no_morale", false))
 		_use_formations = bool(cfg.get_value("game", "use_formations", false))
 		_limit_units = bool(cfg.get_value("game", "limit_units", true))
+		_language = str(cfg.get_value("program", "language", "en"))
 
 
 static func save() -> void:
@@ -41,6 +44,7 @@ static func save() -> void:
 	cfg.set_value("game", "no_morale", _no_morale)
 	cfg.set_value("game", "use_formations", _use_formations)
 	cfg.set_value("game", "limit_units", _limit_units)
+	cfg.set_value("program", "language", _language)
 	cfg.save(FILE)
 
 
@@ -112,6 +116,23 @@ static func manual_dice() -> bool:
 static func set_manual_dice(on: bool, store: bool = true) -> void:
 	_ensure()
 	_manual_dice = on
+	if store:
+		save()
+
+
+# ------------------------------------------------------------------ program settings
+
+## The language code of the program ("en", "es" ...; see Lang). main.gd applies it at start.
+static func language() -> String:
+	_ensure()
+	return _language
+
+
+## Changes the language and switches the program to it (Lang.apply). `store` = false: for this run only.
+static func set_language(code: String, store: bool = true) -> void:
+	_ensure()
+	_language = code
+	Lang.apply(code)
 	if store:
 		save()
 

@@ -1,0 +1,10 @@
+{
+  "_help": "Cards made, copied or changed in the program (Cards > New card / Edit / Copy). They replace the card with the same id in data/us/us_units.json. Remove one with 'Restore original' or 'Delete card'.",
+  "nation": "American",
+  "prefix": "us",
+  "units": [],
+  "deleted": [
+    "TU117a-2",
+    "TU117a-3"
+  ]
+}

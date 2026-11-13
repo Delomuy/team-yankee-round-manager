@@ -1,7 +1,7 @@
 class_name Army
 extends Resource
 ## A player's army list: support units (ArmyEntry.formation == "") and, when `use_formations` is on, formations
-## (FormationData from data/formations) whose HQ and slots are filled with entries of their own.
+## (FormationData from data/<prefix>/<prefix>_formation_data.json) whose HQ and slots are filled with entries of their own.
 ## Limits (Settings > "Limit unit quantities", UnitData.max_copies / exclusive_with) only count support units;
 ## inside a formation the slots are the limit.
 

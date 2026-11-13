@@ -187,16 +187,16 @@ func _make_tile(g: Dictionary) -> CardTile:
 	tile.setup(u, SMALL_TILE)
 	tile.set_count(count)
 	var each: int = o.cost(ArmyManager.use_dynamic_points)
-	var tip: String = "Size: " + o.label
+	var tip: String = Lang.t("Size: ") + o.label
 	var up_lines: PackedStringArray = []
 	for idx in ups:
 		each += u.upgrade_cost(int(idx), int(ups[idx]), o)
 		up_lines.append(str((u.upgrades[int(idx)] as Dictionary).get("text", "")) + (" x%d" % int(ups[idx]) if int(ups[idx]) > 1 else ""))
 	if not up_lines.is_empty():
-		tip += "\nUpgrades:\n- " + "\n- ".join(up_lines)
-	var pts: String = "%d pts" % each
+		tip += Lang.t("\nUpgrades:\n- ") + "\n- ".join(up_lines)
+	var pts: String = Lang.t("%d pts") % each
 	if not ups.is_empty():
-		pts += " (+upg)"
+		pts += Lang.t(" (+upg)")
 	tile.set_footer(pts + (" each" if count > 1 else ""), tip)
 	tile.drag_payload = {"kind": "army", "unit_id": u.id, "option_index": oi, "upgrades": ups}
 	tile.set_remove_count(int(_remove_counts.get(key, 0)))
@@ -212,16 +212,16 @@ func _update_header() -> void:
 	var total: int = _army.total_points()
 	var support: int = _army.support_entries().size()
 	var in_form: int = _army.entries.size() - support
-	var text: String = "Total: %d pts   (%d units)" % [total, support]
+	var text: String = Lang.t("Total: %d pts   (%d units)") % [total, support]
 	if _army.use_formations:
 		var f: FormationData = _army.main_formation()
-		text = "Total: %d pts   (formation %s: %d units; %d support units)" % [total, f.full_name() if f != null else "not chosen", in_form, support]
+		text = Lang.t("Total: %d pts   (formation %s: %d units; %d support units)") % [total, f.full_name() if f != null else "not chosen", in_form, support]
 	var problems: PackedStringArray = _army.list_problems()
 	_problems.text = "" if problems.is_empty() else "To fix: " + ";  ".join(problems)
 	_problems.visible = not problems.is_empty()
 	if _army.points_limit > 0:
 		var left: int = _army.points_limit - total
-		text += "   -   limit %d: %s" % [_army.points_limit, ("%d left" % left) if left >= 0 else ("%d OVER" % -left)]
+		text += Lang.t("   -   limit %d: %s") % [_army.points_limit, (Lang.t("%d left") % left) if left >= 0 else (Lang.t("%d OVER") % -left)]
 	_totals.text = text
 	_totals.add_theme_color_override("font_color", Color(1, 0.55, 0.5) if _army.points_limit > 0 and total > _army.points_limit else Color.WHITE)
 
@@ -242,8 +242,8 @@ func _on_catalog_dropped(payload: Dictionary) -> void:
 func _add(u: UnitData, option_index: int, count: int, upgrades: Dictionary = {}) -> void:
 	for i in count:
 		_army.add_unit(u.id, option_index, "", upgrades)
-	var extra: String = " with %d upgrade(s)" % upgrades.size() if not upgrades.is_empty() else ""
-	_status.text = "Added %dx %s (%s)%s." % [count, u.display_name, u.options[option_index].label, extra]
+	var extra: String = Lang.t(" with %d upgrade(s)") % upgrades.size() if not upgrades.is_empty() else ""
+	_status.text = Lang.t("Added %dx %s (%s)%s.") % [count, u.display_name, u.options[option_index].label, extra]
 	_refresh()
 	changed.emit()
 
@@ -293,7 +293,7 @@ func _on_army_card_returned(payload: Dictionary) -> void:
 	var id: StringName = StringName(payload.get("unit_id", ""))
 	if _army.remove_copies(id, int(payload.get("option_index", 0)), 1, payload.get("upgrades", {})) > 0:
 		var u: UnitData = UnitDatabase.get_unit(id)
-		_status.text = "Removed one %s." % (u.display_name if u != null else String(id))
+		_status.text = Lang.t("Removed one %s.") % (u.display_name if u != null else String(id))
 		_refresh()
 		changed.emit()
 
@@ -342,7 +342,7 @@ func _on_accept() -> void:
 		var g: Dictionary = _groups_by_key[key]
 		removed += _army.remove_copies(StringName(g["unit_id"]), int(g["option_index"]), int(_remove_counts[key]), g["upgrades"])
 	_leave_remove_mode()
-	_status.text = "Removed %d card(s)." % removed if removed > 0 else "Nothing was marked."
+	_status.text = Lang.t("Removed %d card(s).") % removed if removed > 0 else "Nothing was marked."
 	_refresh()
 	if removed > 0:
 		changed.emit()

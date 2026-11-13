@@ -4,7 +4,7 @@ extends ConfirmationDialog
 ## as tools/convert_units.py) for any nation, also one added with "New nation...".
 ##   1. pick the nation (or add one), 2. paste the text or load a .txt file, 3. "Read the cards" shows every card
 ##   found with what will happen to it (new / replaces ...) and the converter's warnings, 4. untick cards you do not
-##   want and press "Import". The cards are saved like cards made in the editor (data/custom/<prefix>_units.json).
+##   want and press "Import". The cards are saved like cards made in the editor (data/<prefix>/<prefix>_custom_units.json).
 
 signal imported(ids: PackedStringArray)
 
@@ -40,7 +40,7 @@ func _init() -> void:
 	var how: Label = UIUtil.note("Paste the cards as copied from FowList's list view: each card starts with 'Name ID' (e.g. "
 			+ "'T-80 Tank Company TS138'), then its type line, the TACT. line with the moves, the sizes with '(N points)', "
 			+ "the options, the weapon lines and the ratings (COURAGE 4+, SKILL 5+, IS HIT ON 3+, FRONT 2 ...). "
-			+ "A transport is written '(TS126)' after its size line. data/ussr_units.txt is a complete example.")
+			+ "A transport is written '(TS126)' after its size line. data/ussr/ussr_units.txt is a complete example.")
 	how.custom_minimum_size = Vector2(1080, 0)        # a width before the first layout, or the window grows too tall
 	v.add_child(how)
 
@@ -161,7 +161,7 @@ func _show_found() -> void:
 		row.add_child(cb)
 		_ticks.append(cb)
 		var sizes: int = (d.get("options", []) as Array).size()
-		var text: String = "%s  %s   (%s, %d size%s, %d weapon%s%s)" % [str(d["id"]), str(d["name"]), str(d["category"]),
+		var text: String = Lang.t("%s  %s   (%s, %d size%s, %d weapon%s%s)") % [str(d["id"]), str(d["name"]), str(d["category"]),
 				sizes, "" if sizes == 1 else "s", (d["weapons"] as Array).size(), "" if (d["weapons"] as Array).size() == 1 else "s",
 				", transport" if bool(d.get("is_attachment", false)) else ""]
 		var l: Label = UIUtil.label(text)

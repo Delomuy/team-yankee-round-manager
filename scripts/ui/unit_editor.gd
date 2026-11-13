@@ -1,7 +1,7 @@
 class_name UnitEditor
 extends ConfirmationDialog
 ## The card editor (Cards > New card, and Edit card / Copy card in a card's window). It edits a dictionary in the unit
-## file format (UnitDatabase.unit_to_dict) and saves it with UnitDatabase.save_custom into data/custom/.
+## file format (UnitDatabase.unit_to_dict) and saves it with UnitDatabase.save_custom into data/<prefix>/<prefix>_custom_units.json.
 ##   Card:        id (new and copied cards only; a copy gets a free id such as TS123c), name, nation, kind of unit
 ##                (Armored / Ground / Air, which decides the fields below), card type, aircraft type, "transport card"
 ##   Ratings:     Is hit on, Skill, Courage, Morale, Rally / Remount, Assault, Counterattack, Save, Armour
@@ -44,8 +44,8 @@ func setup(u: UnitData, p_mode: int, nation: String = "") -> UnitEditor:
 		_d = _blank(nation)
 	if edit_mode == Mode.COPY:
 		_d["id"] = UnitDatabase.free_id(_original_id)
-		_d["name"] = str(_d["name"]) + " (copy)"
-	title = {Mode.NEW: "New card", Mode.EDIT: "Edit card %s" % _original_id, Mode.COPY: "Copy of card %s" % _original_id}[edit_mode]
+		_d["name"] = str(_d["name"]) + Lang.t(" (copy)")
+	title = {Mode.NEW: "New card", Mode.EDIT: Lang.t("Edit card %s") % _original_id, Mode.COPY: Lang.t("Copy of card %s") % _original_id}[edit_mode]
 	ok_button_text = "Save card"
 	_nations = Array(UnitDatabase.get_nations())
 	_transports = UnitDatabase.transport_cards()
@@ -326,7 +326,7 @@ func _option_box(i: int) -> Control:
 	var o: Dictionary = _d["options"][i]
 	var v: VBoxContainer = UIUtil.vbox(4)
 	var top: HBoxContainer = UIUtil.hbox(6)
-	top.add_child(UIUtil.bold_label("Size %d" % (i + 1), 15, UIUtil.INK))
+	top.add_child(UIUtil.bold_label(Lang.t("Size %d") % (i + 1), 15, UIUtil.INK))
 	top.add_child(UIUtil.label("Label:"))
 	var lab: LineEdit = LineEdit.new()
 	lab.text = str(o.get("label", ""))
@@ -379,10 +379,10 @@ func _transport_picker(item: Dictionary, name_edit: LineEdit) -> OptionButton:
 	var ids: Array = [""]
 	var cur: String = str(item.get("unit_id", ""))
 	for t: UnitData in _transports:
-		opt.add_item("transport: %s (%s, %s)" % [t.display_name, String(t.id), RulesDB.nation_label(t.nation)])
+		opt.add_item(Lang.t("transport: %s (%s, %s)") % [t.display_name, String(t.id), RulesDB.nation_label(t.nation)])
 		ids.append(String(t.id))
 	if cur != "" and not ids.has(cur):
-		opt.add_item("transport: %s (not a known card)" % cur)
+		opt.add_item(Lang.t("transport: %s (not a known card)") % cur)
 		ids.append(cur)
 	opt.select(ids.find(cur))
 	UIUtil.narrow(opt, 360)
@@ -409,7 +409,7 @@ func _transport_box() -> Control:
 	for tid in used:
 		var t: UnitData = UnitDatabase.get_unit(StringName(tid))
 		names.append("%s (%s)" % [t.display_name if t != null else "?", tid])
-	v.add_child(UIUtil.label("Rides in: " + (", ".join(names) if not names.is_empty() else "no transport linked")))
+	v.add_child(UIUtil.label(Lang.t("Rides in: ") + (", ".join(names) if not names.is_empty() else "no transport linked")))
 	var row: HBoxContainer = UIUtil.hbox(6)
 	row.add_child(UIUtil.label("Link transport card"))
 	var opt: OptionButton = OptionButton.new()
@@ -446,9 +446,9 @@ func _carried_box() -> Control:
 	for uid in users:
 		var u: UnitData = UnitDatabase.get_unit(StringName(uid))
 		names.append("%s (%s)" % [u.display_name if u != null else "?", uid])
-	v.add_child(UIUtil.label("Used by: " + (", ".join(names) if not names.is_empty() else "no unit yet")))
+	v.add_child(UIUtil.label(Lang.t("Used by: ") + (", ".join(names) if not names.is_empty() else "no unit yet")))
 	for uid in _link_units:
-		v.add_child(UIUtil.label("Will be linked when you save: %s" % uid, UIUtil.GOOD))
+		v.add_child(UIUtil.label(Lang.t("Will be linked when you save: %s") % uid, UIUtil.GOOD))
 	var row: HBoxContainer = UIUtil.hbox(6)
 	row.add_child(UIUtil.label("Link to unit"))
 	var opt: OptionButton = OptionButton.new()
@@ -495,8 +495,7 @@ func _upgrades_box() -> Control:
 		row.add_child(c)
 		var kind: OptionButton = UIUtil.option(UPGRADE_KINDS)
 		kind.select(_upgrade_kind_index(up))
-		kind.tooltip_text = "Once: '+1 point'.  Each one picked: '+1 point each' for 'any or all' / 'up to two' (the player sets how many).\n" \
-				+ "For every model: '+1 point per tank', 'all M109 ... +1 point each', 'per two aircraft' (counted from the size)."
+		kind.tooltip_text = "Once: '+1 point'.  Each one picked: '+1 point each' for 'any or all' / 'up to two' (the player sets how many).\nFor every model: '+1 point per tank', 'all M109 ... +1 point each', 'per two aircraft' (counted from the size)."
 		kind.item_selected.connect(_on_upgrade_kind_chosen.bind(up))
 		row.add_child(kind)
 		row.add_child(UIUtil.button("X", _on_remove_row.bind("upgrades", i)))
@@ -716,7 +715,7 @@ func problem() -> String:
 	if id.contains(" ") or id.contains("\""):
 		return "The card id cannot contain spaces or quotes."
 	if edit_mode != Mode.EDIT and UnitDatabase.get_unit(StringName(id)) != null:
-		return "Card id %s is already used by %s. Choose another id." % [id, UnitDatabase.get_unit(StringName(id)).display_name]
+		return Lang.t("Card id %s is already used by %s. Choose another id.") % [id, UnitDatabase.get_unit(StringName(id)).display_name]
 	if str(_d.get("name", "")) == "":
 		return "Type a name."
 	if not bool(_d.get("is_attachment", false)) and (_d["options"] as Array).is_empty():
@@ -772,7 +771,7 @@ func finish() -> void:
 			rules.append(r)
 	var pas: int = int(_d.get("passengers", 0))
 	if pas > 0:
-		rules.append("Passengers %d" % pas)
+		rules.append(Lang.t("Passengers %d") % pas)
 	else:
 		_d.erase("passengers")
 	_d["special_rules"] = rules
@@ -801,7 +800,7 @@ func save() -> String:
 		var e2: String = other.save()
 		other.free()
 		if e2 != "":
-			return "%s saved, but linking %s failed: %s" % [id, uid, e2]
+			return Lang.t("%s saved, but linking %s failed: %s") % [id, uid, e2]
 	saved.emit(id)
 	return ""
 

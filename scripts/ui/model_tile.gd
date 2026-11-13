@@ -103,16 +103,16 @@ func setup(u: UnitInstance, m: TeamState, color: Color) -> ModelTile:
 		if int(wi) < u.data.weapons.size():
 			names.append(u.data.weapons[int(wi)].weapon_name)
 	var lines: PackedStringArray = ["%s  %s" % [m.code, m.kind], u.label]
-	lines.append("To hit this model: %s  (Is Hit On)" % TYRules.needed_text(u.data.is_hit_on))
+	lines.append(Lang.t("To hit this model: %s  (Is Hit On)") % TYRules.needed_text(u.data.is_hit_on))
 	if u.uses_armour():
-		lines.append("Armour: front %d / side %d / top %d" % [u.armour("front"), u.armour("side"), u.armour("top")])
+		lines.append(Lang.t("Armour: front %d / side %d / top %d") % [u.armour("front"), u.armour("side"), u.armour("top")])
 	else:
-		lines.append("Save: %s" % TYRules.needed_text(u.save_value()))
+		lines.append(Lang.t("Save: %s") % TYRules.needed_text(u.save_value()))
 	if m.status != TeamState.Status.OK:
 		lines.append(m.status_text().to_upper())
 	if m.place_text() != "":
-		lines.append("It is %s" % m.place_text())
-	lines.append("Fires: %s" % (", ".join(names) if not names.is_empty() else "nothing"))
+		lines.append(Lang.t("It is %s") % m.place_text())
+	lines.append(Lang.t("Fires: %s") % (", ".join(names) if not names.is_empty() else "nothing"))
 	tooltip_text = "\n".join(lines)
 	if not m.is_alive():
 		modulate = Color(1, 1, 1, 0.45)

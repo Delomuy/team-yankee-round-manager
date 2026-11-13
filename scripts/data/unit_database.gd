@@ -1,26 +1,35 @@
 extends Node
-## Autoload as "UnitDatabase". Loads every nation file (data/*_units.json) into typed UnitData resources.
-## Create those files from the .txt copies with:  python tools/convert_units.py --all
+## Autoload as "UnitDatabase". Loads every nation's unit file into typed UnitData resources.
 ##
+## Each nation has its own folder inside data/, named by its prefix (data/ussr/, data/us/ ...):
+##   <prefix>_units.txt            the FowList text copy
+##   <prefix>_units.json           the cards made from it:  python tools/convert_units.py --all
+##   <prefix>_custom_units.json    cards made, copied or changed in the program
+##   <prefix>_formation_data.json  the formations (FormationDB)
 ## Cards made, copied or changed in the program (Cards > New card / Edit / Copy, see UnitEditor) are kept apart in
-## data/custom/<prefix>_units.json (user://custom_units in an exported program). They are read after the main files
-## and replace a main card with the same id, so converting the cards again never loses them, and a changed main card
-## can be restored (remove_custom).
+## the custom file (user://custom_units/<prefix>_custom_units.json in an exported program). They are read after the
+## main files and replace a main card with the same id, so converting the cards again never loses them, and a changed
+## main card can be restored (remove_custom).
 
 ## A card was made, changed, restored or deleted in the program (the card grids update that card).
 signal cards_changed(id: String)
 
 const DATA_DIR := "res://data"
-const CUSTOM_DIR := "res://data/custom"
 const CUSTOM_USER_DIR := "user://custom_units"
+const MAIN_SUFFIX := "_units.json"
+const CUSTOM_SUFFIX := "_custom_units.json"
 
 var units: Dictionary = {}   # StringName -> UnitData
-## Nation -> file prefix of its unit file ("Soviet" -> "ussr" from ussr_units.json). FormationDB uses it to name
-## a nation's formation file.
+## Nation -> prefix of its folder and files ("Soviet" -> "ussr": data/ussr/ussr_units.json). FormationDB uses it to
+## name a nation's formation file.
 var nation_prefix: Dictionary = {}
 ## Ids of the cards saved in the custom files (new, copied or changed cards) -> true.
 var custom_ids: Dictionary = {}
-## When set, the custom files are written here instead (the smoke test uses it).
+## Cards of the main files deleted in the program (Delete card): id -> nation. They are listed in the nation's custom
+## file ("deleted": [...]) and left out when loading, so fetching or converting the cards again does not bring them
+## back; restore_deleted() does.
+var deleted_ids: Dictionary = {}
+## When set, the custom files are written into this one folder instead (the smoke test uses it).
 var custom_dir_override: String = ""
 var _base: Dictionary = {}           # id -> the card's dictionary from the main files (for "Restore original")
 var _custom_nations: Dictionary = {} # nations that have a custom file -> true (rewritten even when emptied)
@@ -30,57 +39,58 @@ func _ready() -> void:
 	load_all()
 
 
-## Loads every .json file in res://data (or, if there is none, anywhere under res://), then the custom cards.
-## Returns the file count.
+## Loads the unit file of every nation folder in res://data, then the custom cards. Returns the file count.
 func load_all() -> int:
-	var files: Array[String] = []
-	_collect_json(DATA_DIR, files, false)
-	if files.is_empty():
-		_collect_json("res://", files, true)
 	var count: int = 0
-	for f in files:
-		if load_from_file(f):
+	for f in files_in_nation_dirs(DATA_DIR, MAIN_SUFFIX):
+		if not f.ends_with(CUSTOM_SUFFIX) and load_from_file(f):
 			count += 1
 	if count == 0:
-		push_error("No unit .json files found. Run: python tools/convert_units.py --all")
+		push_error("No unit .json files found in data/<nation>/. Run: python tools/convert_units.py --all")
 	load_custom()
 	return count
 
 
+## Files whose name ends with `suffix` in the folders directly inside `root` (one folder per nation), sorted.
+static func files_in_nation_dirs(root: String, suffix: String) -> Array[String]:
+	var out: Array[String] = []
+	if not DirAccess.dir_exists_absolute(root):
+		return out
+	for sub in DirAccess.get_directories_at(root):
+		if sub.begins_with("."):
+			continue
+		var dir: String = root.path_join(sub)
+		for file in DirAccess.get_files_at(dir):
+			if file.ends_with(suffix):
+				out.append(dir.path_join(file))
+	out.sort()
+	return out
+
+
 ## Reads the custom card files (see the class comment). In an exported program the user:// copy of a file wins.
+## `dir_path` = read the files of that one folder only (the smoke test).
 func load_custom(dir_path: String = "") -> void:
-	var dirs: Array = [dir_path] if dir_path != "" else [CUSTOM_DIR, CUSTOM_USER_DIR]
-	var names: Array = []
-	for d: String in dirs:
-		if DirAccess.dir_exists_absolute(d):
-			for file in DirAccess.get_files_at(d):
-				if file.ends_with("_units.json") and not names.has(file):
-					names.append(file)
+	var by_name: Dictionary = {}     # file name -> path
+	if dir_path != "":
+		if DirAccess.dir_exists_absolute(dir_path):
+			for file in DirAccess.get_files_at(dir_path):
+				if file.ends_with(CUSTOM_SUFFIX):
+					by_name[file] = dir_path.path_join(file)
+	else:
+		for path in files_in_nation_dirs(DATA_DIR, CUSTOM_SUFFIX):
+			by_name[path.get_file()] = path
+		if not OS.has_feature("editor") and DirAccess.dir_exists_absolute(CUSTOM_USER_DIR):
+			for file in DirAccess.get_files_at(CUSTOM_USER_DIR):
+				if file.ends_with(CUSTOM_SUFFIX):
+					by_name[file] = CUSTOM_USER_DIR.path_join(file)
+	var names: Array = by_name.keys()
 	names.sort()
 	for file: String in names:
-		var path: String = str(dirs[0]).path_join(file)
-		if dir_path == "":
-			var user_path: String = CUSTOM_USER_DIR.path_join(file)
-			if not OS.has_feature("editor") and FileAccess.file_exists(user_path):
-				path = user_path
-			elif not FileAccess.file_exists(path):
-				path = user_path
-		load_from_file(path, true)
-
-
-func _collect_json(dir_path: String, out: Array[String], recursive: bool) -> void:
-	if not DirAccess.dir_exists_absolute(dir_path):
-		return
-	for file in DirAccess.get_files_at(dir_path):
-		if file.get_extension().to_lower() == "json":
-			out.append(dir_path.path_join(file))
-	if recursive:
-		for sub in DirAccess.get_directories_at(dir_path):
-			if not sub.begins_with("."):
-				_collect_json(dir_path.path_join(sub), out, true)
+		load_from_file(str(by_name[file]), true)
 
 
 ## Reads one unit file. `custom` = a file of cards made in the program (they replace main cards silently).
+## The file's "prefix" field, else its name (ussr_units.json, ussr_custom_units.json), gives the nation's prefix.
 func load_from_file(path: String, custom: bool = false) -> bool:
 	if not FileAccess.file_exists(path):
 		push_error("Unit data not found: %s" % path)
@@ -91,6 +101,9 @@ func load_from_file(path: String, custom: bool = false) -> bool:
 		return false
 	if custom:
 		_custom_nations[str(parsed.get("nation", ""))] = true
+	var file_prefix: String = str(parsed.get("prefix", ""))
+	if file_prefix == "":
+		file_prefix = path.get_file().trim_suffix(CUSTOM_SUFFIX if path.ends_with(CUSTOM_SUFFIX) else MAIN_SUFFIX)
 	for d in parsed["units"]:
 		var u := _build(d)
 		if u:
@@ -102,8 +115,16 @@ func load_from_file(path: String, custom: bool = false) -> bool:
 				_custom_nations[u.nation] = true
 			else:
 				_base[String(u.id)] = d
-			if path.get_file().ends_with("_units.json") and not nation_prefix.has(u.nation):
-				nation_prefix[u.nation] = path.get_file().trim_suffix("_units.json")
+			if not nation_prefix.has(u.nation) and file_prefix != "":
+				nation_prefix[u.nation] = file_prefix
+	if custom:
+		for id in parsed.get("deleted", []):
+			var sid: String = str(id)
+			if not _base.has(sid):
+				continue                         # not (or no longer) in the main files: nothing to hide
+			deleted_ids[sid] = str(_base[sid].get("nation", parsed.get("nation", "")))
+			units.erase(StringName(sid))
+			custom_ids.erase(sid)
 	_custom_nations.erase("")
 	return true
 
@@ -189,18 +210,81 @@ func remove_custom(id: String) -> String:
 	return err
 
 
-## Where the custom card files go: res://data/custom from the Godot editor, user://custom_units exported.
-func custom_dir() -> String:
+## Deletes any card (Cards > open a card > Delete card). A card made in the program is removed from the custom file;
+## a card of the main files (also a changed one) is hidden: its id goes to the nation's "deleted" list and
+## restore_deleted() brings the original back. Returns "" or the error text.
+func delete_card(id: String) -> String:
+	var u: UnitData = units.get(StringName(id))
+	if u == null:
+		return "There is no card %s" % id
+	if not _base.has(id):
+		return remove_custom(id)
+	custom_ids.erase(id)
+	deleted_ids[id] = u.nation
+	_custom_nations[u.nation] = true
+	units.erase(StringName(id))
+	var err: String = write_custom()
+	cards_changed.emit(id)
+	return err
+
+
+## Brings back a card of the main files that was deleted in the program. Returns "" or the error text.
+func restore_deleted(id: String) -> String:
+	if not deleted_ids.has(id) or not _base.has(id):
+		return "%s is not a deleted card" % id
+	var u: UnitData = _build(_base[id])
+	if u == null:
+		return "Could not read the original of %s" % id
+	deleted_ids.erase(id)
+	units[u.id] = u
+	var err: String = write_custom()
+	cards_changed.emit(id)
+	return err
+
+
+func is_deleted(id: String) -> bool:
+	return deleted_ids.has(id)
+
+
+## The deleted cards of a nation ("" = all) as [{"id", "name", "nation"}], sorted by nation and name.
+func deleted_cards(nation: String = "") -> Array:
+	var out: Array = []
+	for id: String in deleted_ids:
+		var n: String = str(deleted_ids[id])
+		if nation == "" or n == nation:
+			out.append({"id": id, "name": str(_base[id].get("name", id)), "nation": n})
+	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		return a["nation"] < b["nation"] if a["nation"] != b["nation"] else String(a["name"]).naturalnocasecmp_to(b["name"]) < 0)
+	return out
+
+
+## The folder of a nation's files: res://data/<prefix> from the Godot editor. In an exported program res:// cannot be
+## written, so files written there go to one user:// folder instead (`user_dir`); the smoke test's override wins.
+func nation_dir(prefix: String, user_dir: String = CUSTOM_USER_DIR) -> String:
 	if custom_dir_override != "":
 		return custom_dir_override
-	return CUSTOM_DIR if OS.has_feature("editor") else CUSTOM_USER_DIR
+	return DATA_DIR.path_join(prefix) if OS.has_feature("editor") else user_dir
+
+
+## Where a nation's custom card file is written (see nation_dir).
+func custom_file(prefix: String) -> String:
+	return nation_dir(prefix).path_join(prefix + CUSTOM_SUFFIX)
+
+
+## The file of nations added in the program (NationDB): data/nations.json, user://custom_units/nations.json exported.
+func nations_file() -> String:
+	if custom_dir_override != "":
+		return custom_dir_override.path_join("nations.json")
+	return (DATA_DIR if OS.has_feature("editor") else CUSTOM_USER_DIR).path_join("nations.json")
+
+
+## The prefix of a nation's folder and files ("Soviet" -> "ussr"); a nation without one gets its lower-case name.
+func prefix_of(nation: String) -> String:
+	return str(nation_prefix.get(nation, nation.to_lower().replace(" ", "")))
 
 
 ## Rewrites the custom file of every nation that has (or had) custom cards. Returns "" or the error text.
 func write_custom() -> String:
-	var dir: String = custom_dir()
-	if not DirAccess.dir_exists_absolute(dir):
-		DirAccess.make_dir_recursive_absolute(dir)
 	var by_nation: Dictionary = {}
 	for n in _custom_nations:
 		by_nation[n] = []
@@ -213,15 +297,30 @@ func write_custom() -> String:
 		if not by_nation.has(u.nation):
 			by_nation[u.nation] = []
 		(by_nation[u.nation] as Array).append(unit_to_dict(u))
+	var gone: Dictionary = {}                 # nation -> deleted ids
+	for id: String in deleted_ids:
+		var dn: String = str(deleted_ids[id])
+		if not by_nation.has(dn):
+			by_nation[dn] = []
+		if not gone.has(dn):
+			gone[dn] = []
+		(gone[dn] as Array).append(id)
 	for n: String in by_nation:
-		var prefix: String = str(nation_prefix.get(n, n.to_lower().replace(" ", "")))
-		var path: String = dir.path_join(prefix + "_units.json")
+		var prefix: String = prefix_of(n)
+		var path: String = custom_file(prefix)
+		if not DirAccess.dir_exists_absolute(path.get_base_dir()):
+			DirAccess.make_dir_recursive_absolute(path.get_base_dir())
 		var data: Dictionary = {
 			"_help": "Cards made, copied or changed in the program (Cards > New card / Edit / Copy). They replace the "
-					+ "card with the same id in data/" + prefix + "_units.json. Remove one with 'Restore original' or 'Delete card'.",
+					+ "card with the same id in data/%s/%s_units.json. Remove one with 'Restore original' or 'Delete card'." % [prefix, prefix],
 			"nation": n,
+			"prefix": prefix,
 			"units": by_nation[n],
 		}
+		if gone.has(n):
+			var ids_gone: Array = gone[n]
+			ids_gone.sort()
+			data["deleted"] = ids_gone      # cards of the main files deleted in the program (Cards > Deleted cards)
 		var f: FileAccess = FileAccess.open(path, FileAccess.WRITE)
 		if f == null:
 			return "Could not write %s (error %d)" % [path, FileAccess.get_open_error()]

@@ -28,7 +28,9 @@ func _ready() -> void:
 	await get_tree().process_frame
 	seed(20260101)          # again: things running in the frames above use random numbers; keep the battle repeatable
 	var state: BattleState = await _test_battle()
+	await get_tree().process_frame
 	_test_screens(state)
+	await get_tree().process_frame
 	await get_tree().process_frame
 	_test_menu()
 	await get_tree().process_frame
@@ -54,7 +56,7 @@ func _ready() -> void:
 	print("=== finished: %d checks, %d problem(s) ===" % [_checks, _problems])
 
 
-## Unit limits, exclusive units, HQ / formation-only cards and formations (data/formations/ussr_formation_data.json).
+## Unit limits, exclusive units, HQ / formation-only cards and formations (data/ussr/ussr_formation_data.json).
 func _test_formations() -> void:
 	var keep_limit: bool = AppSettings.limit_units()
 	AppSettings.set_limit_units(true, false)
@@ -327,7 +329,7 @@ func _test_unit_editor() -> void:
 	_check(UnitDatabase.transport_cards().has(truck), "card editor: the new transport can be picked by other cards")
 
 	# the files: read back from disk
-	var path: String = dir.path_join("ussr_units.json")
+	var path: String = dir.path_join("ussr_custom_units.json")
 	var parsed = JSON.parse_string(FileAccess.get_file_as_string(path))
 	var ids: PackedStringArray = []
 	if typeof(parsed) == TYPE_DICTIONARY:
@@ -350,6 +352,46 @@ func _test_unit_editor() -> void:
 		UnitDatabase.remove_custom(id)
 	_check(UnitDatabase.get_unit(&"ZZ901") == null and UnitDatabase.get_unit(&"TS125ac") == null
 			and UnitDatabase.get_unit(&"TS125a") != null, "card editor: Delete card removes cards made in the program")
+
+	# Delete card on a card of the original files: asks first, hides it, survives a reload, Restore brings it back
+	var victim: UnitData = null
+	for u: UnitData in UnitDatabase.query("Soviet", -1, false):
+		if UnitDatabase.has_original(String(u.id)) and not UnitDatabase.is_custom(String(u.id)):
+			victim = u
+			break
+	if victim == null:
+		print("not tested: deleting an original card (no Soviet card)")
+	else:
+		var vid: String = String(victim.id)
+		browser.open_card(victim)
+		browser._on_delete_card()
+		var ask: ConfirmationDialog = null
+		for c in browser.get_children():
+			if c is ConfirmationDialog and (c as ConfirmationDialog).title == "Delete card":
+				ask = c
+		_check(ask != null and UnitDatabase.get_unit(StringName(vid)) != null,
+				"Delete card: a confirmation window opens and nothing is deleted before it is confirmed")
+		if ask != null:
+			ask.confirmed.emit()
+		_check(UnitDatabase.get_unit(StringName(vid)) == null and UnitDatabase.is_deleted(vid)
+				and not browser._tiles.has(StringName(vid)), "Delete card: confirming hides an original card (%s)" % vid)
+		var saved = JSON.parse_string(FileAccess.get_file_as_string(dir.path_join("ussr_custom_units.json")))
+		_check(typeof(saved) == TYPE_DICTIONARY and (saved.get("deleted", []) as Array).has(vid),
+				"Delete card: the id is listed under \"deleted\" in the nation's custom file")
+		UnitDatabase.units[StringName(vid)] = UnitDatabase.build_unit(UnitDatabase._base[vid])     # as if loaded again
+		UnitDatabase.deleted_ids.erase(vid)
+		UnitDatabase.load_custom(dir)
+		_check(UnitDatabase.get_unit(StringName(vid)) == null and UnitDatabase.is_deleted(vid),
+				"Delete card: reading the files again keeps the card hidden")
+		_check(UnitDatabase.deleted_cards("Soviet").any(func(c: Dictionary) -> bool: return c["id"] == vid),
+				"Deleted cards: the card is listed for its nation")
+		UnitDatabase.restore_deleted(vid)
+		saved = JSON.parse_string(FileAccess.get_file_as_string(dir.path_join("ussr_custom_units.json")))
+		_check(UnitDatabase.get_unit(StringName(vid)) != null and not UnitDatabase.is_deleted(vid),
+				"Deleted cards: Restore brings the card back")
+		_check(not (saved.get("deleted", []) as Array).has(vid), "Deleted cards: Restore takes it off the \"deleted\" list")
+		_check(not browser._built or browser._tiles.has(StringName(vid)), "Deleted cards: the restored card is in the grid again")
+		browser._on_deleted_cards()                 # the Deleted cards window opens (freed with the browser)
 	remove_child(browser)
 	browser.free()
 	UnitDatabase.custom_dir_override = ""
@@ -362,32 +404,40 @@ func _test_unit_editor() -> void:
 ## How the options (upgrades) are paid: once, for each one picked, or for every model they cover.
 func _test_upgrade_costs() -> void:
 	var cases: Array = [
-		# [card, text starts with, size index, quantity picked, expected points, what]
+		# [card, text starts with, size: index or -N = the size with N models, quantity picked, expected points, what]
+		# (sizes are named by their models, so a card that lists them in another order still works)
 		["TS201", "Add AT-11", 0, 1, 1, "once: HQ missile +1"],
-		["TS138", "Add AT-11", 0, 1, 3, "per tank: 3x T-80 = 3 pts"],
-		["TS138", "Add AT-11", 7, 1, 10, "per tank: 10x T-80 = 10 pts"],
-		["TS138", "Fit up to three", 7, 1, 1, "once: mine clearing +1 for up to three tanks"],
-		["TV133", "Replace all 240mm", 2, 1, 9, "per two aircraft: 6x Su-22 = 3x3 pts"],
-		["TV133", "Replace all 240mm", 0, 1, 3, "per two aircraft: 2x Su-22 = 3 pts"],
-		["TG137", "Replace the Milan", 1, 1, 2, "per Milan team: 2 Milan teams = 2 pts"],
-		["TG137", "Replace the Milan", 0, 1, 1, "per Milan team: 1 Milan team = 1 pt"],
-		["TB105", "Replace the Milan", 0, 1, 2, "per Milan team: the 2 teams of the other option = 2 pts"],
-		["TS119a", "Add one Mi-8", 0, 1, 2, "every eight teams: 15 teams = 2 helicopters"],
-		["TS119a", "Add one Mi-8", 2, 1, 1, "every eight teams: 7 teams = 1 helicopter"],
-		["TU107a", "Arm all M109 with Laser", 0, 1, 6, "all M109 each: 6 pts for 6 guns"],
+		["TS138", "Add AT-11", -3, 1, 3, "per tank: 3x T-80 = 3 pts"],
+		["TS138", "Add AT-11", -10, 1, 10, "per tank: 10x T-80 = 10 pts"],
+		["TS138", "Fit up to three", -10, 1, 1, "once: mine clearing +1 for up to three tanks"],
+		["TV133", "Replace all 240mm", -6, 1, 9, "per two aircraft: 6x Su-22 = 3x3 pts"],
+		["TV133", "Replace all 240mm", -2, 1, 3, "per two aircraft: 2x Su-22 = 3 pts"],
+		["TG137", "Replace the Milan", -9, 1, 2, "per Milan team: 2 Milan teams = 2 pts"],
+		["TG137", "Replace the Milan", -6, 1, 1, "per Milan team: 1 Milan team = 1 pt"],
+		["TB105", "Replace the Milan", -6, 1, 2, "per Milan team: the 2 teams of the other option = 2 pts"],
+		["TS119a", "Add one Mi-8", -15, 1, 2, "every eight teams: 15 teams = 2 helicopters"],
+		["TS119a", "Add one Mi-8", -7, 1, 1, "every eight teams: 7 teams = 1 helicopter"],
+		["TU107a", "Arm all M109 with Laser", -6, 1, 6, "all M109 each: 6 pts for 6 guns"],
 		["TU102a", "Replace any or all", 0, 2, 2, "any or all, per tank: 2 picked = 2 pts"],
 	]
 	for c in cases:
 		var u: UnitData = UnitDatabase.get_unit(StringName(c[0]))
 		var idx: int = -1
+		var size: int = int(c[2])
 		if u != null:
 			for i in u.upgrades.size():
 				if str((u.upgrades[i] as Dictionary).get("text", "")).begins_with(str(c[1])):
 					idx = i
-		if idx < 0 or int(c[2]) >= u.options.size():
-			_check(false, "upgrade costs: %s '%s' not found" % [c[0], c[1]])
+			if size < 0:
+				var want: int = -size
+				size = -1
+				for k in u.options.size():
+					if u.options[k].models == want:
+						size = k
+		if idx < 0 or size < 0 or size >= u.options.size():
+			_check(false, "upgrade costs: %s '%s' (or its size) not found" % [c[0], c[1]])
 			continue
-		var got: int = u.upgrade_cost(idx, int(c[3]), u.options[int(c[2])])
+		var got: int = u.upgrade_cost(idx, int(c[3]), u.options[size])
 		_check(got == int(c[4]), "upgrade costs: %s %s (got %d)" % [c[0], c[5], got])
 	var tu: UnitData = UnitDatabase.get_unit(&"TU102a")
 	var tb: UnitData = UnitDatabase.get_unit(&"TB104a")
@@ -570,7 +620,7 @@ TOP 0
 ## Cards read from FowList text (CardTextImport), new nations (NationDB) and importing them (CardImportDialog).
 func _test_card_import() -> void:
 	# the port gives the same cards as the Python converter for the Soviet text file
-	var ussr: Dictionary = CardTextImport.parse(FileAccess.get_file_as_string("res://data/ussr_units.txt"), "Soviet")
+	var ussr: Dictionary = CardTextImport.parse(FileAccess.get_file_as_string("res://data/ussr/ussr_units.txt"), "Soviet")
 	var same: int = 0
 	var checked: int = 0
 	for d: Dictionary in ussr["units"]:
@@ -642,7 +692,7 @@ func _test_card_import() -> void:
 	_check(dlg._found.size() == 2 and CardImportDialog.fate(dlg._found[0]) == "new", "card import window: reads the cards, both new")
 	var n: int = dlg.import_ticked()
 	_check(n == 2 and UnitDatabase.get_unit(&"TL101") != null and UnitDatabase.get_unit(&"TL101").nation == "Testland"
-			and FileAccess.file_exists(ndir.path_join("testland_units.json")), "card import window: cards saved in testland_units.json")
+			and FileAccess.file_exists(ndir.path_join("testland_custom_units.json")), "card import window: cards saved in testland_custom_units.json")
 	_check(NationDB.remove("Testland") != "", "nations: a nation with cards cannot be removed")
 	UnitDatabase.remove_custom("TL101")
 	UnitDatabase.remove_custom("TLV102")
@@ -798,7 +848,40 @@ func _test_menu() -> void:
 	menu.queue_free()
 	var settings: SettingsScreen = SettingsScreen.new()
 	add_child(settings)
+
+	# languages: one file per language in lang/; Spanish translates the interface, English is the text in the code
+	var codes: Array = Lang.available().map(func(l: Dictionary) -> String: return str(l["code"]))
+	_check(codes.size() >= 2 and codes[0] == "en" and codes.has("es"), "language: English first, Spanish listed (%s)" % ", ".join(codes))
+	var en_keys: Dictionary = Lang.strings_of("en")
+	var bad_keys: Array = Lang.strings_of("es").keys().filter(func(k) -> bool: return not en_keys.has(k))
+	_check(bad_keys.is_empty(), "language: every Spanish text has its English key in lang/en.json (%s)" % ", ".join(bad_keys))
+	var keep_lang: String = Lang.current()
+	var n_es: int = Lang.apply("es")
+	_check(n_es > 100 and tr("Cards") == "Cartas" and tr("Program settings") == "Ajustes del programa",
+			"language: Spanish translates the interface (%d texts)" % n_es)
+	_check(tr("Not a text of the program") == "Not a text of the program", "language: a text without a translation stays English")
+	_check(settings._lang_codes.has("es") and settings._lang_opt.item_count == settings._lang_codes.size(),
+			"language: the Settings drop-down lists the languages")
+	Lang.apply("en")
+	_check(tr("Cards") == "Cards" and TranslationServer.get_locale().begins_with("en"), "language: back to English")
+	Lang.apply(keep_lang)
 	settings.queue_free()
+
+	# Cards section: nation cards first (All nations + one per nation + New nation), a click opens the card list
+	var cs: CardsSection = CardsSection.new()
+	add_child(cs)
+	var n_nations: int = UnitDatabase.get_nations().size()
+	_check(cs.page() == "nations" and cs._nation_flow.get_child_count() == n_nations + 2,
+			"cards section: opens on the nation cards (%d for %d nations)" % [cs._nation_flow.get_child_count(), n_nations])
+	cs.show_cards("Soviet")
+	_check(cs.page() == "cards" and cs.browser._current_nation() == "Soviet", "cards section: a nation card opens its cards")
+	cs.browser.back_requested.emit()
+	_check(cs.page() == "nations", "cards section: '< All nations' goes back to the nation cards")
+	cs.show_cards("")
+	_check(cs.page() == "cards" and cs.browser._current_nation() == "", "cards section: 'All nations' shows every card")
+	cs.browser.formation_mode_requested.emit("Soviet")
+	_check(cs.page() == "formations", "cards section: Formation editing opens the formation editor")
+	cs.queue_free()
 	AppSettings.set_manual_dice(true, false)
 	_check(AppSettings.manual_dice(), "settings: dice input can be switched on")
 	AppSettings.set_manual_dice(false, false)
@@ -1200,21 +1283,27 @@ func _test_upgrades(army: Army, editor: ArmyEditor) -> void:
 			c.queue_free()
 
 
-## Cards of the original unit files only: the cards and nations the user makes in the program (data/custom) must not
+## Cards of the original unit files only: the cards and nations the user makes in the program (custom files) must not
 ## change the random battle (a different army once sent it down a path that flooded the log and crashed Godot).
 func _base_pool(nation: String) -> Array:
 	var out: Array = []
 	for u: UnitData in UnitDatabase.query(nation, -1, false):
-		if UnitDatabase.has_original(String(u.id)) and not UnitDatabase.is_custom(String(u.id)):
+		var id: String = String(u.id)
+		if UnitDatabase.has_original(id) and not UnitDatabase.is_custom(id):
 			out.append(u)
 	return out
 
 
-## The nations of the original unit files (see _base_pool).
+## The nations of the random battle: the first eight nations only, so nations fetched later (tools/fetch_fowlist.py)
+## do not change the battle (see _base_pool).
+const BATTLE_NATIONS: Array[String] = ["American", "Belgian", "British", "EastGerman", "Israeli", "Soviet", "Swedish",
+		"WestGerman"]
+
+
 func _base_nations() -> Array[String]:
 	var out: Array[String] = []
 	for n in UnitDatabase.get_nations():
-		if not _base_pool(n).is_empty():
+		if BATTLE_NATIONS.has(n) and not _base_pool(n).is_empty():
 			out.append(n)
 	return out
 
@@ -1471,11 +1560,21 @@ func _test_model_shooting(state: BattleState) -> void:
 		if u.teams.size() > 1 and u.teams[1].kind != m.kind:
 			_check(panel.pick_shooter(u, u.teams[1]) != "", "models of another kind cannot join the shot")
 		panel._on_targets_pressed()
-		var enemy: UnitInstance = state.enemy_living()[0]
+		# a ground target: most weapons cannot shoot at aircraft, and the panel drops such a target again
+		var enemy: UnitInstance = null
+		for e: UnitInstance in state.enemy_living():
+			if not e.is_air():
+				enemy = e
+				break
+		if enemy == null:
+			continue
 		_check(panel.pick_target(enemy, enemy.alive_teams()[0]) == "", "an enemy model can be chosen as target")
 		panel._refresh()
 		panel._range_spin.value = 10
 		var top: int = panel.max_shots()
+		if panel._targets.is_empty():           # the shooter has no weapon that can fire (an unarmed transport)
+			_check(panel._weapon < 0, "a target is only dropped when the shooter has no weapon")
+			continue
 		var tm: TeamState = panel._targets[0]
 		for i in top + 3:
 			panel.change_shots(tm, 1)

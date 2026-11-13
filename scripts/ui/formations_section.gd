@@ -135,10 +135,10 @@ func _nation_card(n: String) -> Control:
 	var v: VBoxContainer = UIUtil.vbox(4)
 	v.custom_minimum_size = NATION_CARD - Vector2(20, 20)
 	v.add_child(UIUtil.title_bar(RulesDB.nation_label(n).to_upper(), "", CardTile.nation_color_for(n), 20))
-	v.add_child(UIUtil.bold_label("%d formation%s" % [forms.size(), "" if forms.size() == 1 else "s"], 16, UIUtil.INK, HORIZONTAL_ALIGNMENT_LEFT))
-	v.add_child(UIUtil.label("%d with slots, %d still blank" % [filled, forms.size() - filled], Color(0.35, 0.35, 0.35)))
+	v.add_child(UIUtil.bold_label(Lang.t("%d formation(s)") % forms.size(), 16, UIUtil.INK, HORIZONTAL_ALIGNMENT_LEFT))
+	v.add_child(UIUtil.label(Lang.t("%d with slots, %d still blank") % [filled, forms.size() - filled], Color(0.35, 0.35, 0.35)))
 	var divs: PackedStringArray = FormationDB.divisions(n)
-	var dl: Label = UIUtil.label("Divisions: " + (", ".join(divs) if not divs.is_empty() else "none yet"), AppTheme.BROWN)
+	var dl: Label = UIUtil.label(Lang.t("Divisions: ") + (", ".join(divs) if not divs.is_empty() else "none yet"), AppTheme.BROWN)
 	dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	dl.custom_minimum_size = Vector2(NATION_CARD.x - 30.0, 0)
 	v.add_child(dl)
@@ -146,43 +146,27 @@ func _nation_card(n: String) -> Control:
 	for u: UnitData in UnitDatabase.units.values():
 		if u.nation == n:
 			cards += 1
-	v.add_child(UIUtil.label("%d cards%s" % [cards, "  (added nation)" if NationDB.is_added(n) else ""], Color(0.35, 0.35, 0.35)))
-	return _clickable(v, CardTile.nation_color_for(n), show_nation.bind(n), "Open the formations of %s" % RulesDB.nation_label(n))
+	v.add_child(UIUtil.label(Lang.t("%d cards%s") % [cards, "  (added nation)" if NationDB.is_added(n) else ""], Color(0.35, 0.35, 0.35)))
+	return _clickable(v, CardTile.nation_color_for(n), show_nation.bind(n), Lang.t("Open the formations of %s") % RulesDB.nation_label(n))
 
 
 ## A framed card that does `action` when clicked.
 func _clickable(content: Control, color: Color, action: Callable, tip: String) -> Control:
-	var frame: PanelContainer = UIUtil.paper_frame(content, color, 10, 10, 8, 2)
-	frame.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	frame.tooltip_text = tip
-	frame.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	_ignore_mouse(content)
-	frame.gui_input.connect(func(ev: InputEvent) -> void:
-		var mb: InputEventMouseButton = ev as InputEventMouseButton
-		if mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
-			action.call())
-	return frame
-
-
-func _ignore_mouse(n: Node) -> void:
-	for c in n.get_children():
-		if c is Control:
-			(c as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_ignore_mouse(c)
+	return UIUtil.clickable_card(content, color, action, tip)
 
 
 # ------------------------------------------------------------------ page 2
 
 func show_nation(n: String) -> void:
 	_nation = n
-	_nation_title.text = "%s  -  formations" % RulesDB.nation_label(n)
+	_nation_title.text = Lang.t("%s  -  formations") % RulesDB.nation_label(n)
 	UIUtil.clear_children(_formation_flow)
 	var list: Array = FormationDB.for_nation(n)
 	list.sort_custom(func(a: FormationData, b: FormationData) -> bool: return a.full_name().naturalnocasecmp_to(b.full_name()) < 0)
 	for f: FormationData in list:
 		_formation_flow.add_child(_formation_card(f))
 	if list.is_empty():
-		_formation_flow.add_child(UIUtil.note("%s has no formations yet. Press + New formation." % RulesDB.nation_label(n)))
+		_formation_flow.add_child(UIUtil.note(Lang.t("%s has no formations yet. Press + New formation.") % RulesDB.nation_label(n)))
 	_show(_nation_page)
 
 
@@ -195,19 +179,19 @@ func _formation_card(f: FormationData) -> Control:
 	nm.custom_minimum_size = Vector2(FORMATION_CARD.x - 30.0, 0)
 	v.add_child(nm)
 	var hq: UnitData = f.hq_unit()
-	v.add_child(UIUtil.label("HQ: %s" % (hq.display_name if hq != null else f.hq), Color(0.25, 0.25, 0.25)))
+	v.add_child(UIUtil.label(Lang.t("HQ: %s") % (hq.display_name if hq != null else f.hq), Color(0.25, 0.25, 0.25)))
 	var comp: int = 0
 	for s in f.slots:
 		if bool(s["compulsory"]):
 			comp += 1
-	v.add_child(UIUtil.label("%d compulsory, %d optional slots" % [comp, f.slots.size() - comp], Color(0.35, 0.35, 0.35)))
+	v.add_child(UIUtil.label(Lang.t("%d compulsory, %d optional slots") % [comp, f.slots.size() - comp], Color(0.35, 0.35, 0.35)))
 	var p: PackedStringArray = f.problems()
-	var state: Label = UIUtil.label("Ready" if p.is_empty() else "To check: " + p[0] + ("" if p.size() == 1 else " (+%d)" % (p.size() - 1)),
+	var state: Label = UIUtil.label("Ready" if p.is_empty() else Lang.t("To check: ") + p[0] + ("" if p.size() == 1 else " (+%d)" % (p.size() - 1)),
 			UIUtil.GOOD if p.is_empty() else UIUtil.WARN)
 	state.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	state.custom_minimum_size = Vector2(FORMATION_CARD.x - 30.0, 0)
 	v.add_child(state)
-	return _clickable(v, CardTile.nation_color_for(f.nation), show_preview.bind(f.id), "Open %s" % f.full_name())
+	return _clickable(v, CardTile.nation_color_for(f.nation), show_preview.bind(f.id), Lang.t("Open %s") % f.full_name())
 
 
 # ------------------------------------------------------------------ pages 3 and 4
@@ -227,7 +211,7 @@ func show_preview(formation_id: String) -> void:
 func open_editor(n: String, formation_id: String, new: bool, from_preview: bool = false) -> void:
 	_nation = n
 	_editor_from_preview = from_preview
-	_editor.set_back_text("< Back to the formation" if from_preview else "< Back to %s" % RulesDB.nation_label(n))
+	_editor.set_back_text("< Back to the formation" if from_preview else Lang.t("< Back to %s") % RulesDB.nation_label(n))
 	_show(_editor)
 	if new:
 		_editor.start_new(n)

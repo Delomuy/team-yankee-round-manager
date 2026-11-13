@@ -28,7 +28,7 @@ func setup(player_index: int, army: Army) -> PlayerBlock:
 
 func _build() -> void:
 	var color: Color = UnitSheet.color_for(_army.nation) if _army.nation != "" else Color(0.4, 0.4, 0.4)
-	_root.add_child(UIUtil.title_bar(_army.army_name, "PLAYER %d" % (index + 1), color, 24))
+	_root.add_child(UIUtil.title_bar(_army.army_name, Lang.t("PLAYER %d") % (index + 1), color, 24))
 
 	var body: VBoxContainer = UIUtil.vbox(4)
 	var total: int = _army.total_points()
@@ -36,9 +36,9 @@ func _build() -> void:
 	body.add_child(_row("Main army", RulesDB.nation_label(_army.nation) if _army.nation != "" else "not chosen"))
 	if _army.use_formations:
 		var support: int = _army.support_entries().size()
-		body.add_child(_row("Units", "%d  (formation %d, support %d)" % [_army.entries.size(), _army.entries.size() - support, support]))
+		body.add_child(_row("Units", Lang.t("%d  (formation %d, support %d)") % [_army.entries.size(), _army.entries.size() - support, support]))
 	else:
-		body.add_child(_row("Units", "%d  (%d different)" % [_army.entries.size(), groups]))
+		body.add_child(_row("Units", Lang.t("%d  (%d different)") % [_army.entries.size(), groups]))
 	var pts: String = "%d" % total
 	var pts_color: Color = UIUtil.INK
 	if _army.points_limit > 0:
@@ -47,7 +47,7 @@ func _build() -> void:
 	body.add_child(_row("Points", pts, pts_color))
 	if _army.points_limit > 0:
 		var left: int = _army.points_limit - total
-		body.add_child(_row("", ("%d left" % left) if left >= 0 else ("%d over the limit" % -left), pts_color, 12))
+		body.add_child(_row("", ("%d left" % left) if left >= 0 else (Lang.t("%d over the limit") % -left), pts_color, 12))
 	body.add_child(_row("Models", str(_army.total_models())))
 	body.add_child(UIUtil.bold_label("UNIT TYPES", 12, UIUtil.INK, HORIZONTAL_ALIGNMENT_LEFT))
 	body.add_child(_division_bar())
@@ -99,8 +99,8 @@ func _legend() -> Control:
 		var col: VBoxContainer = UIUtil.vbox(0)
 		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		col.add_child(UIUtil.bold_label(String(CATEGORY_NAMES[i]).to_upper(), 11, UIUtil.CATEGORY_COLORS[i], HORIZONTAL_ALIGNMENT_LEFT))
-		col.add_child(UIUtil.label("%d unit(s)" % int(counts[i])))
-		col.add_child(UIUtil.label("%d pts" % int(points[i]), Color(0.3, 0.3, 0.3)))
+		col.add_child(UIUtil.label(Lang.t("%d unit(s)") % int(counts[i])))
+		col.add_child(UIUtil.label(Lang.t("%d pts") % int(points[i]), Color(0.3, 0.3, 0.3)))
 		h.add_child(col)
 	return h
 

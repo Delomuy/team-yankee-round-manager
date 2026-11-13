@@ -12,7 +12,7 @@ const HINTS := {
 	"Armies": "Build the armies of 2 to 8 players",
 	"Battle": "Run the battle step by step",
 	"Test range": "Try any rule with two test units",
-	"Settings": "Dice input and title picture",
+	"Settings": "Game options (dice input ...), language and title picture",
 }
 
 var _title_box: VBoxContainer
