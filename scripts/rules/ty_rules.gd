@@ -63,7 +63,7 @@ static func score_dice(results: Array, needed: int, what: String = "To hit") -> 
 		for i in results.size():
 			if int(results[i]["roll"]) == 6:
 				sixes.append(i)
-	var seconds: Array = await dice(sixes.size(), "%s: second roll for each 6" % what, needed - 2)
+	var seconds: Array = await dice(sixes.size(), Lang.t("%s: second roll for each 6") % what, needed - 2)
 	for k in sixes.size():
 		results[int(sixes[k])]["second"] = int(seconds[k])
 	var hits: int = 0
@@ -102,7 +102,7 @@ static func cross_number(u: UnitInstance) -> int:
 
 
 static func cross_test(u: UnitInstance) -> Dictionary:
-	return await roll_test(cross_number(u), "Cross Check for %s" % u.label)
+	return await roll_test(cross_number(u), Lang.t("Cross Check for %s") % u.label)
 
 
 ## To-hit modifier of a Bombardment for the number of weapons firing.
@@ -118,42 +118,42 @@ static func weapons_firing_modifier(weapons: int) -> int:
 ## (default: what the unit did in its own turn).
 static func bombard_needed(shooter: UnitInstance, w: WeaponData, target: UnitInstance, weapons: int, ctx: Dictionary) -> Dictionary:
 	var needed: int = target.data.is_hit_on
-	var parts: Array = ["Is Hit On %d+" % needed]
+	var parts: Array = [Lang.t("Is Hit On %d+") % needed]
 	var mod: int = weapons_firing_modifier(weapons)
 	if mod != 0:
 		needed += mod
-		parts.append("%+d for %d weapon(s) firing" % [mod, weapons])
+		parts.append(Lang.t("%+d for %d weapon(s) firing") % [mod, weapons])
 	else:
-		parts.append("no modifier for %d weapons firing" % weapons)
+		parts.append(Lang.t("no modifier for %d weapons firing") % weapons)
 	var attempt: int = int(ctx.get("attempt", 1))
 	if attempt == 2:
 		needed += 1
-		parts.append("+1 Ranged In on the second attempt")
+		parts.append(Lang.t("+1 Ranged In on the second attempt"))
 	elif attempt >= 3:
 		needed += 2
-		parts.append("+2 Ranged In on the third attempt")
+		parts.append(Lang.t("+2 Ranged In on the third attempt"))
 	if bool(ctx.get("gone_to_ground", target.is_gone_to_ground())):
 		needed += 1
 		var why: String = ""
 		if target.moved() and unit_has(target.data, "Scout"):
-			why = " (special rule Scout: still Gone to Ground after moving)"
-		parts.append("+1 Gone to Ground" + why)
+			why = Lang.t(" (special rule Scout: still Gone to Ground after moving)")
+		parts.append(Lang.t("+1 Gone to Ground") + why)
 	if bool(ctx.get("no_los", false)):
 		needed += 1
-		parts.append("+1 not in Line of Sight of the Spotting Team")
+		parts.append(Lang.t("+1 not in Line of Sight of the Spotting Team"))
 	var thermal: bool = unit_has(shooter.data, "Thermal Imaging") or weapon_has(w, "Thermal Imaging")
 	if bool(ctx.get("smoke", false)):
 		if thermal:
-			parts.append("no Smoke penalty (special rule Thermal Imaging)")
+			parts.append(Lang.t("no Smoke penalty (special rule Thermal Imaging)"))
 		else:
 			needed += 1
-			parts.append("+1 through Smoke")
+			parts.append(Lang.t("+1 through Smoke"))
 	if bool(ctx.get("night", false)):
 		needed += 1
 		parts.append("+1 Night")
 	if needed <= 1:
 		needed = 2
-		parts.append("a 1 always misses: 2+")
+		parts.append(Lang.t("a 1 always misses: 2+"))
 	return {"needed": needed, "parts": parts}
 
 
@@ -315,7 +315,7 @@ static func armour_rule(target: UnitInstance, facing: String, w: WeaponData) -> 
 		for key in ["bazooka", "bdd", "chobham", "era", "appliqu", "slat"]:
 			if n.begins_with(key):
 				return str(r)
-	return "special armour"
+	return Lang.t("special armour")
 
 
 static func armour_value(target: UnitInstance, facing: String, w: WeaponData) -> int:
@@ -390,7 +390,7 @@ static func effective_rof(shooter: UnitInstance, w: WeaponData, defensive: bool 
 static func to_hit_needed(shooter: UnitInstance, w: WeaponData, target: UnitInstance, ctx: Dictionary,
 		rof_one_penalty: bool) -> Dictionary:
 	var needed: int = target.data.is_hit_on
-	var parts: Array = ["Is Hit On %d+" % needed]
+	var parts: Array = [Lang.t("Is Hit On %d+") % needed]
 	var rng: int = int(ctx.get("range_cm", 0))
 	var thermal: bool = unit_has(shooter.data, "Thermal Imaging") or weapon_has(w, "Thermal Imaging")
 
@@ -408,45 +408,45 @@ static func to_hit_needed(shooter: UnitInstance, w: WeaponData, target: UnitInst
 			waived = "Radar"
 		if waived == "":
 			needed += 1
-			parts.append("+1 range over %dcm" % LONG_RANGE_CM)
+			parts.append(Lang.t("+1 range over %dcm") % LONG_RANGE_CM)
 		else:
-			parts.append("no range penalty (special rule %s)" % waived)
+			parts.append(Lang.t("no range penalty (special rule %s)") % waived)
 
 	var concealed: bool = bool(ctx.get("concealed", false))
 	var gone: bool = bool(ctx.get("gone_to_ground", false))
 	if concealed and gone:
 		needed += 2
-		parts.append("+2 Concealed and Gone to Ground")
+		parts.append(Lang.t("+2 Concealed and Gone to Ground"))
 	elif concealed:
 		needed += 1
 		parts.append("+1 Concealed")
 
 	if bool(ctx.get("out_of_command", false)):
 		needed += 1
-		parts.append("+1 moved Out of Command")
+		parts.append(Lang.t("+1 moved Out of Command"))
 	if shooter.order == "blitz" and shooter.order_failed:
 		needed += 1
-		parts.append("+1 failed Blitz Move")
+		parts.append(Lang.t("+1 failed Blitz Move"))
 	if bool(ctx.get("smoke", false)):
 		if thermal:
-			parts.append("no Smoke penalty (special rule Thermal Imaging)")
+			parts.append(Lang.t("no Smoke penalty (special rule Thermal Imaging)"))
 		else:
 			needed += 1
-			parts.append("+1 shooting through Smoke")
+			parts.append(Lang.t("+1 shooting through Smoke"))
 	if bool(ctx.get("night", false)):
 		if thermal:
-			parts.append("no Night penalty (special rule Thermal Imaging)")
+			parts.append(Lang.t("no Night penalty (special rule Thermal Imaging)"))
 		else:
 			needed += 1
 			parts.append("+1 Night")
 	if shooter.moved() and (weapon_has(w, "Slow Firing") or weapon_has(w, "Overworked")):
 		needed += 1
-		parts.append("+1 moved (special rule %s)" % ("Slow Firing" if weapon_has(w, "Slow Firing") else "Overworked"))
+		parts.append(Lang.t("+1 moved (special rule %s)") % ("Slow Firing" if weapon_has(w, "Slow Firing") else "Overworked"))
 	if shooter.move_mode == UnitInstance.MoveMode.TACTICAL and shooter.move_distance > STAB_LIMIT_CM \
 			and weapon_has(w, "Stabiliser"):
 		needed += 1
-		parts.append("+1 moved more than %dcm (special rule Stabiliser)" % STAB_LIMIT_CM)
+		parts.append(Lang.t("+1 moved more than %dcm (special rule Stabiliser)") % STAB_LIMIT_CM)
 	if rof_one_penalty:
 		needed += 1
-		parts.append("+1 a ROF 1 weapon that is not Dedicated AA shooting at Aircraft")
+		parts.append(Lang.t("+1 a ROF 1 weapon that is not Dedicated AA shooting at Aircraft"))
 	return {"needed": needed, "parts": parts}

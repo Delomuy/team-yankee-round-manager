@@ -158,7 +158,7 @@ func _on_formations_toggled(on: bool) -> void:
 		for a: Army in blocking:
 			names.append("%s (%s)" % [a.army_name, SavedArmiesPage.saved_text(a).to_lower()])
 		_chk_formations.set_pressed_no_signal(false)
-		_show_formations_msg("Not switched on. These armies have no formation and units that are not saved: %s. "
+		_show_formations_msg(Lang.t("Not switched on. These armies have no formation and units that are not saved: %s. ")
 				% ", ".join(names) + Lang.t("Save them (Armies > Saved armies) or give them a formation first."), true)
 		return
 	AppSettings.set_use_formations(true)

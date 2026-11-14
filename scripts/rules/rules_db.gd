@@ -82,6 +82,7 @@ static func _load_file(path: String) -> void:
 			"book": str(d.get("book", "")),
 			"flavor": str(d.get("flavor", "")),
 			"text": text,
+			"short": str(d.get("short", "")).strip_edges(),
 			"extra": is_extra,
 		}
 		var k: String = make_key(rule_name)
@@ -151,15 +152,26 @@ static func find(rule_name: String, nation: String = "") -> Array:
 	return out
 
 
+## The text printed for a rule on the back of a card (CardFace): the rule's "short" text when its file has one
+## (data/rules/extra_rules.json may give one), else its whole text; "" for an unknown rule.
+static func card_text(rule_name: String, nation: String = "") -> String:
+	var entries: Array = find(rule_name, nation)
+	for e: Dictionary in entries:
+		if String(e["short"]) != "":
+			return String(e["short"])
+	return String((entries[0] as Dictionary)["text"]) if not entries.is_empty() else ""
+
+
 static func has(rule_name: String, nation: String = "") -> bool:
 	return not find(rule_name, nation).is_empty()
 
 
+## How a nation is shown, in the language of the program (lang/<code>.json translates the English labels).
 static func nation_label(nation: String) -> String:
 	if NATION_LABELS.has(nation):
-		return String(NATION_LABELS[nation])
+		return Lang.t(String(NATION_LABELS[nation]))
 	var added: String = NationDB.label(nation)      # a nation added in the program
-	return added if added != "" else nation
+	return Lang.t(added if added != "" else nation)
 
 
 # ------------------------------------------------------------------ BBCode
@@ -191,10 +203,10 @@ static func summary_bbcode(u: UnitData, w: WeaponData = null) -> String:
 	if w != null and not w.rules.is_empty():
 		lines.append("[b]%s:[/b] %s" % [_esc(w.weapon_name), links(w.rules, u.nation)])
 	if not u.special_rules.is_empty():
-		lines.append("[b]Unit rules:[/b] %s" % links(u.special_rules, u.nation))
+		lines.append(Lang.t("[b]Unit rules:[/b] %s") % links(u.special_rules, u.nation))
 	if lines.is_empty():
-		return "[color=#6b6b6b]No special rules.[/color]"
-	return "\n".join(lines) + "\n[color=#6b6b6b]Click a rule to read it.[/color]"
+		return Lang.t("[color=#6b6b6b]No special rules.[/color]")
+	return "\n".join(lines) + Lang.t("\n[color=#6b6b6b]Click a rule to read it.[/color]")
 
 
 static func source_line(e: Dictionary) -> String:
@@ -202,7 +214,7 @@ static func source_line(e: Dictionary) -> String:
 		return "Your own description (data/rules/extra_rules.json)"
 	var s: String
 	if String(e["scope"]) == "general":
-		s = "General %s rule" % String(e["category"]).to_lower()
+		s = Lang.t("General %s rule") % String(e["category"]).to_lower()
 	else:
 		s = "%s rule" % nation_label(String(e["nation"]))
 	if String(e["book"]) != "":
@@ -211,7 +223,7 @@ static func source_line(e: Dictionary) -> String:
 	for pg in (e["pages"] as Array):
 		pages.append(str(int(pg)))
 	if int(e["page"]) > 0:
-		s += " (Special Rules PDF, page%s %s)" % ["s" if pages.size() > 1 else "", ", ".join(pages)]
+		s += Lang.t(" (Special Rules PDF, page%s %s)") % ["s" if pages.size() > 1 else "", ", ".join(pages)]
 	return s
 
 
@@ -230,7 +242,7 @@ static func describe_bbcode(rule_name: String, nation: String = "") -> String:
 		t += "[font_size=22][b]%s[/b][/font_size]\n" % _esc(String(e["name"]))
 		t += "[color=#6b6b6b]%s[/color]\n" % _esc(source_line(e))
 		if make_key(String(e["name"])) != make_key(rule_name):
-			t += "[color=#6b6b6b]Printed on the card as \"%s\"[/color]\n" % _esc(rule_name)
+			t += Lang.t("[color=#6b6b6b]Printed on the card as \"%s\"[/color]\n") % _esc(rule_name)
 		t += "\n"
 		if String(e["flavor"]) != "":
 			t += "[i][color=#5c5c5c]%s[/color][/i]\n\n" % _esc(String(e["flavor"]))

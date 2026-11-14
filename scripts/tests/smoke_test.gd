@@ -21,6 +21,8 @@ func _ready() -> void:
 	_test_all_units()
 	await get_tree().process_frame
 	_test_card_images()
+	_test_data_transfer()
+	_test_card_print()
 	_test_rules()
 	_test_army_screens()
 	await get_tree().process_frame
@@ -542,6 +544,34 @@ func _test_saved_armies() -> void:
 	page.load_into(a.saved_path, 2)
 	_check(ArmyManager.roster.size() == 3 and ArmyManager.roster[2].army_name == "Smoke Red" and ArmyManager.roster[2].is_saved(),
 			"saved armies page: an army is loaded as a new player")
+
+	# description: written into the file and the loaded army, without making it 'changed'
+	var loaded: Army = ArmyManager.roster[2]
+	_check(ArmyFiles.set_description(a.saved_path, "Fast attack\nwith BTRs") == "", "saved armies: description written")
+	var with_text: Dictionary = ArmyFiles.load_file(a.saved_path)
+	_check(with_text["army"] != null and (with_text["army"] as Army).description == "Fast attack\nwith BTRs"
+			and (with_text["army"] as Army).total_points() == a.total_points(), "saved armies: description read back, army unchanged")
+	_check(loaded.description == "Fast attack\nwith BTRs" and loaded.is_saved(), "saved armies: the loaded army gets it and stays saved")
+	_check(not FileAccess.get_file_as_string(a.saved_path).contains(".0,"), "saved armies: rewritten file keeps whole numbers")
+	var desc_found: bool = false
+	for info: Dictionary in ArmyFiles.list():
+		desc_found = desc_found or str(info["description"]) == "Fast attack\nwith BTRs"
+	_check(desc_found, "saved armies: the list shows the description")
+	page.refresh()
+
+	# every saved army as one zip, and back
+	var zip_path: String = "user://smoke_saved_armies.zip"
+	var zr: Dictionary = ArmyFiles.export_zip(zip_path)
+	_check(str(zr["error"]) == "" and int(zr["count"]) == 3, "saved armies zip: 3 armies exported")
+	var zread: Dictionary = ArmyFiles.read_zip(zip_path)
+	_check(str(zread["error"]) == "" and (zread["files"] as Dictionary).size() == 3 and (zread["replace"] as Array).size() == 3,
+			"saved armies zip: read back, all 3 would replace existing files")
+	ArmyFiles.delete(a.saved_path)
+	zr = ArmyFiles.import_zip_files(zread["files"])
+	_check(str(zr["error"]) == "" and int(zr["count"]) == 3 and FileAccess.file_exists(a.saved_path)
+			and (ArmyFiles.load_file(a.saved_path)["army"] as Army).description == "Fast attack\nwith BTRs",
+			"saved armies zip: imported into the folder with the description")
+	DirAccess.remove_absolute(zip_path)
 
 	# Settings > Use formations
 	var unsaved: Army = Army.new()
@@ -1124,6 +1154,262 @@ func _test_card_images() -> void:
 	_check(CardImages.get_texture(id) == null, "picture removed again")
 	DirAccess.remove_absolute(src)
 	print("card pictures saved in: ", CardImages.save_dir())
+
+
+## Export / import of the unit data and card pictures as .zip files (DataTransfer). Everything is written to
+## user://smoke_transfer; nothing is imported into the real folders and nothing is reloaded.
+func _test_data_transfer() -> void:
+	var dir: String = "user://smoke_transfer"
+	DirAccess.make_dir_recursive_absolute(dir)
+	var zip: String = dir.path_join("data.zip")
+	var files: Dictionary = DataTransfer.data_files()
+	_check(files.has("data/ussr/ussr_units.json") and files.has("data/ussr/ussr_formation_data.json"),
+			"unit data export lists the Soviet unit and formation files")
+	_check(not files.has("data/rules/special_rules.json"), "unit data export leaves out the rule texts")
+	var res: Dictionary = DataTransfer.export_data(zip)
+	_check(res["error"] == "" and int(res["count"]) == files.size(), "unit data zip written (%d files)" % int(res["count"]))
+	var read: Dictionary = DataTransfer.read_data_zip(zip)
+	var got: Dictionary = read["files"]
+	_check(read["error"] == "" and got.size() == files.size() and (read["skipped"] as Array).is_empty(),
+			"unit data zip read back whole (%d files)" % got.size())
+	var out: String = dir.path_join("imported")
+	res = DataTransfer.import_data(got, out)
+	var same: bool = FileAccess.get_file_as_string(out.path_join("ussr/ussr_units.json")) \
+			== FileAccess.get_file_as_string("res://data/ussr/ussr_units.json")
+	_check(res["error"] == "" and int(res["count"]) == got.size() and same, "unit data imported into a test folder unchanged")
+	_check(DataTransfer.data_path_problem("ussr/ussr_units.json") == "" and DataTransfer.data_path_problem("nations.json") == "",
+			"unit data paths accepted")
+	_check(DataTransfer.data_path_problem("../ussr_units.json") != "" and DataTransfer.data_path_problem("ussr/us_units.json") != ""
+			and DataTransfer.data_path_problem("ussr/ussr_units.exe") != "" and DataTransfer.data_path_problem("a/b/c_x.json") != "",
+			"wrong unit data paths refused")
+	_check(DataTransfer.prefix_of_file("ussr_custom_units.json") == "ussr" and DataTransfer.prefix_of_file("us_units.txt") == "us"
+			and DataTransfer.prefix_of_file("us_formation_data.json") == "us", "nation prefix from a file name")
+
+	# card pictures: a zip with one good picture, one broken one and a stray file
+	var img: Image = Image.create_empty(40, 30, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0.2, 0.6, 0.2))
+	var pics: String = dir.path_join("pictures.zip")
+	var packer: ZIPPacker = ZIPPacker.new()
+	_check(packer.open(pics) == OK, "test pictures zip opened")
+	for entry: Array in [["card_images/SMOKE1.png", img.save_png_to_buffer()], ["card_images/SMOKE2.jpg", "no picture".to_utf8_buffer()],
+			["readme.txt", "hello".to_utf8_buffer()]]:
+		packer.start_file(entry[0])
+		packer.write_file(entry[1])
+		packer.close_file()
+	packer.close()
+	read = DataTransfer.read_images_zip(pics)
+	got = read["files"]
+	_check(got.size() == 1 and got.has("SMOKE1.png") and (read["skipped"] as Array).size() == 2,
+			"pictures zip: the picture taken, the broken and stray files left out (%s / %s)" % [got.keys(), read["skipped"]])
+	var img_dir: String = dir.path_join("images")
+	res = DataTransfer.import_images(got, img_dir)
+	var back: Image = Image.load_from_file(img_dir.path_join("SMOKE1.png"))
+	_check(res["error"] == "" and back != null and back.get_width() == 40, "picture imported into a test folder")
+	var exported: Dictionary = DataTransfer.image_files()
+	res = DataTransfer.export_images(dir.path_join("all_pictures.zip"))
+	_check((exported.is_empty() and res["error"] != "") or (res["error"] == "" and int(res["count"]) == exported.size()),
+			"card pictures zip written (%d pictures)" % int(res["count"]))
+	_remove_tree(dir)
+
+
+## Printed cards: page layout (CardPrint), the PDF writer (PdfDocument), flags and emblems (PrintAssets, in
+## user://smoke_print) and the text wrapping of CardFace. Drawing the faces needs a window, so it is not run here.
+func _test_card_print() -> void:
+	var pages: Array = CardPrint.layout(5, true)
+	_check(pages.size() == 4 and (pages[0]["faces"] as Array).size() == 4 and (pages[3]["faces"] as Array).size() == 1,
+			"print: 5 cards double-sided = pages of 4 fronts, each followed by its backs")
+	for long_edge: bool in [false, true]:
+		var lp: Array = CardPrint.layout(4, true, long_edge)
+		var lined_up: bool = true
+		for i in 4:
+			var f: Dictionary = lp[0]["faces"][i]
+			var b: Dictionary = lp[1]["faces"][i]
+			var fr: Rect2 = f["rect"]
+			var br: Rect2 = b["rect"]
+			var want: Rect2 = fr
+			if long_edge:
+				want.position.y = CardPrint.PAGE_MM.y - fr.end.y
+			else:
+				want.position.x = CardPrint.PAGE_MM.x - fr.end.x
+			lined_up = lined_up and int(f["card"]) == int(b["card"]) and not bool(f["back"]) and bool(b["back"]) \
+					and br.is_equal_approx(want)
+		_check(lined_up, "print: every back sits behind its front (sheet turned over its %s edge)" % ("long" if long_edge else "short"))
+	var inside: bool = true
+	var no_overlap: bool = true
+	for p: Dictionary in pages + CardPrint.layout(3, false):
+		var seen: Array = []
+		for f: Dictionary in p["faces"]:
+			var r: Rect2 = f["rect"]
+			inside = inside and Rect2(Vector2.ZERO, p["size"]).encloses(r) and r.size.is_equal_approx(Vector2(110, 80))
+			for o: Rect2 in seen:
+				no_overlap = no_overlap and not o.intersects(r)
+			seen.append(r)
+	_check(inside and no_overlap, "print: every card is 11 x 8 cm, inside the A4 page, none overlapping")
+	var single: Array = CardPrint.layout(3, false)
+	_check(single.size() == 2 and (single[0]["size"] as Vector2).x > (single[0]["size"] as Vector2).y and (single[0]["faces"] as Array).size() == 4
+			and (single[1]["faces"] as Array).size() == 2, "print: single-sided = landscape pages, 2 cards with front and back side by side")
+	var us: Array = CardPrint.cards_of_nation("American")
+	_check(us.size() > 10 and (us[0]["unit"] as UnitData).nation == "American",
+			"print: every card of a nation (%d American)" % us.size())
+	_check(CardPrint.render_problem() != "", "print: drawing cards headless is refused with a reason")
+
+	# the cards of an army: one per card, plus transports with their own card
+	var army: Army = Army.new()
+	var carried: UnitData = null
+	for u: UnitData in UnitDatabase.units.values():
+		for o: UnitOption in u.options:
+			for c in o.composition:
+				if str((c as Dictionary).get("unit_id", "")) != "" and UnitDatabase.get_unit(StringName(str(c["unit_id"]))) != null:
+					carried = u
+		if carried != null:
+			break
+	if carried != null:
+		var oi: int = 0
+		for i in carried.options.size():
+			for c in carried.options[i].composition:
+				if str((c as Dictionary).get("unit_id", "")) != "":
+					oi = i
+		army.add_unit(carried.id, oi)
+		army.add_unit(carried.id, oi)
+		_check(CardPrint.cards_of(army, false).size() == 2 and CardPrint.cards_of(army, true).size() == 3,
+				"print: one card per card (+ its transport card), or one per unit")
+
+	# PDF writer
+	var img: Image = Image.create_empty(120, 87, false, Image.FORMAT_RGB8)
+	img.fill(Color(0.3, 0.5, 0.2))
+	var pdf: PdfDocument = PdfDocument.new()
+	var im: int = pdf.add_jpeg(img.save_jpg_to_buffer(0.9), 120, 87)
+	for i in 2:
+		var p: int = pdf.add_page(595.276, 841.89)
+		pdf.draw_image(p, im, 127.56, 500, 340.16, 246.61)
+		pdf.stroke_rect(p, 127.56, 500, 340.16, 246.61)
+	var bytes: PackedByteArray = pdf.to_bytes()
+	for i in bytes.size():                     # the JPEG bytes: keep offsets, make them readable as text
+		if bytes[i] == 0 or bytes[i] >= 128:
+			bytes[i] = 63
+	var text: String = bytes.get_string_from_ascii()
+	_check(text.begins_with("%PDF-1.4") and text.contains("/Count 2") and text.strip_edges().ends_with("%%EOF"), "pdf: header, 2 pages, end marker")
+	var sx: int = int(text.substr(text.rfind("startxref") + 10).split("\n")[0])
+	var good: bool = text.substr(sx, 4) == "xref"
+	var xlines: PackedStringArray = text.substr(sx).split("\n")
+	var n: int = int(xlines[1].split(" ")[1])
+	for i in range(1, n):
+		var off: int = int(xlines[2 + i].substr(0, 10))
+		good = good and text.substr(off, ("%d 0 obj" % i).length()) == "%d 0 obj" % i
+	_check(good and n == 1 + 2 + 1 + 4, "pdf: the cross-reference table points at every object")
+	_check(text.count("/Im0 Do") == 2 and text.count(" re S") == 2 and not text.contains("/Length 0 >>"),
+			"pdf: every page draws its picture and cut line (pages were white when this was empty)")
+	_check(PdfDocument._n(12.5) == "12.5" and PdfDocument._n(3.0) == "3" and PdfDocument._n(0.0001) == "0", "pdf: numbers written plainly")
+
+	# flags and emblems
+	var dir: String = "user://smoke_print"
+	PrintAssets.dir_override = dir
+	PrintAssets.forget_loaded()
+	var pic: String = "user://smoke_print_pic.png"
+	img.save_png(pic)
+	_check(PrintAssets.flag_texture("American") == null and PrintAssets.set_flag("American", pic) == ""
+			and PrintAssets.flag_texture("American") != null, "print assets: a flag is stored and found")
+	var e1: Dictionary = PrintAssets.add_emblem("American", pic, "Army")
+	var e2: Dictionary = PrintAssets.add_emblem("American", pic, "Army")
+	var svg_path: String = "user://smoke_print_star.svg"
+	var svg: FileAccess = FileAccess.open(svg_path, FileAccess.WRITE)
+	svg.store_string('<svg xmlns="http://www.w3.org/2000/svg" width="40" height="20" viewBox="0 0 40 20">'
+			+ '<circle cx="10" cy="10" r="9" fill="white"/><polygon points="30,1 33,19 25,7 37,7 27,19" fill="#fff"/></svg>')
+	svg.close()
+	var vec: Dictionary = PrintAssets.add_emblem("American", svg_path, "Navy")
+	var vec_tex: Texture2D = PrintAssets.emblem_texture("American", "Navy")
+	_check(str(vec["error"]) == "" and vec_tex != null and absi(vec_tex.get_width() - PrintAssets.SVG_SIDE) <= 16 and absi(vec_tex.get_height() - PrintAssets.SVG_SIDE / 2) <= 16,
+			"print assets: an SVG emblem is drawn sharp (%s)" % [vec_tex.get_size() if vec_tex != null else vec])
+	PrintAssets.remove_emblem("American", "Navy")
+	# files put in the folders by hand, named after the nation (name / prefix), SVG straight from the folder
+	PrintAssets.clear_flag("American")                  # the flag set above (flags/us.png) would be found first
+	DirAccess.copy_absolute(svg_path, dir.path_join("emblems").path_join("American.svg"))
+	DirAccess.make_dir_recursive_absolute(dir.path_join("flags"))
+	DirAccess.copy_absolute(pic, dir.path_join("flags").path_join("U-S.png"))
+	PrintAssets.forget_loaded()
+	var hand: Texture2D = PrintAssets.emblem_texture("American", "American")
+	_check(PrintAssets.emblems("American").has("American") and hand != null and absi(hand.get_width() - PrintAssets.SVG_SIDE) <= 16,
+			"print assets: an SVG put in assets/emblems by hand, named after the nation, is found and drawn sharp")
+	_check(PrintAssets.flag_texture("American") != null and PrintAssets.flag_path("American").get_file() == "U-S.png",
+			"print assets: a flag put in assets/flags by hand, named after the nation prefix, is found")
+	PrintAssets.remove_emblem("American", "American")
+	DirAccess.remove_absolute(dir.path_join("flags").path_join("U-S.png"))
+	PrintAssets.forget_loaded()
+	PrintAssets.set_flag("American", pic)                # back for the card face checks below
+	DirAccess.remove_absolute(svg_path)
+	var bad_svg: String = "user://smoke_print_bad.svg"
+	var bf: FileAccess = FileAccess.open(bad_svg, FileAccess.WRITE)
+	bf.store_string("not an svg")
+	bf.close()
+	_check(str(PrintAssets.add_emblem("American", bad_svg)["error"]) != "", "print assets: a broken SVG is refused with a reason")
+	DirAccess.remove_absolute(bad_svg)
+	_check(str(e1["name"]) == "Army" and str(e2["name"]) == "Army-2" and PrintAssets.emblems("American").size() == 2,
+			"print assets: several emblems per nation, names kept apart (%s, %s, %s)" % [e1, e2, PrintAssets.emblems("American")])
+	var a10: UnitData = UnitDatabase.get_unit(&"TU112")
+	if a10 != null:
+		_check(PrintAssets.emblem_for(a10) == "Army", "print assets: the first emblem is the default")
+		PrintAssets.set_default_emblem("American", "Army-2")
+		_check(PrintAssets.emblem_for(a10) == "Army-2", "print assets: another default emblem")
+		PrintAssets.set_card_choice("TU112", "Army")
+		PrintAssets.forget_loaded()
+		_check(PrintAssets.emblem_for(a10) == "Army", "print assets: a card's own emblem is kept (also after reloading)")
+		PrintAssets.remove_emblem("American", "Army")
+		_check(PrintAssets.emblem_for(a10) == "Army-2" and PrintAssets.emblems("American").size() == 1,
+				"print assets: removing an emblem falls back to the default")
+		var plain: Dictionary = PrintAssets.picture_layout("TU112")
+		PrintAssets.set_picture_layout("TU112", 0.75, 40.4, -20.0)
+		PrintAssets.forget_loaded()
+		var lay: Dictionary = PrintAssets.picture_layout("TU112")
+		_check(is_equal_approx(float(plain["scale"]), 1.0) and is_equal_approx(float(lay["scale"]), 0.75)
+				and is_equal_approx(float(lay["x"]), 40.0) and is_equal_approx(float(lay["y"]), -20.0),
+				"print assets: a card's picture size and place are kept (also after reloading)")
+		var moved: CardFace = CardFace.new().setup(a10, false)
+		_check(is_equal_approx(moved.picture_scale, 0.75) and moved.picture_offset.is_equal_approx(Vector2(40, -20)),
+				"card face: uses the card's picture size and place")
+		moved.free()
+		PrintAssets.set_picture_layout("TU112", 1.0, 0.0, 0.0)
+		_check(not FileAccess.get_file_as_string(dir.path_join(PrintAssets.CHOICES_FILE)).contains("\"pictures\": {\n    \"TU112\""),
+				"print assets: back to the default removes the card's entry")
+		var review: CardReviewDialog = CardReviewDialog.open(self, [{"unit": a10}], [UIUtil.check("x", true)])
+		review._size.value = 1.4
+		review._close()
+		_check(is_equal_approx(float(PrintAssets.picture_layout("TU112")["scale"]), 1.4), "review window: the size slider is saved for the card")
+		PrintAssets.set_picture_layout("TU112", 1.0, 0.0, 0.0)
+		var face: CardFace = CardFace.new().setup(a10, true)
+		_check(face.flag != null and face.emblem != null and face.size == CardFace.SIZE, "card face: gets the flag and the emblem")
+		face.free()
+		var rules: Array = CardFace.card_rules(a10)
+		_check(rules.has("HEAT") and rules.has("One Shot") and (not RulesDB.has("Strike Aircraft") or rules.has("Strike Aircraft")),
+				"card face: the back lists the card's and its weapons' rules (%s)" % ", ".join(rules))
+	PrintAssets.clear_flag("American")
+	_check(PrintAssets.flag_texture("American") == null, "print assets: flag removed")
+	PrintAssets.dir_override = ""
+	PrintAssets.forget_loaded()
+	DirAccess.remove_absolute(pic)
+	_remove_tree(dir)
+
+	# text wrapping
+	var f: Font = CardFace.font("regular")
+	var lines: Array = CardFace.wrap_runs([["Brutal:", CardFace.font("bold_italic"), Color.BLACK],
+			[" Infantry and Unarmoured Tank Teams re-roll successful Saves against Brutal Weapons.", f, Color.BLACK]], 300, 20)
+	var fits: bool = lines.size() > 1
+	var words: int = 0
+	for line: Array in lines:
+		for item: Array in line:
+			words += 1
+		var last: Array = line[line.size() - 1]
+		fits = fits and float(last[0]) + (last[2] as Font).get_string_size(String(last[1]), HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x <= 300.5
+	_check(fits and words == 12, "card face: rule text wraps inside its box without losing words")
+	_check(CardFace.first_sentence("One. Two.") == "One." and CardFace.save_title(a10 if a10 != null else UnitData.new()) != "",
+			"card face: short rule text and save title")
+
+
+func _remove_tree(path: String) -> void:
+	for sub in DirAccess.get_directories_at(path):
+		_remove_tree(path.path_join(sub))
+	for file in DirAccess.get_files_at(path):
+		DirAccess.remove_absolute(path.path_join(file))
+	DirAccess.remove_absolute(path)
 
 
 func _test_rules() -> void:

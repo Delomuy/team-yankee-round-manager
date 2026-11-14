@@ -84,7 +84,7 @@ func _fill_nations(select: String) -> void:
 	_nation_opt.clear()
 	_nations = NationDB.all()
 	for n: String in _nations:
-		_nation_opt.add_item(RulesDB.nation_label(n))
+		UIUtil.add_nation_item(_nation_opt, n)
 	var at: int = _nations.find(select)
 	if at >= 0:
 		_nation_opt.select(at)

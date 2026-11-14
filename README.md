@@ -41,11 +41,19 @@ picture of your own, see Settings) and one button per section: **Cards**, **Form
 **Test range** and **Settings**. Inside a section, the bar at the top leads back to the menu (**< Menu**) or straight
 to another section.
 
-* **Cards** - every card drawn as a real card in a wrapping grid (nation-coloured title strip, picture, key stats).
-  Filter by nation, type or name. **Double-click** a card to open its full unit card in a window (click a special rule
+* **Cards** - opens on one card per nation (how many cards of each kind, your own and deleted ones) and an
+  **All nations** card, like the Formations section; **+ New nation** adds one. Click a nation to see its cards (or
+  All nations for every card); **< All nations** goes back. The cards are drawn as real cards in a wrapping grid
+  (nation-coloured title strip, picture, key stats). Filter by nation, type or name. **Double-click** a card to open its full unit card in a window (click a special rule
   there to read it). That window is also where a card gets its **picture**: *Attach picture...* / *Remove picture*, or
   drag an image file onto the game window while it is open. A single click only highlights a card.
   Pictures are stored as `card_images/<card id>.png` (see below) and also appear in every card pop-up during battle.
+  The nations page also has **Export unit data... / Import unit data...** and **Export card pictures... / Import card
+  pictures...**: each pair writes or reads one `.zip` file chosen in a file explorer. The unit data zip holds every
+  nation's files (`data/<prefix>/`: cards, your own cards, formations) plus `nations.json` and `model_weapons.json`;
+  the pictures zip holds `card_images/<card id>.png` (or .jpg / .webp). Importing says what the zip holds and asks
+  first; its files replace the files of the same name and every other file stays. After a unit data import the cards
+  and formations are read again at once.
 * **Formations** - every nation's formations: look at them, try them out, edit them (see "Formations" below).
 * **Armies** - build the armies in three steps (see "Building armies" below).
 * **Battle** - the round manager. Each player turn runs through
@@ -84,8 +92,9 @@ Settings are saved at once (in `user://settings.cfg`) and kept for the next star
 
 * **Language.** The drop-down lists every language file in the `lang` folder; the program switches at once (a few
   texts only change when their screen is opened again or after a restart). English is the language of the code;
-  **Español** is a first translation of the main screens (menu, navigation, Settings, Cards, Armies, saved armies,
-  Formations, the battle screen and the dice window). Card names, special rules and other card data stay as they are.
+  **Español** translates the whole program: every screen and window, the battle panels, the explanations of each
+  roll, the event log, the army-list checks and the nation names. Card names, keywords, weapon names and the special
+  rule texts are card data and stay as they are.
 * **Start menu title.** *Choose picture...* shows a picture (PNG, JPG or WEBP) on the start menu instead of the name
   "TY helper"; *Remove picture* brings the name back. The picture is stored as `user://title_image.png`.
 
@@ -105,9 +114,10 @@ The keys are the English texts exactly as the program shows them; a text that is
 python tools/lang_strings.py
 ```
 
-`--missing es` lists the Spanish texts still to translate. Texts the code builds with numbers in them ("from 3 pts",
-"605 card(s)") are only translated where the code passes them through `tr()`. In an exported program, extra language
-files can be put in `user://lang`.
+`--missing es` lists the Spanish texts still to translate (only examples like "228th Guards" and distance units
+are left). Texts with numbers in them ("from %d pts", "%d card(s)") are keys too: the code passes them through
+`Lang.t()` before filling in the numbers, so a translation must keep the same `%d` / `%s` in the same order. In an
+exported program, extra language files can be put in `user://lang`.
 
 ## Saving and loading armies
 
@@ -124,7 +134,51 @@ points so it can be read.
   points, units and when it was saved. **Load** puts one into a player (or *as a new player*); loading over an army
   with unsaved changes asks first. **Delete** removes the file. **Save all** saves every player's army.
   **Import file...** copies a saved army file from anywhere into the folder; **Open folder** shows the folder.
+* Every saved army has a **description** box under it. What you type is written into its file (`"description"`)
+  a moment after you stop typing; it does not count as a change to the army, and a player's army loaded from that
+  file keeps it when saved again.
+* **Export all as .zip...** saves every saved army in one `.zip` file chosen in a file explorer;
+  **Import .zip...** reads such a file, says how many armies it holds and which saved armies with the same name and
+  nation it would replace, and copies them into the folder after you agree.
 * Cards or formations that are no longer in the data are left out when loading, and the page says which.
+
+## Printing cards
+
+On the armies overview every army has **Print cards...**; the Cards section has **Print cards of a nation...**. Both
+open the same window: **Cards of** picks one of the players' armies or every card of a nation, and every card has a
+tick box (*Tick all* / *Untick all*) so cards can be left out. *Save PDF...* saves the ticked cards as an A4 PDF,
+chosen in a file explorer. Each card is 11 x 8 cm and has a **front** (the name between two emblems, a big picture
+with the unit type, Courage / Skill, Is Hit On and the save or armour over its right side, movement and weapons)
+and a **back** (picture, sizes with their points, upgrades and the special rules with their text), both on the
+nation's flag. The lettering is Helvetica / Arial like the Team Yankee force builder page.
+
+* **Double-sided printing** (on by default): pages are A4 landscape with 4 cards; a page of fronts is followed by a
+  page of their backs. Set the printer to double-sided and pick in **The printer turns the sheet over its** the edge
+  the printer uses (*short edge* is usual for landscape pages); if the backs come out swapped, use the other one.
+  Off: front and back are side by side (2 cards a page) to cut out and fold.
+* **One card for every unit** (armies): a card taken twice is printed twice (off: once). Transports with their own
+  card are listed too.
+* **Review cards one by one...** shows every ticked card as it will be printed, with *< Previous* / *Next >*. For
+  each card, sliders set the **picture size** and move it **left / right** and **up / down**; the picture is cut
+  where it leaves its area and drawn behind the stat boxes. The settings are kept for that card (in
+  `assets/emblems/emblem_choices.json`) and used every time it is printed; *Reset the picture* goes back to the
+  default. *Show the back* shows the other side, and *Print this card* leaves a card out.
+* **Also save every page as an A4 PNG picture**: next to the PDF, `<name> page 1.png` ... (254 dpi), in case the PDF
+  does not print well. Print the pictures at actual size too.
+* Print at actual size (100%), not "fit to page". Every card has a thin grey line to cut along.
+
+**Flags and emblems...** (Cards section, and in the print window) gives each nation a flag for the card background
+and any number of emblems (for example the US army star and the navy emblem). The default emblem is printed beside
+every card name; the card window's *Emblem when printed* picks another one for that card. They are kept in
+`assets/flags/<nation>.png` and `assets/emblems/<nation>/<name>.png` (`user://assets` in an exported program).
+Pictures may be PNG, JPG, WEBP or **SVG** (drawn sharp at 1200 pixels). Files can also be put straight into
+`assets/emblems/` or `assets/flags/` by hand, named after the nation, its shown name or its file prefix (for
+example `Soviet.svg`, `Israel.svg`, `us.png`; capitals, spaces, `-` and `_` do not matter); they are found
+without using the window. The default emblem of a nation also appears in the program: on the nation cards of the
+Cards and Formations sections, the army blocks of the Armies overview, the player bars in battle, the card window,
+the card tiles and the nation drop-downs.
+A nation without a flag gets a plain background in its colour. The rule texts come from the Special Rules PDF; a
+`"short"` text for a rule in `data/rules/extra_rules.json` is printed instead.
 
 ## Formations
 

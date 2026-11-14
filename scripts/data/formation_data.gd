@@ -108,25 +108,25 @@ func remove_slot(slot_id: String) -> void:
 func problems() -> PackedStringArray:
 	var out: PackedStringArray = []
 	if name.strip_edges() == "":
-		out.append("no name")
+		out.append(Lang.t("no name"))
 	if hq == "":
-		out.append("no HQ card")
+		out.append(Lang.t("no HQ card"))
 	elif hq_unit() == null:
-		out.append("HQ card %s is not in the unit data" % hq)
+		out.append(Lang.t("HQ card %s is not in the unit data") % hq)
 	if slots.is_empty():
-		out.append("no slots")
+		out.append(Lang.t("no slots"))
 	var has_compulsory: bool = false
 	for s in slots:
 		if bool(s["compulsory"]):
 			has_compulsory = true
 		if (s["units"] as PackedStringArray).is_empty():
-			out.append("slot '%s' has no cards" % str(s["group"]))
+			out.append(Lang.t("slot '%s' has no cards") % str(s["group"]))
 		for uid in s["units"]:
-			var msg: String = "card %s is not in the unit data" % uid
+			var msg: String = Lang.t("card %s is not in the unit data") % uid
 			if UnitDatabase.get_unit(StringName(uid)) == null and not out.has(msg):
 				out.append(msg)
 	if not slots.is_empty() and not has_compulsory:
-		out.append("no compulsory slot")
+		out.append(Lang.t("no compulsory slot"))
 	return out
 
 

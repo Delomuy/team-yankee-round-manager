@@ -56,8 +56,10 @@ names the new class fails with "Could not find type" (this is how "armies cannot
 - **All UI is built in code.** The two `.tscn` files only attach a root script. Do not add scene files for UI.
 - English UI text, plain wording, British rule terms as on the cards (Armour, Stabiliser). The English text is the
   translation key (`Lang`, `lang/<code>.json`): Godot auto-translates Label / Button / tooltip / drop-down / title
-  text that equals a key, so write fixed texts as whole literals (concatenating literals with `+` is fine), and wrap a
-  text that gets numbers with `%` in `tr("...") % [...]`. After adding or changing texts run
+  text that equals a key, so write fixed texts as whole literals (concatenating literals with `+` is fine). Wrap a text
+  that gets numbers with `%`, or is joined to a value with `+`, in `Lang.t("...") % [...]` (works in static functions,
+  unlike `tr()`); pass shown constants (step / move / order names, nation labels) through `Lang.t` where they are used.
+  `UIUtil.title_bar` translates before making capitals. Never wrap ids, drag kinds, paths or file names. After adding or changing texts run
   `python tools/lang_strings.py` (refreshes `lang/en.json`, counts what each language lacks).
 - Every class has a `class_name` and a `##` doc comment at the top saying what it is for.
 - Helpers are static classes (`UIUtil`, `AppTheme`, `Paper`, `TYRules`, `Combat`, `RulesDB`, `ModelWeapons`,
@@ -90,7 +92,7 @@ data/<prefix>/                one folder per nation (21: anzac, britain, belgium
   <prefix>_formation_data.json  formations of the nation (Soviet: the user's own 13; the rest from fowlist.com)
 data/nations.json             nations added in the program (French)
 lang/<code>.json              one file per language: {"code", "name", "strings": {English text: translation}};
-                              en.json = every text (template, made by tools/lang_strings.py), es.json = Spanish (~150)
+                              en.json = every text (template, made by tools/lang_strings.py), es.json = Spanish (973 of 990: all but examples / units)
 data/rules/special_rules.json 155 special rules extracted from the Special Rules PDF
 data/rules/extra_rules.json   user's own rule descriptions (empty)
 data/model_weapons.json       created at runtime: weapons per kind of model
@@ -131,10 +133,11 @@ repository private. The README's "How to run" section is written for people who 
 | `Army` | Resource | `army_name`, `nation`, `points_limit`, `entries`, `use_formations`, `formations` = `[{key, formation_id}]`. `add_unit`, `groups()` / `count_of` / `remove_copies` (support units only), `total_points()` (all). Limits: `support_problem(u, n)`, `room_for`, `exclusive_clash`. Formations: `add_formation`, `remove_formation`, `slot_entry`, `slot_problem`, `set_slot`, `clear_slot`, `formation_problems`, `set_use_formations`. `list_problems()` = everything illegal (shown in the editor, blocks *Start battle*) |
 | `NationDB` | static | Nations = the ones with cards + the ones added in the program, kept in `data/nations.json` (`UnitDatabase.nations_file()`; `user://custom_units/nations.json` exported; the smoke test redirects it with `custom_dir_override`). `all()` (used by `UnitDatabase.get_nations()`), `add(name, label, prefix, color)`, `add_problem`, `remove` (only without cards), `is_added`, `label` (fallback of `RulesDB.nation_label`), `color` (fallback of `CardTile.nation_color_for`), `prefix_for_name`; registers prefixes in `UnitDatabase.nation_prefix`. UI: `NationDialog.open(host, on_created)` |
 | `CardTextImport` | static | GDScript port of `parse_text_units` / `classify_upgrade` of `tools/convert_units.py`: `parse(text, nation)` -> `{units, warnings}`; also fills `max_copies` / `exclusive_with` / `formation_only`. Card references may use 1-3 capital letters, like `REF_RE` in `convert_units.py` (fixed 2026-11-12: it used to take only `T` + one letter, so Belgian / Israeli / Swedish infantry had lost its transport link and counted its vehicles as infantry; those three JSON files were regenerated, only 7 infantry cards changed; smoke-tested). Smoke-tested against `ussr_units.txt`. UI: `CardImportDialog` (Cards > Import cards...), saved with `UnitDatabase.save_custom_many` |
-| `ArmyFiles` | static | Saved armies, one file `NAME_NATION_army.json` per army in `res://saved_army` (editor) / `user://saved_army` (exported). `save(army)` (renamed army: old file removed), `load_file(path)` -> `{army, warnings, error}`, `list()`, `import_file(src)`, `delete`, `would_replace_other`, `dir_override` (smoke test). Format = `Army.to_dict()` / `Army.from_dict()` (`"format": "TY helper army"`, upgrades keys as strings, informative `card` / `size` / `points`). `Army.saved_path` + `saved_json` (= `state_key()`, no names / points) give `is_saved()` |
+| `DataTransfer` | static | Export / import as two .zip files (Cards section nations page, `CardsSection._choose_file`, native `FileDialog`). Unit data zip = `data/<prefix>/<prefix>_*.json/.txt` + `data/nations.json` + `data/model_weapons.json` (not `rules/`); exported builds put the user:// copies in. Pictures zip = `card_images/<id>.<ext>`. `data_files()`, `export_data`, `read_data_zip` (validates names / JSON, lists `skipped`), `import_data(files, dest_root)` (editor: res://data; exported: user://units (new, read by `UnitDatabase.load_all`), user://custom_units, user://formations, user://model_weapons.json), then `UnitDatabase.reload_all()` (signal `reloaded`: every `CardBrowser` rebuilds its tiles). `image_files()`, `export_images`, `read_images_zip`, `import_images(files, dest_dir)` (`CardImages.forget_all`). Import overwrites same-named files, never deletes others. Smoke-tested in `user://smoke_transfer` |
+| `ArmyFiles` | static | Saved armies, one file `NAME_NATION_army.json` per army in `res://saved_army` (editor) / `user://saved_army` (exported). `save(army)` (renamed army: old file removed), `load_file(path)` -> `{army, warnings, error}`, `list()`, `import_file(src)`, `delete`, `would_replace_other`, `dir_override` (smoke test). Format = `Army.to_dict()` / `Army.from_dict()` (`"format": "TY helper army"`, upgrades keys as strings, informative `card` / `size` / `points`). `Army.saved_path` + `saved_json` (= `state_key()`, no names / points / description) give `is_saved()`. `Army.description` (free text) is edited in the Saved armies list: `set_description(path, text)` rewrites only that field of the file (whole numbers kept as ints) and updates roster armies with that `saved_path`. Zip of every saved army: `export_zip`, `read_zip` (-> files named from the army inside, `replace` list, `skipped`), `import_zip_files` (buttons *Export all as .zip...* / *Import .zip...* on `SavedArmiesPage`; uses `DataTransfer.write_zip` / `write_files`) |
 | `FormationData` | RefCounted | One formation: `id`, `name`, `division` ("" = none), `nation`, `hq`, `slots` = `[{id, group, compulsory, units}]`, `exclusive` = slot-id groups, `notes` (`_` fields kept on save). `full_name()` = "Division - Name" (used in every drop-down), `to_dict`, `duplicate_formation`, `new_slot_id`, `remove_slot`, `problems()` |
 | `FormationDB` | static | Loads `data/<prefix>/<prefix>_formation_data.json` on first use, then `add_hq_formations()`: every HQ card (`is_hq()`, not attachments) without a formation gets a blank one (name = `name_from_hq(card name)`, no division, no slots) and the nation file is saved (all 8 nations have files now, 67 formations). `get_formation(id)`, `for_nation(nation)`, `divisions(nation)`. Editing: `new_id`, `put`, `remove`, `save_nation(nation)` (rewrites the nation's file, keeps `_help`; `res://data/<prefix>/` from the editor, flat `user://formations` exported, which then wins on load), `reload()`, `save_dir_override` (smoke test). File name = `UnitDatabase.prefix_of(nation)` + `_formation_data.json`. Format documented in the `_help` list of `ussr_formation_data.json` |
-| `Lang` | static | Language files `res://lang/<code>.json` (+ `user://lang`). `available()` -> [{code, name}] English first, `apply(code)` builds a `Translation` from the file's `strings` and sets the `TranslationServer` locale (live: controls re-translate), `current()`, `strings_of(code)`. Applied by `main.gd` at start from `AppSettings.language()` |
+| `Lang` | static | `t(text)` = the text in the current language (use for texts with `%` / `+`). Language files `res://lang/<code>.json` (+ `user://lang`). `available()` -> [{code, name}] English first, `apply(code)` builds a `Translation` from the file's `strings` and sets the `TranslationServer` locale (live: controls re-translate), `current()`, `strings_of(code)`. Applied by `main.gd` at start from `AppSettings.language()` |
 | `ArmyManager` | autoload | `roster` (2 to 8 armies built in the Armies tab; a new roster starts with 2: American, Soviet = `DEFAULT_NATIONS`), `armies` (battle slot -> Army), `battle_teams`, `use_dynamic_points`, `spawn_units(slot)` |
 | `UnitInstance` | RefCounted | One unit in a battle: `data`, `option`, `owner_id`, `label`, `code`, `teams` (its models), movement, `pinned`, `foxholes`, `order`, `fired_weapons`, `transport_of` |
 | `TeamState` | RefCounted | **One model** on the table (see 4.3) |
@@ -260,7 +263,7 @@ a navigation bar (hidden on the menu) leads back. `SettingsScreen` has two boxes
 `DiceInput` (autoload, `scripts/ui/dice_input.gd`) is the exclusive window that asks for dice results.
 The sections:
 
-1. **Cards** — `CardBrowser` (`card_editing = true` only here): filters plus a grid of `CardTile`, *New card...*,
+1. **Cards** — `CardsSection`: page 1 nation cards (All nations card + one per nation with counts, + New nation; `UIUtil.clickable_card`, also used by `FormationsSection`), page 2 `browser` (`CardBrowser`, `set_back_text("< All nations")` -> `back_requested`), page 3 `formation_editor`; `show_cards(nation)`, `refresh_page()` (main.gd on opening). The browser (`card_editing = true` only here): filters plus a grid of `CardTile`, *New card...*,
    *Only my cards*. Double-click opens the full `UnitSheet` in a window with *Attach picture*, *Remove picture*,
    *Weapons per model...*, *Edit card...*, *Copy card...*, *Restore original* (changed main cards) and *Delete card...* (every card; `_on_delete_card` asks in a `ConfirmationDialog` via `_confirm`, listing `card_uses`). *Deleted cards...* in the tools row (`_on_deleted_cards`) lists the hidden main cards of the filtered nation with Restore.
    `UnitEditor` (ConfirmationDialog, `Mode { NEW, EDIT, COPY }`, field `edit_mode` - `mode` clashes with Window)
@@ -276,7 +279,7 @@ The sections:
    `CardStrip`, also with nothing chosen: chosen card > last picked in the slot (`_last_pick`) > first free card; an
    exclusive group (`_exclusive_group`, partners of partners) shows a card in one slot only: filled slot > slot last
    picked from (`_last_slot`) > first slot. `_remember_pick` is called when a card is taken.
-   The Cards tab is a wrapper: `CardList` (`CardBrowser`) + `CardFormationEditor` (a second `FormationEditor`,
+   The Cards tab (`CardsSection`) holds `CardList` (`CardBrowser`) + `CardFormationEditor` (a second `FormationEditor`,
    shown by the browser's *Formation editing* button, `formation_mode_requested`). Both editors `reload()` when
    shown. `FormationEditor`: `open_for(nation, id)`, `start_new(nation)`, `set_back_text`, `back_requested`.
    The editor: top bar nation + formation drop-down + New / Duplicate / Delete; left a `CardBrowser` (drag_cards, payload "catalog", `obey_hide_hq = false`
@@ -315,6 +318,41 @@ Step panels (all extend `StepPanel`, build their controls in `build()`, call `re
 | `ShootingPanel` | Shooting | pick shooter models (one kind, any own units), pick target models (any enemy units), shots per target with + / -, range and situation per target unit, explanation, FIRE (`Combat.fire_volley`) |
 | `ArtilleryPanel` | Artillery | pick battery models, weapon, Range In, pick models under the Template, FIRE |
 | `AssaultPanel` | Assault | pick assaulting and defending models, Charge, Defensive Fire, roll, Counterattack; Shoot and Scoot |
+
+Printed cards (Armies overview *Print cards...* and Cards section *Print cards of a nation...* -> `CardPrintDialog`:
+source drop-down = any roster army or any nation, a tick box per card, double-sided + flip edge, every unit (armies
+only), PNG pages; no size is marked on printed cards (user request 2026-11-14); *Review cards one by one...* ->
+`CardReviewDialog`: the ticked cards one at a time as a `CardFace` at 60 %, sliders picture size / left-right /
+up-down saved per card with `PrintAssets.picture_layout` / `set_picture_layout` ("pictures" in emblem_choices.json),
+*Print this card* = the card's tick box): `CardFace` (Control, `_draw()` only, 1100 x 800 px = 110 x 80 mm at 10 px/mm; sizes
+are `em(x)` of `BASE` = the force-builder page's 14px body, fonts Helvetica Neue / Helvetica / Arial `SystemFont`
+"bold" / "regular" / "italic" / "bold_italic", as on the user's saved page `../Images/American Force.html`; front = picture
+(`_big_picture`: fits `PICTURE_WIDTH` 50% wide and the top area's height, times the card's scale, shifted by its
+offset, cut to the top area) drawn first with the type line, pills and Is Hit On / save / armour
+over its right half, then movement / weapons; back = sizes + points + upgrades + SPECIAL
+RULES from `RulesDB.card_text` (rule's `"short"` field, else its text, shrunk to fit, then first sentences);
+`card_rules(u)` adds the unit type rule for aircraft), `CardPrint` (`cards_of(army, every_unit)` incl. transport
+cards, `cards_of_nation(nation)`, `places()` = 2 x 2 spots on A4 landscape, `layout(count, duplex, flip_long_edge)`
+in mm: duplex = 4 a page, a back page after each front page at the mirrored place (short edge: left/right swap, long
+edge: top/bottom); single = 2 a page, front + back side by side; `export_pdf(host, cards, duplex, path, progress,
+png_pages, flip_long_edge)` awaits, renders each face in a SubViewport, refuses headless / host outside the tree;
+`png_pages` also writes `<name> page N.png` via `page_image`, 10 px/mm),
+`PdfDocument` (minimal PDF 1.4 writer: JPEG XObjects via DCTDecode, rectangles; page ops are a plain Array - as a
+PackedStringArray inside the page Dictionary the appends went to a copy and every page came out white, fixed
+2026-11-13, smoke-tested).
+`PrintAssets`: flags `assets/flags/<prefix>.png`, emblems `assets/emblems/<prefix>/<name>.png` (several per nation),
+`assets/emblems/emblem_choices.json` = default per nation + per-card choice; res:// from the editor, user:// exported
+(user first); `dir_override` (smoke test). Also files the user drops straight in `assets/emblems/` / `assets/flags/`
+named after the nation, its label or prefix (`_named_after`, case / space / - / _ ignored; the user keeps 19 nation
+emblems there as `<Nation>.svg`, 2026-11-14). SVG allowed everywhere (`EXTENSIONS`); `load_svg(path, SVG_SIDE)`
+draws it sharp, both when read from the folder and when added (then stored as PNG). The nation's default emblem is
+also used in the interface (user request 2026-11-14): `PrintAssets.nation_emblem(nation)` / `emblem_icon(nation, px)`
+(downscaled, cached); `UIUtil.title_bar(..., nation)` puts it on both sides (Cards / Formations nation cards,
+`PlayerBlock`, battle team / player bars via `BattleScreen._player_nation`), `UIUtil.add_nation_item(opt, nation,
+text)` in nation drop-downs (CardBrowser keeps the nation name as item text: its filter reads it), `UnitSheet._heading`
+(card window) and the `CardTile` title strip. No emblem = nothing changes. UI `FlagsEmblemsDialog` (Cards nations page, print dialog) and the card
+window's *Emblem when printed* drop-down (Cards tab, nations with 2+ emblems). Checked by eye on rendered PNGs
+(2026-11-13); the printed result not yet checked on paper.
 
 Widgets: `ModelTile` (icon, code, name, state, tooltip with to-hit and armour, optional `- xN +`), `ModelSymbol`
 (drawn fallback icon), `DiceTray` (`play(results)`, `play_groups(groups)`), `DropZone` (`accepts`, `dropped(payload)`),
@@ -450,9 +488,9 @@ Highest priority first.
     `Combat.fire_weapon` / `bombard_group` / `defensive_fire` once the smoke test's random battle is ported to models.
 12. Performance: `BattleScreen._update_teams()` rebuilds every `ModelTile` on each `state_changed`. Update in place
     if large battles feel slow.
-13. **Spanish** covers the main screens (153 of 386 texts, 2026-11-12; `python tools/lang_strings.py --missing es`).
-    Still English: the card / formation editors, Test range, step panels' notes, and every text built with `%`
-    without `tr()` (card faces "Move / Armour / from N pts", "N card(s)", log lines).
+13. **Spanish** is complete (973 of 990 texts, 2026-11-13; the rest are examples and units). Texts were made translatable
+    by script passes (`Lang.t` around `%` / `+` texts in ui, rules, battle, data); a formatted text added without `Lang.t`
+    is invisible to `python tools/lang_strings.py --missing es`, so look at new screens in Spanish. Card data stays English.
 
 ## 8. Gotchas
 
@@ -477,6 +515,19 @@ Highest priority first.
 - Every nation's files live in `data/<prefix>/` (prefix = `UnitDatabase.prefix_of(nation)`); loaders scan one folder
   level deep (`UnitDatabase.files_in_nation_dirs`). Exported builds write to flat `user://custom_units` /
   `user://formations` instead, because res:// is read-only there.
+- **Never name a static function `reload()`** on a class: `ClassName.reload()` may call Godot's own `Script.reload()`,
+  which resets every static variable of the class (found 2026-11-13: `PrintAssets.reload()` silently cleared the smoke
+  test's `dir_override`, so the test wrote into the real `assets/` folder; renamed `forget_loaded()`). `NationDB`,
+  `FormationDB`, `ModelWeapons` and `RulesDB` still have a static `reload()`; it seems to work only because resetting
+  their statics has the same effect. Rename them if a static var must survive a reload.
+- **Popups with wrapped labels** must give those labels a fixed width (`UIUtil.wrap_label(label, width)`) and fit with
+  `UIUtil.settle_popup(dlg)` after `popup_centered()`. A label with only `autowrap_mode` can be measured before its
+  first layout as one word per line; the print window then came out taller than the screen, empty-looking, "broken
+  the third time" (timing-dependent; reproduced by opening it 4 times from the real overview, fixed 2026-11-14).
+- **Godot keeps only the last 5 run logs**: headless test runs push the user's own session logs out. Read
+  `godot.log` *before* running tests when the user reports a bug.
+- **Packed arrays are values**: `(dict["key"] as PackedStringArray).append(x)` changes a copy, not the array in the
+  Dictionary. Keep growing lists in a Dictionary as plain `Array` (bit DataTransfer's skipped list and PdfDocument).
 - `state.touch()` emits `state_changed`, which rebuilds the left column. Do not call it from slider drags.
 - After changing a model's movement call `unit.sync_movement()`.
 - `UnitInstance.alive_teams()` leaves out carried models unless that would leave none.

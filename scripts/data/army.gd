@@ -15,6 +15,9 @@ extends Resource
 ## The formations taken: [{"key": "f1", "formation_id": String}] in the order they were added.
 @export var formations: Array = []
 @export var _next_formation: int = 1
+## Free text written in the Saved armies page (stored in the saved file; not part of state_key, so writing it never
+## makes the army count as changed).
+@export var description: String = ""
 ## The saved_army file this army was last saved to or loaded from ("" = never saved) and its contents at that moment
 ## (to_json), so is_saved() can tell whether it changed since (ArmyFiles).
 var saved_path: String = ""
@@ -152,17 +155,17 @@ func room_for(u: UnitData) -> int:
 ## Why `count` more copies of `u` cannot be taken as support units ("" = they can).
 func support_problem(u: UnitData, count: int = 1) -> String:
 	if u == null:
-		return "Unknown card."
+		return Lang.t("Unknown card.")
 	if u.options.is_empty():
-		return "%s is an attachment (it comes with its parent unit) and cannot be bought on its own." % u.display_name
+		return Lang.t("%s is an attachment (it comes with its parent unit) and cannot be bought on its own.") % u.display_name
 	if u.formation_only:
 		if use_formations:
-			return "%s can only be taken inside a formation (Armies overview > Edit formation)." % u.display_name
-		return "%s can only be taken inside a formation, and this army does not use one (tick 'Uses a formation' on the Armies set-up page)." % u.display_name
+			return Lang.t("%s can only be taken inside a formation (Armies overview > Edit formation).") % u.display_name
+		return Lang.t("%s can only be taken inside a formation, and this army does not use one (tick 'Uses a formation' on the Armies set-up page).") % u.display_name
 	if use_formations and u.is_hq():
-		return "%s is an HQ: with a formation it only leads its formation (Armies overview > Edit formation)." % u.display_name
+		return Lang.t("%s is an HQ: with a formation it only leads its formation (Armies overview > Edit formation).") % u.display_name
 	if AppSettings.limit_units() and support_copies(u.id) + count > u.max_copies:
-		return "%s can be taken %d time(s) outside formations (Settings > Limit unit quantities); the army already has %d." % [
+		return Lang.t("%s can be taken %d time(s) outside formations (Settings > Limit unit quantities); the army already has %d.") % [
 				u.display_name, u.max_copies, support_copies(u.id)]
 	var clash: String = exclusive_clash(u)
 	if clash != "":
@@ -179,7 +182,7 @@ func exclusive_clash(u: UnitData, ignore: ArmyEntry = null) -> String:
 		if other == null:
 			continue
 		if u.exclusive_with.has(String(other.id)) or other.exclusive_with.has(String(u.id)):
-			return "%s cannot be taken together with %s (exclusive units)." % [u.display_name, other.display_name]
+			return Lang.t("%s cannot be taken together with %s (exclusive units).") % [u.display_name, other.display_name]
 	return ""
 
 
@@ -224,23 +227,23 @@ func slot_entry(key: String, slot_id: String) -> ArmyEntry:
 func slot_problem(key: String, slot_id: String, unit_id: StringName) -> String:
 	var f: FormationData = formation_data(key)
 	if f == null:
-		return "This formation is not in the formation files any more."
+		return Lang.t("This formation is not in the formation files any more.")
 	var u: UnitData = UnitDatabase.get_unit(unit_id)
 	if u == null:
-		return "Card %s is not in the unit data." % unit_id
+		return Lang.t("Card %s is not in the unit data.") % unit_id
 	if u.options.is_empty():
-		return "%s has no sizes to buy." % u.display_name
+		return Lang.t("%s has no sizes to buy.") % u.display_name
 	if slot_id == "hq":
 		return "" if String(unit_id) == f.hq else "Only %s can lead this formation." % f.hq
 	var s: Dictionary = f.slot(slot_id)
 	if s.is_empty():
-		return "The formation has no slot %s." % slot_id
+		return Lang.t("The formation has no slot %s.") % slot_id
 	if not (s["units"] as PackedStringArray).has(String(unit_id)):
-		return "%s cannot fill this slot." % u.display_name
+		return Lang.t("%s cannot fill this slot.") % u.display_name
 	for other in f.exclusive_partners(slot_id):
 		if slot_entry(key, other) != null:
 			var os: Dictionary = f.slot(other)
-			return "This slot is exclusive with the %s slot (%s), which is already filled." % [str(os.get("group", other)), other]
+			return Lang.t("This slot is exclusive with the %s slot (%s), which is already filled.") % [str(os.get("group", other)), other]
 	return ""
 
 
@@ -278,20 +281,20 @@ func formation_problems(key: String) -> PackedStringArray:
 	var out: PackedStringArray = []
 	var f: FormationData = formation_data(key)
 	if f == null:
-		out.append("formation not found in the formation files")
+		out.append(Lang.t("formation not found in the formation files"))
 		return out
 	if slot_entry(key, "hq") == null:
-		out.append("no HQ (%s)" % f.hq)
+		out.append(Lang.t("no HQ (%s)") % f.hq)
 	for s in f.slots:
 		if bool(s["compulsory"]) and slot_entry(key, str(s["id"])) == null:
-			out.append("compulsory %s slot empty" % str(s["group"]))
+			out.append(Lang.t("compulsory %s slot empty") % str(s["group"]))
 	for g: PackedStringArray in f.exclusive:
 		var filled: int = 0
 		for sid in g:
 			if slot_entry(key, sid) != null:
 				filled += 1
 		if filled > 1:
-			out.append("only one of %s may be filled" % ", ".join(g))
+			out.append(Lang.t("only one of %s may be filled") % ", ".join(g))
 	return out
 
 
@@ -299,7 +302,7 @@ func formation_problems(key: String) -> PackedStringArray:
 func list_problems() -> PackedStringArray:
 	var out: PackedStringArray = []
 	if AppSettings.use_formations() and not has_formation():
-		out.append("no formation (Settings > Use formations is on)")
+		out.append(Lang.t("no formation (Settings > Use formations is on)"))
 	if use_formations:
 		for f in formations:
 			var fd: FormationData = formation_data(str(f["key"]))
@@ -312,11 +315,11 @@ func list_problems() -> PackedStringArray:
 			continue
 		counted[u.id] = true
 		if u.formation_only:
-			out.append("%s can only be taken inside a formation" % u.display_name)
+			out.append(Lang.t("%s can only be taken inside a formation") % u.display_name)
 		if use_formations and u.is_hq():
-			out.append("%s is an HQ: with formations it must lead a formation" % u.display_name)
+			out.append(Lang.t("%s is an HQ: with formations it must lead a formation") % u.display_name)
 		if AppSettings.limit_units() and support_copies(u.id) > u.max_copies:
-			out.append("%s: %d copies, at most %d" % [u.display_name, support_copies(u.id), u.max_copies])
+			out.append(Lang.t("%s: %d copies, at most %d") % [u.display_name, support_copies(u.id), u.max_copies])
 		var clash: String = exclusive_clash(u)
 		if clash != "":
 			out.append(clash)
@@ -378,14 +381,14 @@ func army_clash(u: UnitData, ignore: ArmyEntry = null) -> String:
 			continue
 		var other: UnitData = e.get_unit()
 		if other != null and (u.exclusive_with.has(String(other.id)) or other.exclusive_with.has(String(u.id))):
-			return "%s is exclusive with %s, which is in the army." % [u.display_name, other.display_name]
+			return Lang.t("%s is exclusive with %s, which is in the army.") % [u.display_name, other.display_name]
 	return ""
 
 
 ## Turns formations on or off for this army. Returns "" or why it was refused (formations still in the army).
 func set_use_formations(on: bool) -> String:
 	if not on and not formations.is_empty():
-		return "Remove the %d formation(s) first: their units would be left without a formation." % formations.size()
+		return Lang.t("Remove the %d formation(s) first: their units would be left without a formation.") % formations.size()
 	use_formations = on
 	return ""
 
@@ -402,7 +405,7 @@ func require_formation() -> String:
 		return ""
 	var list: Array = FormationDB.for_nation(nation)
 	if list.is_empty():
-		return "%s has no formations, and Settings > Use formations is on." % RulesDB.nation_label(nation)
+		return Lang.t("%s has no formations, and Settings > Use formations is on.") % RulesDB.nation_label(nation)
 	use_formations = true
 	set_main_formation((list[0] as FormationData).id)
 	return ""
@@ -436,6 +439,7 @@ func to_dict() -> Dictionary:
 		"version": 1,
 		"army_name": army_name,
 		"nation": nation,
+		"description": description,
 		"points_limit": points_limit,
 		"use_formations": use_formations,
 		"formations": out_forms,
@@ -453,6 +457,7 @@ func to_json() -> String:
 func state_key() -> String:
 	var d: Dictionary = to_dict()
 	d.erase("total_points")
+	d.erase("description")
 	for e in d["entries"]:
 		for k in ["card", "size", "points"]:
 			(e as Dictionary).erase(k)
@@ -477,10 +482,11 @@ func mark_saved(path: String) -> void:
 static func from_dict(d: Dictionary) -> Dictionary:
 	var warnings: PackedStringArray = []
 	if str(d.get("format", "")) != "TY helper army" or not d.has("entries"):
-		return {"army": null, "warnings": warnings, "error": "This is not a saved army file."}
+		return {"army": null, "warnings": warnings, "error": Lang.t("This is not a saved army file.")}
 	var a: Army = Army.new()
 	a.army_name = str(d.get("army_name", "Army"))
 	a.nation = str(d.get("nation", ""))
+	a.description = str(d.get("description", ""))
 	a.points_limit = int(d.get("points_limit", 0))
 	a.use_formations = bool(d.get("use_formations", false))
 	a._next_formation = maxi(int(d.get("next_formation", 1)), 1)
@@ -490,7 +496,7 @@ static func from_dict(d: Dictionary) -> Dictionary:
 		var key: String = str((f as Dictionary).get("key", ""))
 		if FormationDB.get_formation(fid) == null:
 			dropped_forms[key] = true
-			warnings.append("Formation '%s' (%s) is not in the formation files any more: it and its units were left out."
+			warnings.append(Lang.t("Formation '%s' (%s) is not in the formation files any more: it and its units were left out.")
 					% [str((f as Dictionary).get("name", fid)), fid])
 			continue
 		a.formations.append({"key": key, "formation_id": fid})
@@ -504,11 +510,11 @@ static func from_dict(d: Dictionary) -> Dictionary:
 		var uid: StringName = StringName(str(e.get("unit_id", "")))
 		var u: UnitData = UnitDatabase.get_unit(uid)
 		if u == null:
-			warnings.append("Card %s (%s) is not in the unit data: left out." % [uid, str(e.get("card", "?"))])
+			warnings.append(Lang.t("Card %s (%s) is not in the unit data: left out.") % [uid, str(e.get("card", "?"))])
 			continue
 		var oi: int = int(e.get("option_index", 0))
 		if u.get_option(oi) == null:
-			warnings.append("%s has no size %d any more: the first size was used." % [u.display_name, oi + 1])
+			warnings.append(Lang.t("%s has no size %d any more: the first size was used.") % [u.display_name, oi + 1])
 			oi = 0
 			if u.get_option(0) == null:
 				continue

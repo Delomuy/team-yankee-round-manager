@@ -70,8 +70,8 @@ static func parse(text: String, nation: String) -> Dictionary:
 	var lines: PackedStringArray = t.split("\n")
 	var starts: Array = _find_unit_starts(lines)
 	if starts.is_empty():
-		warnings.append("No cards recognised. Each card starts with a line 'Name ID' (e.g. 'T-80 Tank Company TS138') "
-				+ "followed by its type line and the TACT. line.")
+		warnings.append(Lang.t("No cards recognised. Each card starts with a line 'Name ID' (e.g. 'T-80 Tank Company TS138') "
+				+ "followed by its type line and the TACT. line."))
 	var units: Array = []
 	for n in starts.size():
 		var start: int = starts[n]
@@ -136,7 +136,7 @@ static func map_category(label: String, warnings: PackedStringArray, uid: String
 	for w in ["infantry", "gun", "team", "troop"]:
 		if l.contains(w):
 			return "ground"
-	warnings.append("%s: unknown card type '%s'; made Armored - check" % [uid, label])
+	warnings.append(Lang.t("%s: unknown card type '%s'; made Armored - check") % [uid, label])
 	return "armored"
 
 
@@ -205,7 +205,7 @@ static func _group_options(entries: Array, uid: String, warnings: PackedStringAr
 			options.append(_close(buf, int(e["points"]), int(e["dynamic"])))
 			buf = []
 	if not buf.is_empty():
-		warnings.append("%s: size lines after the last price have no points; added as a 0-point size - check" % uid)
+		warnings.append(Lang.t("%s: size lines after the last price have no points; added as a 0-point size - check") % uid)
 		options.append(_close(buf, 0, -1))
 	return options
 
@@ -233,7 +233,7 @@ static func _close(buf: Array, points: int, dynamic: int) -> Dictionary:
 ## Parses ONE stat card: type line, movement, sizes, weapons, ratings.
 static func _parse_card(name: String, uid: String, rows: Array, nation: String, warnings: PackedStringArray) -> Dictionary:
 	if rows.is_empty():
-		warnings.append("%s: empty card" % uid)
+		warnings.append(Lang.t("%s: empty card") % uid)
 		return {}
 	var parts: Array = []
 	for p in str(rows[0]).split(","):
@@ -272,7 +272,7 @@ static func _parse_card(name: String, uid: String, rows: Array, nation: String, 
 					unit[keys[k]] = move_value(str(tokens[k]))
 				unit["cross_skill"] = stat_value(str(tokens[4]))
 			else:
-				warnings.append("%s: could not read the movement line '%s'" % [uid, s])
+				warnings.append(Lang.t("%s: could not read the movement line '%s'") % [uid, s])
 			section = "options"
 			continue
 		if low.begins_with("tact"):
@@ -301,7 +301,7 @@ static func _parse_card(name: String, uid: String, rows: Array, nation: String, 
 		elif section == "weapons":
 			var wm: RegExMatch = _rx("weapon").search(s)
 			if wm == null:
-				warnings.append("%s: could not read the weapon line '%s'" % [uid, s])
+				warnings.append(Lang.t("%s: could not read the weapon line '%s'") % [uid, s])
 				continue
 			var cms: Array = []
 			for cm in _rx("cm").search_all(wm.get_string("range")):
@@ -320,7 +320,7 @@ static func _parse_card(name: String, uid: String, rows: Array, nation: String, 
 					"salvo": kinds.has("salvo"), "artillery": kinds.has("artillery"),
 					"anti_tank": stat_value(wm.get_string("at")), "firepower": stat_value(wm.get_string("fp")), "rules": rules})
 		else:
-			warnings.append("%s: ignored line '%s'" % [uid, s])
+			warnings.append(Lang.t("%s: ignored line '%s'") % [uid, s])
 
 	unit["options"] = _group_options(entries, uid, warnings) if not entries.is_empty() else []
 	if entries.is_empty() and unit.has("passengers"):
@@ -329,9 +329,9 @@ static func _parse_card(name: String, uid: String, rows: Array, nation: String, 
 		if label.to_lower().contains("formation"):
 			unit["options"] = [{"label": "1x %s" % name, "models": 1, "transport_models": 0, "points": 0,
 					"points_dynamic": 0, "composition": []}]
-			warnings.append("%s: no size or price lines; made one free model - check" % uid)
+			warnings.append(Lang.t("%s: no size or price lines; made one free model - check") % uid)
 		else:
-			warnings.append("%s: no size lines found" % uid)
+			warnings.append(Lang.t("%s: no size lines found") % uid)
 	if not upgrades.is_empty():
 		unit["upgrades"] = upgrades
 	if not notes.is_empty():
@@ -348,7 +348,7 @@ static func _parse_card(name: String, uid: String, rows: Array, nation: String, 
 		unit["transport_ids"] = refs
 	unit["weapons"] = weapons
 	if weapons.is_empty() and not bool(unit.get("is_attachment", false)):
-		warnings.append("%s: no weapons found" % uid)
+		warnings.append(Lang.t("%s: no weapons found") % uid)
 	for key in ["tactical", "courage"]:
 		if not unit.has(key):
 			warnings.append("%s: missing %s" % [uid, key])
@@ -387,9 +387,9 @@ static func _merge_cards(uid: String, name: String, cards: Array, warnings: Pack
 				tot[k] = int(tot[k]) + int(o[k])
 		main["options"] = [{"label": " + ".join(labels), "models": tot["models"], "transport_models": tot["transport_models"],
 				"points": tot["points"], "points_dynamic": tot["points_dynamic"], "composition": comp}]
-		warnings.append("%s: made of %d stat cards; priced as the SUM of the card prices (%d pts) - check" % [uid, cards.size(), int(tot["points"])])
+		warnings.append(Lang.t("%s: made of %d stat cards; priced as the SUM of the card prices (%d pts) - check") % [uid, cards.size(), int(tot["points"])])
 	else:
-		warnings.append("%s: made of %d stat cards with several sizes each; only the first card's sizes are used - check" % [uid, cards.size()])
+		warnings.append(Lang.t("%s: made of %d stat cards with several sizes each; only the first card's sizes are used - check") % [uid, cards.size()])
 	for c: Dictionary in subs:
 		c["options"] = []
 	return cards
@@ -401,7 +401,7 @@ static func _parse_block(name: String, uid: String, lines: Array, nation: String
 		if str(l).strip_edges() != "":
 			rows.append(str(l).strip_edges())
 	if rows.is_empty():
-		warnings.append("%s: empty card" % uid)
+		warnings.append(Lang.t("%s: empty card") % uid)
 		return []
 	var cuts: Array = []
 	for i in rows.size() - 1:

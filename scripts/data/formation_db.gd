@@ -234,7 +234,7 @@ static func save_nation(nation: String) -> String:
 	data["formations"] = list
 	var file: FileAccess = FileAccess.open(path, FileAccess.WRITE)
 	if file == null:
-		return "Could not write %s (error %d)" % [path, FileAccess.get_open_error()]
+		return Lang.t("Could not write %s (error %d)") % [path, FileAccess.get_open_error()]
 	file.store_string(JSON.stringify(data, "  ", false) + "\n")
 	file.close()
 	_files[nation] = fname

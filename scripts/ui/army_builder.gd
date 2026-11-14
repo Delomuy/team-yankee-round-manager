@@ -114,7 +114,7 @@ func _build_setup_page() -> void:
 		var nation_opt: OptionButton = OptionButton.new()
 		nation_opt.custom_minimum_size = Vector2(190, 0)
 		for n in nations:
-			nation_opt.add_item(RulesDB.nation_label(String(n)))
+			UIUtil.add_nation_item(nation_opt, String(n))
 		var at: int = nations.find(army.nation)
 		nation_opt.select(at if at >= 0 else i % maxi(nations.size(), 1))
 		grid.add_child(nation_opt)
@@ -329,8 +329,12 @@ func _save_row(index: int, army: Army) -> Control:
 	var b: Button = UIUtil.button("Save army", _saved.save_player.bind(index))
 	b.tooltip_text = Lang.t("Save to %s") % ArmyFiles.file_name(army)
 	row.add_child(b)
+	var pr: Button = UIUtil.button("Print cards...", func() -> void: CardPrintDialog.open(self, army))
+	pr.tooltip_text = "Save every card of this army as an A4 PDF to print (12 cm cards, front and back)"
+	pr.disabled = army.entries.is_empty()
+	row.add_child(pr)
 	var l: Label = UIUtil.label(SavedArmiesPage.saved_text(army), UIUtil.GOOD if army.is_saved() else Color(0.35, 0.35, 0.35))
-	l.custom_minimum_size = Vector2(220, 0)
+	l.custom_minimum_size = Vector2(150, 0)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	row.add_child(l)
 	return row

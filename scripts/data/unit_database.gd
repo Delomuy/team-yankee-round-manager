@@ -13,6 +13,8 @@ extends Node
 
 ## A card was made, changed, restored or deleted in the program (the card grids update that card).
 signal cards_changed(id: String)
+## Every card was read again (reload_all, after importing unit data): card grids rebuild all their cards.
+signal reloaded
 
 const DATA_DIR := "res://data"
 const CUSTOM_USER_DIR := "user://custom_units"
@@ -40,14 +42,43 @@ func _ready() -> void:
 
 
 ## Loads the unit file of every nation folder in res://data, then the custom cards. Returns the file count.
+## In an exported program unit files imported from a zip (DataTransfer) are in user://units and replace the res://
+## file of the same name.
 func load_all() -> int:
 	var count: int = 0
+	var by_name: Dictionary = {}     # file name -> path
 	for f in files_in_nation_dirs(DATA_DIR, MAIN_SUFFIX):
-		if not f.ends_with(CUSTOM_SUFFIX) and load_from_file(f):
+		if not f.ends_with(CUSTOM_SUFFIX):
+			by_name[f.get_file()] = f
+	if not OS.has_feature("editor") and DirAccess.dir_exists_absolute(DataTransfer.USER_UNITS_DIR):
+		for file in DirAccess.get_files_at(DataTransfer.USER_UNITS_DIR):
+			if file.ends_with(MAIN_SUFFIX) and not file.ends_with(CUSTOM_SUFFIX):
+				by_name[file] = DataTransfer.USER_UNITS_DIR.path_join(file)
+	var names: Array = by_name.keys()
+	names.sort()
+	for file: String in names:
+		if load_from_file(str(by_name[file])):
 			count += 1
 	if count == 0:
 		push_error("No unit .json files found in data/<nation>/. Run: python tools/convert_units.py --all")
 	load_custom()
+	return count
+
+
+## Forgets every card and reads all files again, with the nations, formations and model weapons (after importing unit
+## data, DataTransfer). Emits `reloaded`. Returns the unit file count.
+func reload_all() -> int:
+	units.clear()
+	nation_prefix.clear()
+	custom_ids.clear()
+	deleted_ids.clear()
+	_base.clear()
+	_custom_nations.clear()
+	var count: int = load_all()
+	NationDB.reload()
+	FormationDB.reload()
+	ModelWeapons.reload()
+	reloaded.emit()
 	return count
 
 
@@ -164,9 +195,9 @@ func build_unit(d: Dictionary) -> UnitData:
 func save_custom(d: Dictionary) -> String:
 	var u: UnitData = _build(d)
 	if u == null:
-		return "Unknown category"
+		return Lang.t("Unknown category")
 	if String(u.id) == "":
-		return "The card has no id"
+		return Lang.t("The card has no id")
 	units[u.id] = u
 	custom_ids[String(u.id)] = true
 	_custom_nations[u.nation] = true
@@ -216,7 +247,7 @@ func remove_custom(id: String) -> String:
 func delete_card(id: String) -> String:
 	var u: UnitData = units.get(StringName(id))
 	if u == null:
-		return "There is no card %s" % id
+		return Lang.t("There is no card %s") % id
 	if not _base.has(id):
 		return remove_custom(id)
 	custom_ids.erase(id)
@@ -231,10 +262,10 @@ func delete_card(id: String) -> String:
 ## Brings back a card of the main files that was deleted in the program. Returns "" or the error text.
 func restore_deleted(id: String) -> String:
 	if not deleted_ids.has(id) or not _base.has(id):
-		return "%s is not a deleted card" % id
+		return Lang.t("%s is not a deleted card") % id
 	var u: UnitData = _build(_base[id])
 	if u == null:
-		return "Could not read the original of %s" % id
+		return Lang.t("Could not read the original of %s") % id
 	deleted_ids.erase(id)
 	units[u.id] = u
 	var err: String = write_custom()
@@ -323,7 +354,7 @@ func write_custom() -> String:
 			data["deleted"] = ids_gone      # cards of the main files deleted in the program (Cards > Deleted cards)
 		var f: FileAccess = FileAccess.open(path, FileAccess.WRITE)
 		if f == null:
-			return "Could not write %s (error %d)" % [path, FileAccess.get_open_error()]
+			return Lang.t("Could not write %s (error %d)") % [path, FileAccess.get_open_error()]
 		f.store_string(JSON.stringify(data, "  ", false) + "\n")
 		f.close()
 	return ""

@@ -412,7 +412,7 @@ func start_test(step: int, active: int) -> BattleState:
 	state = BattleState.new()
 	state.setup_units(["A: " + units[0].data.display_name, "B: " + units[1].data.display_name], [0, 1], [[units[0]], [units[1]]], ["#1f4f9a", "#a82a1a"])
 	state.log_line(Lang.t("[color=#1b5fa8][b]Test range.[/b] Start: %s, %s plays. Every roll and every special rule that is applied is written here.[/color]") % [
-			STEPS[step], "A" if active == 0 else "B"])
+			Lang.t(STEPS[step]), "A" if active == 0 else "B"])
 	if step > 0:
 		state.next_phase()                           # round 0 -> round 1, A's Starting Step
 		if active == 1:

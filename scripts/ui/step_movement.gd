@@ -147,7 +147,7 @@ func _on_mode(idx: int, u: UnitInstance, m: TeamState, slider: HSlider, dist_lbl
 	u.sync_movement()
 	_show_distance(u, m, dist_lbl)
 	var note: String = " (Dash: cannot Shoot or Assault)" if idx >= UnitInstance.MoveMode.TERRAIN_DASH else ""
-	state.log_line(Lang.t("%s %s moves: %s%s") % [state.tag(u), TYRules.esc(m.code), UnitInstance.MOVE_NAMES[idx], note])
+	state.log_line(Lang.t("%s %s moves: %s%s") % [state.tag(u), TYRules.esc(m.code), Lang.t(UnitInstance.MOVE_NAMES[idx]), note])
 	state.touch()
 
 
@@ -164,7 +164,7 @@ func _on_all_mode(idx: int, u: UnitInstance) -> void:
 			m.move_mode = idx
 			m.move_distance = mini(m.move_distance, u.slider_limit(idx)) if idx != UnitInstance.MoveMode.HALTED else 0
 	u.sync_movement()
-	state.log_line(Lang.t("%s moves: %s (all models)") % [state.tag(u), UnitInstance.MOVE_NAMES[idx]])
+	state.log_line(Lang.t("%s moves: %s (all models)") % [state.tag(u), Lang.t(UnitInstance.MOVE_NAMES[idx])])
 	state.touch()
 	rebuild.call_deferred()
 
@@ -203,7 +203,7 @@ func _on_order(idx: int, u: UnitInstance, test_btn: Button, order_result: Label)
 	if u.order == "cross_here":
 		state.log_line(Lang.t("%s issues Cross Here: teams within 15cm of the Leader reduce their Cross rating by 1 (they cannot Shoot this turn).") % state.tag(u))
 	elif u.order != "":
-		state.log_line(Lang.t("%s issues a Movement Order: %s") % [state.tag(u), str(ORDERS[idx][1])])
+		state.log_line(Lang.t("%s issues a Movement Order: %s") % [state.tag(u), Lang.t(str(ORDERS[idx][1]))])
 	state.touch()
 
 

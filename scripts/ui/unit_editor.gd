@@ -150,7 +150,7 @@ func _card_grid() -> Control:
 	g.add_child(UIUtil.label("Nation:"))
 	var nat: OptionButton = OptionButton.new()
 	for n: String in _nations:
-		nat.add_item(RulesDB.nation_label(n))
+		UIUtil.add_nation_item(nat, n)
 	var at: int = _nations.find(str(_d["nation"]))
 	if at < 0:
 		nat.add_item(str(_d["nation"]))

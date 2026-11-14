@@ -27,8 +27,9 @@ LANG_DIR = PROJECT / "lang"
 LIT = r'"(?:[^"\\\n]|\\.)*"'
 CHAIN = re.compile(rf'({LIT}(?:\s*\\?\s*\+\s*{LIT})*)(\s*%)?')
 CONTEXT = re.compile(
-    r'(?:UIUtil\.(?:label|bold_label|button|check|note|heading|section|small_button)\(\s*'
+    r'(?:UIUtil\.(?:label|bold_label|button|check|note|heading|section|small_button|title_bar)\(\s*'
     r'|\.(?:text|tooltip_text|title|ok_button_text|cancel_button_text|dialog_text|placeholder_text)\s*=\s*'
+    r'|\b_?(?:grid_frame|_row)\(\s*'
     r'|\badd_(?:item|button|check_item)\(\s*'
     r'|(?P<tr>\btr|Lang\.t)\(\s*)')
 # Texts held in constants or passed through variables, which the scan cannot see (MainMenu.SECTIONS / HINTS,
@@ -38,7 +39,9 @@ CONSTANT_TEXTS = [
     "Browse every unit card", "Every nation's formations: look at them, try them out, edit them",
     "Build the armies of 2 to 8 players", "Run the battle step by step", "Try any rule with two test units",
     "Game options (dice input ...), language and title picture", "Delete card", "Delete", "Restore original",
-    "Every card of every nation",
+    "Every card of every nation", "Edit armies", "Test settings",
+    # nation labels (RulesDB.nation_label; the nation filter shows the raw names, hence EastGerman / WestGerman)
+    "American", "ANZAC", "Belgian", "British", "Canadian", "Cuban", "Czechoslovak", "Danish", "Dutch", "East German", "EastGerman", "Finnish", "France", "Iranian", "Iraqi", "Israeli", "Norwegian", "Polish", "Soviet", "Swedish", "Syrian", "West German", "WestGerman",
 ]
 HELP = ("The English texts of the program (the keys of every language file). To add a language: copy this file to "
         "<code>.json, set code and name, and replace each text with its translation; texts left out stay in English. "
@@ -66,7 +69,21 @@ def scan():
             if len(s.strip()) < 2 or not re.search(r"[A-Za-z]", s) or s.startswith(("res://", "user://")):
                 continue
             found.setdefault(s, f.name)
-        for m in re.finditer(r'UIUtil\.option\(\s*\[([^\]]*)\]', text):     # drop-downs: UIUtil.option(["All types", ...])
+        # lists of shown names kept in constants (step names, move kinds, orders, headings, menu sections and hints)
+        for m in re.finditer(r'const (?:SECTIONS|PHASE_NAMES|MOVE_NAMES|STEPS|HEADERS|ORDERS|HINTS)\s*:?=\s*([\[{])', text):
+            close = "]" if m.group(1) == "[" else "}"
+            depth, j = 0, m.start(1)
+            while j < len(text):
+                depth += text[j] == m.group(1)
+                depth -= text[j] == close
+                if depth == 0:
+                    break
+                j += 1
+            for p in re.findall(LIT, text[m.start(1):j]):
+                s = ast.literal_eval(p)
+                if re.search(r"[A-Za-z]", s) and not re.fullmatch(r"[a-z_]+", s):
+                    found.setdefault(s, f.name)
+        for m in re.finditer(r'(?:UIUtil\.option|_cells)\(\s*\[([^\]]*)\]', text):     # drop-downs: UIUtil.option(["All types", ...])
             for p in re.findall(LIT, m.group(1)):
                 s = ast.literal_eval(p)
                 if len(s.strip()) >= 2 and re.search(r"[A-Za-z]", s):

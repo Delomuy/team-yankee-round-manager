@@ -102,7 +102,7 @@ func spawn_units(owner_id: int) -> Array:
 					continue
 				var carrier: UnitInstance = UnitInstance.new(tdata, null, owner_id, int(item.get("count", 1)))
 				carrier.transport_of = inst
-				carrier.label = "%s (transport of %s)" % [tdata.display_name, inst.label]
+				carrier.label = Lang.t("%s (transport of %s)") % [tdata.display_name, inst.label]
 				list.append(carrier)
 	_instances[owner_id] = list
 	units_spawned.emit(owner_id, list)

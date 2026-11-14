@@ -134,7 +134,7 @@ func _nation_card(n: String) -> Control:
 			filled += 1
 	var v: VBoxContainer = UIUtil.vbox(4)
 	v.custom_minimum_size = NATION_CARD - Vector2(20, 20)
-	v.add_child(UIUtil.title_bar(RulesDB.nation_label(n).to_upper(), "", CardTile.nation_color_for(n), 20))
+	v.add_child(UIUtil.title_bar(RulesDB.nation_label(n).to_upper(), "", CardTile.nation_color_for(n), 20, n))
 	v.add_child(UIUtil.bold_label(Lang.t("%d formation(s)") % forms.size(), 16, UIUtil.INK, HORIZONTAL_ALIGNMENT_LEFT))
 	v.add_child(UIUtil.label(Lang.t("%d with slots, %d still blank") % [filled, forms.size() - filled], Color(0.35, 0.35, 0.35)))
 	var divs: PackedStringArray = FormationDB.divisions(n)

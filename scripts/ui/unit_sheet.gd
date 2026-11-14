@@ -233,7 +233,15 @@ func _heading() -> Control:
 	v.add_child(_label("TEAM YANKEE", 12, Color(1, 1, 1, 0.85)))
 	v.add_child(_label(unit.display_name.to_upper(), 26, Color.WHITE, true))
 	v.add_child(_label("%s  -  %s" % [String(unit.id), RulesDB.nation_label(unit.nation)], 12, Color(1, 1, 1, 0.7)))
-	return _panel(_style(_color, CLEAR, 0, 10, 8, 6), v)
+	var icon: Texture2D = PrintAssets.emblem_icon(unit.nation, 128)     # the nation's emblem on both sides, as printed
+	if icon == null:
+		return _panel(_style(_color, CLEAR, 0, 10, 8, 6), v)
+	var h: HBoxContainer = UIUtil.hbox(10)
+	h.add_child(UIUtil.emblem_rect(icon, 60))
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	h.add_child(v)
+	h.add_child(UIUtil.emblem_rect(icon, 60))
+	return _panel(_style(_color, CLEAR, 0, 10, 8, 6), h)
 
 
 # ------------------------------------------------------------------ left: options

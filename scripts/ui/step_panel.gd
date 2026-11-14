@@ -24,7 +24,7 @@ func unit_text(u: UnitInstance) -> String:
 
 
 func player_title(step: String) -> String:
-	return "%s - %s" % [step, state.active_name()]
+	return "%s - %s" % [Lang.t(step), state.active_name()]
 
 
 # ------------------------------------------------------------------ where a model is (used by the Movement step)
@@ -106,7 +106,7 @@ func fill_models(box: VBoxContainer, units: Array, chosen: Array, mark: int, on_
 	for u: UnitInstance in units:
 		var info: String = u.label
 		if u.moved():
-			info += Lang.t("   (%s %dcm)") % [UnitInstance.MOVE_NAMES[u.move_mode], u.move_distance]
+			info += Lang.t("   (%s %dcm)") % [Lang.t(UnitInstance.MOVE_NAMES[u.move_mode]), u.move_distance]
 		if u.pinned:
 			info += Lang.t("   PINNED")
 		box.add_child(UIUtil.bold_label(info, 12, UIUtil.INK, HORIZONTAL_ALIGNMENT_LEFT))

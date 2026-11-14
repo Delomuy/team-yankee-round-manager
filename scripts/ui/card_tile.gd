@@ -109,6 +109,10 @@ func setup(u: UnitData, p_size: Vector2) -> void:
 	sb.content_margin_bottom = 3
 	strip.add_theme_stylebox_override("panel", sb)
 	var tbox: VBoxContainer = UIUtil.vbox(0)
+	var icon: Texture2D = PrintAssets.emblem_icon(u.nation, 56)       # the nation's emblem left of the name
+	var icon_w: float = 0.0
+	if icon != null:
+		icon_w = 32.0 if compact else 34.0
 	var name_lbl: Label = Label.new()
 	name_lbl.text = u.display_name
 	name_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -116,16 +120,23 @@ func setup(u: UnitData, p_size: Vector2) -> void:
 	name_lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	name_lbl.add_theme_font_size_override("font_size", 13)
 	name_lbl.add_theme_color_override("font_color", Color(1, 1, 1))
-	name_lbl.custom_minimum_size = Vector2(inner_w - 14.0, 36)
+	name_lbl.custom_minimum_size = Vector2(inner_w - 14.0 - icon_w, 36)
 	tbox.add_child(name_lbl)
 	var id_lbl: Label = Label.new()
-	id_lbl.text = "%s  -  %s" % [String(u.id), u.nation]
+	id_lbl.text = "%s  -  %s" % [String(u.id), RulesDB.nation_label(u.nation)]
 	id_lbl.add_theme_font_size_override("font_size", 10)
 	id_lbl.add_theme_color_override("font_color", Color(1, 1, 1, 0.75))
 	id_lbl.clip_text = true
-	id_lbl.custom_minimum_size = Vector2(inner_w - 14.0, 14)
+	id_lbl.custom_minimum_size = Vector2(inner_w - 14.0 - icon_w, 14)
 	tbox.add_child(id_lbl)
-	strip.add_child(tbox)
+	if icon != null:
+		var row: HBoxContainer = UIUtil.hbox(4)
+		row.mouse_filter = Control.MOUSE_FILTER_PASS
+		row.add_child(UIUtil.emblem_rect(icon, icon_w - 4.0))
+		row.add_child(tbox)
+		strip.add_child(row)
+	else:
+		strip.add_child(tbox)
 	box.add_child(strip)
 
 	# ---- picture (or a coloured placeholder)

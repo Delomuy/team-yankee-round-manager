@@ -59,14 +59,14 @@ func dismount() -> void:
 
 func place_text() -> String:
 	if not mounted():
-		return "in a building" if in_building else ""
+		return Lang.t("in a building") if in_building else ""
 	return ("on top of %s" if on_top else "inside %s") % carrier.code
 
 
 func status_text() -> String:
 	match status:
 		Status.BAILED_OUT:
-			return "Bailed out"
+			return Lang.t("Bailed out")
 		Status.DESTROYED:
 			return "Destroyed"
 	return "OK"

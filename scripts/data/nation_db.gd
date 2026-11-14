@@ -102,14 +102,14 @@ static func add_problem(name: String, prefix: String) -> String:
 	_ensure()
 	var nm: String = name.strip_edges()
 	if nm == "":
-		return "Type the nation's name."
+		return Lang.t("Type the nation's name.")
 	if all().has(nm):
-		return "There is already a nation called %s." % nm
+		return Lang.t("There is already a nation called %s.") % nm
 	if prefix_for_name(prefix) != prefix or prefix == "":
-		return "The file prefix may only hold lower-case letters and digits."
+		return Lang.t("The file prefix may only hold lower-case letters and digits.")
 	for other in UnitDatabase.nation_prefix:
 		if str(UnitDatabase.nation_prefix[other]) == prefix:
-			return "The file prefix %s is used by %s." % [prefix, other]
+			return Lang.t("The file prefix %s is used by %s.") % [prefix, other]
 	return ""
 
 
@@ -129,10 +129,10 @@ static func add(name: String, shown: String, prefix: String, col: Color) -> Stri
 static func remove(name: String) -> String:
 	_ensure()
 	if not _added.has(name):
-		return "%s was not added in the program." % name
+		return Lang.t("%s was not added in the program.") % name
 	for u: UnitData in UnitDatabase.units.values():
 		if u.nation == name:
-			return "%s still has cards; delete them first." % name
+			return Lang.t("%s still has cards; delete them first.") % name
 	_added.erase(name)
 	UnitDatabase.nation_prefix.erase(name)
 	return _save()
@@ -149,7 +149,7 @@ static func _save() -> String:
 		list.append(_added[nm])
 	var f: FileAccess = FileAccess.open(path, FileAccess.WRITE)
 	if f == null:
-		return "Could not write %s (error %d)" % [path, FileAccess.get_open_error()]
+		return Lang.t("Could not write %s (error %d)") % [path, FileAccess.get_open_error()]
 	f.store_string(JSON.stringify({"_help": "Nations added in the program (Cards > Nations ... / New nation). "
 			+ "name = as in the unit files, label = shown, prefix = file prefix, color = card colour.", "nations": list}, "  ", false) + "\n")
 	f.close()

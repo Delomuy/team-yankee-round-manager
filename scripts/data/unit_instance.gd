@@ -306,16 +306,16 @@ func register_hits(n: int) -> bool:
 
 
 func status_text() -> String:
-	var s: String = "%d/%d models" % [total_teams() - count_status(TeamState.Status.DESTROYED), total_teams()]
+	var s: String = Lang.t("%d/%d models") % [total_teams() - count_status(TeamState.Status.DESTROYED), total_teams()]
 	if mounted_count() > 0:
 		s += ", %d carried" % mounted_count()
 	var bailed: int = count_status(TeamState.Status.BAILED_OUT)
 	if bailed > 0:
-		s += ", %d bailed out" % bailed
+		s += Lang.t(", %d bailed out") % bailed
 	if pinned:
 		s += ", PINNED"
 	if foxholes:
-		s += ", in Foxholes"
+		s += Lang.t(", in Foxholes")
 	if is_destroyed():
 		s = "DESTROYED"
 	return s

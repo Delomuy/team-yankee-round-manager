@@ -75,8 +75,8 @@ func setup_units(names: Array, teams: Array, lists: Array, colors: Array = []) -
 	var sides: PackedStringArray = []
 	for t in turn_order:
 		sides.append(team_tag(t))
-	log_line("[b]Battle:[/b] %s." % "  vs  ".join(sides))
-	log_line("[b]Round 0[/b] - set-up: drag the infantry into or onto the vehicles that carry them, then start round 1.")
+	log_line(Lang.t("[b]Battle:[/b] %s.") % Lang.t("  vs  ").join(sides))
+	log_line(Lang.t("[b]Round 0[/b] - set-up: drag the infantry into or onto the vehicles that carry them, then start round 1."))
 
 
 # ------------------------------------------------------------------ model codes
@@ -167,24 +167,24 @@ func mount_problem(t: TeamState, carrier: TeamState, on_top: bool = false) -> St
 		if not t.mounted() or in_setup():
 			return ""
 		if t.mounted_this_turn:
-			return "%s mounted this turn: a Team cannot Mount and Dismount in the same turn." % t.code
+			return Lang.t("%s mounted this turn: a Team cannot Mount and Dismount in the same turn.") % t.code
 		if t.carrier.move_mode != UnitInstance.MoveMode.HALTED:
-			return "%s cannot Dismount: its Transport %s has already moved (Dismount before the Transport moves)." % [t.code, t.carrier.code]
+			return Lang.t("%s cannot Dismount: its Transport %s has already moved (Dismount before the Transport moves).") % [t.code, t.carrier.code]
 		return ""
 	if t.is_vehicle or t == carrier:
-		return "%s cannot be carried." % t.code
+		return Lang.t("%s cannot be carried.") % t.code
 	if t.carrier == carrier and t.on_top == on_top and t.mounted():
 		return ""
 	if not in_setup() and t.dismounted_this_turn:
-		return "%s dismounted this turn: a Team cannot Mount and Dismount in the same turn." % t.code
+		return Lang.t("%s dismounted this turn: a Team cannot Mount and Dismount in the same turn.") % t.code
 	if t.mounted() and not in_setup():
 		var out: String = mount_problem(t, null)
 		if out != "":
 			return out
 	if on_top and not carrier.rides_on_top_ok:
-		return "Infantry can only ride on top of an Armoured Tank Team (%s is not one)." % carrier.code
+		return Lang.t("Infantry can only ride on top of an Armoured Tank Team (%s is not one).") % carrier.code
 	if free_places(carrier, on_top) <= 0:
-		return "No room %s %s." % ["on top of" if on_top else "inside", carrier.code]
+		return (Lang.t("No room on top of %s.") if on_top else Lang.t("No room inside %s.")) % carrier.code
 	return ""
 
 
@@ -197,7 +197,7 @@ func mount(t: TeamState, carrier: TeamState, on_top: bool = false) -> bool:
 		return false
 	if carrier == null:
 		if t.carrier != null:
-			log_line("%s dismounts from %s." % [TYRules.esc(t.team_name), TYRules.esc(t.carrier.code)])
+			log_line(Lang.t("%s dismounts from %s.") % [TYRules.esc(t.team_name), TYRules.esc(t.carrier.code)])
 			if not in_setup():
 				t.dismounted_this_turn = true
 		t.dismount()
@@ -211,7 +211,7 @@ func mount(t: TeamState, carrier: TeamState, on_top: bool = false) -> bool:
 	if not in_setup():
 		t.mounted_this_turn = true
 	log_line("%s mounts: %s %s%s." % [TYRules.esc(t.team_name), "rides on top of" if on_top else "is carried inside", TYRules.esc(carrier.team_name),
-			"" if on_top else " (special rule Passengers %d)" % carrier.capacity])
+			"" if on_top else Lang.t(" (special rule Passengers %d)") % carrier.capacity])
 	state_changed.emit()
 	return true
 
@@ -354,7 +354,7 @@ func in_setup() -> bool:
 
 
 func phase_name() -> String:
-	return PHASE_NAMES[phase]
+	return Lang.t(PHASE_NAMES[phase])
 
 
 func log_line(bbcode: String) -> void:
@@ -377,7 +377,7 @@ func next_phase() -> void:
 			for u in units[p]:
 				u.begin_turn()
 		log_line("")
-		log_line("[b]Round 1[/b] - %s's turn" % team_tag(active_team()))
+		log_line(Lang.t("[b]Round 1[/b] - %s's turn") % team_tag(active_team()))
 		phase_changed.emit()
 		state_changed.emit()
 		return
@@ -404,7 +404,7 @@ func _end_turn() -> void:
 		for u in units[p]:
 			u.begin_turn()
 	log_line("")
-	log_line("[b]Round %d[/b] - %s's turn" % [round_number, team_tag(active_team())])
+	log_line(Lang.t("[b]Round %d[/b] - %s's turn") % [round_number, team_tag(active_team())])
 	phase_changed.emit()
 	state_changed.emit()
 

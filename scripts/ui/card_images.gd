@@ -107,6 +107,12 @@ static func clear_image(id: String) -> void:
 	_forget(id)
 
 
+## Forgets every loaded picture (after importing pictures, DataTransfer.import_images).
+static func forget_all() -> void:
+	_cache.clear()
+	_thumbs.clear()
+
+
 static func _forget(id: String) -> void:
 	_cache.erase(id)
 	_thumbs.erase(id)

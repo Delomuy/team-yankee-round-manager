@@ -145,11 +145,12 @@ func _init() -> void:
 func _ready() -> void:
 	_nation_opt.add_item("All nations")
 	for n in UnitDatabase.get_nations():
-		_nation_opt.add_item(n)
+		UIUtil.add_nation_item(_nation_opt, String(n), String(n))   # the text stays the nation name (the filter reads it)
 	_tools.visible = card_editing
 	_mine.visible = card_editing
 	_hide_hq.visible = card_editing and obey_hide_hq
 	UnitDatabase.cards_changed.connect(update_card)
+	UnitDatabase.reloaded.connect(_on_database_reloaded)
 	visibility_changed.connect(_on_visibility_changed)
 	get_window().files_dropped.connect(_on_files_dropped)
 	refresh()
@@ -224,6 +225,20 @@ func update_card(id: String) -> void:
 			_card_dlg.queue_free()
 		else:
 			open_card(u)                     # again: the buttons depend on whether the card is changed or new
+
+
+## Every card was read again (unit data imported): throws away all tiles and builds them again when shown.
+func _on_database_reloaded() -> void:
+	_clear_selection()
+	if is_instance_valid(_card_dlg):
+		_card_dlg.queue_free()
+	for c in _grid.get_children():
+		_grid.remove_child(c)
+		c.queue_free()
+	_tiles.clear()
+	_built = false
+	_refresh_nations()
+	_build_if_visible()
 
 
 ## Greys out the cards that cannot be taken: card id -> reason (shown in the tooltip). Every other card is shown
@@ -371,6 +386,21 @@ func open_card(u: UnitData) -> void:
 			del.tooltip_text = "Delete this card (asks first). It was made in the program, so this cannot be undone."
 		btns.add_child(del)
 	v.add_child(btns)
+	var emblem_names: PackedStringArray = PrintAssets.emblems(u.nation)
+	if card_editing and emblem_names.size() > 1:
+		var card_id: String = String(u.id)
+		var erow: HBoxContainer = UIUtil.hbox(6)
+		erow.add_child(UIUtil.label("Emblem when printed"))
+		var eopt: OptionButton = OptionButton.new()
+		eopt.add_item(Lang.t("Nation default (%s)") % PrintAssets.default_emblem(u.nation))
+		for e: String in emblem_names:
+			eopt.add_item(e)
+		var own: int = emblem_names.find(PrintAssets.card_choice(card_id))
+		eopt.select(own + 1 if own >= 0 else 0)
+		eopt.item_selected.connect(func(i: int) -> void:
+			PrintAssets.set_card_choice(card_id, "" if i == 0 else emblem_names[i - 1]))
+		erow.add_child(eopt)
+		v.add_child(erow)
 	_card_hint = UIUtil.note("")
 	_card_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_card_hint.custom_minimum_size = Vector2(400, 0)
@@ -432,7 +462,7 @@ func _refresh_nations() -> void:
 	_nation_opt.clear()
 	_nation_opt.add_item("All nations")
 	for n in UnitDatabase.get_nations():
-		_nation_opt.add_item(n)
+		UIUtil.add_nation_item(_nation_opt, String(n), String(n))
 	set_nation(keep)
 
 
@@ -467,7 +497,7 @@ func _on_restore_card() -> void:
 	if _card_unit == null:
 		return
 	var id: String = String(_card_unit.id)
-	_confirm("Restore original", "Throw away your changes to %s (%s) and use the original card again?"
+	_confirm("Restore original", Lang.t("Throw away your changes to %s (%s) and use the original card again?")
 			% [_card_unit.display_name, id], "Restore", func() -> void: UnitDatabase.remove_custom(id))
 
 

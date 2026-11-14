@@ -28,12 +28,12 @@ func setup(player_index: int, army: Army) -> PlayerBlock:
 
 func _build() -> void:
 	var color: Color = UnitSheet.color_for(_army.nation) if _army.nation != "" else Color(0.4, 0.4, 0.4)
-	_root.add_child(UIUtil.title_bar(_army.army_name, Lang.t("PLAYER %d") % (index + 1), color, 24))
+	_root.add_child(UIUtil.title_bar(_army.army_name, Lang.t("PLAYER %d") % (index + 1), color, 24, _army.nation))
 
 	var body: VBoxContainer = UIUtil.vbox(4)
 	var total: int = _army.total_points()
 	var groups: int = _army.groups().size()
-	body.add_child(_row("Main army", RulesDB.nation_label(_army.nation) if _army.nation != "" else "not chosen"))
+	body.add_child(_row("Main army", RulesDB.nation_label(_army.nation) if _army.nation != "" else Lang.t("not chosen")))
 	if _army.use_formations:
 		var support: int = _army.support_entries().size()
 		body.add_child(_row("Units", Lang.t("%d  (formation %d, support %d)") % [_army.entries.size(), _army.entries.size() - support, support]))
@@ -47,7 +47,7 @@ func _build() -> void:
 	body.add_child(_row("Points", pts, pts_color))
 	if _army.points_limit > 0:
 		var left: int = _army.points_limit - total
-		body.add_child(_row("", ("%d left" % left) if left >= 0 else (Lang.t("%d over the limit") % -left), pts_color, 12))
+		body.add_child(_row("", (Lang.t("%d left") % left) if left >= 0 else (Lang.t("%d over the limit") % -left), pts_color, 12))
 	body.add_child(_row("Models", str(_army.total_models())))
 	body.add_child(UIUtil.bold_label("UNIT TYPES", 12, UIUtil.INK, HORIZONTAL_ALIGNMENT_LEFT))
 	body.add_child(_division_bar())
@@ -60,7 +60,7 @@ func _build() -> void:
 
 func _row(title: String, value: String, value_color: Color = UIUtil.INK, size: int = 14) -> Control:
 	var h: HBoxContainer = UIUtil.hbox(6)
-	var t: Label = UIUtil.label(title, Color(0.3, 0.3, 0.3))
+	var t: Label = UIUtil.label(Lang.t(title), Color(0.3, 0.3, 0.3))
 	t.custom_minimum_size = Vector2(90, 0)
 	h.add_child(t)
 	var v: Label = UIUtil.bold_label(value, size, value_color, HORIZONTAL_ALIGNMENT_LEFT)

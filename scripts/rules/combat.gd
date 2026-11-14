@@ -81,15 +81,15 @@ static func _fp_reroll_applies(w: WeaponData, shooter: UnitInstance, target: Uni
 
 static func _fp_test(w: WeaponData, shooter: UnitInstance, target: UnitInstance) -> Dictionary:
 	var need: int = w.firepower
-	var r: int = await TYRules.d6("Firepower test of %s against %s" % [w.weapon_name, target.label], need)
+	var r: int = await TYRules.d6(Lang.t("Firepower test of %s against %s") % [w.weapon_name, target.label], need)
 	var ok: bool = need > 0 and r >= need
 	_note("firepower", r, ok, w.weapon_name)
-	var text: String = "Firepower %d vs %s" % [r, TYRules.needed_text(need)]
+	var text: String = Lang.t("Firepower %d vs %s") % [r, TYRules.needed_text(need)]
 	if ok and _fp_reroll_applies(w, shooter, target):
-		var r2: int = await TYRules.d6("Firepower re-roll of %s against Aircraft (successful tests are re-rolled)" % w.weapon_name, need)
+		var r2: int = await TYRules.d6(Lang.t("Firepower re-roll of %s against Aircraft (successful tests are re-rolled)") % w.weapon_name, need)
 		ok = r2 >= need
 		_note("firepower", r2, ok, w.weapon_name + " (re-roll)")
-		text += " (Infantry and AA MGs re-roll successful Firepower against Aircraft: %d)" % r2
+		text += Lang.t(" (Infantry and AA MGs re-roll successful Firepower against Aircraft: %d)") % r2
 	text += " passed" if ok else " failed"
 	return {"ok": ok, "text": text}
 
@@ -98,16 +98,16 @@ static func _bail(state: BattleState, target: UnitInstance, team: TeamState) -> 
 	if team.status == TeamState.Status.BAILED_OUT:
 		# "If Bailed Out again, pass Motivation (or Remount) or Destroyed."
 		var need: int = target.data.remount if target.data.remount > 0 else target.data.courage
-		var r: int = await TYRules.d6("Remount test for %s (Bailed Out again)" % team.code, need)
+		var r: int = await TYRules.d6(Lang.t("Remount test for %s (Bailed Out again)") % team.code, need)
 		_note("remount", r, need > 0 and r >= need, team.code)
 		if need > 0 and r >= need:
-			state.log_line("     already bailed out: Remount test %d vs %s passed, stays bailed out" % [r, TYRules.needed_text(need)])
+			state.log_line(Lang.t("     already bailed out: Remount test %d vs %s passed, stays bailed out") % [r, TYRules.needed_text(need)])
 			return "bailed"
 		team.status = TeamState.Status.DESTROYED
-		state.log_line("     already bailed out: Remount test %d vs %s failed -> [color=#b02222][b]DESTROYED[/b][/color]" % [r, TYRules.needed_text(need)])
+		state.log_line(Lang.t("     already bailed out: Remount test %d vs %s failed -> [color=#b02222][b]DESTROYED[/b][/color]") % [r, TYRules.needed_text(need)])
 		return "destroyed"
 	team.status = TeamState.Status.BAILED_OUT
-	state.log_line("     [color=#8a5a00][b]BAILED OUT[/b][/color]")
+	state.log_line(Lang.t("     [color=#8a5a00][b]BAILED OUT[/b][/color]"))
 	return "bailed"
 
 
@@ -127,25 +127,25 @@ static func resolve_hit(state: BattleState, w: WeaponData, shooter: UnitInstance
 
 	if bool(rctx.get("no_save", false)):
 		team.status = TeamState.Status.DESTROYED
-		state.log_line("   - %s: no save allowed -> [color=#b02222][b]DESTROYED[/b][/color]" % tag)
+		state.log_line(Lang.t("   - %s: no save allowed -> [color=#b02222][b]DESTROYED[/b][/color]") % tag)
 		return "destroyed"
 
 	var save: int = target.save_value()
 	if save <= 0:
 		team.status = TeamState.Status.DESTROYED
-		state.log_line("   - %s: no save -> [color=#b02222][b]DESTROYED[/b][/color]" % tag)
+		state.log_line(Lang.t("   - %s: no save -> [color=#b02222][b]DESTROYED[/b][/color]") % tag)
 		return "destroyed"
-	var r: int = await TYRules.d6("Save for %s (hit by %s)" % [team.code, w.weapon_name], save)
+	var r: int = await TYRules.d6(Lang.t("Save for %s (hit by %s)") % [team.code, w.weapon_name], save)
 	var saved: bool = r >= save
 	_note("save", r, saved, team.code)
-	var text: String = "Save %d vs %s" % [r, TYRules.needed_text(save)]
+	var text: String = Lang.t("Save %d vs %s") % [r, TYRules.needed_text(save)]
 	var reroll: bool = bool(rctx.get("reroll_saves", false))
 	var why_reroll: String = "successful save re-rolled"
 	if TYRules.weapon_has(w, "Brutal") and (target.is_ground() or target.is_unarmoured()):
 		reroll = true
 		why_reroll = "special rule Brutal: successful save re-rolled"
 	if saved and reroll:
-		var r2: int = await TYRules.d6("Save re-roll for %s (%s)" % [team.code, why_reroll], save)
+		var r2: int = await TYRules.d6(Lang.t("Save re-roll for %s (%s)") % [team.code, why_reroll], save)
 		saved = r2 >= save
 		_note("save", r2, saved, team.code + " (re-roll)")
 		text += " (%s: %d)" % [why_reroll, r2]
@@ -156,16 +156,16 @@ static func resolve_hit(state: BattleState, w: WeaponData, shooter: UnitInstance
 	if covered or target.is_air():
 		var why: String = ""
 		if covered:
-			why = "in Bulletproof Cover%s, " % (" (building)" if team.in_building else (" (Foxholes)" if target.foxholes else ""))
+			why = Lang.t("in Bulletproof Cover%s, ") % (" (building)" if team.in_building else (" (Foxholes)" if target.foxholes else ""))
 		var fp: Dictionary = await _fp_test(w, shooter, target)
 		if fp["ok"]:
 			team.status = TeamState.Status.DESTROYED
-			state.log_line("   - %s: %s failed, %s%s -> [color=#b02222][b]DESTROYED[/b][/color]" % [tag, text, why, str(fp["text"])])
+			state.log_line(Lang.t("   - %s: %s failed, %s%s -> [color=#b02222][b]DESTROYED[/b][/color]") % [tag, text, why, str(fp["text"])])
 			return "destroyed"
-		state.log_line("   - %s: %s failed, %s%s -> survives" % [tag, text, why, str(fp["text"])])
+		state.log_line(Lang.t("   - %s: %s failed, %s%s -> survives") % [tag, text, why, str(fp["text"])])
 		return "saved"
 	team.status = TeamState.Status.DESTROYED
-	state.log_line("   - %s: %s failed -> [color=#b02222][b]DESTROYED[/b][/color]" % [tag, text])
+	state.log_line(Lang.t("   - %s: %s failed -> [color=#b02222][b]DESTROYED[/b][/color]") % [tag, text])
 	return "destroyed"
 
 
@@ -178,29 +178,29 @@ static func _armour_save(state: BattleState, w: WeaponData, shooter: UnitInstanc
 	var bonus: int = 1 if (rng > TYRules.LONG_RANGE_CM and not heat) else 0
 	var at: int = w.anti_tank
 	var bounce: int = at - armour - bonus + 1          # the die that makes the hit bounce off ("needs" only if 2..6)
-	var roll: int = await TYRules.d6("Armour save for %s: die + %s armour %d must beat Anti-tank %d of %s" % [
+	var roll: int = await TYRules.d6(Lang.t("Armour save for %s: die + %s armour %d must beat Anti-tank %d of %s") % [
 			team.code, facing, armour + bonus, at, w.weapon_name], bounce if bounce >= 2 and bounce <= 6 else 0)
 	var total: int = roll + armour + bonus
 	_note("armour", roll, total > at, "%s: %d + %d = %d against %d" % [team.code, roll, armour + bonus, total, at])
 	var notes: String = ""
 	var special: String = TYRules.armour_rule(target, facing, w)
 	if special != "":
-		notes += ", special rule %s against HEAT" % special
+		notes += Lang.t(", special rule %s against HEAT") % special
 	if bonus > 0:
-		notes += ", +1 range over %dcm" % TYRules.LONG_RANGE_CM
+		notes += Lang.t(", +1 range over %dcm") % TYRules.LONG_RANGE_CM
 	elif rng > TYRules.LONG_RANGE_CM and heat:
-		notes += ", special rule HEAT: no +1 for long range"
-	var head: String = "   - %s (%s armour %d%s): D6 %d + %d = %d vs Anti-tank %d" % [
+		notes += Lang.t(", special rule HEAT: no +1 for long range")
+	var head: String = Lang.t("   - %s (%s armour %d%s): D6 %d + %d = %d vs Anti-tank %d") % [
 			tag, facing, armour, notes, roll, armour + bonus, total, at]
 	if total > at:
-		state.log_line(head + " -> [color=#666666]no effect[/color]")
+		state.log_line(head + Lang.t(" -> [color=#666666]no effect[/color]"))
 		return "saved"
 	var fp: Dictionary = await _fp_test(w, shooter, target)
 	if total == at:
 		if fp["ok"]:
 			state.log_line(head + " -> equal, " + str(fp["text"]))
 			return await _bail(state, target, team)
-		state.log_line(head + " -> equal, " + str(fp["text"]) + " -> no effect")
+		state.log_line(head + " -> equal, " + str(fp["text"]) + Lang.t(" -> no effect"))
 		return "saved"
 	if fp["ok"]:
 		team.status = TeamState.Status.DESTROYED
@@ -225,11 +225,11 @@ static func _resolve_allocation(state: BattleState, w: WeaponData, shooter: Unit
 				bailed += 1
 			if team.status == TeamState.Status.DESTROYED:
 				if h < n - 1:
-					state.log_line("     (%d further hit(s) on the destroyed team are wasted)" % (n - 1 - h))
+					state.log_line(Lang.t("     (%d further hit(s) on the destroyed team are wasted)") % (n - 1 - h))
 				break
 		await _hit_passengers(state, w, shooter, team, n, rctx)
 	if target.is_destroyed():
-		state.log_line("   [b][color=#b04a10]%s is completely destroyed![/color][/b]" % state.tag(target))
+		state.log_line(Lang.t("   [b][color=#b04a10]%s is completely destroyed![/color][/b]") % state.tag(target))
 	return {"destroyed": destroyed, "bailed": bailed}
 
 
@@ -244,7 +244,7 @@ static func _hit_passengers(state: BattleState, w: WeaponData, shooter: UnitInst
 		var ru: UnitInstance = state.unit_of(r)
 		if ru == null:
 			continue
-		state.log_line("     %s rides on top of %s: it is hit as well (%d hit(s), Infantry Save, no Bulletproof Cover)" % [
+		state.log_line(Lang.t("     %s rides on top of %s: it is hit as well (%d hit(s), Infantry Save, no Bulletproof Cover)") % [
 				TYRules.esc(r.code), TYRules.esc(carrier.code), hits])
 		var c2: Dictionary = rctx.duplicate()
 		c2["bulletproof"] = false
@@ -253,7 +253,7 @@ static func _hit_passengers(state: BattleState, w: WeaponData, shooter: UnitInst
 			if r.is_alive():
 				await resolve_hit(state, w, shooter, ru, r, c2)
 		if ru.register_hits(hits):
-			state.log_line("     [color=#8a5a00]%s is Pinned Down![/color]" % state.tag(ru))
+			state.log_line(Lang.t("     [color=#8a5a00]%s is Pinned Down![/color]") % state.tag(ru))
 	if carrier.is_alive():
 		return
 	var inside: Array = []
@@ -267,20 +267,20 @@ static func _hit_passengers(state: BattleState, w: WeaponData, shooter: UnitInst
 		var pm: TeamState = pair[1]
 		if carrier.is_aircraft:
 			pm.status = TeamState.Status.DESTROYED
-			state.log_line("     passenger %s is [color=#b02222][b]DESTROYED[/b][/color] with its aircraft" % TYRules.esc(pm.code))
+			state.log_line(Lang.t("     passenger %s is [color=#b02222][b]DESTROYED[/b][/color] with its aircraft") % TYRules.esc(pm.code))
 			continue
 		var save: int = pu.save_value()
-		var roll: int = await TYRules.d6("Save for passenger %s (its transport %s is Destroyed)" % [pm.code, carrier.code], save)
+		var roll: int = await TYRules.d6(Lang.t("Save for passenger %s (its transport %s is Destroyed)") % [pm.code, carrier.code], save)
 		_note("save", roll, save > 0 and roll >= save, pm.code + " (passenger)")
 		if save > 0 and roll >= save:
 			pm.dismount()
 			if pu.can_be_pinned():
 				pu.pinned = true
-			state.log_line("     passenger %s: its transport is Destroyed, Infantry Save %d vs %s -> survives, gets out and is Pinned Down" % [
+			state.log_line(Lang.t("     passenger %s: its transport is Destroyed, Infantry Save %d vs %s -> survives, gets out and is Pinned Down") % [
 					TYRules.esc(pm.code), roll, TYRules.needed_text(save)])
 		else:
 			pm.status = TeamState.Status.DESTROYED
-			state.log_line("     passenger %s: its transport is Destroyed, Infantry Save %d vs %s -> [color=#b02222][b]DESTROYED[/b][/color]" % [
+			state.log_line(Lang.t("     passenger %s: its transport is Destroyed, Infantry Save %d vs %s -> [color=#b02222][b]DESTROYED[/b][/color]") % [
 					TYRules.esc(pm.code), roll, TYRules.needed_text(save)])
 
 
@@ -293,41 +293,41 @@ static func _hit_passengers(state: BattleState, w: WeaponData, shooter: UnitInst
 static func plan_shot(shooter: UnitInstance, widx: int, teams_firing: int, target: UnitInstance,
 		ctx: Dictionary) -> Dictionary:
 	if widx < 0 or widx >= shooter.data.weapons.size():
-		return {"ok": false, "error": "Pick a weapon first."}
+		return {"ok": false, "error": Lang.t("Pick a weapon first.")}
 	if target == null:
-		return {"ok": false, "error": "Pick a target."}
+		return {"ok": false, "error": Lang.t("Pick a target.")}
 	var w: WeaponData = shooter.data.weapons[widx]
 	var defensive: bool = bool(ctx.get("defensive", false))
 	var active: int = shooter.active_teams().size()
 	if shooter.is_destroyed() or active == 0:
-		return {"ok": false, "error": "%s has no active teams left (all bailed out or destroyed)." % shooter.label}
+		return {"ok": false, "error": Lang.t("%s has no active teams left (all bailed out or destroyed).") % shooter.label}
 	if target.is_destroyed():
-		return {"ok": false, "error": "%s is already destroyed." % target.label}
+		return {"ok": false, "error": Lang.t("%s is already destroyed.") % target.label}
 	if TYRules.is_bombardment(w) and not bool(ctx.get("bombard", false)):
-		return {"ok": false, "error": "%s is a bombardment weapon - use the Artillery step." % w.weapon_name}
+		return {"ok": false, "error": Lang.t("%s is a bombardment weapon - use the Artillery step.") % w.weapon_name}
 	if not defensive:
 		if shooter.fired_weapons.has(widx) and not bool(ctx.get("per_model", false)):
-			return {"ok": false, "error": "%s already fired this turn." % w.weapon_name}
+			return {"ok": false, "error": Lang.t("%s already fired this turn.") % w.weapon_name}
 		if shooter.is_dash():
-			return {"ok": false, "error": "%s Dashed this turn and cannot Shoot." % shooter.label}
+			return {"ok": false, "error": Lang.t("%s Dashed this turn and cannot Shoot.") % shooter.label}
 		if shooter.pinned and shooter.moved() and shooter.can_be_pinned():
-			return {"ok": false, "error": "%s is Pinned Down and moved: Pinned Down Infantry and Unarmoured teams that Move cannot Shoot at all." % shooter.label}
+			return {"ok": false, "error": Lang.t("%s is Pinned Down and moved: Pinned Down Infantry and Unarmoured teams that Move cannot Shoot at all.") % shooter.label}
 		if shooter.order == "follow_me" or shooter.order == "cross_here":
-			return {"ok": false, "error": "Teams that used Follow Me! / Cross Here cannot Shoot this turn."}
+			return {"ok": false, "error": Lang.t("Teams that used Follow Me! / Cross Here cannot Shoot this turn.")}
 		if shooter.is_strike_aircraft() and not shooter.air_arrived:
-			return {"ok": false, "error": "%s has not arrived yet (roll for Strike Aircraft in the Starting Step)." % shooter.label}
+			return {"ok": false, "error": Lang.t("%s has not arrived yet (roll for Strike Aircraft in the Starting Step).") % shooter.label}
 		if shooter.move_mode == UnitInstance.MoveMode.TACTICAL and shooter.move_distance > TYRules.STAB_LIMIT_CM \
 				and not (TYRules.weapon_has(w, "Stabiliser") or TYRules.weapon_has(w, "Advanced Stabiliser")):
-			return {"ok": false, "error": "Moved more than %dcm: only stabilised weapons can Shoot." % TYRules.STAB_LIMIT_CM}
+			return {"ok": false, "error": Lang.t("Moved more than %dcm: only stabilised weapons can Shoot.") % TYRules.STAB_LIMIT_CM}
 	if TYRules.weapon_has(w, "One Shot") and shooter.used_once.has(widx):
-		return {"ok": false, "error": "%s is One Shot and has already been used." % w.weapon_name}
+		return {"ok": false, "error": Lang.t("%s is One Shot and has already been used.") % w.weapon_name}
 
 	var rng: int = int(ctx.get("range_cm", 0))
 	var max_r: int = TYRules.max_range(w, target)
 	if rng > max_r:
-		return {"ok": false, "error": "Out of range: target at %dcm, %s reaches %dcm." % [rng, w.weapon_name, max_r]}
+		return {"ok": false, "error": Lang.t("Out of range: target at %dcm, %s reaches %dcm.") % [rng, w.weapon_name, max_r]}
 	if rng < w.range_cm_min:
-		return {"ok": false, "error": "Inside minimum range: %s needs at least %dcm." % [w.weapon_name, w.range_cm_min]}
+		return {"ok": false, "error": Lang.t("Inside minimum range: %s needs at least %dcm.") % [w.weapon_name, w.range_cm_min]}
 
 	var stationary: bool = bool(ctx.get("target_stationary", target.move_mode == UnitInstance.MoveMode.HALTED))
 	var elig: Dictionary = TYRules.target_eligibility(shooter, w, target, stationary, bool(ctx.get("bulletproof", false)))
@@ -337,7 +337,7 @@ static func plan_shot(shooter: UnitInstance, widx: int, teams_firing: int, targe
 	var rof: int = TYRules.effective_rof(shooter, w, defensive)
 	if rof <= 0:
 		var state_word: String = "moving" if (shooter.fires_as_moving() or shooter.is_air()) else "halted"
-		return {"ok": false, "error": "%s has no ROF while %s ('-' on the card)." % [w.weapon_name, state_word]}
+		return {"ok": false, "error": Lang.t("%s has no ROF while %s ('-' on the card).") % [w.weapon_name, state_word]}
 	var rof_one_penalty: bool = false
 	if elig["rof_one"]:
 		if rof == 1:
@@ -357,37 +357,37 @@ static func plan_shot(shooter: UnitInstance, widx: int, teams_firing: int, targe
 			else:
 				fired_other = true
 		if TYRules.is_mg(w) and fired_other:
-			warnings.append("Tanks and Aircraft fire all their MGs OR one other weapon - this one already fired a non-MG weapon.")
+			warnings.append(Lang.t("Tanks and Aircraft fire all their MGs OR one other weapon - this one already fired a non-MG weapon."))
 		elif not TYRules.is_mg(w) and (fired_mg or fired_other):
-			warnings.append("Tanks and Aircraft fire all their MGs OR one other weapon - another weapon has already fired.")
+			warnings.append(Lang.t("Tanks and Aircraft fire all their MGs OR one other weapon - another weapon has already fired."))
 	# ---- which special rules shaped this shot (shown in the explanation and in the log)
 	var notes: Array = []
 	if not defensive and shooter.move_mode == UnitInstance.MoveMode.TACTICAL and shooter.move_distance > TYRules.STAB_LIMIT_CM:
-		notes.append("%s: may shoot after moving more than %dcm" % [
+		notes.append(Lang.t("%s: may shoot after moving more than %dcm") % [
 				"Advanced Stabiliser" if TYRules.weapon_has(w, "Advanced Stabiliser") else "Stabiliser", TYRules.STAB_LIMIT_CM])
 	if shooter.pinned and TYRules.weapon_has(w, "Pinned ROF 1"):
-		notes.append("Pinned ROF 1: ROF 1 while Pinned Down")
+		notes.append(Lang.t("Pinned ROF 1: ROF 1 while Pinned Down"))
 	if shooter.pinned and not defensive and shooter.can_be_pinned():
-		notes.append("Pinned Down: shoots with its Moving ROF")
+		notes.append(Lang.t("Pinned Down: shoots with its Moving ROF"))
 	if target.is_air() and TYRules.weapon_has(w, "Radar"):
-		notes.append("Radar: +%dcm range against Aircraft" % TYRules.RADAR_BONUS_CM)
+		notes.append(Lang.t("Radar: +%dcm range against Aircraft") % TYRules.RADAR_BONUS_CM)
 	if target.is_air():
 		if elig["rof_one"]:
-			notes.append("not a Dedicated AA weapon: ROF 1 against Aircraft")
+			notes.append(Lang.t("not a Dedicated AA weapon: ROF 1 against Aircraft"))
 		elif TYRules.weapon_has(w, "Dedicated AA") or TYRules.weapon_has(w, "Guided AA"):
-			notes.append("%s: full ROF against Aircraft" % ("Dedicated AA" if TYRules.weapon_has(w, "Dedicated AA") else "Guided AA"))
+			notes.append(Lang.t("%s: full ROF against Aircraft") % ("Dedicated AA" if TYRules.weapon_has(w, "Dedicated AA") else "Guided AA"))
 	if TYRules.weapon_has(w, "One Shot"):
-		notes.append("One Shot: this weapon fires once per game")
+		notes.append(Lang.t("One Shot: this weapon fires once per game"))
 	if TYRules.weapon_has(w, "HEAT"):
-		notes.append("HEAT: no +1 armour for long range, special armour counts")
+		notes.append(Lang.t("HEAT: no +1 armour for long range, special armour counts"))
 	if TYRules.weapon_has(w, "Tandem Warhead"):
-		notes.append("Tandem Warhead: ignores ERA")
+		notes.append(Lang.t("Tandem Warhead: ignores ERA"))
 	if TYRules.weapon_has(w, "Brutal"):
-		notes.append("Brutal: Infantry and Unarmoured re-roll successful saves")
+		notes.append(Lang.t("Brutal: Infantry and Unarmoured re-roll successful saves"))
 	if shooter.order == "blitz" and not shooter.order_failed and not shooter.moved():
-		notes.append("Blitz Move passed and no further move: Halted ROF")
+		notes.append(Lang.t("Blitz Move passed and no further move: Halted ROF"))
 	if shooter.order == "dig_in":
-		notes.append("Dig In: shoots with its Moving ROF")
+		notes.append(Lang.t("Dig In: shoots with its Moving ROF"))
 	return {"ok": true, "w": w, "rof": rof, "teams": teams, "dice": rof * teams, "needed": th["needed"],
 			"parts": th["parts"], "warnings": warnings, "notes": notes}
 
@@ -395,12 +395,12 @@ static func plan_shot(shooter: UnitInstance, widx: int, teams_firing: int, targe
 static func plan_text(plan: Dictionary) -> String:
 	if not plan["ok"]:
 		return "[color=#b35a00]%s[/color]" % TYRules.esc(str(plan["error"]))
-	var s: String = "[b]%d team(s) x ROF %d = %d dice[/b], hit on [b]%s[/b]  [color=#6b6b6b](%s)[/color]" % [
+	var s: String = Lang.t("[b]%d team(s) x ROF %d = %d dice[/b], hit on [b]%s[/b]  [color=#6b6b6b](%s)[/color]") % [
 			plan["teams"], plan["rof"], plan["dice"], TYRules.needed_text(plan["needed"]), ", ".join(plan["parts"])]
 	for wmsg in plan["warnings"]:
 		s += "\n[color=#b35a00](!) %s[/color]" % TYRules.esc(str(wmsg))
 	if not (plan.get("notes", []) as Array).is_empty():
-		s += "\n   [color=#1b5fa8]Special rules: %s[/color]" % TYRules.esc("; ".join(plan["notes"]))
+		s += Lang.t("\n   [color=#1b5fa8]Special rules: %s[/color]") % TYRules.esc("; ".join(plan["notes"]))
 	return s
 
 
@@ -416,13 +416,13 @@ static func fire_weapon(state: BattleState, shooter: UnitInstance, widx: int, te
 	var rng: int = int(ctx.get("range_cm", 0))
 
 	state.log_line("")
-	state.log_line("[b]%s[/b] %s %s with %s at %dcm: %s" % [
-			state.tag(shooter), "fires Defensive Fire at" if defensive else "shoots at", state.tag(target),
+	state.log_line(Lang.t("[b]%s[/b] %s %s with %s at %dcm: %s") % [
+			state.tag(shooter), (Lang.t("fires Defensive Fire at") if defensive else Lang.t("shoots at")), state.tag(target),
 			TYRules.esc(w.weapon_name), rng, Combat.plan_text(plan)])
 	var roll: Dictionary = await TYRules.roll_to_hit(plan["dice"], plan["needed"],
-			"%s: %s at %s with %s" % ["Defensive Fire" if defensive else "To hit", shooter.label, target.label, w.weapon_name])
+			Lang.t("%s: %s at %s with %s") % ["Defensive Fire" if defensive else "To hit", shooter.label, target.label, w.weapon_name])
 	var hits: int = roll["hits"]
-	state.log_line("   dice: %s  ->  [b]%d hit(s)[/b]" % [TYRules.fmt_dice(roll["results"]), hits])
+	state.log_line(Lang.t("   dice: %s  ->  [b]%d hit(s)[/b]") % [TYRules.fmt_dice(roll["results"]), hits])
 
 	if not defensive:
 		shooter.fired_weapons[widx] = true
@@ -434,7 +434,7 @@ static func fire_weapon(state: BattleState, shooter: UnitInstance, widx: int, te
 	var bailed: int = 0
 	if hits > 0:
 		if target.register_hits(hits):
-			state.log_line("   [color=#8a5a00]%s is Pinned Down![/color]" % state.tag(target))
+			state.log_line(Lang.t("   [color=#8a5a00]%s is Pinned Down![/color]") % state.tag(target))
 		var alive: Array = target.alive_teams()
 		var start: int = clampi(target_team_idx, 0, maxi(alive.size() - 1, 0))
 		var rctx: Dictionary = {
@@ -467,14 +467,14 @@ static func fire_models(state: BattleState, shooter: UnitInstance, models: Array
 		tcodes.append(m.code)
 	state.log_line("")
 	var defensive: bool = bool(ctx.get("defensive", false))
-	state.log_line("[b]%s[/b] (%s) %s %s (%s) with %s at %dcm: %s" % [
-			state.tag(shooter), ", ".join(codes), "fires Defensive Fire at" if defensive else "shoots at", state.tag(target), ", ".join(tcodes),
+	state.log_line(Lang.t("[b]%s[/b] (%s) %s %s (%s) with %s at %dcm: %s") % [
+			state.tag(shooter), ", ".join(codes), (Lang.t("fires Defensive Fire at") if defensive else Lang.t("shoots at")), state.tag(target), ", ".join(tcodes),
 			TYRules.esc(w.weapon_name), rng, Combat.plan_text(plan)])
 	var shots: Array = ctx.get("shots", [])
 	var per_target: Array = []                    # hits on each target model (only with ctx.shots)
 	var roll: Dictionary = {"results": [], "hits": 0}
 	var given: Array = ctx.get("rolls", [])         # first dice already rolled by fire_volley (Combat.volley_dice)
-	var what: String = "To hit: %s (%s) at %s with %s" % [shooter.label, ", ".join(codes), target.label, w.weapon_name]
+	var what: String = Lang.t("To hit: %s (%s) at %s with %s") % [shooter.label, ", ".join(codes), target.label, w.weapon_name]
 	if shots.size() == target_models.size() and not shots.is_empty():
 		var total: int = 0
 		for n in shots:
@@ -498,11 +498,11 @@ static func fire_models(state: BattleState, shooter: UnitInstance, models: Array
 			(roll["results"] as Array).append_array(part_results)
 			roll["hits"] = int(roll["hits"]) + part_hits
 			per_target.append(part_hits)
-			state.log_line("   %d shot(s) at %s: %s  ->  [b]%d hit(s)[/b]" % [int(shots[i]), (target_models[i] as TeamState).code,
+			state.log_line(Lang.t("   %d shot(s) at %s: %s  ->  [b]%d hit(s)[/b]") % [int(shots[i]), (target_models[i] as TeamState).code,
 					TYRules.fmt_dice(part_results), part_hits])
 	else:
 		roll = await TYRules.roll_to_hit(plan["dice"], plan["needed"], what)
-		state.log_line("   dice: %s  ->  [b]%d hit(s)[/b]" % [TYRules.fmt_dice(roll["results"]), int(roll["hits"])])
+		state.log_line(Lang.t("   dice: %s  ->  [b]%d hit(s)[/b]") % [TYRules.fmt_dice(roll["results"]), int(roll["hits"])])
 	var hits: int = roll["hits"]
 	if not defensive:
 		for m: TeamState in models:
@@ -514,12 +514,12 @@ static func fire_models(state: BattleState, shooter: UnitInstance, models: Array
 	var destroyed: int = 0
 	var bailed: int = 0
 	if bool(ctx.get("fire_smoke", false)):            # Firing Smoke (rules p.50): hits place Smoke instead of doing damage
-		state.log_line("   [color=#1b5fa8]special rule Smoke: %d hit(s) = %d Smoke ball(s) on the target; no damage. Shots into, through or out of them get +1 to hit. Remove them at the start of your next turn.[/color]" % [hits, hits])
+		state.log_line(Lang.t("   [color=#1b5fa8]special rule Smoke: %d hit(s) = %d Smoke ball(s) on the target; no damage. Shots into, through or out of them get +1 to hit. Remove them at the start of your next turn.[/color]") % [hits, hits])
 		state.touch()
 		return {"ok": true, "plan": plan, "results": roll["results"], "hits": hits, "destroyed": 0, "bailed": 0}
 	if hits > 0:
 		if target.register_hits(hits):
-			state.log_line("   [color=#8a5a00]%s is Pinned Down (%d hits this step)![/color]" % [state.tag(target), target.hits_taken])
+			state.log_line(Lang.t("   [color=#8a5a00]%s is Pinned Down (%d hits this step)![/color]") % [state.tag(target), target.hits_taken])
 		var alive: Array = []
 		for m: TeamState in target_models:
 			if m.is_alive():
@@ -547,12 +547,12 @@ static func fire_limit(shooter: UnitInstance, m: TeamState, widx: int) -> String
 		return ""
 	var w: WeaponData = shooter.data.weapons[widx]
 	if shooter.is_ground():
-		return "%s already fired a weapon this turn: an Infantry Team may only fire one of its weapons." % m.code
+		return Lang.t("%s already fired a weapon this turn: an Infantry Team may only fire one of its weapons.") % m.code
 	for k in m.fired:
 		if int(k) >= shooter.data.weapons.size():
 			continue
 		if not TYRules.is_mg(shooter.data.weapons[int(k)]) or not TYRules.is_mg(w):
-			return "%s already fired this turn: a Tank or Aircraft fires all of its MGs OR one other weapon." % m.code
+			return Lang.t("%s already fired this turn: a Tank or Aircraft fires all of its MGs OR one other weapon.") % m.code
 	return ""
 
 
@@ -574,28 +574,28 @@ static func max_shots(shooter: UnitInstance, models: Array, widx: int) -> int:
 static func plan_models(shooter: UnitInstance, models: Array, widx: int, target: UnitInstance, target_models: Array,
 		ctx: Dictionary) -> Dictionary:
 	if models.is_empty():
-		return {"ok": false, "error": "Pick the models that shoot."}
+		return {"ok": false, "error": Lang.t("Pick the models that shoot.")}
 	if target == null or target_models.is_empty():
-		return {"ok": false, "error": "Pick the models that are shot at."}
+		return {"ok": false, "error": Lang.t("Pick the models that are shot at.")}
 	for m: TeamState in models:
 		if not m.is_active() or m.mounted():
-			return {"ok": false, "error": "%s cannot shoot (bailed out, destroyed or being carried)." % m.code}
+			return {"ok": false, "error": Lang.t("%s cannot shoot (bailed out, destroyed or being carried).") % m.code}
 		if not m.weapons.has(widx):
-			return {"ok": false, "error": "%s does not have that weapon." % m.code}
+			return {"ok": false, "error": Lang.t("%s does not have that weapon.") % m.code}
 		if m.bogged():
-			return {"ok": false, "error": "%s is Bogged Down and cannot Shoot until its next turn." % m.code}
+			return {"ok": false, "error": Lang.t("%s is Bogged Down and cannot Shoot until its next turn.") % m.code}
 		# ctx.volley: a later part of a volley planned as a whole by plan_volley (the models are already marked as fired)
 		if m.fired.has(widx) and not bool(ctx.get("defensive", false)) and not bool(ctx.get("volley", false)):
-			return {"ok": false, "error": "%s already fired that weapon this turn." % m.code}
+			return {"ok": false, "error": Lang.t("%s already fired that weapon this turn.") % m.code}
 		if not bool(ctx.get("defensive", false)):
 			var limit: String = fire_limit(shooter, m, widx)
 			if limit != "":
 				return {"ok": false, "error": limit}
 	for m: TeamState in target_models:
 		if not m.is_alive():
-			return {"ok": false, "error": "%s is already destroyed." % m.code}
+			return {"ok": false, "error": Lang.t("%s is already destroyed.") % m.code}
 		if m.mounted():
-			return {"ok": false, "error": "%s is being carried by %s: shoot at the vehicle." % [m.code, m.carrier.code]}
+			return {"ok": false, "error": Lang.t("%s is being carried by %s: shoot at the vehicle.") % [m.code, m.carrier.code]}
 	var c2: Dictionary = ctx.duplicate()
 	c2["per_model"] = true
 	# the shot uses the movement of the models that fire, not of the whole unit
@@ -617,7 +617,7 @@ static func plan_models(shooter: UnitInstance, models: Array, widx: int, target:
 		for n in shots:
 			total += int(n)
 		if total > int(plan["dice"]):
-			return {"ok": false, "error": "%d shots are assigned but these models only have %d (%d model(s) x ROF %d)." % [
+			return {"ok": false, "error": Lang.t("%d shots are assigned but these models only have %d (%d model(s) x ROF %d).") % [
 					total, int(plan["dice"]), int(plan["teams"]), int(plan["rof"])]}
 	return plan
 
@@ -666,7 +666,7 @@ static func split_volley(state: BattleState, shooters: Array, weapon_name: Strin
 	for g in groups:
 		if int(g["widx"]) < 0:
 			out["ok"] = false
-			out["error"] = "%s cannot fire %s." % [(g["unit"] as UnitInstance).label, weapon_name]
+			out["error"] = Lang.t("%s cannot fire %s.") % [(g["unit"] as UnitInstance).label, weapon_name]
 			return out
 	var lookup: Dictionary = {}
 	var gi: int = 0
@@ -718,7 +718,7 @@ static func plan_volley(split: Dictionary, ctx_for: Dictionary) -> Dictionary:
 			return {"ok": false, "error": who + str(plan["error"]), "plans": plans}
 		plans.append(plan)
 	if plans.is_empty():
-		return {"ok": false, "error": "Pick the models that are shot at.", "plans": []}
+		return {"ok": false, "error": Lang.t("Pick the models that are shot at."), "plans": []}
 	return {"ok": true, "error": "", "plans": plans}
 
 
@@ -736,12 +736,12 @@ static func volley_dice(state: BattleState, parts: Array, plans: Array) -> Array
 		total += n
 	var asked: PackedStringArray = []
 	for i in parts.size():
-		asked.append("%d at %s needing %s" % [int(counts[i]), (parts[i]["target"] as UnitInstance).label, TYRules.needed_text(int(plans[i]["needed"]))])
+		asked.append(Lang.t("%d at %s needing %s") % [int(counts[i]), (parts[i]["target"] as UnitInstance).label, TYRules.needed_text(int(plans[i]["needed"]))])
 	var one_need: int = int(plans[0]["needed"]) if not plans.is_empty() else 0
 	for pl in plans:
 		if int(pl["needed"]) != one_need:
 			one_need = 0                                  # several numbers: no single "needs" line
-	var pool: Array = await TYRules.dice(total, "To hit, the whole volley: %s. The highest results go to the hardest numbers." % "; ".join(asked), one_need)
+	var pool: Array = await TYRules.dice(total, Lang.t("To hit, the whole volley: %s. The highest results go to the hardest numbers.") % "; ".join(asked), one_need)
 	pool = pool.duplicate()
 	pool.sort()
 	pool.reverse()
@@ -768,7 +768,7 @@ static func volley_dice(state: BattleState, parts: Array, plans: Array) -> Array
 		for r in pool:
 			shown.append(str(r))
 		state.log_line("")
-		state.log_line("[b]Volley:[/b] %d dice rolled together: %s. The highest results go to the hardest to-hit numbers first." % [
+		state.log_line(Lang.t("[b]Volley:[/b] %d dice rolled together: %s. The highest results go to the hardest to-hit numbers first.") % [
 				total, " ".join(shown)])
 	return out
 
@@ -819,15 +819,15 @@ static func defensive_fire(state: BattleState, defender: UnitInstance, widx: int
 ## Rolls to Range In: up to three attempts on the spotter's Skill. Returns {"attempt": 1..3, or 0 if failed}.
 static func range_in(state: BattleState, spotter: UnitInstance, needed: int, label: String) -> int:
 	state.log_line("")
-	state.log_line("[b]%s[/b] tries to Range In (%s): needs %s per attempt" % [state.tag(spotter), TYRules.esc(label), TYRules.needed_text(needed)])
+	state.log_line(Lang.t("[b]%s[/b] tries to Range In (%s): needs %s per attempt") % [state.tag(spotter), TYRules.esc(label), TYRules.needed_text(needed)])
 	for attempt in range(1, 4):
-		var t: Dictionary = await TYRules.roll_test(needed, "Range In, attempt %d of 3: %s spots (%s)" % [attempt, spotter.label, label])
+		var t: Dictionary = await TYRules.roll_test(needed, Lang.t("Range In, attempt %d of 3: %s spots (%s)") % [attempt, spotter.label, label])
 		if t["ok"]:
-			state.log_line("   attempt %d: rolled %d -> [color=#1f7a2a][b]Ranged In[/b][/color]%s" % [
+			state.log_line(Lang.t("   attempt %d: rolled %d -> [color=#1f7a2a][b]Ranged In[/b][/color]%s") % [
 					attempt, t["roll"], "" if attempt == 1 else " (To Hit +%d)" % (attempt - 1)])
 			return attempt
-		state.log_line("   attempt %d: rolled %d -> [color=#b02222]missed[/color]" % [attempt, t["roll"]])
-	state.log_line("   [color=#b02222]Failed to Range In - the battery fired ranging shots only.[/color]")
+		state.log_line(Lang.t("   attempt %d: rolled %d -> [color=#b02222]missed[/color]") % [attempt, t["roll"]])
+	state.log_line(Lang.t("   [color=#b02222]Failed to Range In - the battery fired ranging shots only.[/color]"))
 	return 0
 
 
@@ -849,9 +849,9 @@ static func bombard_models(state: BattleState, shooter: UnitInstance, models: Ar
 		return _err(state, "Pick the models that bombard.")
 	for m: TeamState in models:
 		if not m.is_active() or m.mounted():
-			return _err(state, "%s cannot bombard (bailed out, destroyed or being carried)." % m.code)
+			return _err(state, Lang.t("%s cannot bombard (bailed out, destroyed or being carried).") % m.code)
 		if not m.weapons.has(widx):
-			return _err(state, "%s does not have that weapon." % m.code)
+			return _err(state, Lang.t("%s does not have that weapon.") % m.code)
 	var firing: int = models.size()
 	if TYRules.unit_has(shooter.data, "MLRS"):
 		firing *= 2                                   # each MLRS launcher counts as two weapons firing
@@ -875,7 +875,7 @@ static func bombard_under(state: BattleState, shooter: UnitInstance, widx: int, 
 		if um.is_alive():
 			alive.append(um)
 	if alive.is_empty():
-		return _err(state, "No living model of %s is under the Template." % target.label)
+		return _err(state, Lang.t("No living model of %s is under the Template.") % target.label)
 	var w: WeaponData = shooter.data.weapons[widx]
 	if target.is_air():
 		return _err(state, "A Bombardment only hits Tank, Infantry and Landed Aircraft teams, not flying Aircraft.")
@@ -883,21 +883,21 @@ static func bombard_under(state: BattleState, shooter: UnitInstance, widx: int, 
 	if problem != "":
 		return _err(state, problem)
 	if TYRules.weapon_has(w, "One Shot") and shooter.used_once.has(widx) and not bool(ctx.get("continue", false)):
-		return _err(state, "%s is One Shot and has already been used." % w.weapon_name)
+		return _err(state, Lang.t("%s is One Shot and has already been used.") % w.weapon_name)
 
 	var th: Dictionary = TYRules.bombard_needed(shooter, w, target, weapons_firing, ctx)
 	var needed: int = th["needed"]
 	var under: int = alive.size()
 	state.log_line("")
-	state.log_line("[b]%s[/b] bombards %s with %s (%d weapon(s) firing): %d model(s) under the Template, one die each, hit on [b]%s[/b] [color=#6b6b6b](%s)[/color]" % [
+	state.log_line(Lang.t("[b]%s[/b] bombards %s with %s (%d weapon(s) firing): %d model(s) under the Template, one die each, hit on [b]%s[/b] [color=#6b6b6b](%s)[/color]") % [
 			state.tag(shooter), state.tag(target), TYRules.esc(w.weapon_name), weapons_firing,
 			under, TYRules.needed_text(needed), TYRules.esc(", ".join(th["parts"]))])
 	if TYRules.unit_has(shooter.data, "MLRS"):
-		state.log_line("   [color=#1b5fa8]Special rule MLRS: each launcher counts as two weapons firing.[/color]")
-	var roll: Dictionary = await TYRules.roll_to_hit(under, needed, "Bombardment to hit: %s with %s, one die per model of %s under the Template" % [
+		state.log_line(Lang.t("   [color=#1b5fa8]Special rule MLRS: each launcher counts as two weapons firing.[/color]"))
+	var roll: Dictionary = await TYRules.roll_to_hit(under, needed, Lang.t("Bombardment to hit: %s with %s, one die per model of %s under the Template") % [
 			shooter.label, w.weapon_name, target.label])
 	var hits: int = roll["hits"]
-	state.log_line("   dice: %s  ->  [b]%d hit(s)[/b]" % [TYRules.fmt_dice(roll["results"]), hits])
+	state.log_line(Lang.t("   dice: %s  ->  [b]%d hit(s)[/b]") % [TYRules.fmt_dice(roll["results"]), hits])
 
 	shooter.bombarded_this_turn = true
 	shooter.shot_this_turn = true
@@ -911,14 +911,14 @@ static func bombard_under(state: BattleState, shooter: UnitInstance, widx: int, 
 		target.register_hits(hits)
 		if target.can_be_pinned() and not target.pinned:
 			target.pinned = true               # Infantry and Unarmoured Tank Units hit by a Bombardment are Pinned Down
-			state.log_line("   [color=#8a5a00]%s is hit by a Bombardment: automatically Pinned Down.[/color]" % state.tag(target))
+			state.log_line(Lang.t("   [color=#8a5a00]%s is hit by a Bombardment: automatically Pinned Down.[/color]") % state.tag(target))
 		var alloc: Array = []
 		for i in under:
 			if roll["results"][i]["hit"]:
 				alloc.append({"team": alive[i], "count": 1})
 		var rctx: Dictionary = {"facing": "top", "range_cm": 0, "bulletproof": bool(ctx.get("bulletproof", false)), "reroll_saves": false}
 		if target.uses_armour():
-			state.log_line("   Armoured Tank Teams use their Top armour against a Bombardment.")
+			state.log_line(Lang.t("   Armoured Tank Teams use their Top armour against a Bombardment."))
 		var res: Dictionary = await _resolve_allocation(state, w, shooter, target, alloc, rctx)
 		destroyed = res["destroyed"]
 		bailed = res["bailed"]
@@ -930,15 +930,15 @@ static func bombard_under(state: BattleState, shooter: UnitInstance, widx: int, 
 ## while Pinned Down (unless an Armoured Tank Team), not after a Dig In order.
 static func bombard_problem(shooter: UnitInstance) -> String:
 	if shooter.is_strike_aircraft() and not shooter.air_arrived:
-		return "%s has not arrived yet (Starting Step)." % shooter.label
+		return Lang.t("%s has not arrived yet (Starting Step).") % shooter.label
 	if shooter.active_teams().is_empty():
-		return "%s has no active teams left." % shooter.label
+		return Lang.t("%s has no active teams left.") % shooter.label
 	if shooter.moved() and not shooter.is_air():
-		return "%s Moved this turn: teams that Moved cannot fire a Bombardment (only Aircraft can)." % shooter.label
+		return Lang.t("%s Moved this turn: teams that Moved cannot fire a Bombardment (only Aircraft can).") % shooter.label
 	if shooter.pinned and not shooter.uses_armour():
-		return "%s is Pinned Down and cannot fire a Bombardment." % shooter.label
+		return Lang.t("%s is Pinned Down and cannot fire a Bombardment.") % shooter.label
 	if shooter.order == "dig_in":
-		return "%s tried to Dig In this turn and cannot fire a Bombardment." % shooter.label
+		return Lang.t("%s tried to Dig In this turn and cannot fire a Bombardment.") % shooter.label
 	return ""
 
 
@@ -946,21 +946,21 @@ static func bombard_problem(shooter: UnitInstance) -> String:
 ## one less for an Observer. Returns {"needed", "parts"}; needed 0 = this team cannot spot (see "error").
 static func range_in_needed(spotter: UnitInstance, battery: UnitInstance) -> Dictionary:
 	if spotter.data.skill <= 0:
-		return {"needed": 0, "parts": [], "error": "%s has no Skill rating, so it cannot spot." % spotter.label}
+		return {"needed": 0, "parts": [], "error": Lang.t("%s has no Skill rating, so it cannot spot.") % spotter.label}
 	if spotter.spotted_this_turn:
-		return {"needed": 0, "parts": [], "error": "%s already spotted for a Bombardment this turn." % spotter.label}
+		return {"needed": 0, "parts": [], "error": Lang.t("%s already spotted for a Bombardment this turn.") % spotter.label}
 	if spotter != battery and (spotter.moved() or spotter.order == "dig_in"):
-		return {"needed": 0, "parts": [], "error": "%s Moved or tried to Dig In: it cannot spot this turn." % spotter.label}
+		return {"needed": 0, "parts": [], "error": Lang.t("%s Moved or tried to Dig In: it cannot spot this turn.") % spotter.label}
 	if spotter != battery and (spotter.shot_this_turn or spotter.assaulted_this_turn):
-		return {"needed": 0, "parts": [], "error": "%s already shot: a Spotting Team cannot Shoot or Assault." % spotter.label}
+		return {"needed": 0, "parts": [], "error": Lang.t("%s already shot: a Spotting Team cannot Shoot or Assault.") % spotter.label}
 	var needed: int = spotter.data.skill
-	var parts: Array = ["Skill %d+ of the Spotting Team" % needed]
+	var parts: Array = [Lang.t("Skill %d+ of the Spotting Team") % needed]
 	if battery.data.skill > needed:
 		needed = battery.data.skill
-		parts = ["the worse Skill is used: %d+ of the artillery unit" % needed]
+		parts = [Lang.t("the worse Skill is used: %d+ of the artillery unit") % needed]
 	if TYRules.unit_has(spotter.data, "Observer"):
 		needed -= 1
-		parts.append("-1 special rule Observer")
+		parts.append(Lang.t("-1 special rule Observer"))
 	needed = maxi(needed, 2)
 	return {"needed": needed, "parts": parts}
 
@@ -970,13 +970,13 @@ static func smoke_bombard(state: BattleState, shooter: UnitInstance, widx: int, 
 		return _err(state, "Pick a weapon first.")
 	var w: WeaponData = shooter.data.weapons[widx]
 	if shooter.used_once.has(widx):
-		return _err(state, "%s can only fire a Smoke Bombardment once per game." % w.weapon_name)
+		return _err(state, Lang.t("%s can only fire a Smoke Bombardment once per game.") % w.weapon_name)
 	shooter.used_once[widx] = true
 	shooter.fired_weapons[widx] = true
 	shooter.bombarded_this_turn = true
 	shooter.shot_this_turn = true
 	state.log_line("")
-	state.log_line("[b]%s[/b] fires a Smoke Bombardment with %s: smoke screen %dcm wide (10cm per weapon x %d). It blocks Line of Sight unless the range is 15cm or less." % [
+	state.log_line(Lang.t("[b]%s[/b] fires a Smoke Bombardment with %s: smoke screen %dcm wide (10cm per weapon x %d). It blocks Line of Sight unless the range is 15cm or less.") % [
 			state.tag(shooter), TYRules.esc(w.weapon_name), weapons_firing * 10, weapons_firing])
 	state.touch()
 	return {"ok": true}
@@ -1006,23 +1006,23 @@ static func contact_remaining(contact: Array) -> int:
 static func assault_attack(state: BattleState, attacker: UnitInstance, att_teams: int, defender: UnitInstance,
 		contact: Array, needed: int, w: WeaponData, facing: String) -> Dictionary:
 	if needed <= 0:
-		return _err(state, "%s has no Assault rating and cannot fight in an Assault." % attacker.label)
+		return _err(state, Lang.t("%s has no Assault rating and cannot fight in an Assault.") % attacker.label)
 	var alive_contact: Array = []
 	for t in contact:
 		if t.is_alive():
 			alive_contact.append(t)
 	state.log_line("")
 	if alive_contact.is_empty():
-		state.log_line("[b]%s[/b] finds no defenders left in contact." % state.tag(attacker))
+		state.log_line(Lang.t("[b]%s[/b] finds no defenders left in contact.") % state.tag(attacker))
 		return {"ok": true, "hits": 0}
 	var dice: int = clampi(att_teams, 1, maxi(attacker.active_teams().size(), 1))
-	state.log_line("[b]%s[/b] assaults %s: %d team(s) roll to hit on [b]%s[/b]; hits on tanks use %s" % [
+	state.log_line(Lang.t("[b]%s[/b] assaults %s: %d team(s) roll to hit on [b]%s[/b]; hits on tanks use %s") % [
 			state.tag(attacker), state.tag(defender), dice, TYRules.needed_text(needed),
-			"Side armour with %s (AT %d, FP %s)" % [TYRules.esc(w.weapon_name), w.anti_tank, TYRules.needed_text(w.firepower)]
+			Lang.t("Side armour with %s (AT %d, FP %s)") % [TYRules.esc(w.weapon_name), w.anti_tank, TYRules.needed_text(w.firepower)]
 			if facing == "side" else "Top armour (Anti-tank 2, Firepower 1+)"])
-	var roll: Dictionary = await TYRules.roll_to_hit(dice, needed, "Assault to hit: %s against %s" % [attacker.label, defender.label])
+	var roll: Dictionary = await TYRules.roll_to_hit(dice, needed, Lang.t("Assault to hit: %s against %s") % [attacker.label, defender.label])
 	var hits: int = roll["hits"]
-	state.log_line("   dice: %s  ->  [b]%d hit(s)[/b]" % [TYRules.fmt_dice(roll["results"]), hits])
+	state.log_line(Lang.t("   dice: %s  ->  [b]%d hit(s)[/b]") % [TYRules.fmt_dice(roll["results"]), hits])
 	var destroyed: int = 0
 	var bailed: int = 0
 	if hits > 0:

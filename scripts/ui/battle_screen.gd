@@ -121,7 +121,7 @@ func _update_header() -> void:
 	if state.phase == BattleState.Phase.ASSAULT:
 		_next_btn.text = Lang.t("End turn (%s plays next)") % state.team_label(state.next_team())
 	else:
-		_next_btn.text = Lang.t("Next step: %s") % BattleState.PHASE_NAMES[state.phase + 1]
+		_next_btn.text = Lang.t("Next step: %s") % Lang.t(BattleState.PHASE_NAMES[state.phase + 1])
 
 
 ## The teams in turn order; the one playing now is highlighted.
@@ -184,25 +184,35 @@ func _update_teams() -> void:
 		var players: Array = state.team_players(team)
 		var v: VBoxContainer = UIUtil.vbox(4)
 		var title: String = BattleState.TEAM_NAMES[team] if players.size() > 1 else str(state.player_names[players[0]])
-		var caption: String = Lang.t("%s%d pts  -  %d lost") % ["PLAYING NOW  -  " if on else "", state.team_points_total(team), state.team_points_lost(team)]
-		v.add_child(UIUtil.title_bar(title, caption, _team_color(team), 17))
+		var caption: String = Lang.t("%s%d pts  -  %d lost") % [Lang.t("PLAYING NOW  -  ") if on else "", state.team_points_total(team), state.team_points_lost(team)]
+		v.add_child(UIUtil.title_bar(title, caption, _team_color(team), 17, _player_nation(int(players[0])) if players.size() == 1 else ""))
 		for p in players:
 			_add_player(v, int(p), players.size() > 1)
 		_teams_box.add_child(UIUtil.paper_frame(v, ACTIVE if on else AppTheme.EDGE, 10, 6, 6, 4 if on else 2))
+
+
+## A player's nation (the one of their first card; "" when they have no units), for the emblem in their title bar.
+func _player_nation(player: int) -> String:
+	if player < 0 or player >= state.units.size():
+		return ""
+	for u: UnitInstance in state.units[player]:
+		if u.data != null and u.data.nation != "":
+			return u.data.nation
+	return ""
 
 
 func _add_player(v: VBoxContainer, player: int, show_name: bool) -> void:
 	var color: Color = state.player_color(player)
 	if show_name:
 		v.add_child(UIUtil.title_bar(str(state.player_names[player]),
-				Lang.t("%d pts  -  %d lost") % [state.points_total(player), state.points_lost(player)], color, 14))
+				Lang.t("%d pts  -  %d lost") % [state.points_total(player), state.points_lost(player)], color, 14, _player_nation(player)))
 	var prefix: String = str(state.player_names[player]) + ": "
 	var list: Array = state.units[player]
 	for i in list.size():
 		var u: UnitInstance = list[i]
 		var extra: String = ""
 		if u.moved() and not u.is_destroyed():
-			extra = Lang.t("  -  %s %dcm") % [UnitInstance.MOVE_NAMES[u.move_mode], u.move_distance]
+			extra = Lang.t("  -  %s %dcm") % [Lang.t(UnitInstance.MOVE_NAMES[u.move_mode]), u.move_distance]
 		var btn: Button = Button.new()                    # the unit's name: click for its models, weapons and icon
 		btn.flat = true
 		btn.alignment = HORIZONTAL_ALIGNMENT_LEFT

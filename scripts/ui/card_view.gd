@@ -36,13 +36,13 @@ static func _rof(w: WeaponData, moving: bool) -> String:
 static func _cells(cells: Array, bold: bool = false) -> String:
 	var s: String = ""
 	for c in cells:
-		s += "[cell]%s[/cell]" % (("[b]%s[/b]" % str(c)) if bold else str(c))
+		s += "[cell]%s[/cell]" % (("[b]%s[/b]" % Lang.t(str(c))) if bold else str(c))   # headers translated
 	return s
 
 
 static func build_bbcode(u: UnitData, dynamic: bool = false) -> String:
 	var t: String = ""
-	t += "[font_size=24][b]%s[/b][/font_size]  [color=#6b6b6b]%s  -  %s[/color]\n" % [_esc(u.display_name), _esc(String(u.id)), u.nation]
+	t += "[font_size=24][b]%s[/b][/font_size]  [color=#6b6b6b]%s  -  %s[/color]\n" % [_esc(u.display_name), _esc(String(u.id)), RulesDB.nation_label(u.nation)]
 	var kind: String = _esc(u.unit_type)
 	if not u.special_rules.is_empty():
 		kind += ", " + RulesDB.links(u.special_rules, u.nation)       # clickable: see RulePopup

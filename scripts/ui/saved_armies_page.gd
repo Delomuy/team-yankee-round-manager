@@ -1,10 +1,10 @@
 class_name SavedArmiesPage
 extends VBoxContainer
 ## The Saved armies page of the Armies section (ArmyFiles: one NAME_NATION_army.json per army in saved_army/).
-##   top:     Back, Import file..., Open folder
+##   top:     Back, Import file..., Export all as .zip..., Import .zip..., Open folder
 ##   left:    the players' armies with whether each is saved, and Save / Save all
 ##   right:   every saved army (name, nation, formation, points, units, date) with Load as player N / as a new
-##            player, and Delete
+##            player, Delete, and a description box written straight into the file (ArmyFiles.set_description)
 ## Loading over an army with unsaved changes asks first. With Settings > Use formations on, armies without a
 ## formation are refused.
 
@@ -32,6 +32,12 @@ func _init() -> void:
 	var imp: Button = UIUtil.button("Import file...", _on_import)
 	imp.tooltip_text = "Copy a saved army file from anywhere (another computer, a friend ...) into the saved_army folder"
 	top.add_child(imp)
+	var zip_out: Button = UIUtil.button("Export all as .zip...", _choose_zip.bind(true))
+	zip_out.tooltip_text = "Save every saved army in one .zip file"
+	top.add_child(zip_out)
+	var zip_in: Button = UIUtil.button("Import .zip...", _choose_zip.bind(false))
+	zip_in.tooltip_text = "Copy the saved armies of a .zip file into the saved_army folder (asks before replacing any)"
+	top.add_child(zip_in)
 	top.add_child(UIUtil.button("Open folder", func() -> void:
 		if not DirAccess.dir_exists_absolute(ArmyFiles.folder()):
 			DirAccess.make_dir_recursive_absolute(ArmyFiles.folder())
@@ -137,7 +143,36 @@ func _file_row(info: Dictionary) -> Control:
 	var d: Label = UIUtil.label(detail, UIUtil.BAD if str(info["error"]) != "" else Color(0.3, 0.3, 0.3))
 	d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(d)
+	if str(info["error"]) == "":
+		v.add_child(_description_box(str(info["path"]), str(info["description"])))
 	return UIUtil.paper_frame(v, AppTheme.EDGE, 6, 8, 6, 1)
+
+
+## The description of a saved army: typed text is written into its file 0.6 s after the last key (and on leaving
+## the box).
+func _description_box(path: String, text: String) -> TextEdit:
+	var box: TextEdit = TextEdit.new()
+	box.text = text
+	box.placeholder_text = "Description (what this army is for, tactics, notes ...)"
+	box.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
+	box.scroll_fit_content_height = true
+	box.custom_minimum_size = Vector2(0, 40)
+	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var timer: Timer = Timer.new()
+	timer.one_shot = true
+	timer.wait_time = 0.6
+	box.add_child(timer)
+	var store: Callable = func() -> void:
+		timer.stop()
+		var err: String = ArmyFiles.set_description(path, box.text)
+		if err != "":
+			_set_status(err, true)
+	timer.timeout.connect(store)
+	box.text_changed.connect(timer.start)
+	box.focus_exited.connect(func() -> void:
+		if not timer.is_stopped():
+			store.call())
+	return box
 
 
 # ------------------------------------------------------------------ saving
@@ -220,8 +255,8 @@ func _put(a: Army, slot: int, warnings: PackedStringArray) -> void:
 
 
 func _on_delete(info: Dictionary) -> void:
-	_confirm("Delete saved army", "Delete the saved army %s (%s)?\nThis cannot be undone; the players' armies are not changed."
-			% [str(info["name"]), str(info["file"])], "Delete", func() -> void:
+	_confirm("Delete saved army", Lang.t("Delete the saved army %s (%s)?\nThis cannot be undone; the players' armies are not changed.")
+			%[str(info["name"]), str(info["file"])], "Delete", func() -> void:
 				ArmyFiles.delete(str(info["path"]))
 				for a: Army in ArmyManager.roster:
 					if a.saved_path == str(info["path"]):
@@ -271,6 +306,66 @@ func _do_import(source: String) -> void:
 	else:
 		_set_status(Lang.t("Imported as %s. Load it into a player below.") % str(r["path"]).get_file(), false)
 	refresh()
+
+
+# ------------------------------------------------------------------ every saved army as one .zip file
+
+## Opens a file explorer to export (`save` true) or import a zip of saved armies.
+func _choose_zip(save: bool) -> void:
+	var fd: FileDialog = FileDialog.new()
+	fd.access = FileDialog.ACCESS_FILESYSTEM
+	fd.use_native_dialog = true
+	fd.filters = PackedStringArray(["*.zip ; Zip files"])
+	fd.file_mode = FileDialog.FILE_MODE_SAVE_FILE if save else FileDialog.FILE_MODE_OPEN_FILE
+	fd.title = Lang.t("Export all saved armies") if save else Lang.t("Import saved armies")
+	if save:
+		fd.current_file = "TY helper saved armies.zip"
+	fd.file_selected.connect(func(path: String) -> void:
+		fd.queue_free()
+		if save:
+			export_zip(path)
+		else:
+			import_zip(path))
+	fd.canceled.connect(fd.queue_free)
+	add_child(fd)
+	fd.popup_centered_ratio(0.7)
+
+
+func export_zip(path: String) -> void:
+	if path.get_extension().to_lower() != "zip":
+		path += ".zip"
+	var res: Dictionary = ArmyFiles.export_zip(path)
+	if str(res["error"]) != "":
+		_set_status(str(res["error"]), true)
+	else:
+		_set_status(Lang.t("%d saved army file(s) exported to %s") % [int(res["count"]), path], false)
+
+
+## Reads the zip and asks before copying its armies into the saved_army folder.
+func import_zip(path: String) -> void:
+	var read: Dictionary = ArmyFiles.read_zip(path)
+	var skipped: Array = read["skipped"]
+	var left_out: String = ""
+	if not skipped.is_empty():
+		left_out = "\n\n" + Lang.t("Left out (%d):") % skipped.size() + "\n- " + "\n- ".join(PackedStringArray(skipped.slice(0, 10)))
+		if skipped.size() > 10:
+			left_out += "\n- ..."
+	if str(read["error"]) != "":
+		_set_status(str(read["error"]) + left_out.replace("\n", " "), true)
+		return
+	var files: Dictionary = read["files"]
+	var replace: Array = read["replace"]
+	var text: String = Lang.t("The zip holds %d saved army file(s).") % files.size()
+	if not replace.is_empty():
+		text += "\n\n" + Lang.t("These replace saved armies with the same name and nation:") + "\n- " \
+				+ "\n- ".join(PackedStringArray(replace.slice(0, 15))) + ("\n- ..." if replace.size() > 15 else "")
+	_confirm("Import saved armies", text + left_out, "Import", func() -> void:
+		var res: Dictionary = ArmyFiles.import_zip_files(files)
+		if str(res["error"]) != "":
+			_set_status(str(res["error"]), true)
+		else:
+			_set_status(Lang.t("Imported %d saved army file(s). Load them into a player below.") % int(res["count"]), false)
+		refresh())
 
 
 # ------------------------------------------------------------------ small helpers

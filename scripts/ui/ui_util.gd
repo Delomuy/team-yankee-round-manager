@@ -126,6 +126,34 @@ static func fit_popup(dlg: Window, scroll: ScrollContainer, content: Control, ma
 	dlg.move_to_center()
 
 
+## Popups without a scroll area: once laid out, shrinks the window to its content, keeps it inside the screen and
+## centres it. Wrapped labels in the window must have a fixed width (`wrap_label`): with none, a label measured
+## before its first layout counts one word per line, and the window came out taller than the screen with its
+## contents out of sight (the print window, "broken the third time", 2026-11-14).
+static func settle_popup(dlg: Window) -> void:
+	if not is_instance_valid(dlg) or not dlg.is_inside_tree():
+		return
+	var tree: SceneTree = dlg.get_tree()
+	await tree.process_frame
+	await tree.process_frame
+	if not is_instance_valid(dlg) or not dlg.is_inside_tree():
+		return
+	dlg.reset_size()
+	var room: Vector2 = dlg.get_parent().get_viewport().get_visible_rect().size if dlg.get_parent() != null else Vector2(1600, 900)
+	if dlg.size.y > room.y - 40:
+		dlg.size.y = int(room.y - 40)
+	if dlg.size.x > room.x - 20:
+		dlg.size.x = int(room.x - 20)
+	dlg.move_to_center()
+
+
+## A word-wrapping label `width` pixels wide (its height is right at once, see settle_popup).
+static func wrap_label(l: Label, width: float) -> Label:
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size.x = width
+	return l
+
+
 static func clear_children(node: Node) -> void:
 	for c in node.get_children():
 		node.remove_child(c)
@@ -254,18 +282,51 @@ static func paper_frame(child: Control, frame: Color, radius: int = 8, margin_h:
 	return box
 
 
-## Coloured title bar (nation colour) with a small caption above the title.
-static func title_bar(title: String, caption: String, color: Color, title_size: int = 22) -> PanelContainer:
+## Coloured title bar (nation colour) with a small caption above the title. `nation` != "": its emblem (Flags and
+## emblems, PrintAssets) on both sides of the title, like the printed cards.
+static func title_bar(title: String, caption: String, color: Color, title_size: int = 22, nation: String = "") -> PanelContainer:
 	var v: VBoxContainer = vbox(0)
 	if caption != "":
-		v.add_child(label(caption, Color(1, 1, 1, 0.8)))
+		v.add_child(label(Lang.t(caption), Color(1, 1, 1, 0.8)))
 		(v.get_child(0) as Label).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		(v.get_child(0) as Label).add_theme_font_size_override("font_size", 12)
-	v.add_child(bold_label(title.to_upper(), title_size, Color.WHITE))
+	v.add_child(bold_label(Lang.t(title).to_upper(), title_size, Color.WHITE))   # translated before the capitals
 	var p: PanelContainer = PanelContainer.new()
 	p.add_theme_stylebox_override("panel", AppTheme.box(color, AppTheme.CLEAR, 0, 10, 8, 6))
-	p.add_child(v)
+	var side: int = int(title_size * 1.6) + (14 if caption != "" else 0)
+	var icon: Texture2D = PrintAssets.emblem_icon(nation, side * 2) if nation != "" else null
+	if icon == null:
+		p.add_child(v)
+		return p
+	var h: HBoxContainer = hbox(8)
+	h.add_child(emblem_rect(icon, side))
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	h.add_child(v)
+	h.add_child(emblem_rect(icon, side))
+	p.add_child(h)
 	return p
+
+
+## A square picture `side` pixels big (an emblem), shown whole and centred.
+static func emblem_rect(tex: Texture2D, side: float) -> TextureRect:
+	var r: TextureRect = TextureRect.new()
+	r.texture = tex
+	r.custom_minimum_size = Vector2(side, side)
+	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	r.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return r
+
+
+## Adds a nation to a drop-down: its shown name with its emblem as the icon (when it has one).
+static func add_nation_item(opt: OptionButton, nation: String, text: String = "") -> void:
+	var shown: String = text if text != "" else RulesDB.nation_label(nation)
+	var icon: Texture2D = PrintAssets.emblem_icon(nation, 20)
+	if icon != null:
+		opt.add_icon_item(icon, shown)
+	else:
+		opt.add_item(shown)
 
 
 ## A framed card that runs `action` when clicked (the nation and formation cards of the Cards and Formations sections).
