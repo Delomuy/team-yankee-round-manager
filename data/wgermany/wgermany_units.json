@@ -102,7 +102,8 @@
       ],
       "max_copies": 2,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TG120",
@@ -189,7 +190,8 @@
       ],
       "max_copies": 2,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TG123",
@@ -296,7 +298,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TG102a",
@@ -407,7 +410,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TG112a",
@@ -519,7 +523,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TG105a",
@@ -731,7 +736,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TG119",
@@ -894,7 +900,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TG209",
@@ -983,7 +990,8 @@
       ],
       "max_copies": 2,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TG124",
@@ -1061,7 +1069,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TG109a",
@@ -1181,7 +1190,8 @@
       ],
       "max_copies": 2,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TG108a",
@@ -1319,7 +1329,8 @@
       ],
       "max_copies": 2,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TG121a",
@@ -1378,7 +1389,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TG146",
@@ -1475,7 +1487,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TG101a",
@@ -1573,7 +1586,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": true
     },
     {
       "id": "TG202",
@@ -1684,7 +1698,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TG205",
@@ -1902,7 +1917,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TG103",
@@ -2021,7 +2037,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TG111a",
@@ -2095,7 +2112,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TG208",
@@ -2221,7 +2239,8 @@
       ],
       "max_copies": 2,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TG104a",
@@ -2376,7 +2395,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": true
     },
     {
       "id": "TG107",
@@ -2462,7 +2482,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TG106",
@@ -2546,7 +2567,8 @@
       ],
       "max_copies": 2,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TG110a",
@@ -2632,7 +2654,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": true
     },
     {
       "id": "TG113",
@@ -2810,7 +2833,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TG117a",
@@ -2909,7 +2933,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": true
     },
     {
       "id": "TG118a",
@@ -2986,7 +3011,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": true
     },
     {
       "id": "TG127a",
@@ -3079,7 +3105,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": true
     },
     {
       "id": "TG128",
@@ -3164,7 +3191,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": true
     },
     {
       "id": "TG128z",
@@ -3249,7 +3277,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": true
     },
     {
       "id": "TG129",
@@ -3346,7 +3375,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TG131",
@@ -3399,7 +3429,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": true
     },
     {
       "id": "TG132",
@@ -3540,7 +3571,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TG133",
@@ -3661,7 +3693,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TG134",
@@ -3754,7 +3787,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TG136",
@@ -3809,7 +3843,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": true
     },
     {
       "id": "TG137",
@@ -3946,7 +3981,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TG139",
@@ -4071,7 +4107,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TG141",
@@ -4145,7 +4182,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": true
     },
     {
       "id": "TG142",
@@ -4298,7 +4336,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TG144",
@@ -4382,7 +4421,8 @@
       ],
       "max_copies": 2,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TG145",
@@ -4494,7 +4534,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TG148",
@@ -4592,7 +4633,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TG147",
@@ -4690,7 +4732,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": true
     },
     {
       "id": "TG201",
@@ -4788,7 +4831,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": true
     },
     {
       "id": "TG204",
@@ -4952,7 +4996,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": true
     },
     {
       "id": "TG114a",
@@ -5015,7 +5060,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TG115a",
@@ -5091,7 +5137,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TG116a",
@@ -5148,7 +5195,8 @@
       ],
       "max_copies": 2,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TG126",
@@ -5194,7 +5242,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TG135",
@@ -5251,7 +5300,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TG135a",
@@ -5294,7 +5344,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TG143",
@@ -5354,7 +5405,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TG206",
@@ -5417,7 +5469,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     }
   ]
 }

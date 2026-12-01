@@ -79,11 +79,15 @@ static func build_bbcode(u: UnitData, dynamic: bool = false) -> String:
 		vals.append(_stat(int(save)))
 	if u.get("armour_front") != null:
 		heads.append_array(["Front", "Side", "Top"])
-		vals.append_array([str(u.get("armour_front")), str(u.get("armour_side")), str(u.get("armour_top"))])
+		for c: PackedStringArray in ArmoredUnitData.armour_columns(u):   # "M1 18\nIPM1 19" like the force builder
+			vals.append(_esc("\n".join(c)))
 	t += "[table=%d]" % heads.size()
 	t += _cells(heads, true)
 	t += _cells(vals)
 	t += "[/table]\n"
+	for row: Dictionary in ArmoredUnitData.armour_rows(u):
+		if not (row["rules"] as Array).is_empty():
+			t += "%s: %s\n" % [_esc(str(row["name"])), RulesDB.links(PackedStringArray(row["rules"]), u.nation)]
 
 	t += Lang.t("[b]Weapons[/b]\n[table=7]")
 	t += _cells(["Weapon", "Range", "h. ROF", "m. ROF", "AT", "FP", "Notes"], true)

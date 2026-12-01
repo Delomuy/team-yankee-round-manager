@@ -1,13 +1,12 @@
 class_name FormationsSection
 extends VBoxContainer
-## The Formations section of the main menu. Four pages:
-##   1. Nations:    one card per nation (its colour, how many formations, its divisions), and "+ New nation"
+## The Formations tab of the Library (LibrarySection). Four pages:
+##   1. Nations:    one card per nation (its colour, how many formations, its divisions)
 ##   2. A nation:   one card per formation (division, name, HQ card, compulsory / optional slots, what is missing)
 ##                  and "+ New formation"
 ##   3. Preview:    the formation laid out like the army formation screen (FormationScreen.open_preview): click cards
 ##                  to try out choices and see the points; "Edit formation" opens the editor
 ##   4. Editor:     the formation editor (FormationEditor), only reached from "Edit formation" / "+ New formation"
-## The Cards tab has its own "Formation editing" mode with another FormationEditor.
 
 signal formations_changed
 
@@ -31,11 +30,9 @@ func _init() -> void:
 	# ---- page 1: nations
 	_nations_page = UIUtil.vbox(8)
 	_nations_page.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	var h1: HBoxContainer = UIUtil.hbox(10)
-	h1.add_child(UIUtil.heading("Formations of every nation"))
-	_nations_page.add_child(h1)
-	_nations_page.add_child(UIUtil.note("Click a nation to see its formations. Formations are made and changed with 'Edit formation' "
-			+ "(or in the Cards section: Formation editing)."))
+	_nations_page.add_child(UIUtil.heading("Formations of every nation"))
+	_nations_page.add_child(UIUtil.note("Click a nation to see its formations. Formations are made and changed with 'Edit formation'. "
+			+ "New nations are added in Import, export and print (top right)."))
 	_nation_flow = _flow()
 	_nations_page.add_child(_scrolled(_nation_flow))
 	add_child(_nations_page)
@@ -44,7 +41,7 @@ func _init() -> void:
 	_nation_page = UIUtil.vbox(8)
 	_nation_page.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var h2: HBoxContainer = UIUtil.hbox(10)
-	h2.add_child(UIUtil.button("< All nations", show_nations))
+	h2.add_child(UIUtil.button("< Back to all nations", show_nations))
 	_nation_title = UIUtil.heading("")
 	_nation_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	h2.add_child(_nation_title)
@@ -89,7 +86,7 @@ func _show(page: Control) -> void:
 		p.visible = p == page
 
 
-## Redraws the page shown (when the section is opened again: formations or nations may have changed elsewhere).
+## Redraws the page shown (formations or nations may have changed elsewhere).
 func refresh_page() -> void:
 	match page():
 		"nations":
@@ -119,10 +116,6 @@ func show_nations() -> void:
 	UIUtil.clear_children(_nation_flow)
 	for n: String in UnitDatabase.get_nations():
 		_nation_flow.add_child(_nation_card(n))
-	var add: Button = UIUtil.button("+ New nation", func() -> void: NationDialog.open(self, func(_n: String) -> void: show_nations()))
-	add.custom_minimum_size = Vector2(200, 60)
-	add.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	_nation_flow.add_child(add)
 	_show(_nations_page)
 
 
@@ -136,7 +129,7 @@ func _nation_card(n: String) -> Control:
 	v.custom_minimum_size = NATION_CARD - Vector2(20, 20)
 	v.add_child(UIUtil.title_bar(RulesDB.nation_label(n).to_upper(), "", CardTile.nation_color_for(n), 20, n))
 	v.add_child(UIUtil.bold_label(Lang.t("%d formation(s)") % forms.size(), 16, UIUtil.INK, HORIZONTAL_ALIGNMENT_LEFT))
-	v.add_child(UIUtil.label(Lang.t("%d with slots, %d still blank") % [filled, forms.size() - filled], Color(0.35, 0.35, 0.35)))
+	v.add_child(UIUtil.label(Lang.t("%d with slots, %d still blank") % [filled, forms.size() - filled], UIUtil.MUTED))
 	var divs: PackedStringArray = FormationDB.divisions(n)
 	var dl: Label = UIUtil.label(Lang.t("Divisions: ") + (", ".join(divs) if not divs.is_empty() else "none yet"), AppTheme.BROWN)
 	dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -146,13 +139,9 @@ func _nation_card(n: String) -> Control:
 	for u: UnitData in UnitDatabase.units.values():
 		if u.nation == n:
 			cards += 1
-	v.add_child(UIUtil.label(Lang.t("%d cards%s") % [cards, "  (added nation)" if NationDB.is_added(n) else ""], Color(0.35, 0.35, 0.35)))
-	return _clickable(v, CardTile.nation_color_for(n), show_nation.bind(n), Lang.t("Open the formations of %s") % RulesDB.nation_label(n))
-
-
-## A framed card that does `action` when clicked.
-func _clickable(content: Control, color: Color, action: Callable, tip: String) -> Control:
-	return UIUtil.clickable_card(content, color, action, tip)
+	v.add_child(UIUtil.label(Lang.t("%d cards%s") % [cards, "  (added nation)" if NationDB.is_added(n) else ""], UIUtil.MUTED))
+	return UIUtil.clickable_card(v, CardTile.nation_color_for(n), show_nation.bind(n),
+			Lang.t("Open the formations of %s") % RulesDB.nation_label(n))
 
 
 # ------------------------------------------------------------------ page 2
@@ -173,7 +162,15 @@ func show_nation(n: String) -> void:
 func _formation_card(f: FormationData) -> Control:
 	var v: VBoxContainer = UIUtil.vbox(3)
 	v.custom_minimum_size = FORMATION_CARD - Vector2(20, 20)
-	v.add_child(UIUtil.label(f.division if f.division != "" else "(no division)", AppTheme.BROWN))
+	var top: HBoxContainer = UIUtil.hbox(6)
+	var div: Label = UIUtil.label(f.division if f.division != "" else "(no division)", AppTheme.BROWN)
+	div.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	div.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	top.add_child(div)
+	var pics: TextureRect = UIUtil.formation_icons(f, 28)
+	if pics != null:
+		top.add_child(pics)
+	v.add_child(top)
 	var nm: Label = UIUtil.bold_label(f.name, 16, UIUtil.INK, HORIZONTAL_ALIGNMENT_LEFT)
 	nm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	nm.custom_minimum_size = Vector2(FORMATION_CARD.x - 30.0, 0)
@@ -184,14 +181,14 @@ func _formation_card(f: FormationData) -> Control:
 	for s in f.slots:
 		if bool(s["compulsory"]):
 			comp += 1
-	v.add_child(UIUtil.label(Lang.t("%d compulsory, %d optional slots") % [comp, f.slots.size() - comp], Color(0.35, 0.35, 0.35)))
+	v.add_child(UIUtil.label(Lang.t("%d compulsory, %d optional slots") % [comp, f.slots.size() - comp], UIUtil.MUTED))
 	var p: PackedStringArray = f.problems()
 	var state: Label = UIUtil.label("Ready" if p.is_empty() else Lang.t("To check: ") + p[0] + ("" if p.size() == 1 else " (+%d)" % (p.size() - 1)),
 			UIUtil.GOOD if p.is_empty() else UIUtil.WARN)
 	state.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	state.custom_minimum_size = Vector2(FORMATION_CARD.x - 30.0, 0)
 	v.add_child(state)
-	return _clickable(v, CardTile.nation_color_for(f.nation), show_preview.bind(f.id), Lang.t("Open %s") % f.full_name())
+	return UIUtil.clickable_card(v, CardTile.nation_color_for(f.nation), show_preview.bind(f.id), Lang.t("Open %s") % f.full_name())
 
 
 # ------------------------------------------------------------------ pages 3 and 4

@@ -96,7 +96,8 @@
       ],
       "max_copies": 2,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TBE118",
@@ -156,7 +157,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TBE116",
@@ -229,7 +231,8 @@
       ],
       "max_copies": 2,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TBE119",
@@ -307,7 +310,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TBE101",
@@ -393,7 +397,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": true
     },
     {
       "id": "TBE102",
@@ -479,7 +484,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TBE104",
@@ -713,7 +719,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TBE122",
@@ -964,7 +971,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TBE111",
@@ -1050,7 +1058,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TBE103",
@@ -1209,7 +1218,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": true
     },
     {
       "id": "TBE108",
@@ -1372,7 +1382,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TBE109",
@@ -1470,7 +1481,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TBE107",
@@ -1554,7 +1566,8 @@
       ],
       "max_copies": 2,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TBE110",
@@ -1611,7 +1624,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": true
     },
     {
       "id": "TBE112",
@@ -1699,7 +1713,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TBE114",
@@ -1807,7 +1822,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TBE113",
@@ -1906,7 +1922,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TBE105",
@@ -1968,7 +1985,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TBE115",
@@ -2013,7 +2031,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TBE120",
@@ -2073,7 +2092,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TBE121",
@@ -2120,7 +2140,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     }
   ]
 }

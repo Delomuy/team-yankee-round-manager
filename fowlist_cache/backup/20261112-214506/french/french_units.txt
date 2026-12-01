@@ -1,0 +1,660 @@
+AMX Auf1 Batterie D’Artillerie TF115
+Tank Unit
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	14"/35cm 	20"/50cm 	24"/60cm 	5+
+
+    4x AMX AuF1 (12 points)
+    5x AMX AuF1 (16 points)
+    3x AMX AuF1 (9 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+12.7mm AA MG 	20”/50cm 	3 	2 	4 	5+ 	
+155mm GCT howitzer 	104"/260cm 	ARTILLERY 	ARTILLERY 	4 	2+ 	Autoloader, Smoke Bombardment
+155mm GCT howitzer or Direct fire 	24”/60cm 	1 	1 	15 	AUTO 	Brutal, Slow Firing, Smoke
+	
+COURAGE 3+
+Morale 5+
+Remount 4+
+SKILL 3+
+Assault 4+
+Counterattack 4+
+IS HIT ON 4+
+FRONT 4
+SIDE 2
+TOP 1
+120mm Peloton De Mortier TF125
+Infantry Unit, Heavy Weapon
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+4"/10cm 	4"/10cm 	6"/15cm 	8"/20cm 	3+
+
+    3x 120mm mortar
+    3x VAB (TF111a) (6/dynamic: 4 points)
+    6x 120mm mortar
+    6x VAB (TF111a) (8 points)
+
+    Replace all VAB with AMX-10P (TF105a) for +1 point for the unit.
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+120mm mortar 	64"/160cm 	ARTILLERY 	ARTILLERY 	3 	3+ 	Smoke Bombardment
+12.7mm AA MG 	20”/50cm 	3 	2 	4 	5+ 	
+20mm gun 	20”/50cm 	3 	2 	6 	5+ 	Anti-helicopter
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+Milan missile 	8”/20cm -  36”/90cm 	1 	- 	21 	3+ 	Guided, HEAT
+	
+COURAGE 3+
+Morale 5+
+Rally 4+
+SKILL 3+
+Assault 5+
+Counterattack 4+
+IS HIT ON 4+
+Infantry 4+
+M270 Batterie De Lance-Roquettes Multiples TF126
+Tank Unit
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	24"/60cm 	32"/80cm 	2+
+
+    4x M270 LRM (11 points)
+    2x M270 LRM (5 points)
+    3x M270 LRM (8 points)
+
+    Arm all M270 LRM with Minelets for +1 point for the Unit.
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+M270 LRM 	120"/300cm 	SALVO 	SALVO 	3 	5+ 	
+	
+COURAGE 3+
+Morale 5+
+Remount 4+
+SKILL 3+
+IS HIT ON 4+
+FRONT 0
+SIDE 0
+TOP 1
+AMX-10P VOA Véhicule D’Observation TF116a
+Independent Tank Unit, Amphibious, Infra-Red (IR), Observer, Scout
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	12"/30cm 	12"/30cm 	Auto
+
+    1x AMX-10P VOA (1 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 3+
+Morale 5+
+Rally 4+
+SKILL 3+
+Assault 5+
+Counterattack 5+
+IS HIT ON 4+
+Infantry 3+
+AMX Roland Batterie De Missiles Sol-Air TF113a
+Tank Unit, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	18"/45cm 	28"/70cm 	32"/80cm 	3+
+
+    2x AMX Roland (4/dynamic: 5 points)
+    4x AMX Roland (8/dynamic: 10 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+Roland AA missile 	56”/140cm 	3 	- 	- 	4+ 	Guided AA
+	
+COURAGE 3+
+Morale 5+
+Remount 4+
+SKILL 3+
+IS HIT ON 4+
+FRONT 5
+SIDE 3
+TOP 1
+AMX-13 Dca Peloton De Défense Anti-Aérien TF120
+Tank Unit, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	24"/60cm 	28"/70cm 	3+
+
+    3x AMX-13 DCA (4/dynamic: 5 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+Twin 30mm AA gun 	24"/60cm 	5 	3 	7 	5+ 	Dedicated AA, Radar
+	
+COURAGE 3+
+Morale 5+
+Remount 4+
+SKILL 3+
+Assault 5+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 1
+SIDE 1
+TOP 1
+VAB Mephisto Peloton Antichar TF108a
+Tank Unit, Amphibious, Hammerhead, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	12"/30cm 	18"/45cm 	48"/120cm 	5+
+
+    4x VAB Mephisto (HOT 2) (10 points)
+    2x VAB Mephisto (HOT) (4 points)
+    2x VAB Mephisto (HOT 2) (5 points)
+    4x VAB Mephisto (HOT) (8 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+HOT missile 	8”/20cm - 48”/120cm 	1 	- 	23 	3+ 	Guided, HEAT
+HOT 2 missile 	8”/20cm - 48”/120cm 	1 	- 	24 	3+ 	
+	
+COURAGE 3+
+Morale 5+
+Remount 4+
+SKILL 3+
+Assault 5+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 2
+SIDE 2
+TOP 0
+Gazelle Hot Patrouille D’Hélicoptères Antichar TF117a
+Helicopter Aircraft Unit, Hunter-Killer
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+Unlimited 	Unlimited 	Unlimited 	Unlimited 	AUTO
+
+    4x Gazelle HOT (16/dynamic: 14 points)
+    4x Gazelle HOT 2 (18/dynamic: 16 points)
+    2x Gazelle HOT (8/dynamic: 7 points)
+    2x Gazelle HOT 2 (9/dynamic: 8 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+HOT missile 	8”/20cm - 48”/120cm 	1 	- 	23 	3+ 	Guided, HEAT
+HOT 2 missile 	8”/20cm - 48”/120cm 	1 	- 	24 	3+ 	
+	
+COURAGE 3+
+Morale 4+
+SKILL 3+
+IS HIT ON 4+
+Aircraft 5+
+Mirage 5 Patrouille De Chasse TF119
+Strike Aircraft Unit
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+Unlimited 	Unlimited 	Unlimited 	Unlimited 	AUTO
+
+    2x Mirage 5 (4 points)
+    4x Mirage 5 (8 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+30mm auto-cannon 	8"/20cm 	- 	3 	7 	5+ 	Anti-helicopter
+BLG-66 cluster bomb 	6"/15cm 	SALVO 	SALVO 	8 	3+ 	
+	
+COURAGE 3+
+Morale 4+
+SKILL 3+
+IS HIT ON 4+
+Aircraft 5+
+Gazelle 20mm Patrouille D’Hélicoptères D’Attaque TF118
+Helicopter Aircraft Unit, Gun Slinger
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+Unlimited 	Unlimited 	Unlimited 	Unlimited 	AUTO
+
+    2x Gazelle 20mm (2/dynamic: 3 points)
+    4x Gazelle 20mm (4/dynamic: 5 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+20mm gun (halted) 	20”/50cm 	3 	- 	6 	5+ 	Anti-helicopter
+20mm gun (moving) 	8"/20cm 	- 	2 	6 	5+ 	Anti-helicopter
+	
+COURAGE 3+
+Morale 4+
+SKILL 3+
+IS HIT ON 4+
+Aircraft 5+
+Amx-30 Escadron Blindé HQ TF101
+Tank Formation, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	28"/70cm 	32"/80cm 	4+
+
+    1x AMX-30 (2 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+105mm F1 gun 	40”/100cm 	2 	1 	19 	2+ 	Brutal, Laser Rangefinder, Smoke
+20mm M693 MG 	20”/50cm 	3 	2 	6 	5+ 	Anti-helicopter
+7.62mm AA MG (ROF1) 	16”/40cm 	1 	1 	2 	6 	
+	
+COURAGE 2+
+Morale 4+
+Remount 4+
+SKILL 2+
+Assault 4+
+Counterattack 3+
+IS HIT ON 4+
+FRONT 11
+SIDE 4
+TOP 1
+Amx-30 Peloton Blindé TF102
+Tank Unit, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	28"/70cm 	32"/80cm 	4+
+
+    4x AMX-30 (10 points)
+    3x AMX-30 (8 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+105mm F1 gun 	40”/100cm 	2 	1 	19 	2+ 	Brutal, Laser Rangefinder, Smoke
+20mm M693 MG 	20”/50cm 	3 	2 	6 	5+ 	Anti-helicopter
+7.62mm AA MG (ROF1) 	16”/40cm 	1 	1 	2 	6 	
+	
+COURAGE 3+
+Morale 5+
+Remount 4+
+SKILL 3+
+Assault 4+
+Counterattack 4+
+IS HIT ON 4+
+FRONT 11
+SIDE 4
+TOP 1
+Amx-10P Section De Chasseurs TF104a
+Infantry Unit, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	12"/30cm 	12"/30cm 	Auto
+
+    3x FAMAS team with AC-58 anti-tank grenade
+    2x LRAC 89mm anti-tank team
+    3x AMX-10P (TF105a) (4 points)
+    5x FAMAS team with AC-58 anti-tank grenade
+    2x LRAC 89mm anti-tank team
+    4x AMX-10P (TF105a) (7 points)
+
+    Add 2x Milan missile teams (TF114) and 1x AMX-10P (TF105a) for +2 points
+    or, Add 2x Milan 2 missile teams (TF114) and 1x AMX-10P (TF105a) for +4 points
+    Replace 1x LRAC 89mm anti-tank team with APILAS anti-tank team (TF114) for +1 point.
+    Replace LRAC 89mm anti-tank teams with Eryx missile teams (TF114) for +1 point each.
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+AC-58 anti-tank grenade 	8"/20cm 	1 	1 	13 	5+ 	HEAT, Slow Firing
+FAMAS team 	16"/40cm 	3 	2 	2 	5+ 	
+LRAC 89mm anti-tank team 	16"/40cm 	1 	1 	17 	4+ 	Assault +1, HEAT, Slow Firing
+20mm gun 	20”/50cm 	3 	2 	6 	5+ 	Anti-helicopter
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+Milan missile 	8”/20cm -  36”/90cm 	1 	- 	21 	3+ 	Guided, HEAT
+Milan Missile team (A5) 	8”/20cm -  36”/90cm 	1 	- 	21 	3+ 	Assault 5, Assault 5+, Guided, HEAT
+Milan 2 missile team (A5) 	8”/20cm -  36”/90cm 	1 	- 	24 	3+ 	Assault 5+,  Guided,  HEAT, Guided, HEAT, Thermal Imaging
+APILAS anti-tank 	16"/40cm 	1 	1 	21 	3+ 	HEAT, Slow Firing
+Eryx missile 	16"/40cm 	1 	- 	24 	4+ 	Guided, HEAT, No Assault, Tandem Warhead, Thermal Imaging
+	
+COURAGE 3+
+Morale 5+
+Rally 4+
+SKILL 3+
+Assault 4+
+Counterattack 4+
+IS HIT ON 4+
+Infantry 3+
+Amx-10P Compagnie De Chasseurs HQ TF103a
+Infantry Formation, HQ Transport
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	12"/30cm 	12"/30cm 	Auto
+
+    1x FAMAS assault rifle team
+    1x AMX-10P (TF105a) (1 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+FAMAS assault rifle team 	8"/20cm 	3 	3 	1 	6 	Pinned ROF 1
+20mm gun 	20”/50cm 	3 	2 	6 	5+ 	Anti-helicopter
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+Milan missile 	8”/20cm -  36”/90cm 	1 	- 	21 	3+ 	Guided, HEAT
+	
+COURAGE 2+
+Morale 4+
+Rally 3+
+SKILL 2+
+Assault 4+
+Counterattack 3+
+IS HIT ON 4+
+Infantry 3+
+Leclerc Peloton Blindé TF122
+Tank Unit, Chobham Armour, Thermal Imaging
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+14"/35cm 	20"/50cm 	32"/80cm 	32"/80cm 	2+
+
+    2x Leclerc (36/dynamic: 23 points)
+    3x Leclerc (55/dynamic: 34 points)
+    4x Leclerc (74/dynamic: 46 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+12.7mm MG 	20”/50cm 	3 	2 	4 	5+ 	
+120mm L/52 gun 	48"/120cm 	2 	2 	23 	2+ 	Advanced Stabiliser, Laser Rangefinder
+7.62mm AA MG (ROF1) 	16”/40cm 	1 	1 	2 	6 	
+	
+COURAGE 3+
+Morale 5+
+Remount 3+
+SKILL 3+
+Assault 4+
+Counterattack 4+
+IS HIT ON 4+
+FRONT 22
+SIDE 8
+TOP 2
+Vab Compagnie D’Infanterie HQ TF109a
+Infantry Formation, HQ Transport
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	12"/30cm 	12"/30cm 	Auto
+
+    1x FAMAS assault rifle team
+    1x VAB (TF111a) (1 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+FAMAS assault rifle team 	8"/20cm 	3 	3 	1 	6 	Pinned ROF 1
+12.7mm AA MG 	20”/50cm 	3 	2 	4 	5+ 	
+	
+COURAGE 2+
+Morale 4+
+Rally 3+
+SKILL 2+
+Assault 4+
+Counterattack 3+
+IS HIT ON 4+
+Infantry 3+
+Vab Section D’Infanterie TF110a
+Infantry Unit, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	12"/30cm 	12"/30cm 	Auto
+
+    5x FAMAS team with AC-58 anti-tank grenade
+    2x LRAC 89mm anti-tank team
+    3x VAB (TF111a) (6 points)
+    7x FAMAS team with AC-58 anti-tank grenade
+    2x LRAC 89mm anti-tank team
+    4x VAB (TF111a) (8 points)
+
+    Add 1x Milan missile team (TF123) for +1 point
+    or, Add 1x Milan 2 missile team (TF123) for +2 points.
+    Replace 1x LRAC 89mm anti-tank team with an APILAS anti-tank team (TF123) for +1 point.
+    Replace LRAC 89mm anti-tank teams with Eryx missile teams (TF123) for +1 point each.
+    Replace up to 2x VAB with VAB T20 transports (TF131) for +1 point.
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+AC-58 anti-tank grenade 	8"/20cm 	1 	1 	13 	5+ 	HEAT, Slow Firing
+FAMAS team 	16"/40cm 	3 	2 	2 	5+ 	
+LRAC 89mm anti-tank team 	16"/40cm 	1 	1 	17 	4+ 	Assault +1, HEAT, Slow Firing
+12.7mm AA MG 	20”/50cm 	3 	2 	4 	5+ 	
+Milan Missile team (A5) 	8”/20cm -  36”/90cm 	1 	- 	21 	3+ 	Assault 5, Assault 5+, Guided, HEAT
+Milan 2 missile team (A5) 	8”/20cm -  36”/90cm 	1 	- 	24 	3+ 	Assault 5+,  Guided,  HEAT, Guided, HEAT, Thermal Imaging
+APILAS anti-tank 	16"/40cm 	1 	1 	21 	3+ 	HEAT, Slow Firing
+Eryx missile 	16"/40cm 	1 	- 	24 	4+ 	Guided, HEAT, No Assault, Tandem Warhead, Thermal Imaging
+20mm M693 MG 	20”/50cm 	3 	2 	6 	5+ 	Anti-helicopter
+	
+COURAGE 3+
+Morale 5+
+Rally 4+
+SKILL 3+
+Assault 4+
+Counterattack 4+
+IS HIT ON 4+
+Infantry 3+
+Milan Section Antichar TF112a
+Infantry Unit
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	12"/30cm 	12"/30cm 	Auto
+
+    6x Milan 2 missile team
+    3x VAB (TF111a) (10 points)
+    8x Milan missile team
+    4x VAB (TF111a) (11 points)
+    8x Milan 2 missile team
+    4x VAB (TF111a) (13 points)
+    4x Milan missile team
+    2x VAB (TF111a) (5 points)
+    4x Milan 2 missile team
+    2x VAB (TF111a) (7 points)
+    6x Milan missile team
+    3x VAB (TF111a) (8 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+Milan Missile team 	8”/20cm -  36”/90cm 	1 	- 	21 	3+ 	Guided, HEAT
+12.7mm AA MG 	20”/50cm 	3 	2 	4 	5+ 	
+Milan 2 missile team 	8”/20cm -  36”/90cm 	1 	- 	24 	3+ 	Guided, HEAT, Thermal Imaging, Assault 5+
+	
+COURAGE 3+
+Morale 5+
+Rally 4+
+SKILL 3+
+Assault 5+
+Counterattack 4+
+IS HIT ON 4+
+Infantry 3+
+Vab T20 Section D’Appui-Feu TF129
+Tank Unit, Amphibious
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	12"/30cm 	18"/45cm 	48"/120cm 	5+
+
+    3x VAB T20 (2 points)
+    4x VAB T20 (3 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+20mm M693 MG 	20”/50cm 	3 	2 	6 	5+ 	Anti-helicopter
+	
+COURAGE 3+
+Morale 5+
+Remount 4+
+SKILL 3+
+Assault 5+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 2
+SIDE 2
+TOP 0
+Leclerc Escadron Blindé HQ TF121
+Tank Formation, Chobham Armour, Thermal Imaging
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+14"/35cm 	20"/50cm 	32"/80cm 	32"/80cm 	2+
+
+    1x Leclerc (19/dynamic: 12 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+12.7mm MG 	20”/50cm 	3 	2 	4 	5+ 	
+120mm L/52 gun 	48"/120cm 	2 	2 	23 	2+ 	Advanced Stabiliser, Laser Rangefinder
+7.62mm AA MG (ROF1) 	16”/40cm 	1 	1 	2 	6 	
+	
+COURAGE 2+
+Morale 4+
+Remount 3+
+SKILL 2+
+Assault 4+
+Counterattack 3+
+IS HIT ON 4+
+FRONT 22
+SIDE 8
+TOP 2
+Vbl Escadron D’Éclairage HQ TF132
+Tank Formation, Amphibious, Scout, Thermal Imaging
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	10"/25cm 	18"/45cm 	44"/110cm 	4+
+
+    2x VBL (2 points)
+
+    Replace all APILAS anti-tank weapons with Eryx missiles for +1 point for the unit.
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+APILAS anti-tank 	16"/40cm 	1 	1 	21 	3+ 	HEAT, Slow Firing
+Eryx missile 	16"/40cm 	1 	- 	24 	4+ 	Guided, HEAT, No Assault, Tandem Warhead, Thermal Imaging
+	
+COURAGE 2+
+Morale 4+
+Remount 3+
+SKILL 2+
+Assault 4+
+Counterattack 4+
+IS HIT ON 4+
+FRONT 1
+SIDE 0
+TOP 0
+Vbl Patrouille D’Éclairage TF133
+Tank Unit, Amphibious, Scout, Spearhead, Thermal Imaging
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	10"/25cm 	18"/45cm 	44"/110cm 	4+
+
+    2x VBL (2 points)
+
+    Replace all APILAS anti-tank weapons with Eryx missiles for +1 point for the unit.
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+APILAS anti-tank 	16"/40cm 	1 	1 	21 	3+ 	HEAT, Slow Firing
+Eryx missile 	16"/40cm 	1 	- 	24 	4+ 	Guided, HEAT, No Assault, Tandem Warhead, Thermal Imaging
+	
+COURAGE 3+
+Morale 5+
+Remount 4+
+SKILL 3+
+Assault 4+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 1
+SIDE 0
+TOP 0
+Vbl Groupe De Antichar Milan TF134
+Tank Unit, Amphibious, Thermal Imaging
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	10"/25cm 	18"/45cm 	44"/110cm 	4+
+
+    3x VBL (Milan) (3 points)
+    3x VBL (Milan 2) (4 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+Milan missile 	8”/20cm -  36”/90cm 	1 	- 	21 	3+ 	Guided, HEAT
+Milan 2 missile 	8”/20cm -  36”/90cm 	1 	- 	24 	3+ 	Guided, HEAT, Thermal Imaging
+	
+COURAGE 3+
+Morale 5+
+Remount 4+
+SKILL 3+
+Assault 4+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 1
+SIDE 0
+TOP 0
+Escadron De Cavalerie HQ TF136
+Tank Formation, Amphibious, Infra-Red (IR), Scout
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	12"/30cm 	18"/45cm 	48"/120cm 	4+
+
+    1x VAB (1 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+12.7mm AA MG 	20”/50cm 	3 	2 	4 	5+ 	
+	
+COURAGE 2+
+Morale 4+
+Remount 3+
+SKILL 2+
+Assault 4+
+Counterattack 4+
+IS HIT ON 4+
+FRONT 2
+SIDE 2
+TOP 0
+Amx-10 RC Peloton De Cavalerie TF137
+Tank Unit, Amphibious, Infra-Red (IR), Scout
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	12"/30cm 	18"/45cm 	40"/100cm 	4+
+
+    3x AMX-10 RC (6 points)
+    4x AMX-10 RC (8 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+105mm F2 gun 	36"/90cm 	2 	1 	19 	2+ 	Brutal, HEAT, Laser Rangefinder, Smoke
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+7.62mm MG (ROF1) 	16”/40cm 	1 	1 	2 	6 	
+	
+COURAGE 3+
+Morale 5+
+Remount 4+
+SKILL 3+
+Assault 4+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 2
+SIDE 1
+TOP 0
+Vbl Patrouille D’Éclairage De Cavalerie TF135
+Tank Unit, Amphibious, Scout, Spearhead, Thermal Imaging
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	10"/25cm 	18"/45cm 	44"/110cm 	4+
+
+    3x VBL (3 points)
+
+    Replace all APILAS anti-tank weapons with Eryx missiles for +1 point for the unit.
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+APILAS anti-tank 	16"/40cm 	1 	1 	21 	3+ 	HEAT, Slow Firing
+Eryx missile 	16"/40cm 	1 	- 	24 	4+ 	Guided, HEAT, No Assault, Tandem Warhead, Thermal Imaging
+	
+COURAGE 3+
+Morale 5+
+Remount 4+
+SKILL 3+
+Assault 4+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 1
+SIDE 0
+TOP 0
+Amx-10P Transport TF105a
+Tank Attachment, Amphibious, Infra-Red (IR), Milan Mount, Passengers 2
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	12"/30cm 	12"/30cm 	Auto
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+20mm gun 	20”/50cm 	3 	2 	6 	5+ 	Anti-helicopter
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+Milan missile 	8”/20cm -  36”/90cm 	1 	- 	21 	3+ 	Guided, HEAT
+	
+COURAGE 3+
+Morale 5+
+Rally 4+
+SKILL 3+
+Assault 4+
+Counterattack 4+
+IS HIT ON 4+
+Infantry 3+
+VAB Transport TF111a
+Tank Attachment, Amphibious, Milan Mount, Passengers 3
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	12"/30cm 	18"/45cm 	48"/120cm 	4+
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+12.7mm AA MG 	20”/50cm 	3 	2 	4 	5+ 	
+	
+COURAGE 3+
+Morale 5+
+Remount 4+
+SKILL 3+
+Assault 5+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 2
+SIDE 2
+TOP 0
+VAB T20 Transport TF131
+Tank Attachment, Amphibious, Passengers 3
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	12"/30cm 	18"/45cm 	48"/120cm 	5+
+
+    1x VAB T20 (0 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+20mm M693 MG 	20”/50cm 	3 	2 	6 	5+ 	Anti-helicopter
+	
+COURAGE 3+
+Morale 5+
+Remount 4+
+SKILL 3+
+Assault 5+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 2
+SIDE 2
+TOP 0

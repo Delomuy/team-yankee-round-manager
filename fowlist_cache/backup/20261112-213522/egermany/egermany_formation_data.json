@@ -1,0 +1,450 @@
+{
+  "_help": [
+    "One file per nation: data/<prefix>/<prefix>_formation_data.json, in the nation's folder next to its unit file (us, ussr, wgermany ...).",
+    "nation: exactly the nation name used in the unit file (American, Soviet, WestGerman, British ...).",
+    "formations: one entry per formation.",
+    "Formations can be made and changed in the program (main menu > Formations), which rewrites this file.",
+    "  id: any unique text (used inside saved armies). name: shown in the army editor. hq: card id of the HQ unit.",
+    "  division: the division the formation belongs to (e.g. 228th Guards); optional.",
+    "  slots: the boxes of the formation diagram, in order. Each slot holds ONE unit.",
+    "    id: unique inside the formation (used by 'exclusive'). group: the small heading of the box (Infantry, Armour, Red Banner ...).",
+    "    compulsory: true = black box (must be filled to field the formation), false = grey box (optional).",
+    "    units: the card ids that may fill the slot. Several ids = the OR choices of the diagram (pick one).",
+    "    A unit that can be taken three times is three slots (see company_1 .. company_3).",
+    "  exclusive: lists of slot ids of which only ONE may be filled, e.g. [[\"recon\", \"anti_tank\"]] = recon OR anti-tank.",
+    "Units inside a formation do not count towards the unit limits of the army; the slots are the limit.",
+    "Fields starting with _ are ignored."
+  ],
+  "nation": "EastGerman",
+  "formations": [
+    {
+      "id": "eastgerman_bmp_mot_sch_tzen_bataillon",
+      "name": "BMP Mot-Schützen Bataillon",
+      "division": "",
+      "hq": "TV103a",
+      "slots": [
+        {
+          "id": "infantry_2",
+          "group": "Infantry",
+          "compulsory": true,
+          "units": [
+            "TV104",
+            "TV106"
+          ]
+        },
+        {
+          "id": "infantry_3",
+          "group": "Infantry",
+          "compulsory": true,
+          "units": [
+            "TV104"
+          ]
+        },
+        {
+          "id": "infantry_4",
+          "group": "Infantry",
+          "compulsory": false,
+          "units": [
+            "TV104"
+          ]
+        },
+        {
+          "id": "armour_5",
+          "group": "Armour",
+          "compulsory": false,
+          "units": [
+            "TV102",
+            "TV110a",
+            "TV131"
+          ]
+        },
+        {
+          "id": "recon_6",
+          "group": "Recon",
+          "compulsory": false,
+          "units": [
+            "TV118",
+            "TV119"
+          ]
+        },
+        {
+          "id": "artillery_7",
+          "group": "Artillery",
+          "compulsory": false,
+          "units": [
+            "TV116"
+          ]
+        },
+        {
+          "id": "anti_tank_8",
+          "group": "Anti-Tank",
+          "compulsory": false,
+          "units": [
+            "TV115"
+          ]
+        },
+        {
+          "id": "anti_aircraft_9",
+          "group": "Anti-Aircraft",
+          "compulsory": false,
+          "units": [
+            "TV121",
+            "TV122"
+          ]
+        },
+        {
+          "id": "anti_aircraft_10",
+          "group": "Anti-Aircraft",
+          "compulsory": false,
+          "units": [
+            "TV120"
+          ]
+        }
+      ],
+      "exclusive": [],
+      "_source": "fowlist.com (tools/fetch_fowlist.py)",
+      "_fowlist": {
+        "code": "TV103a",
+        "book": "Warsaw Pact: East German Forces"
+      }
+    },
+    {
+      "id": "eastgerman_btr_60_mot_sch_tzen_bataillon",
+      "name": "BTR-60 Mot-Schützen Bataillon",
+      "division": "",
+      "hq": "TV111a",
+      "slots": [
+        {
+          "id": "infantry_2",
+          "group": "Infantry",
+          "compulsory": true,
+          "units": [
+            "TV112"
+          ]
+        },
+        {
+          "id": "infantry_3",
+          "group": "Infantry",
+          "compulsory": true,
+          "units": [
+            "TV112"
+          ]
+        },
+        {
+          "id": "infantry_4",
+          "group": "Infantry",
+          "compulsory": false,
+          "units": [
+            "TV112"
+          ]
+        },
+        {
+          "id": "armour_5",
+          "group": "Armour",
+          "compulsory": false,
+          "units": [
+            "TV110a",
+            "TV131"
+          ]
+        },
+        {
+          "id": "recon_6",
+          "group": "Recon",
+          "compulsory": false,
+          "units": [
+            "TV118",
+            "TV119"
+          ]
+        },
+        {
+          "id": "artillery_7",
+          "group": "Artillery",
+          "compulsory": false,
+          "units": [
+            "TV116"
+          ]
+        },
+        {
+          "id": "anti_tank_8",
+          "group": "Anti-Tank",
+          "compulsory": false,
+          "units": [
+            "TV115"
+          ]
+        },
+        {
+          "id": "anti_aircraft_9",
+          "group": "Anti-Aircraft",
+          "compulsory": false,
+          "units": [
+            "TV121",
+            "TV122"
+          ]
+        },
+        {
+          "id": "anti_aircraft_10",
+          "group": "Anti-Aircraft",
+          "compulsory": false,
+          "units": [
+            "TV120"
+          ]
+        }
+      ],
+      "exclusive": [],
+      "_source": "fowlist.com (tools/fetch_fowlist.py)",
+      "_fowlist": {
+        "code": "TV111a",
+        "book": "Warsaw Pact: East German Forces"
+      }
+    },
+    {
+      "id": "eastgerman_t_55am2_panzer_bataillon",
+      "name": "T-55AM2 Panzer Bataillon",
+      "division": "",
+      "hq": "TV109a",
+      "slots": [
+        {
+          "id": "armour_2",
+          "group": "Armour",
+          "compulsory": true,
+          "units": [
+            "TV110a",
+            "TV131",
+            "TV132"
+          ]
+        },
+        {
+          "id": "armour_3",
+          "group": "Armour",
+          "compulsory": true,
+          "units": [
+            "TV110a",
+            "TV131"
+          ]
+        },
+        {
+          "id": "armour_4",
+          "group": "Armour",
+          "compulsory": false,
+          "units": [
+            "TV132",
+            "TV131",
+            "TV110a"
+          ]
+        },
+        {
+          "id": "infantry_5",
+          "group": "Infantry",
+          "compulsory": false,
+          "units": [
+            "TV104",
+            "TV112"
+          ]
+        },
+        {
+          "id": "recon_6",
+          "group": "Recon",
+          "compulsory": false,
+          "units": [
+            "TV118",
+            "TV119"
+          ]
+        },
+        {
+          "id": "anti_aircraft_7",
+          "group": "Anti-Aircraft",
+          "compulsory": false,
+          "units": [
+            "TV121",
+            "TV122"
+          ]
+        },
+        {
+          "id": "anti_aircraft_8",
+          "group": "Anti-Aircraft",
+          "compulsory": false,
+          "units": [
+            "TV120"
+          ]
+        },
+        {
+          "id": "artillery_9",
+          "group": "Artillery",
+          "compulsory": false,
+          "units": [
+            "TV116"
+          ]
+        }
+      ],
+      "exclusive": [],
+      "_source": "fowlist.com (tools/fetch_fowlist.py)",
+      "_fowlist": {
+        "code": "TV109a",
+        "book": "Warsaw Pact: East German Forces"
+      }
+    },
+    {
+      "id": "eastgerman_t_72b_tank_battalion",
+      "name": "T-72B Panzer Bataillon",
+      "division": "",
+      "hq": "TV134",
+      "slots": [
+        {
+          "id": "armour_2",
+          "group": "Armour",
+          "compulsory": true,
+          "units": [
+            "TV135"
+          ]
+        },
+        {
+          "id": "armour_3",
+          "group": "Armour",
+          "compulsory": true,
+          "units": [
+            "TV135"
+          ]
+        },
+        {
+          "id": "armour_4",
+          "group": "Armour",
+          "compulsory": false,
+          "units": [
+            "TV102",
+            "TV135"
+          ]
+        },
+        {
+          "id": "recon_5",
+          "group": "Recon",
+          "compulsory": false,
+          "units": [
+            "TV118",
+            "TV119"
+          ]
+        },
+        {
+          "id": "anti_aircraft_6",
+          "group": "Anti-Aircraft",
+          "compulsory": false,
+          "units": [
+            "TV121",
+            "TV122"
+          ]
+        },
+        {
+          "id": "infantry_7",
+          "group": "Infantry",
+          "compulsory": false,
+          "units": [
+            "TV104"
+          ]
+        },
+        {
+          "id": "anti_aircraft_8",
+          "group": "Anti-Aircraft",
+          "compulsory": false,
+          "units": [
+            "TV120"
+          ]
+        },
+        {
+          "id": "artillery_9",
+          "group": "Artillery",
+          "compulsory": false,
+          "units": [
+            "TV116"
+          ]
+        }
+      ],
+      "exclusive": [],
+      "_source": "fowlist.com (tools/fetch_fowlist.py)",
+      "_fowlist": {
+        "code": "TV134",
+        "book": "Warsaw Pact: East German Forces"
+      }
+    },
+    {
+      "id": "eastgerman_t_72m_panzer_bataillon",
+      "name": "T-72M Panzer Bataillon",
+      "division": "",
+      "hq": "TV101a",
+      "slots": [
+        {
+          "id": "armour_2",
+          "group": "Armour",
+          "compulsory": true,
+          "units": [
+            "TV102"
+          ]
+        },
+        {
+          "id": "armour_3",
+          "group": "Armour",
+          "compulsory": true,
+          "units": [
+            "TV102"
+          ]
+        },
+        {
+          "id": "armour_4",
+          "group": "Armour",
+          "compulsory": false,
+          "units": [
+            "TV102",
+            "TV110a",
+            "TV135"
+          ]
+        },
+        {
+          "id": "recon_5",
+          "group": "Recon",
+          "compulsory": false,
+          "units": [
+            "TV118",
+            "TV119"
+          ]
+        },
+        {
+          "id": "anti_aircraft_6",
+          "group": "Anti-Aircraft",
+          "compulsory": false,
+          "units": [
+            "TV121",
+            "TV122"
+          ]
+        },
+        {
+          "id": "infantry_7",
+          "group": "Infantry",
+          "compulsory": false,
+          "units": [
+            "TV104"
+          ]
+        },
+        {
+          "id": "anti_aircraft_8",
+          "group": "Anti-Aircraft",
+          "compulsory": false,
+          "units": [
+            "TV120"
+          ]
+        },
+        {
+          "id": "artillery_9",
+          "group": "Artillery",
+          "compulsory": false,
+          "units": [
+            "TV116"
+          ]
+        }
+      ],
+      "exclusive": [],
+      "_source": "fowlist.com (tools/fetch_fowlist.py)",
+      "_fowlist": {
+        "code": "TV101a",
+        "book": "Warsaw Pact: East German Forces"
+      }
+    }
+  ]
+}

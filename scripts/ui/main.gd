@@ -1,10 +1,10 @@
 extends Control
-## Root of the program "TY helper". Opens on the start menu (MainMenu); its buttons open the sections Cards (browse
-## every card), Formations (make and change formations), Armies (army building with points), Battle (the round manager), Test range (two test units) and
-## Settings. The sections live in a TabContainer with its tab bar hidden; the bar on top leads back to the menu
+## Root of the program "TY helper". Opens on the start menu (MainMenu); its buttons open the sections Unit library (every
+## nation's cards and formations: browse, make and change them), Rule library (core rules and special rules), Armies (army
+## building with points), Battle (the round manager), Test range (two test units) and Settings. The sections live in a TabContainer with its tab bar hidden; the bar on top leads back to the menu
 ## and to the other sections.
 
-const SECTIONS := ["Menu", "Cards", "Formations", "Armies", "Battle", "Test range", "Settings"]
+const SECTIONS := ["Menu", "Unit library", "Rule library", "Armies", "Battle", "Test range", "Settings"]
 
 var _tabs: TabContainer
 var _nav: HBoxContainer
@@ -14,16 +14,19 @@ var _menu: MainMenu
 var _builder: ArmyBuilderScreen
 var _battle: Control = null
 var _formations_dirty: bool = false             # formations were edited since the Armies section was last shown
-var _cards: CardsSection                        # nation cards, the card list and its "Formation editing" mode
-var _formations: FormationsSection
+var _library: LibrarySection                    # tabs Cards / Formations, each with its own nation cards
+var _rules: RuleLibrary
 
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_to_group(ExportDialog.DATA_GROUP)          # redraws the pages after imports / a new nation
 	Lang.apply(AppSettings.language())             # Settings > Program settings > Language (lang/<code>.json)
+	AppSettings.apply_display_mode()               # Settings > Program settings > Window (fullscreen, windowed ...)
 	theme = AppTheme.build()                       # parchment look for the whole interface
 	get_window().theme = theme                     # also popups added straight to the window (confirmations ...)
 	get_window().title = AppSettings.PROGRAM_NAME
+	AppSettings.apply_window_icon()                # the start menu's title picture, else res://icon.svg
 	var backdrop: Panel = Panel.new()
 	backdrop.add_theme_stylebox_override("panel", Paper.style(Color(0.97, 0.96, 0.93)))
 	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -42,6 +45,13 @@ func _ready() -> void:
 		b.toggle_mode = true
 		_nav_buttons[s] = b
 		_nav.add_child(b)
+	var gap: Control = Control.new()
+	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_nav.add_child(gap)
+	var export_btn: Button = UIUtil.button("Import, export and print...", func() -> void: ExportDialog.open(self, _current_army()))
+	export_btn.custom_minimum_size = Vector2(110, 34)
+	export_btn.tooltip_text = "Print cards and 3D tokens, model lists, .zip backups, imports and new nations"
+	_nav.add_child(export_btn)
 	_nav_frame = UIUtil.paper_frame(_nav, AppTheme.EDGE, 6, 8, 4, 1)
 	root.add_child(_nav_frame)
 
@@ -55,16 +65,15 @@ func _ready() -> void:
 	_menu.open_requested.connect(open_section)
 	_tabs.add_child(_menu)
 
-	# Cards: nation cards -> the card list of a nation (or all) -> its "Formation editing" mode
-	_cards = CardsSection.new()
-	_cards.name = "Cards"
-	_cards.formations_changed.connect(func() -> void: _formations_dirty = true)
-	_tabs.add_child(_cards)
+	# Unit library: tab Cards (nations -> card browser), tab Formations (nations -> formations -> preview -> editor)
+	_library = LibrarySection.new()
+	_library.name = "Unit library"
+	_library.formations_changed.connect(func() -> void: _formations_dirty = true)
+	_tabs.add_child(_library)
 
-	_formations = FormationsSection.new()            # nations -> formations -> preview -> editor
-	_formations.name = "Formations"
-	_formations.formations_changed.connect(func() -> void: _formations_dirty = true)
-	_tabs.add_child(_formations)
+	_rules = RuleLibrary.new()                      # Rule library: core rules + special rules, nested menus and a search bar
+	_rules.name = "Rule library"
+	_tabs.add_child(_rules)
 
 	_builder = ArmyBuilderScreen.new()
 	_builder.name = "Armies"
@@ -80,27 +89,53 @@ func _ready() -> void:
 	var settings: SettingsScreen = SettingsScreen.new()
 	settings.name = "Settings"
 	settings.title_changed.connect(_menu.refresh_title)
+	settings.sections_changed.connect(apply_hidden_sections)
 	_tabs.add_child(settings)
 
+	apply_hidden_sections()
 	open_section("Menu")
 
 
-## Shows a section ("Menu", "Cards", "Formations", "Armies", "Battle", "Test range", "Settings").
+## Settings > Hide the Battle and Test range sections: their buttons leave the start menu and the navigation bar and
+## Armies loses Start battle. A battle already running keeps its page (reached again when the setting is unticked).
+func apply_hidden_sections() -> void:
+	_menu.refresh_sections()
+	_builder.refresh_sections()
+	for s: String in _nav_buttons:
+		(_nav_buttons[s] as Button).visible = not MainMenu.is_hidden(s)
+
+
+## Shows a section ("Menu", "Unit library", "Rule library", "Armies", "Battle", "Test range", "Settings").
 func open_section(section: String) -> void:
 	var idx: int = SECTIONS.find(section)
-	if idx < 0:
+	if idx < 0 or MainMenu.is_hidden(section):
 		return
 	if section == "Armies" and _formations_dirty:
 		_formations_dirty = false
 		_builder.formations_changed()
-	if section == "Cards":
-		_cards.refresh_page()                       # counts may have changed (cards made, imported or deleted)
-	if section == "Formations":
-		_formations.refresh_page()                  # formations or nations may have changed in the Cards tab
+	if section == "Unit library":
+		_library.refresh_page()                     # counts may have changed (cards made, imported or deleted)
+	if section == "Rule library":
+		_rules.show_intro()                         # every visit starts with what the section is for
 	_tabs.current_tab = idx
 	_nav_frame.visible = section != "Menu"
 	for s in _nav_buttons:
 		(_nav_buttons[s] as Button).set_pressed_no_signal(s == section)
+
+
+## Import, export and print imported data or added a nation (ExportDialog calls the group "data_listeners"): every
+## page that shows cards, nations, formations or saved armies is drawn again.
+func on_data_changed() -> void:
+	_formations_dirty = true
+	_library.refresh_all()
+	_builder.refresh_saved()
+
+
+## The army being edited in the Armies section (null elsewhere): the export window starts on it.
+func _current_army() -> Army:
+	if _tabs.current_tab == SECTIONS.find("Armies"):
+		return _builder.current_army()
+	return null
 
 
 func _placeholder() -> Control:
@@ -123,10 +158,13 @@ func _set_battle_tab(node: Control) -> void:
 
 func _start_battle() -> void:
 	var state: BattleState = BattleState.new()
+	state.activation_mode = AppSettings.alternate_activations()
 	var names: Array = []
 	for i in ArmyManager.armies.size():
 		names.append((ArmyManager.armies[i] as Army).army_name)
 	state.setup(names, ArmyManager.battle_teams)
+	state.stats = BattleStats.new()                 # battle statistics, saved when the battle ends (Settings > Battle statistics)
+	state.stats.begin(state)
 	var screen: BattleScreen = BattleScreen.new()
 	_set_battle_tab(screen)
 	screen.start(state)

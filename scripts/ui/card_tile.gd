@@ -110,9 +110,13 @@ func setup(u: UnitData, p_size: Vector2) -> void:
 	strip.add_theme_stylebox_override("panel", sb)
 	var tbox: VBoxContainer = UIUtil.vbox(0)
 	var icon: Texture2D = PrintAssets.emblem_icon(u.nation, 56)       # the nation's emblem left of the name
+	var hq_icon: Texture2D = PrintAssets.hq_icon(56) if u.is_hq() else null   # HQ cards: the HQ emblem right of the name
 	var icon_w: float = 0.0
+	var one_w: float = 32.0 if compact else 34.0
 	if icon != null:
-		icon_w = 32.0 if compact else 34.0
+		icon_w += one_w
+	if hq_icon != null:
+		icon_w += one_w
 	var name_lbl: Label = Label.new()
 	name_lbl.text = u.display_name
 	name_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -129,11 +133,14 @@ func setup(u: UnitData, p_size: Vector2) -> void:
 	id_lbl.clip_text = true
 	id_lbl.custom_minimum_size = Vector2(inner_w - 14.0 - icon_w, 14)
 	tbox.add_child(id_lbl)
-	if icon != null:
+	if icon != null or hq_icon != null:
 		var row: HBoxContainer = UIUtil.hbox(4)
 		row.mouse_filter = Control.MOUSE_FILTER_PASS
-		row.add_child(UIUtil.emblem_rect(icon, icon_w - 4.0))
+		if icon != null:
+			row.add_child(UIUtil.emblem_rect(icon, one_w - 4.0))
 		row.add_child(tbox)
+		if hq_icon != null:
+			row.add_child(UIUtil.emblem_rect(hq_icon, one_w - 4.0))
 		strip.add_child(row)
 	else:
 		strip.add_child(tbox)
@@ -187,7 +194,10 @@ func setup(u: UnitData, p_size: Vector2) -> void:
 	box.add_child(_small(move, fs, Color(0.12, 0.12, 0.12), inner_w))
 	var prot: String = ""
 	if u.get("armour_front") != null and not u.unit_type.to_lower().contains("unarmoured"):
-		prot = Lang.t("Armour %s/%s/%s") % [str(u.get("armour_front")), str(u.get("armour_side")), str(u.get("armour_top"))]
+		var ratings: PackedStringArray = []          # "18/8/2 or 19/8/2" for a card with two armour types
+		for row: Dictionary in ArmoredUnitData.armour_rows(u):
+			ratings.append("%d/%d/%d" % [row["front"], row["side"], row["top"]])
+		prot = Lang.t("Armour %s") % Lang.t(" or ").join(ratings)
 	else:
 		prot = Lang.t("Save %s") % _plus(u.save)
 	box.add_child(_small(Lang.t("%s   Hit on %s") % [prot, _plus(u.is_hit_on)], fs, Color(0.12, 0.12, 0.12), inner_w))
@@ -327,8 +337,15 @@ func set_greyed(on: bool, reason: String = "") -> void:
 	tooltip_text = (Lang.t("NOT AVAILABLE: %s\n\n") % reason if on and reason != "" else "") + _tooltip()
 
 
+## Shows the card's picture. The file is read on a worker thread the first time (the placeholder shows until then),
+## so building hundreds of tiles does not wait for hundreds of pictures.
 func refresh_image() -> void:
-	var tex: Texture2D = CardImages.get_thumbnail(String(unit.id))
+	CardImages.request_thumbnail(String(unit.id), _show_image)
+
+
+func _show_image(tex: Texture2D) -> void:
+	if not is_instance_valid(_img):
+		return
 	_img.texture = tex
 	_placeholder.visible = tex == null
 	UIUtil.fit_round_texture(_img)

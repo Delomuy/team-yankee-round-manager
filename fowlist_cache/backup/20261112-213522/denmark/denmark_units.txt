@@ -1,0 +1,324 @@
+M109 SP Howitzer Battery TDK108
+Tank Unit
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	24"/60cm 	28"/70cm 	3+
+
+    6x M109 (12 points)
+    6x M109A3 (14 points)
+    3x M109 (6 points)
+    3x M109A3 (7 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+M185 155mm howitzer 	96"/240cm 	ARTILLERY 	ARTILLERY 	4 	2+ 	Smoke Bombardment
+M185 155mm howitzer or Direct Fire 	36"/90cm 	1 	1 	15 	1+ 	Brutal, Slow Firing, Smoke
+.50 cal AA MG 	20”/50cm 	3 	2 	4 	5+ 	
+M109A3 155mm howitzer 	96"/240cm 	ARTILLERY 	ARTILLERY 	4 	2+ 	Smoke Bombardment
+M109A3 155mm howitzer or Direct fire 	36"/90cm 	1 	1 	15 	1+ 	Brutal, Slow Firing, Smoke
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 4+
+Assault 5+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 2
+SIDE 2
+TOP 1
+M113 OP Observation Post TDK115
+Independent Tank Unit, Amphibious, Infra-Red (IR), Observer, Scout
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	24"/60cm 	32"/80cm 	3+
+
+    1x M113 OP (1 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 4+
+Assault 5+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 3
+SIDE 2
+TOP 1
+Scout Group TDK124
+Unarmoured Tank Unit, Scout, Spearhead
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	12"/30cm 	20"/50cm 	48"/120cm 	4+
+
+    4x Mercedes jeep (3 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+M72 LAW anti-tank 	12”/30cm 	1 	1 	12 	5+ 	HEAT, Slow Firing
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 4+
+IS HIT ON 4+
+Tank 4+
+Centurion Tank-Hunter Platoon TDK113
+Tank Unit, Bazooka Skirts
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	12"/30cm 	16"/40cm 	16"/40cm 	2+
+
+    3x Centurion (5 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+.50 cal Spotting MG 	20”/50cm 	1 	1 	4 	5+ 	Slow Firing
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+OQF 20 pdr gun 	40"/100cm 	2 	1 	17 	2+ 	Accurate, Smoke, Stabiliser
+	
+COURAGE 4+
+Morale 4+
+Remount 3+
+SKILL 4+
+Assault 4+
+Counterattack 4+
+IS HIT ON 4+
+FRONT 13
+SIDE 6
+TOP 2
+Redeye Air Defence Group TDK116
+Infantry Unit, Heavy Weapon
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	12"/30cm 	12"/30cm 	Auto
+
+    2x Redeye AA missile team
+    1x M113 (TDK109) (2 points)
+    4x Redeye AA missile team
+    2x M113 (TDK109) (4 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+Redeye team 	48”/120cm 	3 	- 	- 	5+ 	Guided AA, Heavy Weapon
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 4+
+Morale 4+
+Rally 4+
+SKILL 4+
+Assault 4+
+Counterattack 4+
+IS HIT ON 4+
+Infantry 3+
+Leopard 1 Tank Squadron HQ TDK101
+Tank Formation, Bazooka Skirts, Thermal Imaging
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	28"/70cm 	32"/80cm 	2+
+
+    1x Leopard 1 (3 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+105mm L7 gun 	40”/100cm 	2 	2 	19 	2+ 	Laser Rangefinder, Smoke, Stabiliser
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 3+
+Morale 3+
+Remount 3+
+SKILL 3+
+Assault 4+
+Counterattack 3+
+IS HIT ON 4+
+FRONT 9
+SIDE 5
+TOP 1
+Leopard 1 Tank Platoon TDK102
+Tank Unit, Bazooka Skirts, Thermal Imaging
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	28"/70cm 	32"/80cm 	2+
+
+    3x Leopard 1 (10 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+105mm L7 gun 	40”/100cm 	2 	2 	19 	2+ 	Laser Rangefinder, Smoke, Stabiliser
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 4+
+Morale 4+
+Remount 3+
+SKILL 4+
+Assault 4+
+Counterattack 4+
+IS HIT ON 4+
+FRONT 9
+SIDE 5
+TOP 1
+M113 Armoured Infantry Platoon TDK104
+Infantry Unit
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	12"/30cm 	12"/30cm 	Auto
+
+    2x MG3 team with M72 LAW anti-tank
+    2x Carl Gustav anti-tank team
+    2x M113 (TDK109) (3 points)
+    3x MG3 team with M72 LAW anti-tank
+    3x Carl Gustav anti-tank team
+    3x M113 (TDK109) (5 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+M72 LAW anti-tank 	12”/30cm 	1 	1 	12 	5+ 	HEAT, Slow Firing
+MG3 team 	16”/40cm 	3 	2 	2 	5+ 	
+Carl Gustav anti-tank team 	16”/40cm 	1 	1 	17 	3+ 	HEAT, Slow Firing
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 4+
+Morale 4+
+Rally 4+
+SKILL 4+
+Assault 4+
+Counterattack 4+
+IS HIT ON 4+
+Infantry 3+
+M113 TOW Platoon TDK107
+Tank Unit, Amphibious, Thermal Imaging
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	24"/60cm 	32"/80cm 	3+
+
+    2x M113 TOW (3 points)
+    4x M113 TOW (6 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+.50 cal AA MG 	20”/50cm 	3 	2 	4 	5+ 	
+Improved TOW missile 	8"/20cm - 48"/120cm 	1 	- 	21 	3+ 	Guided, HEAT
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 4+
+Assault 5+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 3
+SIDE 2
+TOP 1
+M106 120mm Mortar Troop TDK106
+Tank Unit, Amphibious
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	24"/60cm 	32"/80cm 	3+
+
+    2x M106 120mm (2/dynamic: 3 points)
+    4x M106 120mm (4/dynamic: 5 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+.50 cal AA MG 	20”/50cm 	3 	2 	4 	5+ 	
+120mm mortar 	64"/160cm 	ARTILLERY 	ARTILLERY 	3 	3+ 	Smoke Bombardment
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 4+
+Assault 6+
+Counterattack 6+
+IS HIT ON 4+
+FRONT 3
+SIDE 2
+TOP 0
+M113 Armoured Infantry Company HQ TDK103
+Infantry Formation, HQ Transport
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	12"/30cm 	12"/30cm 	Auto
+
+    1x G3 rifle team
+    1x M113 (TDK109) (1 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+G3 rifle team 	16”/40cm 	1 	1 	2 	6 	
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 3+
+Morale 3+
+Rally 3+
+SKILL 3+
+Assault 4+
+Counterattack 3+
+IS HIT ON 4+
+Infantry 3+
+M125 81mm Mortar Platoon TDK105
+Tank Unit, Amphibious
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	24"/60cm 	32"/80cm 	3+
+
+    2x M125 81mm (1 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+.50 cal AA MG 	20”/50cm 	3 	2 	4 	5+ 	
+81mm Mortar 	56"/140cm 	ARTILLERY 	ARTILLERY 	1 	4+ 	Smoke Bombardment
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 4+
+Assault 6+
+Counterattack 6+
+IS HIT ON 4+
+FRONT 3
+SIDE 2
+TOP 0
+Centurion DK Tank Platoon TDK114
+Tank Unit, Bazooka Skirts, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	12"/30cm 	16"/40cm 	16"/40cm 	2+
+
+    3x Centurion DK (8 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+105mm L7 gun 	40”/100cm 	2 	2 	19 	2+ 	Laser Rangefinder, Smoke, Stabiliser
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 4+
+Morale 4+
+Remount 3+
+SKILL 4+
+Assault 4+
+Counterattack 4+
+IS HIT ON 4+
+FRONT 13
+SIDE 6
+TOP 2
+Centurion DK Tank Squadron HQ TDK117
+Tank Formation, Bazooka Skirts, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	12"/30cm 	16"/40cm 	16"/40cm 	2+
+
+    1x Centurion DK (3 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+105mm L7 gun 	40”/100cm 	2 	2 	19 	2+ 	Laser Rangefinder, Smoke, Stabiliser
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 3+
+Morale 3+
+Remount 3+
+SKILL 3+
+Assault 4+
+Counterattack 3+
+IS HIT ON 4+
+FRONT 13
+SIDE 6
+TOP 2
+M113 Transport TDK109
+Tank Attachment, Amphibious, Passengers 3
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	24"/60cm 	32"/80cm 	3+
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 4+
+Assault 5+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 3
+SIDE 2
+TOP 1

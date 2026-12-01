@@ -2,7 +2,7 @@ class_name CardBrowser
 extends HSplitContainer
 ## Every card drawn as a real card in a wrapping grid. A single click highlights a card; a double-click opens the
 ## full unit card in a window, which is also where a picture is attached to the card or removed from it.
-## In the Cards tab (card_editing) there is also "New card..." / "Deleted cards..." and the window has Edit card /
+## In the Library's Cards tab (card_editing) there is also "New card..." / "Deleted cards..." and the window has Edit card /
 ## Copy card / Restore original / Delete card (UnitEditor, saved by UnitDatabase in
 ## data/<prefix>/<prefix>_custom_units.json; Delete card asks first).
 ## Other screens (the army editor) add their own pane next to the grid with add_child().
@@ -10,12 +10,11 @@ extends HSplitContainer
 signal unit_selected(unit: UnitData)
 signal unit_activated(unit: UnitData)    # double-click
 signal army_card_returned(payload: Dictionary)   # an army-list card was dragged back onto the grid
-## "Formation editing" was pressed (Cards tab): main shows the formation editor for that nation.
-signal formation_mode_requested(nation: String)
 ## The back button of set_back_text was pressed.
 signal back_requested
 
 const TILE_SIZE := Vector2(220, 310)
+const BUILD_MS := 12.0                   # time per frame spent making card tiles (see _start_building)
 
 var selected: UnitData = null
 ## When true the cards can be dragged out of the grid (payload kind "catalog") and army cards dropped back on it.
@@ -30,6 +29,8 @@ var card_editing: bool = false
 
 var _tiles: Dictionary = {}              # card id -> CardTile
 var _built: bool = false                 # the tiles are created the first time the screen is shown
+var _pending: Array = []                 # card ids still to get a tile (built a slice per frame)
+var _place_at: int = 0                   # where the last queued tile went in the grid
 var _unavailable: Dictionary = {}        # card id -> why it is greyed out (set_unavailable)
 var _selected_tile: CardTile = null
 var _nation_opt: OptionButton
@@ -47,10 +48,14 @@ var _attach_btn: Button
 var _remove_btn: Button
 var _file_dialog: FileDialog
 var _new_btn: Button
-var _tools: HBoxContainer               # New card / Import cards / New nation / Formation editing (Cards tab only)
+var _tools: HBoxContainer               # New card / Deleted cards / Reload pictures / Formation editing (Cards tab only)
 var _mine: CheckBox                     # "Only my cards": the cards made or changed in the program
 var _hide_hq: CheckBox                  # Settings' "Hide HQ units", shown in the Cards tab
-var _back_btn: Button                   # "< All nations" (CardsSection only, see set_back_text)
+var _back_btn: Button                   # "< Back to all nations" (Unit library > Cards only, see set_back_text)
+var _pic_opt: OptionButton              # PICTURE_FILTERS: all cards / with a picture / without (Cards tab only)
+
+## Choices of the picture filter (Cards tab), in this order: index 0 = no filter.
+const PICTURE_FILTERS := ["All cards", "With a picture", "Without a picture"]
 
 
 func _init() -> void:
@@ -61,12 +66,12 @@ func _init() -> void:
 	left.size_flags_stretch_ratio = 3.0
 	# one row: nation, type, search (takes the rest), New card
 	var filters: HBoxContainer = UIUtil.hbox(4)
-	_back_btn = UIUtil.button("< All nations", func() -> void: back_requested.emit())
+	_back_btn = UIUtil.button("< Back to all nations", func() -> void: back_requested.emit())
 	_back_btn.visible = false                         # shown by set_back_text (the Cards section's nation page)
 	filters.add_child(_back_btn)
 	_nation_opt = OptionButton.new()
 	_nation_opt.custom_minimum_size = Vector2(150, 0)
-	_cat_opt = UIUtil.option(["All types", "Armored", "Ground", "Air"])
+	_cat_opt = UIUtil.option(["All types", "Armoured", "Ground", "Air"])
 	filters.add_child(_nation_opt)
 	filters.add_child(_cat_opt)
 	_search = LineEdit.new()
@@ -76,27 +81,22 @@ func _init() -> void:
 	_search.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	filters.add_child(_search)
 	left.add_child(filters)
-	# Cards tab only: making cards, importing them, nations and the formation editing mode
+	# Library's Cards tab only: making cards, deleted cards, pictures
 	_tools = UIUtil.hbox(6)
 	_tools.visible = false
 	_new_btn = UIUtil.button("New card...", _on_new_card)
 	_new_btn.tooltip_text = "Make a new card from scratch (to make one from an existing card, open it and press Copy card)"
 	_tools.add_child(_new_btn)
-	var imp: Button = UIUtil.button("Import cards...", _on_import_cards)
-	imp.tooltip_text = "Make cards from text copied from FowList (any nation, also a new one)"
-	_tools.add_child(imp)
-	var nat: Button = UIUtil.button("New nation...", func() -> void: NationDialog.open(self, _on_nation_added))
-	nat.tooltip_text = "Add a nation that has no cards yet"
-	_tools.add_child(nat)
 	var deleted: Button = UIUtil.button("Deleted cards...", _on_deleted_cards)
 	deleted.tooltip_text = "Bring back cards of the original files that were deleted (of the nation in the filter)"
 	_tools.add_child(deleted)
-	var gap: Control = Control.new()
-	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_tools.add_child(gap)
-	var fm: Button = UIUtil.button("Formation editing", func() -> void: formation_mode_requested.emit(_current_nation()))
-	fm.tooltip_text = "Edit formations next to the cards: drag cards onto the HQ box and the slots"
-	_tools.add_child(fm)
+	var pics: Button = UIUtil.button("Reload pictures", reload_pictures)
+	pics.tooltip_text = "Read the card pictures again from the card_images folder (after adding, changing or removing picture files there)"
+	_tools.add_child(pics)
+	_pic_opt = UIUtil.option(PICTURE_FILTERS)
+	_pic_opt.tooltip_text = "Show every card, only the cards that have a picture, or only the cards still without one"
+	_pic_opt.item_selected.connect(func(_i): refresh())
+	_tools.add_child(_pic_opt)
 	left.add_child(_tools)
 	var ticks: HFlowContainer = HFlowContainer.new()      # wraps instead of widening a narrow card selector
 	ticks.add_theme_constant_override("h_separation", 16)
@@ -157,32 +157,83 @@ func _ready() -> void:
 	_build_if_visible.call_deferred()
 
 
-## A tab nobody opens costs nothing: its 250+ cards are only built when it is first shown.
+## A tab nobody opens costs nothing: its 700 cards are only built when it is first shown.
 func _build_if_visible() -> void:
 	if _built or not is_visible_in_tree():
 		return
 	var n: Node = self
-	while n != null:                         # a screen freed right after it was made never builds its 250+ cards
+	while n != null:                         # a screen freed right after it was made never builds its cards
 		if n.is_queued_for_deletion():
 			return
 		n = n.get_parent()
-	_build_tiles()
+	_start_building()
 
 
+## Every tile at once (the smoke test; the screens use _start_building).
 func _build_tiles() -> void:
+	_start_building()
+	while not _pending.is_empty():
+		_build_some(INF)
+
+
+## Builds the tiles a slice per frame (BUILD_MS each) so the screen opens at once: the cards that match the filters
+## (the nation being opened) come first, the others are slotted in at their place afterwards.
+func _start_building() -> void:
+	if _built:
+		return
 	_built = true
 	var units: Array = UnitDatabase.units.values()
 	units.sort_custom(_card_before)
+	var first: Array = []
+	var later: Array = []
+	var allowed: Dictionary = _allowed_ids()
 	for u: UnitData in units:
+		(first if allowed.has(u.id) else later).append(u.id)
+	_pending = first + later
+	_place_at = 0
+	_build_some(BUILD_MS)
+	if not _pending.is_empty() and not get_tree().process_frame.is_connected(_on_build_frame):
+		get_tree().process_frame.connect(_on_build_frame)
+
+
+func _on_build_frame() -> void:
+	if not is_inside_tree() or is_queued_for_deletion():
+		return
+	_build_some(BUILD_MS)
+	if _pending.is_empty() and get_tree().process_frame.is_connected(_on_build_frame):
+		get_tree().process_frame.disconnect(_on_build_frame)
+
+
+## Makes tiles from the queue for up to `ms` milliseconds. Each goes in at its sorted place (the queue is two
+## sorted runs, so a pointer walking forward finds it; it starts again with the second run).
+func _build_some(ms: float) -> void:
+	var start: int = Time.get_ticks_msec()
+	var allowed: Dictionary = _allowed_ids()
+	var prev: UnitData = null
+	while not _pending.is_empty() and Time.get_ticks_msec() - start < ms:
+		var id: StringName = _pending.pop_front()
+		var u: UnitData = UnitDatabase.get_unit(id)
+		if u == null or _tiles.has(id):              # deleted, or made meanwhile by update_card
+			continue
+		if prev != null and _card_before(u, prev):   # the second sorted run begins
+			_place_at = 0
+		prev = u
+		var count: int = _grid.get_child_count()
+		_place_at = mini(_place_at, count)
+		while _place_at < count and _card_before((_grid.get_child(_place_at) as CardTile).unit, u):
+			_place_at += 1
 		var tile: CardTile = _make_tile(u)
+		tile.visible = allowed.has(id)
 		_grid.add_child(tile)
-		_tiles[u.id] = tile
-	refresh()                                # hide the cards that do not match the filters
-	if selected != null:
-		_selected_tile = _tiles.get(selected.id)
-		if _selected_tile != null:
-			_selected_tile.set_selected(true)
-	set_unavailable(_unavailable)
+		_grid.move_child(tile, _place_at)
+		_place_at += 1
+		_tiles[id] = tile
+		if selected != null and selected.id == id:
+			_selected_tile = tile
+			tile.set_selected(true)
+		var why: String = str(_unavailable.get(id, ""))
+		if why != "":
+			tile.set_greyed(true, why)
 
 
 func _make_tile(u: UnitData) -> CardTile:
@@ -236,6 +287,7 @@ func _on_database_reloaded() -> void:
 		_grid.remove_child(c)
 		c.queue_free()
 	_tiles.clear()
+	_pending.clear()
 	_built = false
 	_refresh_nations()
 	_build_if_visible()
@@ -263,13 +315,23 @@ static func _card_before(a: UnitData, b: UnitData) -> bool:
 
 ## Shows only the cards that match the filters (the tiles are built once and just hidden).
 func refresh() -> void:
-	var nation: String = ""
-	if _nation_opt.selected > 0:
-		nation = _nation_opt.get_item_text(_nation_opt.selected)
+	var allowed: Dictionary = _allowed_ids()
+	for id in _tiles.keys():
+		var tile: CardTile = _tiles[id]
+		tile.visible = allowed.has(id)
+	_count.text = Lang.t("%d card(s)") % allowed.size()
+	if selected != null and not allowed.has(selected.id):
+		_clear_selection()
+
+
+## Card id -> true for every card that matches the filters.
+func _allowed_ids() -> Dictionary:
+	var nation: String = _current_nation()
 	var cat: int = _cat_opt.selected - 1            # 0 = all types -> -1; then ARMORED, GROUND, AIR
 	var q: String = _search.text.strip_edges().to_lower()
 	var allowed: Dictionary = {}
 	var hide_hq: bool = obey_hide_hq and AppSettings.hide_hq()
+	var pic: int = _pic_opt.selected if card_editing else 0
 	for u in UnitDatabase.query(nation, cat, _attach.button_pressed):
 		if hide_hq and u.is_hq():                  # Settings > Hide HQ units
 			continue
@@ -277,13 +339,10 @@ func refresh() -> void:
 			continue
 		if _mine.button_pressed and not UnitDatabase.is_custom(String(u.id)):
 			continue
+		if pic != 0 and CardImages.has_image(String(u.id)) != (pic == 1):   # 1 = with a picture, 2 = without
+			continue
 		allowed[u.id] = true
-	for id in _tiles.keys():
-		var tile: CardTile = _tiles[id]
-		tile.visible = allowed.has(id)
-	_count.text = Lang.t("%d card(s)") % allowed.size()
-	if selected != null and not allowed.has(selected.id):
-		_clear_selection()
+	return allowed
 
 
 ## Shows a back button at the start of the filter row ("" hides it); it emits back_requested.
@@ -309,11 +368,23 @@ func refresh_tiles() -> void:
 		t.refresh_image()
 
 
+## "Reload pictures": forgets every loaded card picture, lists the picture folders again and redraws the cards
+## (other card lists redraw theirs when they are shown next).
+func reload_pictures() -> void:
+	CardImages.forget_all()
+	CardModels.forget_all()                 # 3D models too (card_models folders listed again)
+	refresh_tiles()
+	if is_instance_valid(_card_dlg):
+		_fill_card()
+	refresh()                                # the picture filter reads the new folder listing
+	_count.text = Lang.t("Pictures reloaded: %d card(s) have one. ") % CardImages.picture_count() + Lang.t("%d card(s)") % _allowed_ids().size()
+
+
 func _on_visibility_changed() -> void:
 	if not is_visible_in_tree():
 		return
 	if not _built:
-		_build_tiles()
+		_start_building()
 	else:
 		refresh_tiles()                      # pictures may have been attached in the other tab
 		refresh()                            # Settings > Hide HQ units may have changed
@@ -443,17 +514,9 @@ func _on_new_card() -> void:
 	open_editor(null, UnitEditor.Mode.NEW, nation)
 
 
-func _on_import_cards() -> void:
-	var d: CardImportDialog = CardImportDialog.open(self, _current_nation())
-	d.imported.connect(func(ids: PackedStringArray) -> void:
-		_refresh_nations()
-		_count.text = Lang.t("Imported %d card(s). ") % ids.size() + _count.text)
-
-
-## A nation was added: list it in the filter and pick it.
-func _on_nation_added(nation: String) -> void:
+## A nation may have been added or imported elsewhere (Import, export and print): lists it in the nation filter.
+func refresh_nations() -> void:
 	_refresh_nations()
-	set_nation(nation)
 
 
 ## Fills the nation filter again (a nation may have been added or got its first cards).
@@ -662,3 +725,4 @@ func _after_picture_change() -> void:
 	if tile != null:
 		tile.refresh_image()
 	_fill_card()
+	refresh()                                # the picture filter may now hide or show this card

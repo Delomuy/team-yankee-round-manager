@@ -1,0 +1,643 @@
+{
+  "_help": "Cards made, copied or changed in the program (Cards > New card / Edit / Copy). They replace the card with the same id in data/anzac/anzac_units.json. Remove one with 'Restore original' or 'Delete card'.",
+  "nation": "ANZAC",
+  "prefix": "anzac",
+  "units": [
+    {
+      "id": "TAU105",
+      "name": "M113 (T50 Turret) Transport",
+      "nation": "ANZAC",
+      "category": "armored",
+      "unit_type": "Tank Attachment",
+      "special_rules": [
+        "Amphibious",
+        "Infra-Red (IR)",
+        "Passengers 3"
+      ],
+      "is_attachment": true,
+      "passengers": 3,
+      "tactical": 25,
+      "terrain_dash": 40,
+      "cross_dash": 60,
+      "road_dash": 80,
+      "cross_skill": 3,
+      "courage": 3,
+      "morale": 4,
+      "remount": 4,
+      "skill": 3,
+      "assault": 4,
+      "counterattack": 4,
+      "is_hit_on": 4,
+      "armour_front": 3,
+      "armour_side": 2,
+      "armour_top": 1,
+      "options": [],
+      "weapons": [
+        {
+          "name": ".50 cal MG",
+          "range_cm_min": 0,
+          "range_cm": 50,
+          "rof_static": 3,
+          "rof_moving": 2,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 4,
+          "firepower": 5,
+          "rules": [
+            "Anti-helicopter"
+          ]
+        },
+        {
+          "name": "7.62mm MG (ROF1)",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false,
+      "hq": false
+    },
+    {
+      "id": "TAU104",
+      "name": "M113 Mechanised Platoon",
+      "nation": "ANZAC",
+      "category": "ground",
+      "unit_type": "Infantry Unit",
+      "special_rules": [
+        "Infra-Red (IR)"
+      ],
+      "tactical": 20,
+      "terrain_dash": 20,
+      "cross_dash": 30,
+      "road_dash": 30,
+      "cross_skill": -1,
+      "courage": 3,
+      "morale": 4,
+      "rally": 4,
+      "skill": 3,
+      "assault": 4,
+      "counterattack": 3,
+      "is_hit_on": 4,
+      "save": 3,
+      "options": [
+        {
+          "label": "3x M60 Team with LAW anti-tank + 2x Carl Gustav Anti-Tank team + 3x M113 (T50 Turret)",
+          "models": 5,
+          "transport_models": 3,
+          "points": 5,
+          "points_dynamic": 5,
+          "composition": [
+            {
+              "count": 3,
+              "name": "M60 Team with LAW anti-tank"
+            },
+            {
+              "count": 2,
+              "name": "Carl Gustav Anti-Tank team"
+            },
+            {
+              "count": 3,
+              "name": "M113 (T50 Turret)",
+              "unit_id": "TAU105"
+            }
+          ]
+        },
+        {
+          "label": "4x M60 Team with LAW anti-tank + 3x Carl Gustav Anti-Tank team + 4x M113 (T50 Turret)",
+          "models": 7,
+          "transport_models": 4,
+          "points": 7,
+          "points_dynamic": 7,
+          "composition": [
+            {
+              "count": 4,
+              "name": "M60 Team with LAW anti-tank"
+            },
+            {
+              "count": 3,
+              "name": "Carl Gustav Anti-Tank team"
+            },
+            {
+              "count": 4,
+              "name": "M113 (T50 Turret)",
+              "unit_id": "TAU105"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": "M60 team",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 3,
+          "rof_moving": 2,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 5,
+          "rules": []
+        },
+        {
+          "name": "M72 LAW anti-tank",
+          "range_cm_min": 0,
+          "range_cm": 30,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 12,
+          "firepower": 5,
+          "rules": [
+            "HEAT",
+            "Slow Firing"
+          ]
+        },
+        {
+          "name": "Carl Gustav anti-tank team",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 17,
+          "firepower": 3,
+          "rules": [
+            "HEAT",
+            "Slow Firing"
+          ]
+        },
+        {
+          "name": ".50 cal MG",
+          "range_cm_min": 0,
+          "range_cm": 50,
+          "rof_static": 3,
+          "rof_moving": 2,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 4,
+          "firepower": 5,
+          "rules": [
+            "Anti-helicopter"
+          ]
+        },
+        {
+          "name": "7.62mm MG (ROF1)",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false,
+      "hq": false,
+      "transport_id": "TAU105",
+      "transport_name": "M113 (T50 Turret)",
+      "transport_ids": [
+        "TAU105"
+      ]
+    },
+    {
+      "id": "TAU103a",
+      "name": "M113 Mechanised Company HQ",
+      "nation": "ANZAC",
+      "category": "ground",
+      "unit_type": "Infantry Formation",
+      "special_rules": [
+        "Infra-Red (IR)",
+        "HQ Transport"
+      ],
+      "tactical": 20,
+      "terrain_dash": 20,
+      "cross_dash": 30,
+      "road_dash": 30,
+      "cross_skill": -1,
+      "courage": 2,
+      "morale": 3,
+      "rally": 3,
+      "skill": 2,
+      "assault": 4,
+      "counterattack": 2,
+      "is_hit_on": 4,
+      "save": 3,
+      "options": [
+        {
+          "label": "1x SLR rifle team + 1x M113 (T50 Turret)",
+          "models": 1,
+          "transport_models": 1,
+          "points": 1,
+          "points_dynamic": 1,
+          "composition": [
+            {
+              "count": 1,
+              "name": "SLR rifle team"
+            },
+            {
+              "count": 1,
+              "name": "M113 (T50 Turret)",
+              "unit_id": "TAU105"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": "SLR rifle team",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        },
+        {
+          "name": ".50 cal MG",
+          "range_cm_min": 0,
+          "range_cm": 50,
+          "rof_static": 3,
+          "rof_moving": 2,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 4,
+          "firepower": 5,
+          "rules": [
+            "Anti-helicopter"
+          ]
+        },
+        {
+          "name": "7.62mm MG (ROF1)",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false,
+      "hq": true,
+      "transport_id": "TAU105",
+      "transport_name": "M113 (T50 Turret)",
+      "transport_ids": [
+        "TAU105"
+      ]
+    },
+    {
+      "id": "TAU109a",
+      "name": "MILAN Anti-Tank Section",
+      "nation": "ANZAC",
+      "category": "ground",
+      "unit_type": "Infantry Unit",
+      "special_rules": [],
+      "tactical": 20,
+      "terrain_dash": 20,
+      "cross_dash": 30,
+      "road_dash": 30,
+      "cross_skill": -1,
+      "courage": 3,
+      "morale": 4,
+      "rally": 4,
+      "skill": 3,
+      "assault": 5,
+      "is_hit_on": 4,
+      "save": 3,
+      "options": [
+        {
+          "label": "4x Milan 2 Missile Team + 4x M113 (T50 Turret)",
+          "models": 4,
+          "transport_models": 4,
+          "points": 10,
+          "points_dynamic": 10,
+          "composition": [
+            {
+              "count": 4,
+              "name": "Milan 2 Missile Team"
+            },
+            {
+              "count": 4,
+              "name": "M113 (T50 Turret)",
+              "unit_id": "TAU105"
+            }
+          ]
+        },
+        {
+          "label": "2x Milan Missile Team + 2x M113 (T50 Turret)",
+          "models": 2,
+          "transport_models": 2,
+          "points": 3,
+          "points_dynamic": 3,
+          "composition": [
+            {
+              "count": 2,
+              "name": "Milan Missile Team"
+            },
+            {
+              "count": 2,
+              "name": "M113 (T50 Turret)",
+              "unit_id": "TAU105"
+            }
+          ]
+        },
+        {
+          "label": "2x Milan 2 Missile Team + 2x M113 (T50 Turret)",
+          "models": 2,
+          "transport_models": 2,
+          "points": 5,
+          "points_dynamic": 5,
+          "composition": [
+            {
+              "count": 2,
+              "name": "Milan 2 Missile Team"
+            },
+            {
+              "count": 2,
+              "name": "M113 (T50 Turret)",
+              "unit_id": "TAU105"
+            }
+          ]
+        },
+        {
+          "label": "4x Milan Missile Team + 4x M113 (T50 Turret)",
+          "models": 4,
+          "transport_models": 4,
+          "points": 6,
+          "points_dynamic": 6,
+          "composition": [
+            {
+              "count": 4,
+              "name": "Milan Missile Team"
+            },
+            {
+              "count": 4,
+              "name": "M113 (T50 Turret)",
+              "unit_id": "TAU105"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": "Milan Missile team",
+          "range_cm_min": 20,
+          "range_cm": 90,
+          "rof_static": 1,
+          "rof_moving": 0,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 21,
+          "firepower": 3,
+          "rules": [
+            "Guided",
+            "HEAT"
+          ]
+        },
+        {
+          "name": ".50 cal MG",
+          "range_cm_min": 0,
+          "range_cm": 50,
+          "rof_static": 3,
+          "rof_moving": 2,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 4,
+          "firepower": 5,
+          "rules": [
+            "Anti-helicopter"
+          ]
+        },
+        {
+          "name": "7.62mm MG (ROF1)",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        },
+        {
+          "name": "Milan 2 missile team",
+          "range_cm_min": 20,
+          "range_cm": 90,
+          "rof_static": 1,
+          "rof_moving": 0,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 24,
+          "firepower": 3,
+          "rules": [
+            "Guided",
+            "HEAT",
+            "Thermal Imaging",
+            "Assault 5+"
+          ]
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false,
+      "hq": false,
+      "transport_id": "TAU105",
+      "transport_name": "M113 (T50 Turret)",
+      "transport_ids": [
+        "TAU105"
+      ]
+    },
+    {
+      "id": "TAU117",
+      "name": "M113 Cavalry Assault Troop",
+      "nation": "ANZAC",
+      "category": "ground",
+      "unit_type": "Infantry Unit",
+      "special_rules": [
+        "Infra-Red (IR)"
+      ],
+      "tactical": 20,
+      "terrain_dash": 20,
+      "cross_dash": 30,
+      "road_dash": 30,
+      "cross_skill": -1,
+      "courage": 3,
+      "morale": 4,
+      "rally": 4,
+      "skill": 3,
+      "assault": 4,
+      "counterattack": 3,
+      "is_hit_on": 4,
+      "save": 3,
+      "options": [
+        {
+          "label": "2x M60 Team with LAW anti-tank + 3x Carl Gustav Anti-Tank team + 3x M113 (T50 Turret)",
+          "models": 5,
+          "transport_models": 3,
+          "points": 5,
+          "points_dynamic": 5,
+          "composition": [
+            {
+              "count": 2,
+              "name": "M60 Team with LAW anti-tank"
+            },
+            {
+              "count": 3,
+              "name": "Carl Gustav Anti-Tank team"
+            },
+            {
+              "count": 3,
+              "name": "M113 (T50 Turret)",
+              "unit_id": "TAU105"
+            }
+          ]
+        },
+        {
+          "label": "3x M60 Team with LAW anti-tank + 4x Carl Gustav Anti-Tank team + 4x M113 (T50 Turret)",
+          "models": 7,
+          "transport_models": 4,
+          "points": 7,
+          "points_dynamic": 7,
+          "composition": [
+            {
+              "count": 3,
+              "name": "M60 Team with LAW anti-tank"
+            },
+            {
+              "count": 4,
+              "name": "Carl Gustav Anti-Tank team"
+            },
+            {
+              "count": 4,
+              "name": "M113 (T50 Turret)",
+              "unit_id": "TAU105"
+            }
+          ]
+        },
+        {
+          "label": "4x M60 Team with LAW anti-tank + 5x Carl Gustav Anti-Tank team + 5x M113 (T50 Turret)",
+          "models": 9,
+          "transport_models": 5,
+          "points": 9,
+          "points_dynamic": 9,
+          "composition": [
+            {
+              "count": 4,
+              "name": "M60 Team with LAW anti-tank"
+            },
+            {
+              "count": 5,
+              "name": "Carl Gustav Anti-Tank team"
+            },
+            {
+              "count": 5,
+              "name": "M113 (T50 Turret)",
+              "unit_id": "TAU105"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": "M60 team",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 3,
+          "rof_moving": 2,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 5,
+          "rules": []
+        },
+        {
+          "name": "M72 LAW anti-tank",
+          "range_cm_min": 0,
+          "range_cm": 30,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 12,
+          "firepower": 5,
+          "rules": [
+            "HEAT",
+            "Slow Firing"
+          ]
+        },
+        {
+          "name": "Carl Gustav anti-tank team",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 17,
+          "firepower": 3,
+          "rules": [
+            "HEAT",
+            "Slow Firing"
+          ]
+        },
+        {
+          "name": ".50 cal MG",
+          "range_cm_min": 0,
+          "range_cm": 50,
+          "rof_static": 3,
+          "rof_moving": 2,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 4,
+          "firepower": 5,
+          "rules": [
+            "Anti-helicopter"
+          ]
+        },
+        {
+          "name": "7.62mm MG (ROF1)",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false,
+      "hq": false,
+      "transport_id": "TAU105",
+      "transport_name": "M113 (T50 Turret)",
+      "transport_ids": [
+        "TAU105"
+      ]
+    }
+  ]
+}

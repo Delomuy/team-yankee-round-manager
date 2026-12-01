@@ -70,7 +70,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TAU113a",
@@ -196,7 +197,8 @@
       ],
       "max_copies": 2,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TNZ103",
@@ -286,7 +288,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TAU101a",
@@ -386,7 +389,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": true
     },
     {
       "id": "TAU102",
@@ -486,7 +490,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TAU116",
@@ -609,7 +614,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TAU104",
@@ -749,7 +755,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TAU111a",
@@ -932,7 +939,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TAU115",
@@ -1031,7 +1039,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TAU103a",
@@ -1117,7 +1126,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": true
     },
     {
       "id": "TAU109a",
@@ -1270,7 +1280,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TAU106",
@@ -1365,7 +1376,8 @@
       ],
       "max_copies": 2,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TAU110",
@@ -1451,7 +1463,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": true
     },
     {
       "id": "TAU117",
@@ -1612,7 +1625,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TAU114",
@@ -1710,7 +1724,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": true
     },
     {
       "id": "TNZ101",
@@ -1795,7 +1810,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": true
     },
     {
       "id": "TNZ102",
@@ -1881,7 +1897,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     }
   ]
 }

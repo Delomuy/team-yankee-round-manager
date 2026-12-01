@@ -94,6 +94,12 @@ func spawn_units(owner_id: int) -> Array:
 			if int(totals[e.unit_id]) > 1:
 				seen[e.unit_id] = int(seen.get(e.unit_id, 0)) + 1
 				inst.label = "%s #%d" % [data.display_name, seen[e.unit_id]]
+			var bought: Array = []                       # "Replace M1 Abrams with IPM1 Abrams": name + armour change
+			for k in e.upgrades:
+				var i: int = int(k)
+				if i >= 0 and i < data.upgrades.size() and int(e.upgrades[k]) > 0:
+					bought.append({"text": str((data.upgrades[i] as Dictionary).get("text", "")), "qty": int(e.upgrades[k])})
+			inst.apply_replacements(bought)
 			list.append(inst)
 			for item in opt.composition:                 # transports with their own card become a unit of their own
 				var tid: String = str(item.get("unit_id", ""))
@@ -103,6 +109,7 @@ func spawn_units(owner_id: int) -> Array:
 				var carrier: UnitInstance = UnitInstance.new(tdata, null, owner_id, int(item.get("count", 1)))
 				carrier.transport_of = inst
 				carrier.label = Lang.t("%s (transport of %s)") % [tdata.display_name, inst.label]
+				carrier.apply_replacements(bought)
 				list.append(carrier)
 	_instances[owner_id] = list
 	units_spawned.emit(owner_id, list)

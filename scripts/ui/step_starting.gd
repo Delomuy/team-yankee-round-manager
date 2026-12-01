@@ -4,11 +4,10 @@ extends StepPanel
 
 
 func build() -> void:
-	add_child(UIUtil.heading(player_title("Starting Step")))
-	add_child(UIUtil.note("Rules order: Formation Morale, Victory Conditions, Ambushes, Strike Aircraft, Reserves, Rally Pinned Down units, "
+	add_child(step_top("Starting Step", Lang.t("Rules order: Formation Morale, Victory Conditions, Ambushes, Strike Aircraft, Reserves, Rally Pinned Down units, "
 			+ "free Bogged Down tanks, Remount Bailed Out tanks, remove your Smoke. Here: roll for Strike Aircraft, Rally and Remount. "
 			+ "Bogged Down models were freed automatically. Remove the Smoke you fired last turn. Morale, Ambushes and Reserves are not "
-			+ "automated: roll them by hand if needed."))
+			+ "automated: roll them by hand if needed."), []))
 	var any: bool = false
 	for u: UnitInstance in state.friendly_living():
 		var bailed: int = u.count_status(TeamState.Status.BAILED_OUT)
@@ -25,6 +24,7 @@ func build() -> void:
 		name_btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		name_btn.pressed.connect(show_card.bind(u))
 		row.add_child(name_btn)
+		row.add_child(card_button(u, self))
 		var result: Label = UIUtil.label("")
 		if bailed > 0:
 			var need: int = u.data.remount if u.data.remount > 0 else u.data.courage

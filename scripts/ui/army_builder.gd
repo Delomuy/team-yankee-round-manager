@@ -21,7 +21,10 @@ var _saved: SavedArmiesPage
 var _blocks: HFlowContainer
 var _dyn: CheckBox
 var _status: Label
+var _start_btn: Button                          # hidden while Settings > Hide the Battle and Test range sections is ticked
+var _open_index: int = -1          # player whose army editor / formation screen was opened last
 var _setup_rows: Array = []       # per player: {"name": LineEdit, "nation": OptionButton, "limit": SpinBox}
+var _setup_problem: Label          # repeated army names (Create armies > refuses them)
 
 
 func _ready() -> void:
@@ -69,12 +72,18 @@ func _show_page(page: Control) -> void:
 		p.visible = p == page
 
 
-## Page 5: the saved armies (save, load, import, delete).
+## Page 5: the saved armies (save, load, delete).
 func show_saved() -> void:
 	if _setup_page.visible:
 		_save_setup()
 	_saved.refresh()
 	_show_page(_saved)
+
+
+## Saved armies were imported (Import, export and print): redraws the Saved armies page if it is shown.
+func refresh_saved() -> void:
+	if _saved != null and _saved.visible:
+		_saved.refresh()
 
 
 ## Armies were loaded, or closed by Settings > Use formations: redraw the page that is shown (without copying the
@@ -159,6 +168,8 @@ func _build_setup_page() -> void:
 	var btns: HBoxContainer = UIUtil.hbox(8)
 	btns.add_child(UIUtil.button("Create armies >", _on_setup_done))
 	btns.add_child(UIUtil.button("Saved armies...", show_saved))
+	_setup_problem = UIUtil.label("", UIUtil.BAD)
+	btns.add_child(_setup_problem)
 	body.add_child(btns)
 	if AppSettings.use_formations():
 		body.add_child(UIUtil.note("Settings > Use formations is on: every army has a formation (pick it beside the "
@@ -181,14 +192,14 @@ func _fill_formations(row: Dictionary, army: Army = null) -> void:
 	opt.clear()
 	var fids: Array = []
 	for f: FormationData in FormationDB.for_nation(nation):
-		opt.add_item(f.full_name())
+		UIUtil.add_formation_item(opt, f)
 		fids.append(f.id)
 	row["fids"] = fids
 	var at: int = fids.find(keep)
 	if not fids.is_empty():
 		opt.select(at if at >= 0 else 0)
 	use.disabled = fids.is_empty()
-	use.tooltip_text = Lang.t("No formations for %s yet (Formations section).") % RulesDB.nation_label(nation) if fids.is_empty() else ""
+	use.tooltip_text = Lang.t("No formations for %s yet (Unit library > Formations).") % RulesDB.nation_label(nation) if fids.is_empty() else ""
 	if fids.is_empty():
 		use.set_pressed_no_signal(false)
 	if AppSettings.use_formations():                 # every army must have a formation: always ticked
@@ -242,7 +253,26 @@ func _on_remove_player() -> void:
 
 func _on_setup_done() -> void:
 	_save_setup()
+	var problem: String = repeated_names_problem()
+	if problem != "":
+		_setup_problem.text = problem
+		return
 	_show_overview()
+
+
+## "" or which players' armies share a name (ArmyFiles.name_key: any case, any nation). Two armies of the players
+## may not have one name.
+static func repeated_names_problem() -> String:
+	var seen: Dictionary = {}
+	var out: PackedStringArray = []
+	for i in ArmyManager.roster.size():
+		var a: Army = ArmyManager.roster[i]
+		var key: String = ArmyFiles.name_key(a.army_name)
+		if seen.has(key):
+			out.append(Lang.t("players %d and %d are both called %s") % [int(seen[key]) + 1, i + 1, a.army_name])
+		else:
+			seen[key] = i
+	return "" if out.is_empty() else Lang.t("Give every army its own name: %s.") % "; ".join(out)
 
 
 # ------------------------------------------------------------------ page 2: overview
@@ -260,9 +290,10 @@ func _build_overview_page() -> VBoxContainer:
 	top.add_child(_status)
 	top.add_child(UIUtil.button("Players / main armies", _show_setup))
 	top.add_child(UIUtil.button("Saved armies...", show_saved))
-	var start: Button = UIUtil.button("Start battle", _on_start)
-	start.custom_minimum_size = Vector2(170, 38)
-	top.add_child(start)
+	_start_btn = UIUtil.button("Start battle", _on_start)
+	_start_btn.custom_minimum_size = Vector2(170, 38)
+	_start_btn.visible = not AppSettings.hide_battle()
+	top.add_child(_start_btn)
 	v.add_child(top)
 	var scroll: ScrollContainer = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -274,6 +305,12 @@ func _build_overview_page() -> VBoxContainer:
 	scroll.add_child(_blocks)
 	v.add_child(scroll)
 	return v
+
+
+## Shows or hides Start battle after Settings > Hide the Battle and Test range sections changed.
+func refresh_sections() -> void:
+	if _start_btn != null:
+		_start_btn.visible = not AppSettings.hide_battle()
 
 
 func _show_setup() -> void:
@@ -310,7 +347,15 @@ func _formation_section(index: int, army: Army) -> Control:
 	else:
 		if f.division != "":
 			v.add_child(UIUtil.label(f.division, AppTheme.BROWN))
-		v.add_child(UIUtil.bold_label(Lang.t("%s   %d pts") % [f.name, army.formation_points(key)], 14, UIUtil.INK, HORIZONTAL_ALIGNMENT_LEFT))
+		var row: HBoxContainer = UIUtil.hbox(8)
+		var nm: Label = UIUtil.bold_label(Lang.t("%s   %d pts") % [f.name, army.formation_points(key)], 14, UIUtil.INK, HORIZONTAL_ALIGNMENT_LEFT)
+		nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		nm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		row.add_child(nm)
+		var pics: TextureRect = UIUtil.formation_icons(f, 24)
+		if pics != null:
+			row.add_child(pics)
+		v.add_child(row)
 		var problems: PackedStringArray = army.formation_problems(key)
 		var state: Label = UIUtil.label("Ready to field." if problems.is_empty() else "Missing: " + "; ".join(problems),
 				UIUtil.GOOD if problems.is_empty() else UIUtil.BAD)
@@ -329,11 +374,11 @@ func _save_row(index: int, army: Army) -> Control:
 	var b: Button = UIUtil.button("Save army", _saved.save_player.bind(index))
 	b.tooltip_text = Lang.t("Save to %s") % ArmyFiles.file_name(army)
 	row.add_child(b)
-	var pr: Button = UIUtil.button("Print cards...", func() -> void: CardPrintDialog.open(self, army))
-	pr.tooltip_text = "Save every card of this army as an A4 PDF to print (12 cm cards, front and back)"
-	pr.disabled = army.entries.is_empty()
-	row.add_child(pr)
-	var l: Label = UIUtil.label(SavedArmiesPage.saved_text(army), UIUtil.GOOD if army.is_saved() else Color(0.35, 0.35, 0.35))
+	var ex: Button = UIUtil.button("Print / export...", func() -> void: ExportDialog.open(self, army))
+	ex.tooltip_text = "Print this army's cards or list its models (the Import, export and print window, set to this army)"
+	ex.disabled = army.entries.is_empty()
+	row.add_child(ex)
+	var l: Label = UIUtil.label(SavedArmiesPage.saved_text(army), UIUtil.GOOD if army.is_saved() else UIUtil.MUTED)
 	l.custom_minimum_size = Vector2(150, 0)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	row.add_child(l)
@@ -341,13 +386,22 @@ func _save_row(index: int, army: Army) -> Control:
 
 
 func _open_editor(index: int) -> void:
+	_open_index = index
 	_editor.open_player(index)
 	_show_page(_editor)
 
 
 func _open_formation(index: int) -> void:
+	_open_index = index
 	_formation.open_player(index)
 	_show_page(_formation)
+
+
+## The army open in the army editor or formation screen (null on the other pages): Import, export and print starts on it.
+func current_army() -> Army:
+	if (_editor.visible or _formation.visible) and _open_index >= 0 and _open_index < ArmyManager.roster.size():
+		return ArmyManager.roster[_open_index]
+	return null
 
 
 func _on_dynamic_toggled(on: bool) -> void:

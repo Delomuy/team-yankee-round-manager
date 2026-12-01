@@ -1,0 +1,1731 @@
+<!DOCTYPE html><html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=0.7">
+
+    <meta http-equiv="Content-Type" content="text/html" charset="utf-8" />
+    <script src="jquery-3.7.0.min.js"></script>
+    <script src="masonry.pkgd.min.js"></script>
+    <script src="index.js?v=1.51"></script>
+    <link rel='stylesheet' href="css/menu.css?v=1.51">
+    <link rel='stylesheet' href='css/nations.css?v=1.51'>
+    <link rel='stylesheet' href='css/index.css?v=1.51'>
+    <link rel='stylesheet' href='css/cardNotes.css?v=1.51'>
+    <title>TY List - West German Forces</title>
+    <link rel="icon" type="image/x-icon" href="img/West German.svg">
+    <script>
+        const linkQuery = "pd=TY&ntn=West German&Book=TG001&nOF=1&F1=TG128&F1-1=TG128&F1-1c=11TG1281&F1-2=TG129&F1-2c=3TG1291&F1-3=TG129&F1-3c=3TG1291&F1-4=TG102a&F1-4c=44TG102a1";
+    </script>
+</head>
+<body>
+
+<header id="main-header">
+
+<div class="logo">
+  <span id="openMenuButtonSpan" class="hamburger" onclick="openNav()">☰</span>
+  <a href="index.php?pd=TY&ntn=West German&Book=TG001&nOF=1&F1=TG128&F1-1=TG128&F1-1c=11TG1281&F1-2=TG129&F1-2c=3TG1291&F1-3=TG129&F1-3c=3TG1291&F1-4=TG102a&F1-4c=44TG102a1"> <img src="img/Card.svg" alt=""> <span id="fowListLogo">FOWList</span></a>
+</div>
+<nav>
+  <a href="showLists.php">View all lists</a>
+  <a listPrint href="listPrintGet.php?pd=TY&ntn=West German&Book=TG001&nOF=1&F1=TG128&F1-1=TG128&F1-1c=11TG1281&F1-2=TG129&F1-2c=3TG1291&F1-3=TG129&F1-3c=3TG1291&F1-4=TG102a&F1-4c=44TG102a1&cost=S7QysqoutjK2UkpyLlGyTrQytKrOtDIEMkwgDCAGEUZAbIyETUDYxLq2Fqw3DUVvppWZIVAGAA"><img class='buttonImage' src='img/viewList.svg' alt='View List' title='View List'> View List</a>
+  <a listPrintBf href="listPrintGetBFStyle.php?pd=TY&ntn=West German&Book=TG001&nOF=1&F1=TG128&F1-1=TG128&F1-1c=11TG1281&F1-2=TG129&F1-2c=3TG1291&F1-3=TG129&F1-3c=3TG1291&F1-4=TG102a&F1-4c=44TG102a1&cost=S7QysqoutjK2UkpyLlGyTrQytKrOtDIEMkwgDCAGEUZAbIyETUDYxLq2Fqw3DUVvppWZIVAGAA"><img class='buttonImage' src='img/viewListBF.svg' alt='View List Bf style' title='View List Bf style'> View List BF style</a>
+  <a id="manualLink" href="https://github.com/fowlist/FowList/wiki/User-Manual">User manual</a>
+  <a id="tyLink" href="https://fowlist.com">WWII</a>
+  
+</nav>
+      <div class="pointsSpacer"> </div>
+  
+</header>
+<nav class="sidebar" id="sidebar">
+  <span id="navClosebtn" class="closebtn" onclick="closeNav()">&times;</span>
+  
+  <form id="loginForm" method="post" action="/ty/index.php?pd=TY&ntn=West+German&Book=TG001&nOF=1&F1=TG128">
+          <div class="input-group">
+
+      </div>
+
+
+  
+              <div class="input-group">
+        <label>Username</label><br>
+        <input type="text" name="username">
+      </div>
+      <div class="input-group">
+        <label>Password</label><br>
+        <input type="password" name="password">
+      </div>
+      <div class="input-group">
+        <button type="submit" class="btn" name="login_user">Login</button>
+      </div>
+      <div class="input-group">
+        Not a member?
+        <a href="createUser.htm">Sign Up</a>
+      </div>   
+      <div class="input-group">
+        Forgot password?
+        <a href="initiate_reset_password.php"> Reset password</a>
+      </div>  
+        
+      <div class='input-group'></div>   </form>
+  <a href="https://breakthroughassault.co.uk/category/podcast/shoot-and-scoot/">    <div class="sponsor">
+        <div>
+        <img src="https://breakthroughassault.co.uk/wp-content/uploads/2022/07/newlogo_big-150x150.png" alt="shoot and scoot" style="width: 100px;">
+        </div>
+        <div>
+        Thanks to Shoot and scoot podcast for sponsoring the site.
+        </div>
+
+        </div></a>
+        <div class="disclaimer">Disclamer:<br>
+        This is a free unofficial alternative tool to generate lists for flames of war. It is a complement to the books and cards, bought either physical or from here: <a href="https://forces.flamesofwar.com">the official tool</a>. For validating lists for tournament play use official tool.</div>
+          <div class="theme-selector">
+            <label for="theme">Theme: </label>
+            <select id="theme" onchange="changeTheme(this.value)">
+              <option value="default">Default</option>
+              <option value="modern">Modern</option>
+              <option value="earthy">Earthy</option>
+              <option value="dark">Dark</option>
+              <option value="german">German</option>
+              <option value="american">American</option>
+              <option value="british">British</option>
+              <option value="soviet">Soviet</option>
+              <option value="finnish">Finnish</option>
+              <option value="hungarian">Hungarian</option>
+              <option value="romanian">Romanian</option>
+              <option value="italian">Italian</option>
+            </select>
+          </div>
+        </nav>
+
+              <div id="pointsOnTop" costArray="{&quot;bCt&quot;:{&quot;1&quot;:{&quot;1&quot;:11,&quot;2&quot;:3,&quot;3&quot;:3,&quot;4&quot;:44}},&quot;fCt&quot;:{&quot;1&quot;:61}}">
+            <div class='Points'>
+              <div>
+                  61 points 
+              </div>
+            </div>
+          </div>
+    <script>
+  function openNav() {
+    document.getElementById("sidebar").classList.add("open");
+    document.getElementById("navClosebtn").classList.add("open");
+  }
+  function closeNav() {
+    document.getElementById("sidebar").classList.remove("open");
+    document.getElementById("navClosebtn").classList.remove("open");
+  }
+
+  // Set a cookie
+  function setCookie(name, value, days) {
+      const expires = new Date(Date.now() + days * 86400000).toUTCString();
+      document.cookie = `${name}=${value}; expires=${expires}; path=/`;
+  }
+
+  // Get a cookie
+  function getCookie(name) {
+      const match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+      return match ? match[2] : null;
+  }
+
+  // Change theme and save to cookie
+  function changeTheme(theme) {
+      document.body.setAttribute('data-theme', theme);
+      setCookie('theme', theme, 30); // Save theme for 30 days
+      updateNationSpecificTheme();
+  }
+  function updateNationSpecificTheme() {
+    const theme = document.body.getAttribute('data-theme');
+    const nationDivs = document.querySelectorAll('.platoon, .blackbox, h2, h3, th, .header, .collapsible, .forceCard label');
+
+    nationDivs.forEach(div => {
+      if (theme === 'default'||theme === 'modern') {
+          // Remove the override class when the default theme is active
+          div.classList.remove('theme-overridden');
+      } else {
+          // Add the override class for other themes
+          div.classList.add('theme-overridden');
+      }
+    });
+  }
+  // Load saved theme from cookie on page load
+  document.addEventListener('DOMContentLoaded', () => {
+  const savedTheme = getCookie('theme') || 'default';
+      document.body.setAttribute('data-theme', savedTheme);
+      document.getElementById('theme').value = savedTheme;
+      updateNationSpecificTheme();
+      
+  });
+
+  function openSaveLoad() {
+  const overlay = document.getElementById("saveLoadOverlay");
+  if (!overlay) return;
+  overlay.classList.remove("hidden");
+};
+
+function closeSaveLoad() {
+  const overlay = document.getElementById("saveLoadOverlay");
+  if (!overlay) return;
+  overlay.classList.add("hidden");
+};
+const filterInput = document.getElementById('listFilterInput');
+const listItems = document.querySelectorAll('.list-item');
+
+if (filterInput) {
+  filterInput.addEventListener('input', () => {
+    const filter = filterInput.value.toLowerCase();
+
+    listItems.forEach(item => {
+      const text = item.querySelector('.list-text').textContent.toLowerCase();
+      const nation = item.dataset.nation.toLowerCase();
+      const period = item.dataset.period.toLowerCase();
+      const event = item.dataset.event.toLowerCase();
+
+      if (text.includes(filter) || nation.includes(filter) || period.includes(filter) || event.includes(filter)) {
+        item.style.display = '';
+      } else {
+        item.style.display = 'none';
+      }
+      
+    });
+  });
+}
+
+</script>    <form name="form" id="form" method="get" action="index.php">
+    <div  id="page-container" class="page-container">
+    <a href="#top">    
+        <div id="backToTopButton">
+            Back to Top
+        </div>
+    </a>
+    <button type="button" id="process-link">
+        <div id="viewlistOnTop">
+                View List
+        </div>
+    </button>
+
+        <div class="header">
+        <div  class="header collapsible West German">
+         
+            <div class="formHeader">
+                <b>West German Forces</b>
+            </div>
+            
+                </div>
+        <div class="Formation">
+   
+            <button value='' onClick='pd.value =0; Book.value =0; ntn.value =0; this.form.submit();'><img src="img/new.svg" alt="new list" title="Clear all and start new list"></button>
+            <span>
+            <select name="pd" id="pd" onchange='this.form.submit()'>
+                <option value='' selected disabled hidden>Select period</option>
+                                    <option selected='selected'  value='TY'>Team Yankee</option>
+                                    <option  value='AT'>Asian Theatre (Custom Lists)</option>
+                                    <option  value='CpC'>Checkpoint Charlie</option>
+                            </select>
+            
+                    <button value='' onClick="clearParameterAndSubmit('pd', this.form)"><img src="img/filter.svg" alt="clear" title="Clear period"></button></span>
+            <span><select name='ntn' id='ntn' onchange=' this.form.submit();'>
+            <option value='' selecteddisabled hidden>Select Nation</option>
+<option value='ANZAC'>ANZAC</option>
+<option value='British'>British</option>
+<option value='Belgian'>Belgian</option>
+<option value='Canadian'>Canadian</option>
+<option value='Cuban'>Cuban</option>
+<option value='Czechoslovak'>Czechoslovak</option>
+<option value='Danish'>Danish</option>
+<option value='French'>French</option>
+<option value='Finnish'>Finnish</option>
+<option selected='selected' value='West German'>West German</option>
+<option value='Iraqi'>Iraqi</option>
+<option value='Iranian'>Iranian</option>
+<option value='Israel'>Israel</option>
+<option value='Dutch'>Dutch</option>
+<option value='Norwegian'>Norwegian</option>
+<option value='Polish'>Polish</option>
+<option value='Soviet'>Soviet</option>
+<option value='Swedish'>Swedish</option>
+<option value='Syrian'>Syrian</option>
+<option value='American'>American</option>
+<option value='East German'>East German</option>
+</select>
+                            <button value='' onClick="clearParameterAndSubmit('ntn', this.form)"><img src="img/filter.svg" alt="clear" title="Clear Nation"></button></span>
+            <span><select name='Book' id='Book' onchange=' this.form.submit();'>
+            <option value='' selecteddisabled hidden>Select Book</option>
+<option selected='selected' value='TG001'>West German Forces</option>
+</select>
+                            <button value='' onClick="clearParameterAndSubmit('Book', this.form)"><img src="img/filter.svg" alt="clear" title="Clear Book"></button></span>
+        
+        <br>
+        <label for="dPs">
+            <input 
+            type="checkbox" 
+            name="dPs" 
+            id="dPs" 
+            value="true" 
+                        onchange='this.form.submit();'
+            >(2025) Dynamic Points
+        </label> 
+        <select name='nOF' id='nOF' onchange='this.form.submit();'>
+        
+            <option  value=0>
+            0 formations from this book 
+            </option>
+        
+            <option  selected  value=1>
+            1 formation from this book 
+            </option>
+        
+            <option  value=2>
+            2 formations from this book 
+            </option>
+        
+            <option  value=3>
+            3 formations from this book 
+            </option>
+        
+            <option  value=4>
+            4 formations from this book 
+            </option>
+        
+            <option  value=5>
+            5 formations from this book 
+            </option>
+        
+            <option  value=6>
+            6 formations from this book 
+            </option>
+                </select>
+        <select name='nOFoB' id='nOFoB' onchange='this.form.submit();'>
+                            <option  selected value=0>
+                    0 formations from other book
+                </option>
+                            <option value=1>
+                    1 formation from other book
+                </option>
+                            <option value=2>
+                    2 formations from other book
+                </option>
+                            <option value=3>
+                    3 formations from other book
+                </option>
+                        </select>
+        
+    </div>
+    </div>
+    
+    <div id="F1" class="header collapsible West German">
+        <div class="formHeader">
+                        <img src='img/West German.svg'> 
+
+        
+            <b>
+                                                Leopard 2  Panzeraufklärungs Kompanie            </b>
+        </div>
+        <div class="Points">
+            <div>
+            61 Points            </div>
+        </div>
+    </div>
+        <div class="Formation" id="F1box">
+        <div class="formConfig">
+
+
+        
+<div>
+    Switch formation: 
+    <select formSelect name="F1" id="F1" onchange='this.form.submit()'>
+        <option value='' selected>Select Formation</option>
+                    <option  value='TG101a'>Leopard 2 Panzer Kompanie</option>
+                    <option  value='TG104a'>Marder  Panzergrenadier Kompanie</option>
+                    <option  value='TG110a'>Leopard 1 Panzeraufklärungs Kompanie</option>
+                    <option  value='TG117a'>Leopard 1 Panzer Kompanie</option>
+                    <option  value='TG118a'>M113  Panzergrenadier Kompanie</option>
+                    <option  value='TG127a'>Fuchs Panzeraufklärungs Kompanie</option>
+                    <option selected='selected'  value='TG128'>Leopard 2  Panzeraufklärungs Kompanie</option>
+                    <option  value='TG131'>Fallschirmjäger Kompanie</option>
+                    <option  value='TG136'>Gebirgsjäger Kompanie</option>
+                    <option  value='TG141'>Jäger Kompanie</option>
+                    <option  value='TG147'>M48 Panzerkompanie</option>
+                    <option  value='TG201'>Leopard 2A5 Panzer Kompanie</option>
+                    <option  value='TG204'>Marder 2 Panzergrenadier Kompanie</option>
+            </select>
+    <button value='' name="F1" onClick="clearParameterAndSubmit('F1', this.form)"><img src="img/filter.svg" alt="clear" title="Clear Formation"></button>
+    
+</div>
+        <button type="button" class="addFormButton" onclick="decreaseNOF('nOF')"><img src="img/clear.svg" alt="Remove this formation from force"></button>
+            </div>
+
+  
+    <div class="grid">
+            <div id='F1-1box' class='box'><b>Headquarters</b>
+                    <div class="blackbox">
+                                        <button type="button" class="info-btn" data-codes="[&quot;TG128&quot;,&quot;TG128z&quot;]">i</button>
+                                                                            <input 
+                    type="checkbox" 
+                    checked 
+                    id="F1-1boxTG128" 
+                    name="F1-1"
+                    platoonCheckbox
+                    value="TG128"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TG128&quot;,&quot;title&quot;:&quot;Leopard 2 Panzeraufkl\u00e4rungs Kompanie HQ&quot;,&quot;teams&quot;:&quot;Leopard 2&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Headquarters&quot;,&quot;box_nr&quot;:&quot;1&quot;,&quot;formation&quot;:&quot;TG128&quot;,&quot;nation&quot;:&quot;West German&quot;,&quot;forceNation&quot;:&quot;West German&quot;,&quot;book&quot;:&quot;West German Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-1&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-1boxTG128">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/WG-Leo2.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/West German.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Leopard 2 Panzeraufklärungs Kompanie HQ            </b>
+            </span>
+            <span class="cardCode">TG128</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-2-4                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    selected" 
+                    currentNrOfTeams="1" 
+                    lastPrice="11"
+                    teamsNumbers="{&quot;LEOPARD 2&quot;:&quot;1&quot;}"  >
+                                                <div class="configBox">
+                <select id="F1-1" name="F1-1c" class="select-element" currentCost="11">
+                                    <option 
+                        selected 
+                        value="11TG1281" 
+                        cost="11" 
+                        teamsNumbers="{&quot;LEOPARD 2&quot;:&quot;1&quot;}"
+                        nrOfTeams="1">
+                    1x Leopard 2 11 points</option>
+                                </select>
+            </div>
+                                                                                                        <div class="Points">
+                        <div>
+                        11 Points                        </div>
+                    </div>
+                                </div>
+    </div>            <div class="blackbox">
+                                <input 
+                    type="checkbox" 
+                     
+                    id="F1-1boxTG128z" 
+                    name="F1-1"
+                    platoonCheckbox
+                    value="TG128z"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TG128z&quot;,&quot;title&quot;:&quot;Leopard 2 Panzeraufkl\u00e4rungs Kompanie HQ&quot;,&quot;teams&quot;:&quot;Leopard 2A5&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Headquarters&quot;,&quot;box_nr&quot;:&quot;1&quot;,&quot;formation&quot;:&quot;TG128&quot;,&quot;nation&quot;:&quot;West German&quot;,&quot;forceNation&quot;:&quot;West German&quot;,&quot;book&quot;:&quot;West German Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-1&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-1boxTG128z">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/WG-Leo2A5.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/West German.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Leopard 2 Panzeraufklärungs Kompanie HQ            </b>
+            </span>
+            <span class="cardCode">TG128z</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-2-4                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    " 
+                    currentNrOfTeams="" 
+                    lastPrice="11"
+                    teamsNumbers="[]"  >
+                                </div>
+    </div></div>        <div id='F1-2box' class='box'><b>Recon</b>
+                    <div class="blackbox">
+                                        <button type="button" class="info-btn" data-codes="[&quot;TG129&quot;]">i</button>
+                                                                            <input 
+                    type="checkbox" 
+                    checked 
+                    id="F1-2boxTG129" 
+                    name="F1-2"
+                    platoonCheckbox
+                    value="TG129"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TG129&quot;,&quot;title&quot;:&quot;Marder 2 Sp\u00e4h Trupp&quot;,&quot;teams&quot;:&quot;Marder 2 Scout (35mm)&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Recon&quot;,&quot;box_nr&quot;:&quot;2&quot;,&quot;formation&quot;:&quot;TG128&quot;,&quot;nation&quot;:&quot;West German&quot;,&quot;forceNation&quot;:&quot;West German&quot;,&quot;book&quot;:&quot;West German Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-2&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-2boxTG129">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/WG-Marder2-35.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/West German.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Marder 2 Späh Trupp            </b>
+            </span>
+            <span class="cardCode">TG129</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    selected" 
+                    currentNrOfTeams="2" 
+                    lastPrice="3"
+                    teamsNumbers="{&quot;MARDER 2 SCOUT (35MM)&quot;:&quot;2&quot;}"  >
+                                                <div class="configBox">
+                <select id="F1-2" name="F1-2c" class="select-element" currentCost="3">
+                                    <option 
+                        selected 
+                        value="3TG1291" 
+                        cost="3" 
+                        teamsNumbers="{&quot;MARDER 2 SCOUT (35MM)&quot;:&quot;2&quot;}"
+                        nrOfTeams="2">
+                    2x Marder 2 Scout (35mm) 3 points</option>
+                                </select>
+            </div>
+                                <div class="optionBox">
+                        <label class="" >
+                    <input 
+                         
+                                                type="checkbox" 
+                        id="F1-2box-Op0" 
+                        name="F1-2Op0" 
+                        
+                        value="1"
+                        currentCost="1"
+                        removeTeam="MARDER 2 SCOUT (35MM)"
+                        addTeams="MARDER 2 SCOUT (50MM)"
+                        numberaction="ALL"
+                        cost="1"
+                        eachPrice="">
+                    Replace any Marder 2 Scout (35mm) with Marder 2 Scout (50mm) for +1 point.                </label>
+                            </select>
+        </div>
+                                                                                    <div class="Points">
+                        <div>
+                        3 Points                        </div>
+                    </div>
+                                </div>
+    </div></div>        <div id='F1-3box' class='box'><b>Recon</b>
+                    <div class="blackbox">
+                                        <button type="button" class="info-btn" data-codes="[&quot;TG129&quot;]">i</button>
+                                                                            <input 
+                    type="checkbox" 
+                    checked 
+                    id="F1-3boxTG129" 
+                    name="F1-3"
+                    platoonCheckbox
+                    value="TG129"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TG129&quot;,&quot;title&quot;:&quot;Marder 2 Sp\u00e4h Trupp&quot;,&quot;teams&quot;:&quot;Marder 2 Scout (35mm)&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Recon&quot;,&quot;box_nr&quot;:&quot;3&quot;,&quot;formation&quot;:&quot;TG128&quot;,&quot;nation&quot;:&quot;West German&quot;,&quot;forceNation&quot;:&quot;West German&quot;,&quot;book&quot;:&quot;West German Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-3&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-3boxTG129">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/WG-Marder2-35.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/West German.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Marder 2 Späh Trupp            </b>
+            </span>
+            <span class="cardCode">TG129</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    selected" 
+                    currentNrOfTeams="2" 
+                    lastPrice="3"
+                    teamsNumbers="{&quot;MARDER 2 SCOUT (35MM)&quot;:&quot;2&quot;}"  >
+                                                <div class="configBox">
+                <select id="F1-3" name="F1-3c" class="select-element" currentCost="3">
+                                    <option 
+                        selected 
+                        value="3TG1291" 
+                        cost="3" 
+                        teamsNumbers="{&quot;MARDER 2 SCOUT (35MM)&quot;:&quot;2&quot;}"
+                        nrOfTeams="2">
+                    2x Marder 2 Scout (35mm) 3 points</option>
+                                </select>
+            </div>
+                                <div class="optionBox">
+                        <label class="" >
+                    <input 
+                         
+                                                type="checkbox" 
+                        id="F1-3box-Op0" 
+                        name="F1-3Op0" 
+                        
+                        value="1"
+                        currentCost="1"
+                        removeTeam="MARDER 2 SCOUT (35MM)"
+                        addTeams="MARDER 2 SCOUT (50MM)"
+                        numberaction="ALL"
+                        cost="1"
+                        eachPrice="">
+                    Replace any Marder 2 Scout (35mm) with Marder 2 Scout (50mm) for +1 point.                </label>
+                            </select>
+        </div>
+                                                                                    <div class="Points">
+                        <div>
+                        3 Points                        </div>
+                    </div>
+                                </div>
+    </div></div>        <div id='F1-4box' class='box'><b>Armour</b>
+                    <div class="blackbox">
+                                        <button type="button" class="info-btn" data-codes="[&quot;TG102a&quot;,&quot;TG202&quot;]">i</button>
+                                                                            <input 
+                    type="checkbox" 
+                    checked 
+                    id="F1-4boxTG102a" 
+                    name="F1-4"
+                    platoonCheckbox
+                    value="TG102a"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TG102a&quot;,&quot;title&quot;:&quot;Leopard 2 Panzer Zug&quot;,&quot;teams&quot;:&quot;Leopard 2&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Armour&quot;,&quot;box_nr&quot;:&quot;4&quot;,&quot;formation&quot;:&quot;TG128&quot;,&quot;nation&quot;:&quot;West German&quot;,&quot;forceNation&quot;:&quot;West German&quot;,&quot;book&quot;:&quot;West German Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-4&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-4boxTG102a">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/WG-Leo2.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/West German.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Leopard 2 Panzer Zug            </b>
+            </span>
+            <span class="cardCode">TG102a</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    selected" 
+                    currentNrOfTeams="4" 
+                    lastPrice="44"
+                    teamsNumbers="{&quot;LEOPARD 2&quot;:&quot;4&quot;}"  >
+                                                <div class="configBox">
+                <select id="F1-4" name="F1-4c" class="select-element" currentCost="44">
+                                    <option 
+                        selected 
+                        value="44TG102a1" 
+                        cost="44" 
+                        teamsNumbers="{&quot;LEOPARD 2&quot;:&quot;4&quot;}"
+                        nrOfTeams="4">
+                    4x Leopard 2 44 points</option>
+                                    <option 
+                         
+                        value="33TG102a1" 
+                        cost="33" 
+                        teamsNumbers="{&quot;LEOPARD 2&quot;:&quot;3&quot;}"
+                        nrOfTeams="3">
+                    3x Leopard 2 33 points</option>
+                                    <option 
+                         
+                        value="22TG102a1" 
+                        cost="22" 
+                        teamsNumbers="{&quot;LEOPARD 2&quot;:&quot;2&quot;}"
+                        nrOfTeams="2">
+                    2x Leopard 2 22 points</option>
+                                </select>
+            </div>
+                                                                                                        <div class="Points">
+                        <div>
+                        44 Points                        </div>
+                    </div>
+                                </div>
+    </div>            <div class="blackbox">
+                                <input 
+                    type="checkbox" 
+                     
+                    id="F1-4boxTG202" 
+                    name="F1-4"
+                    platoonCheckbox
+                    value="TG202"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TG202&quot;,&quot;title&quot;:&quot;Leopard 2A5 Panzer Zug &quot;,&quot;teams&quot;:&quot;Leopard 2A5&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Armour&quot;,&quot;box_nr&quot;:&quot;4&quot;,&quot;formation&quot;:&quot;TG128&quot;,&quot;nation&quot;:&quot;West German&quot;,&quot;forceNation&quot;:&quot;West German&quot;,&quot;book&quot;:&quot;West German Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-4&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-4boxTG202">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/WG-Leo2A5.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/West German.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Leopard 2A5 Panzer Zug             </b>
+            </span>
+            <span class="cardCode">TG202</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    " 
+                    currentNrOfTeams="" 
+                    lastPrice="44"
+                    teamsNumbers="[]"  >
+                                </div>
+    </div></div>        <div id='F1-5box' class='box'><b>Recon</b>
+                    <div class="platoon">
+                                        <button type="button" class="info-btn" data-codes="[&quot;TG129&quot;]">i</button>
+                                                                            <input 
+                    type="checkbox" 
+                     
+                    id="F1-5boxTG129" 
+                    name="F1-5"
+                    platoonCheckbox
+                    value="TG129"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TG129&quot;,&quot;title&quot;:&quot;Marder 2 Sp\u00e4h Trupp&quot;,&quot;teams&quot;:&quot;Marder 2 Scout (35mm)&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Recon&quot;,&quot;box_nr&quot;:&quot;5&quot;,&quot;formation&quot;:&quot;TG128&quot;,&quot;nation&quot;:&quot;West German&quot;,&quot;forceNation&quot;:&quot;West German&quot;,&quot;book&quot;:&quot;West German Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-5&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-5boxTG129">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/WG-Marder2-35.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/West German.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Marder 2 Späh Trupp            </b>
+            </span>
+            <span class="cardCode">TG129</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    " 
+                    currentNrOfTeams="" 
+                    lastPrice=""
+                    teamsNumbers="[]"  >
+                                </div>
+    </div></div>        <div id='F1-6box' class='box'><b>Recon</b>
+                    <div class="platoon">
+                                        <button type="button" class="info-btn" data-codes="[&quot;TG129&quot;]">i</button>
+                                                                            <input 
+                    type="checkbox" 
+                     
+                    id="F1-6boxTG129" 
+                    name="F1-6"
+                    platoonCheckbox
+                    value="TG129"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TG129&quot;,&quot;title&quot;:&quot;Marder 2 Sp\u00e4h Trupp&quot;,&quot;teams&quot;:&quot;Marder 2 Scout (35mm)&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Recon&quot;,&quot;box_nr&quot;:&quot;6&quot;,&quot;formation&quot;:&quot;TG128&quot;,&quot;nation&quot;:&quot;West German&quot;,&quot;forceNation&quot;:&quot;West German&quot;,&quot;book&quot;:&quot;West German Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-6&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-6boxTG129">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/WG-Marder2-35.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/West German.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Marder 2 Späh Trupp            </b>
+            </span>
+            <span class="cardCode">TG129</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    " 
+                    currentNrOfTeams="" 
+                    lastPrice=""
+                    teamsNumbers="[]"  >
+                                </div>
+    </div></div>        <div id='F1-7box' class='box'><b>Armour</b>
+                    <div class="platoon">
+                                        <button type="button" class="info-btn" data-codes="[&quot;TG102a&quot;,&quot;TG202&quot;]">i</button>
+                                                                            <input 
+                    type="checkbox" 
+                     
+                    id="F1-7boxTG102a" 
+                    name="F1-7"
+                    platoonCheckbox
+                    value="TG102a"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TG102a&quot;,&quot;title&quot;:&quot;Leopard 2 Panzer Zug&quot;,&quot;teams&quot;:&quot;Leopard 2&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Armour&quot;,&quot;box_nr&quot;:&quot;7&quot;,&quot;formation&quot;:&quot;TG128&quot;,&quot;nation&quot;:&quot;West German&quot;,&quot;forceNation&quot;:&quot;West German&quot;,&quot;book&quot;:&quot;West German Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-7&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-7boxTG102a">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/WG-Leo2.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/West German.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Leopard 2 Panzer Zug            </b>
+            </span>
+            <span class="cardCode">TG102a</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    " 
+                    currentNrOfTeams="" 
+                    lastPrice=""
+                    teamsNumbers="[]"  >
+                                </div>
+    </div>            <div class="platoon">
+                                <input 
+                    type="checkbox" 
+                     
+                    id="F1-7boxTG202" 
+                    name="F1-7"
+                    platoonCheckbox
+                    value="TG202"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TG202&quot;,&quot;title&quot;:&quot;Leopard 2A5 Panzer Zug &quot;,&quot;teams&quot;:&quot;Leopard 2A5&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Armour&quot;,&quot;box_nr&quot;:&quot;7&quot;,&quot;formation&quot;:&quot;TG128&quot;,&quot;nation&quot;:&quot;West German&quot;,&quot;forceNation&quot;:&quot;West German&quot;,&quot;book&quot;:&quot;West German Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-7&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-7boxTG202">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/WG-Leo2A5.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/West German.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Leopard 2A5 Panzer Zug             </b>
+            </span>
+            <span class="cardCode">TG202</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    " 
+                    currentNrOfTeams="" 
+                    lastPrice=""
+                    teamsNumbers="[]"  >
+                                </div>
+    </div></div>        <div id='F1-8box' class='box'><b>Infantry</b>
+                    <div class="platoon">
+                                        <button type="button" class="info-btn" data-codes="[&quot;TG113&quot;]">i</button>
+                                                                            <input 
+                    type="checkbox" 
+                     
+                    id="F1-8boxTG113" 
+                    name="F1-8"
+                    platoonCheckbox
+                    value="TG113"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TG113&quot;,&quot;title&quot;:&quot;Fuchs Panzeraufkl\u00e4rungs Zug&quot;,&quot;teams&quot;:&quot;MG3 team with Panzerfaust 44 anti-tank rocket|Milan missile team (A5)|Fuchs&quot;,&quot;unitType&quot;:&quot;Infantry&quot;,&quot;box_type&quot;:&quot;Infantry&quot;,&quot;box_nr&quot;:&quot;8&quot;,&quot;formation&quot;:&quot;TG128&quot;,&quot;nation&quot;:&quot;West German&quot;,&quot;forceNation&quot;:&quot;West German&quot;,&quot;book&quot;:&quot;West German Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-8&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-8boxTG113">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/TG-Infantry-MGs5-4-Pf.svg"><img src="img/WG-Infantry-Milan.svg"><img src="img/TG-Fuchs.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/West German.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Fuchs Panzeraufklärungs Zug            </b>
+            </span>
+            <span class="cardCode">TG113</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    " 
+                    currentNrOfTeams="" 
+                    lastPrice=""
+                    teamsNumbers="[]"  >
+                                </div>
+    </div></div>        <div id='F1-9box' class='box'><b>Anti-Aircraft</b>
+                    <div class="platoon">
+                                        <button type="button" class="info-btn" data-codes="[&quot;TG109a&quot;]">i</button>
+                                                                            <input 
+                    type="checkbox" 
+                     
+                    id="F1-9boxTG109a" 
+                    name="F1-9"
+                    platoonCheckbox
+                    value="TG109a"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TG109a&quot;,&quot;title&quot;:&quot;Gepard  Flakpanzer Batterie&quot;,&quot;teams&quot;:&quot;Gepard&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Anti-Aircraft&quot;,&quot;box_nr&quot;:&quot;9&quot;,&quot;formation&quot;:&quot;TG128&quot;,&quot;nation&quot;:&quot;West German&quot;,&quot;forceNation&quot;:&quot;West German&quot;,&quot;book&quot;:&quot;West German Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-9&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-9boxTG109a">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/WG-Gepard.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/West German.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Gepard  Flakpanzer Batterie            </b>
+            </span>
+            <span class="cardCode">TG109a</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    " 
+                    currentNrOfTeams="" 
+                    lastPrice=""
+                    teamsNumbers="[]"  >
+                                </div>
+    </div></div>        </div>
+    </div>
+            <div  id="F1" class='header collapsible West German'>
+            <div class="formHeader"><b>Aditional formation</b></div>
+        </div>
+        <div class="Formation">
+            <button type="button" name="F2" class="addFormButton" onclick="incrementNOF('nOF')">Add one aditional formation from West German Forces</button>
+            <button type="button" name="F2" class="addFormButton" onclick="incrementNOF('nOFoB')">Add formation from other book</button>
+        </div>
+        <div class="header collapsible West German">
+        <div class="formHeader">
+            <img src='img/West German.svg'> 
+            <b>West German Forces Support</b>
+    </div>
+        <div class="Points">
+            <div>
+            0 Point            </div>
+        </div>
+    </div>
+
+        <div class="Formation">
+        <div class="grid">
+                    <div id='Sup-1box' class='box'><b>Artillery</b>
+                            <div class="platoon West German">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TG120&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-1boxTG120" 
+                        name="Sup-1"
+                        platoonCheckbox
+                        value="TG120"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TG120&quot;,&quot;title&quot;:&quot;Lars Raketenwerfer Batterie&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Artillery&quot;,&quot;box_nr&quot;:&quot;1&quot;,&quot;formation&quot;:&quot;TY: West German Forces Support&quot;,&quot;nation&quot;:&quot;West German&quot;,&quot;forceNation&quot;:&quot;West German&quot;,&quot;book&quot;:&quot;West German Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-1&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-1boxTG120">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TG-LARS.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/West German.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Lars Raketenwerfer Batterie            </b>
+            </span>
+            <span class="cardCode">TG120</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-2box' class='box'><b>Artillery</b>
+                            <div class="platoon West German">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TG108a&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-2boxTG108a" 
+                        name="Sup-2"
+                        platoonCheckbox
+                        value="TG108a"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TG108a&quot;,&quot;title&quot;:&quot;M109G Panzerartillerie Batterie&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Artillery&quot;,&quot;box_nr&quot;:&quot;2&quot;,&quot;formation&quot;:&quot;TY: West German Forces Support&quot;,&quot;nation&quot;:&quot;West German&quot;,&quot;forceNation&quot;:&quot;West German&quot;,&quot;book&quot;:&quot;West German Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-2&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-2boxTG108a">
+                        <span class='platoonImageSpan'>
+                        <img src="img/WG-M109G.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/West German.svg'></span>
+            <span class="titleGrid">
+            <b>
+                M109G Panzerartillerie Batterie            </b>
+            </span>
+            <span class="cardCode">TG108a</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-3box' class='box'><b>Artillery</b>
+                            <div class="platoon West German">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TG209&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-3boxTG209" 
+                        name="Sup-3"
+                        platoonCheckbox
+                        value="TG209"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TG209&quot;,&quot;title&quot;:&quot;Mars (Mlrs) Raketenwerfer Batterie&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Artillery&quot;,&quot;box_nr&quot;:&quot;3&quot;,&quot;formation&quot;:&quot;TY: West German Forces Support&quot;,&quot;nation&quot;:&quot;West German&quot;,&quot;forceNation&quot;:&quot;West German&quot;,&quot;book&quot;:&quot;West German Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-3&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-3boxTG209">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TU-MLRS.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/West German.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Mars (Mlrs) Raketenwerfer Batterie            </b>
+            </span>
+            <span class="cardCode">TG209</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-4box' class='box'><b>Observer</b>
+                            <div class="platoon West German">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TG121a&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-4boxTG121a" 
+                        name="Sup-4"
+                        platoonCheckbox
+                        value="TG121a"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TG121a&quot;,&quot;title&quot;:&quot;M113 OP &quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Observer&quot;,&quot;box_nr&quot;:&quot;4&quot;,&quot;formation&quot;:&quot;TY: West German Forces Support&quot;,&quot;nation&quot;:&quot;West German&quot;,&quot;forceNation&quot;:&quot;West German&quot;,&quot;book&quot;:&quot;West German Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-4&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-4boxTG121a">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TG-M113 OP.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/West German.svg'></span>
+            <span class="titleGrid">
+            <b>
+                M113 OP             </b>
+            </span>
+            <span class="cardCode">TG121a</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-5box' class='box'><b>Anti-Tank</b>
+                            <div class="platoon West German">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TG146&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-5boxTG146" 
+                        name="Sup-5"
+                        platoonCheckbox
+                        value="TG146"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TG146&quot;,&quot;title&quot;:&quot;Heimatschutzbrigade Kanonenjagdpanzer Zug&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Anti-Tank&quot;,&quot;box_nr&quot;:&quot;5&quot;,&quot;formation&quot;:&quot;TY: West German Forces Support&quot;,&quot;nation&quot;:&quot;West German&quot;,&quot;forceNation&quot;:&quot;West German&quot;,&quot;book&quot;:&quot;West German Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-5&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-5boxTG146">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TG-Kanonenjagdpanzer.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/West German.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Heimatschutzbrigade Kanonenjagdpanzer Zug            </b>
+            </span>
+            <span class="cardCode">TG146</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-4-3                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-6box' class='box'><b>Anti-Aircraft</b>
+                            <div class="platoon West German">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TG122&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-6boxTG122" 
+                        name="Sup-6"
+                        platoonCheckbox
+                        value="TG122"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TG122&quot;,&quot;title&quot;:&quot;Roland Flarakpanzer Batterie&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Anti-Aircraft&quot;,&quot;box_nr&quot;:&quot;6&quot;,&quot;formation&quot;:&quot;TY: West German Forces Support&quot;,&quot;nation&quot;:&quot;West German&quot;,&quot;forceNation&quot;:&quot;West German&quot;,&quot;book&quot;:&quot;West German Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-6&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-6boxTG122">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TG-Roland2.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/West German.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Roland Flarakpanzer Batterie            </b>
+            </span>
+            <span class="cardCode">TG122</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-7box' class='box'><b>Aircraft</b>
+                            <div class="platoon West German">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TG123&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-7boxTG123" 
+                        name="Sup-7"
+                        platoonCheckbox
+                        value="TG123"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TG123&quot;,&quot;title&quot;:&quot;Pah Anti-Tank Helicopter Flight&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Aircraft&quot;,&quot;box_type&quot;:&quot;Aircraft&quot;,&quot;box_nr&quot;:&quot;7&quot;,&quot;formation&quot;:&quot;TY: West German Forces Support&quot;,&quot;nation&quot;:&quot;West German&quot;,&quot;forceNation&quot;:&quot;West German&quot;,&quot;book&quot;:&quot;West German Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-7&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-7boxTG123">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TG-PAH.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/West German.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Pah Anti-Tank Helicopter Flight            </b>
+            </span>
+            <span class="cardCode">TG123</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-8box' class='box'><b>Aircraft</b>
+                            <div class="platoon West German">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TG123&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-8boxTG123" 
+                        name="Sup-8"
+                        platoonCheckbox
+                        value="TG123"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TG123&quot;,&quot;title&quot;:&quot;Pah Anti-Tank Helicopter Flight&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Aircraft&quot;,&quot;box_type&quot;:&quot;Aircraft&quot;,&quot;box_nr&quot;:&quot;8&quot;,&quot;formation&quot;:&quot;TY: West German Forces Support&quot;,&quot;nation&quot;:&quot;West German&quot;,&quot;forceNation&quot;:&quot;West German&quot;,&quot;book&quot;:&quot;West German Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-8&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-8boxTG123">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TG-PAH.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/West German.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Pah Anti-Tank Helicopter Flight            </b>
+            </span>
+            <span class="cardCode">TG123</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-9box' class='box'><b>Aircraft</b>
+                            <div class="platoon West German">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TG124&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-9boxTG124" 
+                        name="Sup-9"
+                        platoonCheckbox
+                        value="TG124"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TG124&quot;,&quot;title&quot;:&quot;Tornado Strike Flight&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Aircraft&quot;,&quot;box_type&quot;:&quot;Aircraft&quot;,&quot;box_nr&quot;:&quot;9&quot;,&quot;formation&quot;:&quot;TY: West German Forces Support&quot;,&quot;nation&quot;:&quot;West German&quot;,&quot;forceNation&quot;:&quot;West German&quot;,&quot;book&quot;:&quot;West German Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-9&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-9boxTG124">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TG-Tornado.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/West German.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Tornado Strike Flight            </b>
+            </span>
+            <span class="cardCode">TG124</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>  </div>
+        </div>
+            <div class="header collapsible ">
+
+        <div class="formHeader">
+            <b>Formation Support: Infantry</b>
+</div>
+        <div class="Points">
+            <div>
+            0 Point            </div>
+        </div>
+    </div>
+            <div class="Formation">
+        <div class="grid">
+                        
+            <div id='outer1box' teams="MG3 team with Panzerfaust 44 anti-tank rocket|Milan missile team (A5)|Marder" class='box'>
+                <b>MG3 w Pf. 44 rocket, Milan missile (A5), Marder</b>
+                                    <div class="platoon West German" id="TG105abox">
+                                            <label for="TG105abox1">
+                        <span class='platoonImageSpan'>
+                                            <button type="button" class="info-btn" data-codes="[&quot;TG105a&quot;]">i</button>
+                                                                <img src="img/TG-Infantry-MGs5-4-Pf.svg">
+                                            <img src="img/WG-Infantry-Milan.svg">
+                                            <img src="img/WG-Marder.svg">
+                                            </span>
+                        </label>
+                                                <input 
+                            type="checkbox" 
+                             
+                            id="TG105abox1" 
+                            name="TG105abox" 
+                            platoonCheckbox
+                                                        value="TG105a"
+                            data-platoonInfo="{&quot;platoon&quot;:&quot;TG105a&quot;,&quot;title&quot;:&quot;West German Forces: Marder Panzergrenadier Zug&quot;,&quot;teams&quot;:&quot;MG3 team with Panzerfaust 44 anti-tank rocket|Milan missile team (A5)|Marder&quot;,&quot;unitType&quot;:&quot;Infantry&quot;,&quot;box_type&quot;:&quot;Infantry&quot;,&quot;box_nr&quot;:false,&quot;formation&quot;:false,&quot;nation&quot;:&quot;West German&quot;,&quot;forceNation&quot;:&quot;West German&quot;,&quot;book&quot;:&quot;West German Forces&quot;,&quot;boxPositionID&quot;:&quot;TG105abox&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;BlackBox&quot;}">
+                        <label for="TG105abox1">
+                                    <div class="title">
+            <span class="insignia nation"><img src='img/West German.svg'></span>
+            <span class="titleGrid">
+            <b>
+                West Germans: Marder Panzergrenadier Zug            </b>
+            </span>
+            <span class="cardCode">TG105a</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                            </label>
+                        <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                                    </div>
+                    </div></div>                
+            <div id='outer2box' teams="MG3 team with Panzerfaust 44 anti-tank|Milan missile team (A5)|Marder 2 (35mm)" class='box'>
+                <b>MG3 w Pf. 44, Milan missile (A5), Marder 2 (35mm)</b>
+                                    <div class="platoon West German" id="TG205box">
+                                            <label for="TG205box1">
+                        <span class='platoonImageSpan'>
+                                            <button type="button" class="info-btn" data-codes="[&quot;TG205&quot;]">i</button>
+                                                                <img src="img/TG-Infantry-MGs5-4-Pf.svg">
+                                            <img src="img/WG-Infantry-Milan.svg">
+                                            <img src="img/WG-Marder2-35.svg">
+                                            </span>
+                        </label>
+                                                <input 
+                            type="checkbox" 
+                             
+                            id="TG205box1" 
+                            name="TG205box" 
+                            platoonCheckbox
+                                                        value="TG205"
+                            data-platoonInfo="{&quot;platoon&quot;:&quot;TG205&quot;,&quot;title&quot;:&quot;West German Forces: Marder 2 Panzergrenadier Zug&quot;,&quot;teams&quot;:&quot;MG3 team with Panzerfaust 44 anti-tank|Milan missile team (A5)|Marder 2 (35mm)&quot;,&quot;unitType&quot;:&quot;Infantry&quot;,&quot;box_type&quot;:&quot;Infantry&quot;,&quot;box_nr&quot;:false,&quot;formation&quot;:false,&quot;nation&quot;:&quot;West German&quot;,&quot;forceNation&quot;:&quot;West German&quot;,&quot;book&quot;:&quot;West German Forces&quot;,&quot;boxPositionID&quot;:&quot;TG205box&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;BlackBox&quot;}">
+                        <label for="TG205box1">
+                                    <div class="title">
+            <span class="insignia nation"><img src='img/West German.svg'></span>
+            <span class="titleGrid">
+            <b>
+                West Germans: Marder 2 Panzergrenadier Zug            </b>
+            </span>
+            <span class="cardCode">TG205</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                            </label>
+                        <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                                    </div>
+                    </div></div>                
+            <div id='outer3box' teams="MG3 team with Panzerfaust 44 anti-tank rocket|Milan missile team (A5)|M113" class='box'>
+                <b>MG3 w Pf. 44 rocket, Milan missile (A5), M113</b>
+                                    <div class="platoon West German" id="TG119box">
+                                            <label for="TG119box1">
+                        <span class='platoonImageSpan'>
+                                            <button type="button" class="info-btn" data-codes="[&quot;TG119&quot;]">i</button>
+                                                                <img src="img/TG-Infantry-MGs5-4-Pf.svg">
+                                            <img src="img/WG-Infantry-Milan.svg">
+                                            <img src="img/TG-M113.svg">
+                                            </span>
+                        </label>
+                                                <input 
+                            type="checkbox" 
+                             
+                            id="TG119box1" 
+                            name="TG119box" 
+                            platoonCheckbox
+                                                        value="TG119"
+                            data-platoonInfo="{&quot;platoon&quot;:&quot;TG119&quot;,&quot;title&quot;:&quot;West German Forces: M113 Panzergrenadier Zug&quot;,&quot;teams&quot;:&quot;MG3 team with Panzerfaust 44 anti-tank rocket|Milan missile team (A5)|M113&quot;,&quot;unitType&quot;:&quot;Infantry&quot;,&quot;box_type&quot;:&quot;Infantry&quot;,&quot;box_nr&quot;:false,&quot;formation&quot;:false,&quot;nation&quot;:&quot;West German&quot;,&quot;forceNation&quot;:&quot;West German&quot;,&quot;book&quot;:&quot;West German Forces&quot;,&quot;boxPositionID&quot;:&quot;TG119box&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;BlackBox&quot;}">
+                        <label for="TG119box1">
+                                    <div class="title">
+            <span class="insignia nation"><img src='img/West German.svg'></span>
+            <span class="titleGrid">
+            <b>
+                West Germans: M113 Panzergrenadier Zug            </b>
+            </span>
+            <span class="cardCode">TG119</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                            </label>
+                        <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                                    </div>
+                    </div></div>                
+            <div id='outer4box' teams="MG3 team with Panzerfaust 44 anti-tank rocket|Milan missile team (A5)|Fuchs" class='box'>
+                <b>MG3 w Pf. 44 rocket, Milan missile (A5), Fuchs</b>
+                                    <div class="platoon West German" id="TG113box">
+                                            <label for="TG113box1">
+                        <span class='platoonImageSpan'>
+                                            <button type="button" class="info-btn" data-codes="[&quot;TG113&quot;]">i</button>
+                                                                <img src="img/TG-Infantry-MGs5-4-Pf.svg">
+                                            <img src="img/WG-Infantry-Milan.svg">
+                                            <img src="img/TG-Fuchs.svg">
+                                            </span>
+                        </label>
+                                                <input 
+                            type="checkbox" 
+                             
+                            id="TG113box1" 
+                            name="TG113box" 
+                            platoonCheckbox
+                                                        value="TG113"
+                            data-platoonInfo="{&quot;platoon&quot;:&quot;TG113&quot;,&quot;title&quot;:&quot;West German Forces: Fuchs Panzeraufkl\u00e4rungs Zug&quot;,&quot;teams&quot;:&quot;MG3 team with Panzerfaust 44 anti-tank rocket|Milan missile team (A5)|Fuchs&quot;,&quot;unitType&quot;:&quot;Infantry&quot;,&quot;box_type&quot;:&quot;Infantry&quot;,&quot;box_nr&quot;:false,&quot;formation&quot;:false,&quot;nation&quot;:&quot;West German&quot;,&quot;forceNation&quot;:&quot;West German&quot;,&quot;book&quot;:&quot;West German Forces&quot;,&quot;boxPositionID&quot;:&quot;TG113box&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;BlackBox&quot;}">
+                        <label for="TG113box1">
+                                    <div class="title">
+            <span class="insignia nation"><img src='img/West German.svg'></span>
+            <span class="titleGrid">
+            <b>
+                West Germans: Fuchs Panzeraufklärungs Zug            </b>
+            </span>
+            <span class="cardCode">TG113</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                            </label>
+                        <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                                    </div>
+                    </div></div>                
+            <div id='outer5box' teams="MG3 & G3 team with Panzerfaust 44 anti-tank rocket|Milan missile team (A5)" class='box'>
+                <b>MG3 & G3 w Pf. 44 rocket, Milan missile (A5)</b>
+                                    <div class="platoon">
+                                            <label for="TG132box1">
+                        <span class='platoonImageSpan'>
+                                            <button type="button" class="info-btn" data-codes="[&quot;TG132&quot;,&quot;TG142&quot;]">i</button>
+                                                                <img src="img/TG-Infantry-MGs5-4-Pf.svg">
+                                            <img src="img/WG-Infantry-Milan.svg">
+                                            </span>
+                        </label>
+                                                    </div>
+                                                    <div class="platoon West German" id="TG132box">
+                                                <input 
+                            type="checkbox" 
+                             
+                            id="TG132box1" 
+                            name="TG132box" 
+                            platoonCheckbox
+                                                        value="TG132"
+                            data-platoonInfo="{&quot;platoon&quot;:&quot;TG132&quot;,&quot;title&quot;:&quot;West German Forces: Fallschirmj\u00e4ger Zug&quot;,&quot;teams&quot;:&quot;MG3 &amp; G3 team with Panzerfaust 44 anti-tank rocket|Milan missile team (A5)&quot;,&quot;unitType&quot;:&quot;Infantry&quot;,&quot;box_type&quot;:&quot;Infantry&quot;,&quot;box_nr&quot;:false,&quot;formation&quot;:false,&quot;nation&quot;:&quot;West German&quot;,&quot;forceNation&quot;:&quot;West German&quot;,&quot;book&quot;:&quot;West German Forces&quot;,&quot;boxPositionID&quot;:&quot;TG132box&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;BlackBox&quot;}">
+                        <label for="TG132box1">
+                                    <div class="title">
+            <span class="insignia nation"><img src='img/West German.svg'></span>
+            <span class="titleGrid">
+            <b>
+                West Germans: Fallschirmjäger Zug            </b>
+            </span>
+            <span class="cardCode">TG132</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                            </label>
+                        <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                                    </div>
+                    </div>                            <div class="platoon West German" id="TG142box">
+                                                <input 
+                            type="checkbox" 
+                             
+                            id="TG142box1" 
+                            name="TG142box" 
+                            platoonCheckbox
+                                                        value="TG142"
+                            data-platoonInfo="{&quot;platoon&quot;:&quot;TG142&quot;,&quot;title&quot;:&quot;West German Forces: J\u00e4ger Zug&quot;,&quot;teams&quot;:&quot;MG3 &amp; G3 team with Panzerfaust 44 anti-tank rocket|Milan missile team (A5)&quot;,&quot;unitType&quot;:&quot;Infantry&quot;,&quot;box_type&quot;:&quot;Infantry&quot;,&quot;box_nr&quot;:false,&quot;formation&quot;:false,&quot;nation&quot;:&quot;West German&quot;,&quot;forceNation&quot;:&quot;West German&quot;,&quot;book&quot;:&quot;West German Forces&quot;,&quot;boxPositionID&quot;:&quot;TG142box&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;BlackBox&quot;}">
+                        <label for="TG142box1">
+                                    <div class="title">
+            <span class="insignia nation"><img src='img/West German.svg'></span>
+            <span class="titleGrid">
+            <b>
+                West Germans: Jäger Zug            </b>
+            </span>
+            <span class="cardCode">TG142</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-4-3                </div>
+            </div>
+
+    </span>
+        </div>
+                            </label>
+                        <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                                    </div>
+                    </div></div>                
+            <div id='outer6box' teams="MG3 & G3 team with Panzerfaust 44 anti-tank|Milan missile team (A5)" class='box'>
+                <b>MG3 & G3 w Pf. 44, Milan missile (A5)</b>
+                                    <div class="platoon West German" id="TG137box">
+                                            <label for="TG137box1">
+                        <span class='platoonImageSpan'>
+                                            <button type="button" class="info-btn" data-codes="[&quot;TG137&quot;]">i</button>
+                                                                <img src="img/TG-Infantry-MGs5-4-Pf.svg">
+                                            <img src="img/WG-Infantry-Milan.svg">
+                                            </span>
+                        </label>
+                                                <input 
+                            type="checkbox" 
+                             
+                            id="TG137box1" 
+                            name="TG137box" 
+                            platoonCheckbox
+                                                        value="TG137"
+                            data-platoonInfo="{&quot;platoon&quot;:&quot;TG137&quot;,&quot;title&quot;:&quot;West German Forces: Gebirgsj\u00e4ger Zug&quot;,&quot;teams&quot;:&quot;MG3 &amp; G3 team with Panzerfaust 44 anti-tank|Milan missile team (A5)&quot;,&quot;unitType&quot;:&quot;Infantry&quot;,&quot;box_type&quot;:&quot;Infantry&quot;,&quot;box_nr&quot;:false,&quot;formation&quot;:false,&quot;nation&quot;:&quot;West German&quot;,&quot;forceNation&quot;:&quot;West German&quot;,&quot;book&quot;:&quot;West German Forces&quot;,&quot;boxPositionID&quot;:&quot;TG137box&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;BlackBox&quot;}">
+                        <label for="TG137box1">
+                                    <div class="title">
+            <span class="insignia nation"><img src='img/West German.svg'></span>
+            <span class="titleGrid">
+            <b>
+                West Germans: Gebirgsjäger Zug            </b>
+            </span>
+            <span class="cardCode">TG137</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                            </label>
+                        <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                                    </div>
+                    </div></div>  </div>
+        </div>
+            <div class="header collapsible ">
+
+        <div class="formHeader">
+            <b>Formation Support: Armour</b>
+</div>
+        <div class="Points">
+            <div>
+            0 Point            </div>
+        </div>
+    </div>
+            <div class="Formation">
+        <div class="grid">
+                        
+            <div id='outer7box' teams="Leopard 2A5" class='box'>
+                <b>Leopard 2A5</b>
+                                    <div class="platoon West German" id="TG202box">
+                                            <label for="TG202box1">
+                        <span class='platoonImageSpan'>
+                                            <button type="button" class="info-btn" data-codes="[&quot;TG202&quot;]">i</button>
+                                                                <img src="img/WG-Leo2A5.svg">
+                                            </span>
+                        </label>
+                                                <input 
+                            type="checkbox" 
+                             
+                            id="TG202box1" 
+                            name="TG202box" 
+                            platoonCheckbox
+                                                        value="TG202"
+                            data-platoonInfo="{&quot;platoon&quot;:&quot;TG202&quot;,&quot;title&quot;:&quot;West German Forces: Leopard 2A5 Panzer Zug &quot;,&quot;teams&quot;:&quot;Leopard 2A5&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Armour&quot;,&quot;box_nr&quot;:false,&quot;formation&quot;:false,&quot;nation&quot;:&quot;West German&quot;,&quot;forceNation&quot;:&quot;West German&quot;,&quot;book&quot;:&quot;West German Forces&quot;,&quot;boxPositionID&quot;:&quot;TG202box&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;BlackBox&quot;}">
+                        <label for="TG202box1">
+                                    <div class="title">
+            <span class="insignia nation"><img src='img/West German.svg'></span>
+            <span class="titleGrid">
+            <b>
+                West Germans: Leopard 2A5 Panzer Zug             </b>
+            </span>
+            <span class="cardCode">TG202</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                            </label>
+                        <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                                    </div>
+                    </div></div>                
+            <div id='outer8box' teams="Leopard 1" class='box'>
+                <b>Leopard 1</b>
+                                    <div class="platoon West German" id="TG112abox">
+                                            <label for="TG112abox1">
+                        <span class='platoonImageSpan'>
+                                            <button type="button" class="info-btn" data-codes="[&quot;TG112a&quot;]">i</button>
+                                                                <img src="img/WG-Leo1.svg">
+                                            </span>
+                        </label>
+                                                <input 
+                            type="checkbox" 
+                             
+                            id="TG112abox1" 
+                            name="TG112abox" 
+                            platoonCheckbox
+                                                        value="TG112a"
+                            data-platoonInfo="{&quot;platoon&quot;:&quot;TG112a&quot;,&quot;title&quot;:&quot;West German Forces: Leopard 1 Panzer Zug&quot;,&quot;teams&quot;:&quot;Leopard 1&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Armour&quot;,&quot;box_nr&quot;:false,&quot;formation&quot;:false,&quot;nation&quot;:&quot;West German&quot;,&quot;forceNation&quot;:&quot;West German&quot;,&quot;book&quot;:&quot;West German Forces&quot;,&quot;boxPositionID&quot;:&quot;TG112abox&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;BlackBox&quot;}">
+                        <label for="TG112abox1">
+                                    <div class="title">
+            <span class="insignia nation"><img src='img/West German.svg'></span>
+            <span class="titleGrid">
+            <b>
+                West Germans: Leopard 1 Panzer Zug            </b>
+            </span>
+            <span class="cardCode">TG112a</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                            </label>
+                        <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                                    </div>
+                    </div></div>                
+            <div id='outer9box' teams="M48" class='box'>
+                <b>M48</b>
+                                    <div class="platoon West German" id="TG148box">
+                                            <label for="TG148box1">
+                        <span class='platoonImageSpan'>
+                                            <button type="button" class="info-btn" data-codes="[&quot;TG148&quot;]">i</button>
+                                                                <img src="img/TU-M48-P.svg">
+                                            </span>
+                        </label>
+                                                <input 
+                            type="checkbox" 
+                             
+                            id="TG148box1" 
+                            name="TG148box" 
+                            platoonCheckbox
+                                                        value="TG148"
+                            data-platoonInfo="{&quot;platoon&quot;:&quot;TG148&quot;,&quot;title&quot;:&quot;West German Forces: M48 Panzer Zug&quot;,&quot;teams&quot;:&quot;M48&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Armour&quot;,&quot;box_nr&quot;:false,&quot;formation&quot;:false,&quot;nation&quot;:&quot;West German&quot;,&quot;forceNation&quot;:&quot;West German&quot;,&quot;book&quot;:&quot;West German Forces&quot;,&quot;boxPositionID&quot;:&quot;TG148box&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;BlackBox&quot;}">
+                        <label for="TG148box1">
+                                    <div class="title">
+            <span class="insignia nation"><img src='img/West German.svg'></span>
+            <span class="titleGrid">
+            <b>
+                West Germans: M48 Panzer Zug            </b>
+            </span>
+            <span class="cardCode">TG148</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-4-3                </div>
+            </div>
+
+    </span>
+        </div>
+                            </label>
+                        <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                                    </div>
+                    </div></div>  </div>
+        </div>
+            <div class="header collapsible ">
+
+        <div class="formHeader">
+            <b>Formation Support: Recon</b>
+</div>
+        <div class="Points">
+            <div>
+            0 Point            </div>
+        </div>
+    </div>
+            <div class="Formation">
+        <div class="grid">
+                        
+            <div id='outer10box' teams="Luchs" class='box'>
+                <b>Luchs</b>
+                                    <div class="platoon West German" id="TG111abox">
+                                            <label for="TG111abox1">
+                        <span class='platoonImageSpan'>
+                                            <button type="button" class="info-btn" data-codes="[&quot;TG111a&quot;]">i</button>
+                                                                <img src="img/WG-Luchs.svg">
+                                            </span>
+                        </label>
+                                                <input 
+                            type="checkbox" 
+                             
+                            id="TG111abox1" 
+                            name="TG111abox" 
+                            platoonCheckbox
+                                                        value="TG111a"
+                            data-platoonInfo="{&quot;platoon&quot;:&quot;TG111a&quot;,&quot;title&quot;:&quot;West German Forces: Luchs Sp\u00e4h Trupp&quot;,&quot;teams&quot;:&quot;Luchs&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Recon&quot;,&quot;box_nr&quot;:false,&quot;formation&quot;:false,&quot;nation&quot;:&quot;West German&quot;,&quot;forceNation&quot;:&quot;West German&quot;,&quot;book&quot;:&quot;West German Forces&quot;,&quot;boxPositionID&quot;:&quot;TG111abox&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;BlackBox&quot;}">
+                        <label for="TG111abox1">
+                                    <div class="title">
+            <span class="insignia nation"><img src='img/West German.svg'></span>
+            <span class="titleGrid">
+            <b>
+                West Germans: Luchs Späh Trupp            </b>
+            </span>
+            <span class="cardCode">TG111a</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                            </label>
+                        <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                                    </div>
+                    </div></div>  </div>
+        </div>
+        
+<label for="customList">
+              <input 
+              type="checkbox" 
+              name="customList" 
+              id="customList" 
+              value="true" 
+                            onchange='this.form.submit();'
+              >Custom list (Not adhering to the Black box rules)
+          </label> 
+</div>
+<!-- Info Overlay -->
+<div id="infoOverlay" class="hidden">
+    <div id="infoContent">
+        <button type="button"  id="closeOverlay">Close</button>
+        <table id="platoonDetails"></table>
+    </div>
+</div>
+</form>
+</body>
+</html>

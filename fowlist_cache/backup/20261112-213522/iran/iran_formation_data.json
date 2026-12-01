@@ -1,0 +1,290 @@
+{
+  "_help": [
+    "One file per nation: data/<prefix>/<prefix>_formation_data.json, in the nation's folder next to its unit file (us, ussr, wgermany ...).",
+    "nation: exactly the nation name used in the unit file (American, Soviet, WestGerman, British ...).",
+    "formations: one entry per formation.",
+    "Formations can be made and changed in the program (main menu > Formations), which rewrites this file.",
+    "  id: any unique text (used inside saved armies). name: shown in the army editor. hq: card id of the HQ unit.",
+    "  division: the division the formation belongs to (e.g. 228th Guards); optional.",
+    "  slots: the boxes of the formation diagram, in order. Each slot holds ONE unit.",
+    "    id: unique inside the formation (used by 'exclusive'). group: the small heading of the box (Infantry, Armour, Red Banner ...).",
+    "    compulsory: true = black box (must be filled to field the formation), false = grey box (optional).",
+    "    units: the card ids that may fill the slot. Several ids = the OR choices of the diagram (pick one).",
+    "    A unit that can be taken three times is three slots (see company_1 .. company_3).",
+    "  exclusive: lists of slot ids of which only ONE may be filled, e.g. [[\"recon\", \"anti_tank\"]] = recon OR anti-tank.",
+    "Units inside a formation do not count towards the unit limits of the army; the slots are the limit.",
+    "Fields starting with _ are ignored."
+  ],
+  "nation": "Iranian",
+  "formations": [
+    {
+      "id": "iran_tir101",
+      "name": "Chieftain Tank Company",
+      "division": "",
+      "hq": "TIR101",
+      "slots": [
+        {
+          "id": "armour_2",
+          "group": "Armour",
+          "compulsory": true,
+          "units": [
+            "TIR102"
+          ]
+        },
+        {
+          "id": "armour_3",
+          "group": "Armour",
+          "compulsory": true,
+          "units": [
+            "TIR102"
+          ]
+        },
+        {
+          "id": "armour_4",
+          "group": "Armour",
+          "compulsory": false,
+          "units": [
+            "TIR102"
+          ]
+        },
+        {
+          "id": "infantry_5",
+          "group": "Infantry",
+          "compulsory": false,
+          "units": [
+            "TIR106"
+          ]
+        }
+      ],
+      "exclusive": [],
+      "_source": "fowlist.com (tools/fetch_fowlist.py)",
+      "_fowlist": {
+        "code": "TIR101",
+        "book": "Oil War: Iranian Forces"
+      }
+    },
+    {
+      "id": "iran_tir103",
+      "name": "M60 Patton Tank Company",
+      "division": "",
+      "hq": "TIR103",
+      "slots": [
+        {
+          "id": "armour_2",
+          "group": "Armour",
+          "compulsory": true,
+          "units": [
+            "TIR104"
+          ]
+        },
+        {
+          "id": "armour_3",
+          "group": "Armour",
+          "compulsory": true,
+          "units": [
+            "TIR104"
+          ]
+        },
+        {
+          "id": "armour_4",
+          "group": "Armour",
+          "compulsory": false,
+          "units": [
+            "TIR104"
+          ]
+        },
+        {
+          "id": "infantry_5",
+          "group": "Infantry",
+          "compulsory": false,
+          "units": [
+            "TIR106"
+          ]
+        }
+      ],
+      "exclusive": [],
+      "_source": "fowlist.com (tools/fetch_fowlist.py)",
+      "_fowlist": {
+        "code": "TIR103",
+        "book": "Oil War: Iranian Forces"
+      }
+    },
+    {
+      "id": "iran_tir105",
+      "name": "Mechanised Company",
+      "division": "",
+      "hq": "TIR105",
+      "slots": [
+        {
+          "id": "infantry_2",
+          "group": "Infantry",
+          "compulsory": true,
+          "units": [
+            "TIR106"
+          ]
+        },
+        {
+          "id": "infantry_3",
+          "group": "Infantry",
+          "compulsory": true,
+          "units": [
+            "TIR106"
+          ]
+        },
+        {
+          "id": "infantry_4",
+          "group": "Infantry",
+          "compulsory": false,
+          "units": [
+            "TIR106"
+          ]
+        },
+        {
+          "id": "armour_5",
+          "group": "Armour",
+          "compulsory": false,
+          "units": [
+            "TIR102",
+            "TIR104",
+            "TIR117",
+            "TIR118"
+          ]
+        },
+        {
+          "id": "artillery_6",
+          "group": "Artillery",
+          "compulsory": false,
+          "units": [
+            "TIR112"
+          ]
+        },
+        {
+          "id": "anti_tank_7",
+          "group": "Anti-Tank",
+          "compulsory": false,
+          "units": [
+            "TIR111",
+            "TIR127"
+          ]
+        }
+      ],
+      "exclusive": [],
+      "_source": "fowlist.com (tools/fetch_fowlist.py)",
+      "_fowlist": {
+        "code": "TIR105",
+        "book": "Oil War: Iranian Forces"
+      }
+    },
+    {
+      "id": "iran_tir113",
+      "name": "Basij Infantry Battalion",
+      "division": "",
+      "hq": "TIR113",
+      "slots": [
+        {
+          "id": "infantry_2",
+          "group": "Infantry",
+          "compulsory": true,
+          "units": [
+            "TIR114"
+          ]
+        },
+        {
+          "id": "infantry_3",
+          "group": "Infantry",
+          "compulsory": true,
+          "units": [
+            "TIR114"
+          ]
+        },
+        {
+          "id": "infantry_4",
+          "group": "Infantry",
+          "compulsory": false,
+          "units": [
+            "TIR114"
+          ]
+        },
+        {
+          "id": "infantry_5",
+          "group": "Infantry",
+          "compulsory": false,
+          "units": [
+            "TIR114"
+          ]
+        },
+        {
+          "id": "armour_6",
+          "group": "Armour",
+          "compulsory": false,
+          "units": [
+            "TIR117",
+            "TIR118"
+          ]
+        },
+        {
+          "id": "anti_tank_7",
+          "group": "Anti-Tank",
+          "compulsory": false,
+          "units": [
+            "TIR115"
+          ]
+        }
+      ],
+      "exclusive": [],
+      "_source": "fowlist.com (tools/fetch_fowlist.py)",
+      "_fowlist": {
+        "code": "TIR113",
+        "book": "Oil War: Iranian Forces"
+      }
+    },
+    {
+      "id": "iran_tir116",
+      "name": "T-62 Tank Company",
+      "division": "",
+      "hq": "TIR116",
+      "slots": [
+        {
+          "id": "armour_2",
+          "group": "Armour",
+          "compulsory": true,
+          "units": [
+            "TIR117"
+          ]
+        },
+        {
+          "id": "armour_3",
+          "group": "Armour",
+          "compulsory": true,
+          "units": [
+            "TIR117"
+          ]
+        },
+        {
+          "id": "armour_4",
+          "group": "Armour",
+          "compulsory": false,
+          "units": [
+            "TIR117",
+            "TIR118"
+          ]
+        },
+        {
+          "id": "infantry_5",
+          "group": "Infantry",
+          "compulsory": false,
+          "units": [
+            "TIR106",
+            "TIR114"
+          ]
+        }
+      ],
+      "exclusive": [],
+      "_source": "fowlist.com (tools/fetch_fowlist.py)",
+      "_fowlist": {
+        "code": "TIR116",
+        "book": "Oil War: Iranian Forces"
+      }
+    }
+  ]
+}

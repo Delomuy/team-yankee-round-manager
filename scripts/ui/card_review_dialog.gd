@@ -85,7 +85,7 @@ func _build() -> void:
 	_show_back = UIUtil.check("Show the back", false)
 	_show_back.toggled.connect(func(_on: bool) -> void: _show_card(_index))
 	ticks.add_child(_show_back)
-	_no_picture = UIUtil.note("This card has no picture (attach one in the Cards section).")
+	_no_picture = UIUtil.note("This card has no picture (attach one in Unit library > Cards).")
 	ticks.add_child(_no_picture)
 	v.add_child(ticks)
 

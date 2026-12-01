@@ -1,0 +1,1846 @@
+<!DOCTYPE html><html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=0.7">
+
+    <meta http-equiv="Content-Type" content="text/html" charset="utf-8" />
+    <script src="jquery-3.7.0.min.js"></script>
+    <script src="masonry.pkgd.min.js"></script>
+    <script src="index.js?v=1.51"></script>
+    <link rel='stylesheet' href="css/menu.css?v=1.51">
+    <link rel='stylesheet' href='css/nations.css?v=1.51'>
+    <link rel='stylesheet' href='css/index.css?v=1.51'>
+    <link rel='stylesheet' href='css/cardNotes.css?v=1.51'>
+    <title>TY List - Warsaw Pact: Polish Forces</title>
+    <link rel="icon" type="image/x-icon" href="img/Polish.svg">
+    <script>
+        const linkQuery = "pd=TY&ntn=Polish&Book=TPL001&nOF=1&F1=TPL131&F1-1=TPL131&F1-1c=5TPL1311&F1-2=TPL132&F1-2c=57TPL1321&F1-3=TPL132&F1-3c=57TPL1321";
+    </script>
+</head>
+<body>
+
+<header id="main-header">
+
+<div class="logo">
+  <span id="openMenuButtonSpan" class="hamburger" onclick="openNav()">☰</span>
+  <a href="index.php?pd=TY&ntn=Polish&Book=TPL001&nOF=1&F1=TPL131&F1-1=TPL131&F1-1c=5TPL1311&F1-2=TPL132&F1-2c=57TPL1321&F1-3=TPL132&F1-3c=57TPL1321"> <img src="img/Card.svg" alt=""> <span id="fowListLogo">FOWList</span></a>
+</div>
+<nav>
+  <a href="showLists.php">View all lists</a>
+  <a listPrint href="listPrintGet.php?pd=TY&ntn=Polish&Book=TPL001&nOF=1&F1=TPL131&F1-1=TPL131&F1-1c=5TPL1311&F1-2=TPL132&F1-2c=57TPL1321&F1-3=TPL132&F1-3c=57TPL1321&cost=S7QysqoutjK2UkpyLlGyTrQytKrOtDIEMowhjEwrUyA2AtHmQMIYwqitBetJQ9EDxIaWQCkA"><img class='buttonImage' src='img/viewList.svg' alt='View List' title='View List'> View List</a>
+  <a listPrintBf href="listPrintGetBFStyle.php?pd=TY&ntn=Polish&Book=TPL001&nOF=1&F1=TPL131&F1-1=TPL131&F1-1c=5TPL1311&F1-2=TPL132&F1-2c=57TPL1321&F1-3=TPL132&F1-3c=57TPL1321&cost=S7QysqoutjK2UkpyLlGyTrQytKrOtDIEMowhjEwrUyA2AtHmQMIYwqitBetJQ9EDxIaWQCkA"><img class='buttonImage' src='img/viewListBF.svg' alt='View List Bf style' title='View List Bf style'> View List BF style</a>
+  <a id="manualLink" href="https://github.com/fowlist/FowList/wiki/User-Manual">User manual</a>
+  <a id="tyLink" href="https://fowlist.com">WWII</a>
+  
+</nav>
+      <div class="pointsSpacer"> </div>
+  
+</header>
+<nav class="sidebar" id="sidebar">
+  <span id="navClosebtn" class="closebtn" onclick="closeNav()">&times;</span>
+  
+  <form id="loginForm" method="post" action="/ty/index.php?pd=TY&ntn=Polish&Book=TPL001&nOF=1&F1=TPL131">
+          <div class="input-group">
+
+      </div>
+
+
+  
+              <div class="input-group">
+        <label>Username</label><br>
+        <input type="text" name="username">
+      </div>
+      <div class="input-group">
+        <label>Password</label><br>
+        <input type="password" name="password">
+      </div>
+      <div class="input-group">
+        <button type="submit" class="btn" name="login_user">Login</button>
+      </div>
+      <div class="input-group">
+        Not a member?
+        <a href="createUser.htm">Sign Up</a>
+      </div>   
+      <div class="input-group">
+        Forgot password?
+        <a href="initiate_reset_password.php"> Reset password</a>
+      </div>  
+        
+      <div class='input-group'></div>   </form>
+  <a href="https://breakthroughassault.co.uk/category/podcast/shoot-and-scoot/">    <div class="sponsor">
+        <div>
+        <img src="https://breakthroughassault.co.uk/wp-content/uploads/2022/07/newlogo_big-150x150.png" alt="shoot and scoot" style="width: 100px;">
+        </div>
+        <div>
+        Thanks to Shoot and scoot podcast for sponsoring the site.
+        </div>
+
+        </div></a>
+        <div class="disclaimer">Disclamer:<br>
+        This is a free unofficial alternative tool to generate lists for flames of war. It is a complement to the books and cards, bought either physical or from here: <a href="https://forces.flamesofwar.com">the official tool</a>. For validating lists for tournament play use official tool.</div>
+          <div class="theme-selector">
+            <label for="theme">Theme: </label>
+            <select id="theme" onchange="changeTheme(this.value)">
+              <option value="default">Default</option>
+              <option value="modern">Modern</option>
+              <option value="earthy">Earthy</option>
+              <option value="dark">Dark</option>
+              <option value="german">German</option>
+              <option value="american">American</option>
+              <option value="british">British</option>
+              <option value="soviet">Soviet</option>
+              <option value="finnish">Finnish</option>
+              <option value="hungarian">Hungarian</option>
+              <option value="romanian">Romanian</option>
+              <option value="italian">Italian</option>
+            </select>
+          </div>
+        </nav>
+
+              <div id="pointsOnTop" costArray="{&quot;bCt&quot;:{&quot;1&quot;:{&quot;1&quot;:5,&quot;2&quot;:57,&quot;3&quot;:57}},&quot;fCt&quot;:{&quot;1&quot;:119}}">
+            <div class='Points'>
+              <div>
+                  119 points 
+              </div>
+            </div>
+          </div>
+    <script>
+  function openNav() {
+    document.getElementById("sidebar").classList.add("open");
+    document.getElementById("navClosebtn").classList.add("open");
+  }
+  function closeNav() {
+    document.getElementById("sidebar").classList.remove("open");
+    document.getElementById("navClosebtn").classList.remove("open");
+  }
+
+  // Set a cookie
+  function setCookie(name, value, days) {
+      const expires = new Date(Date.now() + days * 86400000).toUTCString();
+      document.cookie = `${name}=${value}; expires=${expires}; path=/`;
+  }
+
+  // Get a cookie
+  function getCookie(name) {
+      const match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+      return match ? match[2] : null;
+  }
+
+  // Change theme and save to cookie
+  function changeTheme(theme) {
+      document.body.setAttribute('data-theme', theme);
+      setCookie('theme', theme, 30); // Save theme for 30 days
+      updateNationSpecificTheme();
+  }
+  function updateNationSpecificTheme() {
+    const theme = document.body.getAttribute('data-theme');
+    const nationDivs = document.querySelectorAll('.platoon, .blackbox, h2, h3, th, .header, .collapsible, .forceCard label');
+
+    nationDivs.forEach(div => {
+      if (theme === 'default'||theme === 'modern') {
+          // Remove the override class when the default theme is active
+          div.classList.remove('theme-overridden');
+      } else {
+          // Add the override class for other themes
+          div.classList.add('theme-overridden');
+      }
+    });
+  }
+  // Load saved theme from cookie on page load
+  document.addEventListener('DOMContentLoaded', () => {
+  const savedTheme = getCookie('theme') || 'default';
+      document.body.setAttribute('data-theme', savedTheme);
+      document.getElementById('theme').value = savedTheme;
+      updateNationSpecificTheme();
+      
+  });
+
+  function openSaveLoad() {
+  const overlay = document.getElementById("saveLoadOverlay");
+  if (!overlay) return;
+  overlay.classList.remove("hidden");
+};
+
+function closeSaveLoad() {
+  const overlay = document.getElementById("saveLoadOverlay");
+  if (!overlay) return;
+  overlay.classList.add("hidden");
+};
+const filterInput = document.getElementById('listFilterInput');
+const listItems = document.querySelectorAll('.list-item');
+
+if (filterInput) {
+  filterInput.addEventListener('input', () => {
+    const filter = filterInput.value.toLowerCase();
+
+    listItems.forEach(item => {
+      const text = item.querySelector('.list-text').textContent.toLowerCase();
+      const nation = item.dataset.nation.toLowerCase();
+      const period = item.dataset.period.toLowerCase();
+      const event = item.dataset.event.toLowerCase();
+
+      if (text.includes(filter) || nation.includes(filter) || period.includes(filter) || event.includes(filter)) {
+        item.style.display = '';
+      } else {
+        item.style.display = 'none';
+      }
+      
+    });
+  });
+}
+
+</script>    <form name="form" id="form" method="get" action="index.php">
+    <div  id="page-container" class="page-container">
+    <a href="#top">    
+        <div id="backToTopButton">
+            Back to Top
+        </div>
+    </a>
+    <button type="button" id="process-link">
+        <div id="viewlistOnTop">
+                View List
+        </div>
+    </button>
+
+        <div class="header">
+        <div  class="header collapsible Polish">
+         
+            <div class="formHeader">
+                <b>Warsaw Pact: Polish Forces</b>
+            </div>
+            
+                </div>
+        <div class="Formation">
+   
+            <button value='' onClick='pd.value =0; Book.value =0; ntn.value =0; this.form.submit();'><img src="img/new.svg" alt="new list" title="Clear all and start new list"></button>
+            <span>
+            <select name="pd" id="pd" onchange='this.form.submit()'>
+                <option value='' selected disabled hidden>Select period</option>
+                                    <option selected='selected'  value='TY'>Team Yankee</option>
+                                    <option  value='AT'>Asian Theatre (Custom Lists)</option>
+                                    <option  value='CpC'>Checkpoint Charlie</option>
+                            </select>
+            
+                    <button value='' onClick="clearParameterAndSubmit('pd', this.form)"><img src="img/filter.svg" alt="clear" title="Clear period"></button></span>
+            <span><select name='ntn' id='ntn' onchange=' this.form.submit();'>
+            <option value='' selecteddisabled hidden>Select Nation</option>
+<option value='ANZAC'>ANZAC</option>
+<option value='British'>British</option>
+<option value='Belgian'>Belgian</option>
+<option value='Canadian'>Canadian</option>
+<option value='Cuban'>Cuban</option>
+<option value='Czechoslovak'>Czechoslovak</option>
+<option value='Danish'>Danish</option>
+<option value='French'>French</option>
+<option value='Finnish'>Finnish</option>
+<option value='West German'>West German</option>
+<option value='Iraqi'>Iraqi</option>
+<option value='Iranian'>Iranian</option>
+<option value='Israel'>Israel</option>
+<option value='Dutch'>Dutch</option>
+<option value='Norwegian'>Norwegian</option>
+<option selected='selected' value='Polish'>Polish</option>
+<option value='Soviet'>Soviet</option>
+<option value='Swedish'>Swedish</option>
+<option value='Syrian'>Syrian</option>
+<option value='American'>American</option>
+<option value='East German'>East German</option>
+</select>
+                            <button value='' onClick="clearParameterAndSubmit('ntn', this.form)"><img src="img/filter.svg" alt="clear" title="Clear Nation"></button></span>
+            <span><select name='Book' id='Book' onchange=' this.form.submit();'>
+            <option value='' selecteddisabled hidden>Select Book</option>
+<option selected='selected' value='TPL001'>Warsaw Pact: Polish Forces</option>
+</select>
+                            <button value='' onClick="clearParameterAndSubmit('Book', this.form)"><img src="img/filter.svg" alt="clear" title="Clear Book"></button></span>
+        
+        <br>
+        <label for="dPs">
+            <input 
+            type="checkbox" 
+            name="dPs" 
+            id="dPs" 
+            value="true" 
+                        onchange='this.form.submit();'
+            >(2025) Dynamic Points
+        </label> 
+        <select name='nOF' id='nOF' onchange='this.form.submit();'>
+        
+            <option  value=0>
+            0 formations from this book 
+            </option>
+        
+            <option  selected  value=1>
+            1 formation from this book 
+            </option>
+        
+            <option  value=2>
+            2 formations from this book 
+            </option>
+        
+            <option  value=3>
+            3 formations from this book 
+            </option>
+        
+            <option  value=4>
+            4 formations from this book 
+            </option>
+        
+            <option  value=5>
+            5 formations from this book 
+            </option>
+        
+            <option  value=6>
+            6 formations from this book 
+            </option>
+                </select>
+        <select name='nOFoB' id='nOFoB' onchange='this.form.submit();'>
+                            <option  selected value=0>
+                    0 formations from other book
+                </option>
+                            <option value=1>
+                    1 formation from other book
+                </option>
+                            <option value=2>
+                    2 formations from other book
+                </option>
+                            <option value=3>
+                    3 formations from other book
+                </option>
+                        </select>
+        
+    </div>
+    </div>
+    
+    <div id="F1" class="header collapsible Polish">
+        <div class="formHeader">
+                        <img src='img/Polish.svg'> 
+
+        
+            <b>
+                                                T-72B Tank Battalion            </b>
+        </div>
+        <div class="Points">
+            <div>
+            119 Points            </div>
+        </div>
+    </div>
+        <div class="Formation" id="F1box">
+        <div class="formConfig">
+
+
+        
+<div>
+    Switch formation: 
+    <select formSelect name="F1" id="F1" onchange='this.form.submit()'>
+        <option value='' selected>Select Formation</option>
+                    <option  value='TPL101'>T-72M Tank Battalion</option>
+                    <option  value='TPL103a'>BMP Motor Rifle Battalion</option>
+                    <option  value='TPL109a'>T-55AM2 Tank Battalion</option>
+                    <option  value='TPL111a'>Wheeled Motor Rifle Battalion</option>
+                    <option selected='selected'  value='TPL131'>T-72B Tank Battalion</option>
+            </select>
+    <button value='' name="F1" onClick="clearParameterAndSubmit('F1', this.form)"><img src="img/filter.svg" alt="clear" title="Clear Formation"></button>
+    
+</div>
+        <button type="button" class="addFormButton" onclick="decreaseNOF('nOF')"><img src="img/clear.svg" alt="Remove this formation from force"></button>
+            </div>
+
+  
+    <div class="grid">
+            <div id='F1-1box' class='box'><b>Headquarters</b>
+                    <div class="blackbox">
+                                        <button type="button" class="info-btn" data-codes="[&quot;TPL131&quot;]">i</button>
+                                                                            <input 
+                    type="checkbox" 
+                    checked 
+                    id="F1-1boxTPL131" 
+                    name="F1-1"
+                    platoonCheckbox
+                    value="TPL131"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TPL131&quot;,&quot;title&quot;:&quot;T-72B Tank Battalion HQ&quot;,&quot;teams&quot;:&quot;T-72B&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Headquarters&quot;,&quot;box_nr&quot;:&quot;1&quot;,&quot;formation&quot;:&quot;TPL131&quot;,&quot;nation&quot;:&quot;Polish&quot;,&quot;forceNation&quot;:&quot;Polish&quot;,&quot;book&quot;:&quot;Warsaw Pact: Polish Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-1&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-1boxTPL131">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/TS-T72.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/Polish.svg'></span>
+            <span class="titleGrid">
+            <b>
+                T-72B Tank Battalion HQ            </b>
+            </span>
+            <span class="cardCode">TPL131</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-3-3                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    selected" 
+                    currentNrOfTeams="1" 
+                    lastPrice="5"
+                    teamsNumbers="{&quot;T-72B&quot;:&quot;1&quot;}"  >
+                                                <div class="configBox">
+                <select id="F1-1" name="F1-1c" class="select-element" currentCost="5">
+                                    <option 
+                        selected 
+                        value="5TPL1311" 
+                        cost="5" 
+                        teamsNumbers="{&quot;T-72B&quot;:&quot;1&quot;}"
+                        nrOfTeams="1">
+                    1x T-72B 5 points</option>
+                                </select>
+            </div>
+                                <div class="optionBox">
+                        <label class="" >
+                    <input 
+                         
+                                                type="checkbox" 
+                        id="F1-1box-Op0" 
+                        name="F1-1Op0" 
+                        
+                        value="1"
+                        currentCost="1"
+                        removeTeam=""
+                        addTeams="AT-8 SONGSTER MISSILE"
+                        numberaction=""
+                        cost="1"
+                        eachPrice="">
+                    Add AT-8 Songster missile to T-72B tank for +1 point.                </label>
+                            </select>
+        </div>
+                                                                                    <div class="Points">
+                        <div>
+                        5 Points                        </div>
+                    </div>
+                                </div>
+    </div></div>        <div id='F1-2box' class='box'><b>Armour</b>
+                    <div class="blackbox">
+                                        <button type="button" class="info-btn" data-codes="[&quot;TPL132&quot;]">i</button>
+                                                                            <input 
+                    type="checkbox" 
+                    checked 
+                    id="F1-2boxTPL132" 
+                    name="F1-2"
+                    platoonCheckbox
+                    value="TPL132"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TPL132&quot;,&quot;title&quot;:&quot;T-72B Tank Company&quot;,&quot;teams&quot;:&quot;T-72B&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Armour&quot;,&quot;box_nr&quot;:&quot;2&quot;,&quot;formation&quot;:&quot;TPL131&quot;,&quot;nation&quot;:&quot;Polish&quot;,&quot;forceNation&quot;:&quot;Polish&quot;,&quot;book&quot;:&quot;Warsaw Pact: Polish Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-2&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-2boxTPL132">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/TS-T72.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/Polish.svg'></span>
+            <span class="titleGrid">
+            <b>
+                T-72B Tank Company            </b>
+            </span>
+            <span class="cardCode">TPL132</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-4-3                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    selected" 
+                    currentNrOfTeams="10" 
+                    lastPrice="57"
+                    teamsNumbers="{&quot;T-72B&quot;:&quot;10&quot;}"  >
+                                                <div class="configBox">
+                <select id="F1-2" name="F1-2c" class="select-element" currentCost="57">
+                                    <option 
+                        selected 
+                        value="57TPL1321" 
+                        cost="57" 
+                        teamsNumbers="{&quot;T-72B&quot;:&quot;10&quot;}"
+                        nrOfTeams="10">
+                    10x T-72B 57 points</option>
+                                    <option 
+                         
+                        value="51TPL1321" 
+                        cost="51" 
+                        teamsNumbers="{&quot;T-72B&quot;:&quot;9&quot;}"
+                        nrOfTeams="9">
+                    9x T-72B 51 points</option>
+                                    <option 
+                         
+                        value="45TPL1321" 
+                        cost="45" 
+                        teamsNumbers="{&quot;T-72B&quot;:&quot;8&quot;}"
+                        nrOfTeams="8">
+                    8x T-72B 45 points</option>
+                                    <option 
+                         
+                        value="39TPL1321" 
+                        cost="39" 
+                        teamsNumbers="{&quot;T-72B&quot;:&quot;7&quot;}"
+                        nrOfTeams="7">
+                    7x T-72B 39 points</option>
+                                    <option 
+                         
+                        value="33TPL1321" 
+                        cost="33" 
+                        teamsNumbers="{&quot;T-72B&quot;:&quot;6&quot;}"
+                        nrOfTeams="6">
+                    6x T-72B 33 points</option>
+                                    <option 
+                         
+                        value="27TPL1321" 
+                        cost="27" 
+                        teamsNumbers="{&quot;T-72B&quot;:&quot;5&quot;}"
+                        nrOfTeams="5">
+                    5x T-72B 27 points</option>
+                                    <option 
+                         
+                        value="21TPL1321" 
+                        cost="21" 
+                        teamsNumbers="{&quot;T-72B&quot;:&quot;4&quot;}"
+                        nrOfTeams="4">
+                    4x T-72B 21 points</option>
+                                    <option 
+                         
+                        value="15TPL1321" 
+                        cost="15" 
+                        teamsNumbers="{&quot;T-72B&quot;:&quot;3&quot;}"
+                        nrOfTeams="3">
+                    3x T-72B 15 points</option>
+                                </select>
+            </div>
+                                <div class="optionBox">
+                        <label class="" >
+                    <input 
+                         
+                                                type="checkbox" 
+                        id="F1-2box-Op0" 
+                        name="F1-2Op0" 
+                        
+                        value="1"
+                        currentCost="2"
+                        removeTeam=""
+                        addTeams="AT-8 SONGSTER MISSILE"
+                        numberaction=""
+                        cost="2"
+                        eachPrice="">
+                    Add AT-8 Songster missiles to all T-72B tanks for +2 points.                </label>
+                                    <label class="" >
+                    <input 
+                         
+                                                type="checkbox" 
+                        id="F1-2box-Op1" 
+                        name="F1-2Op1" 
+                        
+                        value="1"
+                        currentCost="1"
+                        removeTeam=""
+                        addTeams=""
+                        numberaction=""
+                        cost="1"
+                        eachPrice="">
+                    Fit up to three T-72B tanks with Mine Clearing Devices for +1 point.                </label>
+                            </select>
+        </div>
+                                                                                    <div class="Points">
+                        <div>
+                        57 Points                        </div>
+                    </div>
+                                </div>
+    </div></div>        <div id='F1-3box' class='box'><b>Armour</b>
+                    <div class="blackbox">
+                                        <button type="button" class="info-btn" data-codes="[&quot;TPL132&quot;]">i</button>
+                                                                            <input 
+                    type="checkbox" 
+                    checked 
+                    id="F1-3boxTPL132" 
+                    name="F1-3"
+                    platoonCheckbox
+                    value="TPL132"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TPL132&quot;,&quot;title&quot;:&quot;T-72B Tank Company&quot;,&quot;teams&quot;:&quot;T-72B&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Armour&quot;,&quot;box_nr&quot;:&quot;3&quot;,&quot;formation&quot;:&quot;TPL131&quot;,&quot;nation&quot;:&quot;Polish&quot;,&quot;forceNation&quot;:&quot;Polish&quot;,&quot;book&quot;:&quot;Warsaw Pact: Polish Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-3&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-3boxTPL132">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/TS-T72.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/Polish.svg'></span>
+            <span class="titleGrid">
+            <b>
+                T-72B Tank Company            </b>
+            </span>
+            <span class="cardCode">TPL132</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-4-3                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    selected" 
+                    currentNrOfTeams="10" 
+                    lastPrice="57"
+                    teamsNumbers="{&quot;T-72B&quot;:&quot;10&quot;}"  >
+                                                <div class="configBox">
+                <select id="F1-3" name="F1-3c" class="select-element" currentCost="57">
+                                    <option 
+                        selected 
+                        value="57TPL1321" 
+                        cost="57" 
+                        teamsNumbers="{&quot;T-72B&quot;:&quot;10&quot;}"
+                        nrOfTeams="10">
+                    10x T-72B 57 points</option>
+                                    <option 
+                         
+                        value="51TPL1321" 
+                        cost="51" 
+                        teamsNumbers="{&quot;T-72B&quot;:&quot;9&quot;}"
+                        nrOfTeams="9">
+                    9x T-72B 51 points</option>
+                                    <option 
+                         
+                        value="45TPL1321" 
+                        cost="45" 
+                        teamsNumbers="{&quot;T-72B&quot;:&quot;8&quot;}"
+                        nrOfTeams="8">
+                    8x T-72B 45 points</option>
+                                    <option 
+                         
+                        value="39TPL1321" 
+                        cost="39" 
+                        teamsNumbers="{&quot;T-72B&quot;:&quot;7&quot;}"
+                        nrOfTeams="7">
+                    7x T-72B 39 points</option>
+                                    <option 
+                         
+                        value="33TPL1321" 
+                        cost="33" 
+                        teamsNumbers="{&quot;T-72B&quot;:&quot;6&quot;}"
+                        nrOfTeams="6">
+                    6x T-72B 33 points</option>
+                                    <option 
+                         
+                        value="27TPL1321" 
+                        cost="27" 
+                        teamsNumbers="{&quot;T-72B&quot;:&quot;5&quot;}"
+                        nrOfTeams="5">
+                    5x T-72B 27 points</option>
+                                    <option 
+                         
+                        value="21TPL1321" 
+                        cost="21" 
+                        teamsNumbers="{&quot;T-72B&quot;:&quot;4&quot;}"
+                        nrOfTeams="4">
+                    4x T-72B 21 points</option>
+                                    <option 
+                         
+                        value="15TPL1321" 
+                        cost="15" 
+                        teamsNumbers="{&quot;T-72B&quot;:&quot;3&quot;}"
+                        nrOfTeams="3">
+                    3x T-72B 15 points</option>
+                                </select>
+            </div>
+                                <div class="optionBox">
+                        <label class="" >
+                    <input 
+                         
+                                                type="checkbox" 
+                        id="F1-3box-Op0" 
+                        name="F1-3Op0" 
+                        
+                        value="1"
+                        currentCost="2"
+                        removeTeam=""
+                        addTeams="AT-8 SONGSTER MISSILE"
+                        numberaction=""
+                        cost="2"
+                        eachPrice="">
+                    Add AT-8 Songster missiles to all T-72B tanks for +2 points.                </label>
+                                    <label class="" >
+                    <input 
+                         
+                                                type="checkbox" 
+                        id="F1-3box-Op1" 
+                        name="F1-3Op1" 
+                        
+                        value="1"
+                        currentCost="1"
+                        removeTeam=""
+                        addTeams=""
+                        numberaction=""
+                        cost="1"
+                        eachPrice="">
+                    Fit up to three T-72B tanks with Mine Clearing Devices for +1 point.                </label>
+                            </select>
+        </div>
+                                                                                    <div class="Points">
+                        <div>
+                        57 Points                        </div>
+                    </div>
+                                </div>
+    </div></div>        <div id='F1-4box' class='box'><b>Armour</b>
+                    <div class="platoon">
+                                        <button type="button" class="info-btn" data-codes="[&quot;TPL102&quot;,&quot;TPL132&quot;]">i</button>
+                                                                            <input 
+                    type="checkbox" 
+                     
+                    id="F1-4boxTPL102" 
+                    name="F1-4"
+                    platoonCheckbox
+                    value="TPL102"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TPL102&quot;,&quot;title&quot;:&quot;T-72M Tank Company&quot;,&quot;teams&quot;:&quot;T-72M&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Armour&quot;,&quot;box_nr&quot;:&quot;4&quot;,&quot;formation&quot;:&quot;TPL131&quot;,&quot;nation&quot;:&quot;Polish&quot;,&quot;forceNation&quot;:&quot;Polish&quot;,&quot;book&quot;:&quot;Warsaw Pact: Polish Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-4&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-4boxTPL102">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/TS-T72.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/Polish.svg'></span>
+            <span class="titleGrid">
+            <b>
+                T-72M Tank Company            </b>
+            </span>
+            <span class="cardCode">TPL102</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-4-3                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    " 
+                    currentNrOfTeams="" 
+                    lastPrice=""
+                    teamsNumbers="[]"  >
+                                </div>
+    </div>            <div class="platoon">
+                                <input 
+                    type="checkbox" 
+                     
+                    id="F1-4boxTPL132" 
+                    name="F1-4"
+                    platoonCheckbox
+                    value="TPL132"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TPL132&quot;,&quot;title&quot;:&quot;T-72B Tank Company&quot;,&quot;teams&quot;:&quot;T-72B&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Armour&quot;,&quot;box_nr&quot;:&quot;4&quot;,&quot;formation&quot;:&quot;TPL131&quot;,&quot;nation&quot;:&quot;Polish&quot;,&quot;forceNation&quot;:&quot;Polish&quot;,&quot;book&quot;:&quot;Warsaw Pact: Polish Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-4&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-4boxTPL132">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/TS-T72.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/Polish.svg'></span>
+            <span class="titleGrid">
+            <b>
+                T-72B Tank Company            </b>
+            </span>
+            <span class="cardCode">TPL132</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-4-3                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    " 
+                    currentNrOfTeams="" 
+                    lastPrice=""
+                    teamsNumbers="[]"  >
+                                </div>
+    </div></div>        <div id='F1-5box' class='box'><b>Recon</b>
+                    <div class="platoon">
+                                        <button type="button" class="info-btn" data-codes="[&quot;TPL118&quot;,&quot;TPL119&quot;]">i</button>
+                                                                            <input 
+                    type="checkbox" 
+                     
+                    id="F1-5boxTPL118" 
+                    name="F1-5"
+                    platoonCheckbox
+                    value="TPL118"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TPL118&quot;,&quot;title&quot;:&quot;BMP-1 Scout Platoon&quot;,&quot;teams&quot;:&quot;BMP-1 Scout&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Recon&quot;,&quot;box_nr&quot;:&quot;5&quot;,&quot;formation&quot;:&quot;TPL131&quot;,&quot;nation&quot;:&quot;Polish&quot;,&quot;forceNation&quot;:&quot;Polish&quot;,&quot;book&quot;:&quot;Warsaw Pact: Polish Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-5&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-5boxTPL118">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/TS-BMP1.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/Polish.svg'></span>
+            <span class="titleGrid">
+            <b>
+                BMP-1 Scout Platoon            </b>
+            </span>
+            <span class="cardCode">TPL118</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-4-3                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    " 
+                    currentNrOfTeams="" 
+                    lastPrice=""
+                    teamsNumbers="[]"  >
+                                </div>
+    </div>            <div class="platoon">
+                                <input 
+                    type="checkbox" 
+                     
+                    id="F1-5boxTPL119" 
+                    name="F1-5"
+                    platoonCheckbox
+                    value="TPL119"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TPL119&quot;,&quot;title&quot;:&quot;BRDM-2 Scout Platoon&quot;,&quot;teams&quot;:&quot;BRDM-2&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Recon&quot;,&quot;box_nr&quot;:&quot;5&quot;,&quot;formation&quot;:&quot;TPL131&quot;,&quot;nation&quot;:&quot;Polish&quot;,&quot;forceNation&quot;:&quot;Polish&quot;,&quot;book&quot;:&quot;Warsaw Pact: Polish Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-5&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-5boxTPL119">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/TS-BRDM.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/Polish.svg'></span>
+            <span class="titleGrid">
+            <b>
+                BRDM-2 Scout Platoon            </b>
+            </span>
+            <span class="cardCode">TPL119</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-4-3                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    " 
+                    currentNrOfTeams="" 
+                    lastPrice=""
+                    teamsNumbers="[]"  >
+                                </div>
+    </div></div>        <div id='F1-6box' class='box'><b>Anti-Aircraft</b>
+                    <div class="platoon">
+                                        <button type="button" class="info-btn" data-codes="[&quot;TPL121&quot;,&quot;TPL122&quot;]">i</button>
+                                                                            <input 
+                    type="checkbox" 
+                     
+                    id="F1-6boxTPL121" 
+                    name="F1-6"
+                    platoonCheckbox
+                    value="TPL121"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TPL121&quot;,&quot;title&quot;:&quot;SA-13 Gopher SAM Platoon&quot;,&quot;teams&quot;:&quot;SA-13 Gopher&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Anti-Aircraft&quot;,&quot;box_nr&quot;:&quot;6&quot;,&quot;formation&quot;:&quot;TPL131&quot;,&quot;nation&quot;:&quot;Polish&quot;,&quot;forceNation&quot;:&quot;Polish&quot;,&quot;book&quot;:&quot;Warsaw Pact: Polish Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-6&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-6boxTPL121">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/TS-SA13.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/Polish.svg'></span>
+            <span class="titleGrid">
+            <b>
+                SA-13 Gopher SAM Platoon            </b>
+            </span>
+            <span class="cardCode">TPL121</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-4-3                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    " 
+                    currentNrOfTeams="" 
+                    lastPrice=""
+                    teamsNumbers="[]"  >
+                                </div>
+    </div>            <div class="platoon">
+                                <input 
+                    type="checkbox" 
+                     
+                    id="F1-6boxTPL122" 
+                    name="F1-6"
+                    platoonCheckbox
+                    value="TPL122"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TPL122&quot;,&quot;title&quot;:&quot;SA-9 Gaskin SAM Platoon&quot;,&quot;teams&quot;:&quot;SA-9 Gaskin&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Anti-Aircraft&quot;,&quot;box_nr&quot;:&quot;6&quot;,&quot;formation&quot;:&quot;TPL131&quot;,&quot;nation&quot;:&quot;Polish&quot;,&quot;forceNation&quot;:&quot;Polish&quot;,&quot;book&quot;:&quot;Warsaw Pact: Polish Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-6&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-6boxTPL122">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/TS-SA9.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/Polish.svg'></span>
+            <span class="titleGrid">
+            <b>
+                SA-9 Gaskin SAM Platoon            </b>
+            </span>
+            <span class="cardCode">TPL122</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-4-3                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    " 
+                    currentNrOfTeams="" 
+                    lastPrice=""
+                    teamsNumbers="[]"  >
+                                </div>
+    </div></div>        <div id='F1-7box' class='box'><b>Infantry</b>
+                    <div class="platoon">
+                                        <button type="button" class="info-btn" data-codes="[&quot;TPL104&quot;,&quot;TPL106&quot;]">i</button>
+                                                                            <input 
+                    type="checkbox" 
+                     
+                    id="F1-7boxTPL104" 
+                    name="F1-7"
+                    platoonCheckbox
+                    value="TPL104"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TPL104&quot;,&quot;title&quot;:&quot;BMP-1 Motor Rifle Company&quot;,&quot;teams&quot;:&quot;AKM assault rifle team|RPG-7 anti-tank team|PKM LMG team|BMP-1&quot;,&quot;unitType&quot;:&quot;Infantry&quot;,&quot;box_type&quot;:&quot;Infantry&quot;,&quot;box_nr&quot;:&quot;7&quot;,&quot;formation&quot;:&quot;TPL131&quot;,&quot;nation&quot;:&quot;Polish&quot;,&quot;forceNation&quot;:&quot;Polish&quot;,&quot;book&quot;:&quot;Warsaw Pact: Polish Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-7&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-7boxTPL104">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/TS-Infantry-MG5-4.svg"><img src="img/TS-Infantry-RPG7.svg"><img src="img/TS-Infantry-PKM.svg"><img src="img/TS-BMP1.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/Polish.svg'></span>
+            <span class="titleGrid">
+            <b>
+                BMP-1 Motor Rifle Company            </b>
+            </span>
+            <span class="cardCode">TPL104</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-4-3                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    " 
+                    currentNrOfTeams="" 
+                    lastPrice=""
+                    teamsNumbers="[]"  >
+                                </div>
+    </div>            <div class="platoon">
+                                <input 
+                    type="checkbox" 
+                     
+                    id="F1-7boxTPL106" 
+                    name="F1-7"
+                    platoonCheckbox
+                    value="TPL106"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TPL106&quot;,&quot;title&quot;:&quot;BMP-2 Motor Rifle Company&quot;,&quot;teams&quot;:&quot;AKM assault rifle team|RPG-7 anti-tank team|PKM LMG team|BMP-2&quot;,&quot;unitType&quot;:&quot;Infantry&quot;,&quot;box_type&quot;:&quot;Infantry&quot;,&quot;box_nr&quot;:&quot;7&quot;,&quot;formation&quot;:&quot;TPL131&quot;,&quot;nation&quot;:&quot;Polish&quot;,&quot;forceNation&quot;:&quot;Polish&quot;,&quot;book&quot;:&quot;Warsaw Pact: Polish Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-7&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-7boxTPL106">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/TS-Infantry-MG5-4.svg"><img src="img/TS-Infantry-RPG7.svg"><img src="img/TS-Infantry-PKM.svg"><img src="img/TS-BMP2.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/Polish.svg'></span>
+            <span class="titleGrid">
+            <b>
+                BMP-2 Motor Rifle Company            </b>
+            </span>
+            <span class="cardCode">TPL106</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-4-3                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    " 
+                    currentNrOfTeams="" 
+                    lastPrice=""
+                    teamsNumbers="[]"  >
+                                </div>
+    </div></div>        <div id='F1-8box' class='box'><b>Anti-Aircraft</b>
+                    <div class="platoon">
+                                        <button type="button" class="info-btn" data-codes="[&quot;TPL120&quot;]">i</button>
+                                                                            <input 
+                    type="checkbox" 
+                     
+                    id="F1-8boxTPL120" 
+                    name="F1-8"
+                    platoonCheckbox
+                    value="TPL120"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TPL120&quot;,&quot;title&quot;:&quot;ZSU-23-4 Shilka AA Group&quot;,&quot;teams&quot;:&quot;ZSU-23-4 Shilka&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Anti-Aircraft&quot;,&quot;box_nr&quot;:&quot;8&quot;,&quot;formation&quot;:&quot;TPL131&quot;,&quot;nation&quot;:&quot;Polish&quot;,&quot;forceNation&quot;:&quot;Polish&quot;,&quot;book&quot;:&quot;Warsaw Pact: Polish Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-8&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-8boxTPL120">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/TS-ZSU23.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/Polish.svg'></span>
+            <span class="titleGrid">
+            <b>
+                ZSU-23-4 Shilka AA Group            </b>
+            </span>
+            <span class="cardCode">TPL120</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-4-3                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    " 
+                    currentNrOfTeams="" 
+                    lastPrice=""
+                    teamsNumbers="[]"  >
+                                </div>
+    </div></div>        <div id='F1-9box' class='box'><b>Artillery</b>
+                    <div class="platoon">
+                                        <button type="button" class="info-btn" data-codes="[&quot;TPL116&quot;]">i</button>
+                                                                            <input 
+                    type="checkbox" 
+                     
+                    id="F1-9boxTPL116" 
+                    name="F1-9"
+                    platoonCheckbox
+                    value="TPL116"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TPL116&quot;,&quot;title&quot;:&quot;2S1 Carnation Artillery Battery&quot;,&quot;teams&quot;:&quot;2S1 Carnation&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Artillery&quot;,&quot;box_nr&quot;:&quot;9&quot;,&quot;formation&quot;:&quot;TPL131&quot;,&quot;nation&quot;:&quot;Polish&quot;,&quot;forceNation&quot;:&quot;Polish&quot;,&quot;book&quot;:&quot;Warsaw Pact: Polish Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-9&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-9boxTPL116">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/TS-2S1.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/Polish.svg'></span>
+            <span class="titleGrid">
+            <b>
+                2S1 Carnation Artillery Battery            </b>
+            </span>
+            <span class="cardCode">TPL116</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-4-3                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    " 
+                    currentNrOfTeams="" 
+                    lastPrice=""
+                    teamsNumbers="[]"  >
+                                </div>
+    </div></div>        </div>
+    </div>
+            <div  id="F1" class='header collapsible Polish'>
+            <div class="formHeader"><b>Aditional formation</b></div>
+        </div>
+        <div class="Formation">
+            <button type="button" name="F2" class="addFormButton" onclick="incrementNOF('nOF')">Add one aditional formation from Warsaw Pact: Polish Forces</button>
+            <button type="button" name="F2" class="addFormButton" onclick="incrementNOF('nOFoB')">Add formation from other book</button>
+        </div>
+        <div class="header collapsible Polish">
+        <div class="formHeader">
+            <img src='img/Polish.svg'> 
+            <b>Warsaw Pact: Polish Forces Support</b>
+    </div>
+        <div class="Points">
+            <div>
+            0 Point            </div>
+        </div>
+    </div>
+
+        <div class="Formation">
+        <div class="grid">
+                    <div id='Sup-1box' class='box'><b>Artillery</b>
+                            <div class="platoon Polish">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TPL116&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-1boxTPL116" 
+                        name="Sup-1"
+                        platoonCheckbox
+                        value="TPL116"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TPL116&quot;,&quot;title&quot;:&quot;2S1 Carnation Artillery Battery&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Artillery&quot;,&quot;box_nr&quot;:&quot;1&quot;,&quot;formation&quot;:&quot;TY: Warsaw Pact: Polish Forces Support&quot;,&quot;nation&quot;:&quot;Polish&quot;,&quot;forceNation&quot;:&quot;Polish&quot;,&quot;book&quot;:&quot;Warsaw Pact: Polish Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-1&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-1boxTPL116">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TS-2S1.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/Polish.svg'></span>
+            <span class="titleGrid">
+            <b>
+                2S1 Carnation Artillery Battery            </b>
+            </span>
+            <span class="cardCode">TPL116</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-4-3                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-2box' class='box'><b>Artillery</b>
+                            <div class="platoon Polish">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TPL126&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-2boxTPL126" 
+                        name="Sup-2"
+                        platoonCheckbox
+                        value="TPL126"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TPL126&quot;,&quot;title&quot;:&quot;Dana Sp 152mm Artillery Battery&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Artillery&quot;,&quot;box_nr&quot;:&quot;2&quot;,&quot;formation&quot;:&quot;TY: Warsaw Pact: Polish Forces Support&quot;,&quot;nation&quot;:&quot;Polish&quot;,&quot;forceNation&quot;:&quot;Polish&quot;,&quot;book&quot;:&quot;Warsaw Pact: Polish Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-2&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-2boxTPL126">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TCZ-DANA.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/Polish.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Dana Sp 152mm Artillery Battery            </b>
+            </span>
+            <span class="cardCode">TPL126</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-4-3                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-3box' class='box'><b>Artillery</b>
+                            <div class="platoon Polish">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TPL117&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-3boxTPL117" 
+                        name="Sup-3"
+                        platoonCheckbox
+                        value="TPL117"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TPL117&quot;,&quot;title&quot;:&quot;BM-21 Hail Rocket Launcher Battery&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Artillery&quot;,&quot;box_nr&quot;:&quot;3&quot;,&quot;formation&quot;:&quot;TY: Warsaw Pact: Polish Forces Support&quot;,&quot;nation&quot;:&quot;Polish&quot;,&quot;forceNation&quot;:&quot;Polish&quot;,&quot;book&quot;:&quot;Warsaw Pact: Polish Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-3&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-3boxTPL117">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TS-BM21.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/Polish.svg'></span>
+            <span class="titleGrid">
+            <b>
+                BM-21 Hail Rocket Launcher Battery            </b>
+            </span>
+            <span class="cardCode">TPL117</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-4-3                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-4box' class='box'><b>Anti-Aircraft</b>
+                            <div class="platoon Polish">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TPL121&quot;,&quot;TPL122&quot;,&quot;TPL128&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-4boxTPL121" 
+                        name="Sup-4"
+                        platoonCheckbox
+                        value="TPL121"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TPL121&quot;,&quot;title&quot;:&quot;SA-13 Gopher SAM Platoon&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Anti-Aircraft&quot;,&quot;box_nr&quot;:&quot;4&quot;,&quot;formation&quot;:&quot;TY: Warsaw Pact: Polish Forces Support&quot;,&quot;nation&quot;:&quot;Polish&quot;,&quot;forceNation&quot;:&quot;Polish&quot;,&quot;book&quot;:&quot;Warsaw Pact: Polish Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-4&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-4boxTPL121">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TS-SA13.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/Polish.svg'></span>
+            <span class="titleGrid">
+            <b>
+                SA-13 Gopher SAM Platoon            </b>
+            </span>
+            <span class="cardCode">TPL121</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-4-3                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div>                <div class="platoon Polish">
+                                    
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-4boxTPL122" 
+                        name="Sup-4"
+                        platoonCheckbox
+                        value="TPL122"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TPL122&quot;,&quot;title&quot;:&quot;SA-9 Gaskin SAM Platoon&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Anti-Aircraft&quot;,&quot;box_nr&quot;:&quot;4&quot;,&quot;formation&quot;:&quot;TY: Warsaw Pact: Polish Forces Support&quot;,&quot;nation&quot;:&quot;Polish&quot;,&quot;forceNation&quot;:&quot;Polish&quot;,&quot;book&quot;:&quot;Warsaw Pact: Polish Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-4&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-4boxTPL122">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TS-SA9.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/Polish.svg'></span>
+            <span class="titleGrid">
+            <b>
+                SA-9 Gaskin SAM Platoon            </b>
+            </span>
+            <span class="cardCode">TPL122</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-4-3                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div>                <div class="platoon Polish">
+                                    
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-4boxTPL128" 
+                        name="Sup-4"
+                        platoonCheckbox
+                        value="TPL128"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TPL128&quot;,&quot;title&quot;:&quot;SA-8 Gecko SAM Platoon&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Anti-Aircraft&quot;,&quot;box_nr&quot;:&quot;4&quot;,&quot;formation&quot;:&quot;TY: Warsaw Pact: Polish Forces Support&quot;,&quot;nation&quot;:&quot;Polish&quot;,&quot;forceNation&quot;:&quot;Polish&quot;,&quot;book&quot;:&quot;Warsaw Pact: Polish Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-4&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-4boxTPL128">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TS-SA8.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/Polish.svg'></span>
+            <span class="titleGrid">
+            <b>
+                SA-8 Gecko SAM Platoon            </b>
+            </span>
+            <span class="cardCode">TPL128</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-4-3                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-6box' class='box'><b>Aircraft</b>
+                            <div class="platoon Polish">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TPL129&quot;,&quot;TS116&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-6boxTPL129" 
+                        name="Sup-6"
+                        platoonCheckbox
+                        value="TPL129"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TPL129&quot;,&quot;title&quot;:&quot;SU-22 Fitter Fighter-Bomber Flight&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Aircraft&quot;,&quot;box_type&quot;:&quot;Aircraft&quot;,&quot;box_nr&quot;:&quot;6&quot;,&quot;formation&quot;:&quot;TY: Warsaw Pact: Polish Forces Support&quot;,&quot;nation&quot;:&quot;Polish&quot;,&quot;forceNation&quot;:&quot;Polish&quot;,&quot;book&quot;:&quot;Warsaw Pact: Polish Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-6&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-6boxTPL129">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TS-SU22.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/Polish.svg'></span>
+            <span class="titleGrid">
+            <b>
+                SU-22 Fitter Fighter-Bomber Flight            </b>
+            </span>
+            <span class="cardCode">TPL129</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-4-3                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div>                <div class="platoon Soviet">
+                                    
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-6boxTS116" 
+                        name="Sup-6"
+                        platoonCheckbox
+                        value="TS116"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TS116&quot;,&quot;title&quot;:&quot;SU-25 Frogfoot Fighter-Bomber Flight&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Aircraft&quot;,&quot;box_type&quot;:&quot;Aircraft&quot;,&quot;box_nr&quot;:&quot;6&quot;,&quot;formation&quot;:&quot;TY: Warsaw Pact: Polish Forces Support&quot;,&quot;nation&quot;:&quot;Polish&quot;,&quot;forceNation&quot;:&quot;Polish&quot;,&quot;book&quot;:&quot;Warsaw Pact: Polish Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-6&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-6boxTS116">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TS-SU25.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/Soviet.svg'></span>
+            <span class="titleGrid">
+            <b>
+                SU-25 Frogfoot Fighter-Bomber Flight            </b>
+            </span>
+            <span class="cardCode">TS116</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-5-3                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-7box' class='box'><b>Aircraft</b>
+                            <div class="platoon Polish">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TPL123&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-7boxTPL123" 
+                        name="Sup-7"
+                        platoonCheckbox
+                        value="TPL123"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TPL123&quot;,&quot;title&quot;:&quot;MI-24 Hind Attack Helicopter Squadron&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Aircraft&quot;,&quot;box_type&quot;:&quot;Aircraft&quot;,&quot;box_nr&quot;:&quot;7&quot;,&quot;formation&quot;:&quot;TY: Warsaw Pact: Polish Forces Support&quot;,&quot;nation&quot;:&quot;Polish&quot;,&quot;forceNation&quot;:&quot;Polish&quot;,&quot;book&quot;:&quot;Warsaw Pact: Polish Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-7&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-7boxTPL123">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TS-Hind.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/Polish.svg'></span>
+            <span class="titleGrid">
+            <b>
+                MI-24 Hind Attack Helicopter Squadron            </b>
+            </span>
+            <span class="cardCode">TPL123</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-4-3                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-8box' class='box'><b>Recon </b>
+                            <div class="platoon Polish">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TPL118&quot;,&quot;TPL119&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-8boxTPL118" 
+                        name="Sup-8"
+                        platoonCheckbox
+                        value="TPL118"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TPL118&quot;,&quot;title&quot;:&quot;BMP-1 Scout Platoon&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Recon &quot;,&quot;box_nr&quot;:&quot;8&quot;,&quot;formation&quot;:&quot;TY: Warsaw Pact: Polish Forces Support&quot;,&quot;nation&quot;:&quot;Polish&quot;,&quot;forceNation&quot;:&quot;Polish&quot;,&quot;book&quot;:&quot;Warsaw Pact: Polish Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-8&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-8boxTPL118">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TS-BMP1.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/Polish.svg'></span>
+            <span class="titleGrid">
+            <b>
+                BMP-1 Scout Platoon            </b>
+            </span>
+            <span class="cardCode">TPL118</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-4-3                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div>                <div class="platoon Polish">
+                                    
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-8boxTPL119" 
+                        name="Sup-8"
+                        platoonCheckbox
+                        value="TPL119"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TPL119&quot;,&quot;title&quot;:&quot;BRDM-2 Scout Platoon&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Recon &quot;,&quot;box_nr&quot;:&quot;8&quot;,&quot;formation&quot;:&quot;TY: Warsaw Pact: Polish Forces Support&quot;,&quot;nation&quot;:&quot;Polish&quot;,&quot;forceNation&quot;:&quot;Polish&quot;,&quot;book&quot;:&quot;Warsaw Pact: Polish Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-8&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-8boxTPL119">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TS-BRDM.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/Polish.svg'></span>
+            <span class="titleGrid">
+            <b>
+                BRDM-2 Scout Platoon            </b>
+            </span>
+            <span class="cardCode">TPL119</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-4-3                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-9box' class='box'><b>Anti-Tank</b>
+                            <div class="platoon Polish">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TPL115&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-9boxTPL115" 
+                        name="Sup-9"
+                        platoonCheckbox
+                        value="TPL115"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TPL115&quot;,&quot;title&quot;:&quot;Spandrel Anti-Tank Platoon&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Anti-Tank&quot;,&quot;box_nr&quot;:&quot;9&quot;,&quot;formation&quot;:&quot;TY: Warsaw Pact: Polish Forces Support&quot;,&quot;nation&quot;:&quot;Polish&quot;,&quot;forceNation&quot;:&quot;Polish&quot;,&quot;book&quot;:&quot;Warsaw Pact: Polish Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-9&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-9boxTPL115">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TS-Spandrel.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/Polish.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Spandrel Anti-Tank Platoon            </b>
+            </span>
+            <span class="cardCode">TPL115</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-4-3                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-10box' class='box'><b>Observer</b>
+                            <div class="platoon Polish">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TPL125&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-10boxTPL125" 
+                        name="Sup-10"
+                        platoonCheckbox
+                        value="TPL125"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TPL125&quot;,&quot;title&quot;:&quot;BMP-1 OP Observation Post&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Observer&quot;,&quot;box_nr&quot;:&quot;10&quot;,&quot;formation&quot;:&quot;TY: Warsaw Pact: Polish Forces Support&quot;,&quot;nation&quot;:&quot;Polish&quot;,&quot;forceNation&quot;:&quot;Polish&quot;,&quot;book&quot;:&quot;Warsaw Pact: Polish Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-10&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-10boxTPL125">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TS-BMP1.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/Polish.svg'></span>
+            <span class="titleGrid">
+            <b>
+                BMP-1 OP Observation Post            </b>
+            </span>
+            <span class="cardCode">TPL125</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-4-3                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-11box' class='box'><b>Infantry</b>
+                            <div class="platoon Polish">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TPL124&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-11boxTPL124" 
+                        name="Sup-11"
+                        platoonCheckbox
+                        value="TPL124"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TPL124&quot;,&quot;title&quot;:&quot;MI-24 Hind Assault Landing Company&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Infantry&quot;,&quot;box_type&quot;:&quot;Infantry&quot;,&quot;box_nr&quot;:&quot;11&quot;,&quot;formation&quot;:&quot;TY: Warsaw Pact: Polish Forces Support&quot;,&quot;nation&quot;:&quot;Polish&quot;,&quot;forceNation&quot;:&quot;Polish&quot;,&quot;book&quot;:&quot;Warsaw Pact: Polish Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-11&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-11boxTPL124">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TS-Infantry-MG5-4.svg"><img src="img/TS-Infantry-RPG7.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/Polish.svg'></span>
+            <span class="titleGrid">
+            <b>
+                MI-24 Hind Assault Landing Company            </b>
+            </span>
+            <span class="cardCode">TPL124</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-4-3                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>  </div>
+        </div>
+            <div class="header collapsible ">
+
+        <div class="formHeader">
+            <b>Formation Support: Armour</b>
+</div>
+        <div class="Points">
+            <div>
+            0 Point            </div>
+        </div>
+    </div>
+            <div class="Formation">
+        <div class="grid">
+                        
+            <div id='outer1box' teams="T-72M" class='box'>
+                <b>T-72M</b>
+                                    <div class="platoon Polish" id="TPL102box">
+                                            <label for="TPL102box1">
+                        <span class='platoonImageSpan'>
+                                            <button type="button" class="info-btn" data-codes="[&quot;TPL102&quot;]">i</button>
+                                                                <img src="img/TS-T72.svg">
+                                            </span>
+                        </label>
+                                                <input 
+                            type="checkbox" 
+                             
+                            id="TPL102box1" 
+                            name="TPL102box" 
+                            platoonCheckbox
+                                                        value="TPL102"
+                            data-platoonInfo="{&quot;platoon&quot;:&quot;TPL102&quot;,&quot;title&quot;:&quot;Warsaw Pact: Polish Forces: T-72M Tank Company&quot;,&quot;teams&quot;:&quot;T-72M&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Armour&quot;,&quot;box_nr&quot;:false,&quot;formation&quot;:false,&quot;nation&quot;:&quot;Polish&quot;,&quot;forceNation&quot;:&quot;Polish&quot;,&quot;book&quot;:&quot;Warsaw Pact: Polish Forces&quot;,&quot;boxPositionID&quot;:&quot;TPL102box&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;BlackBox&quot;}">
+                        <label for="TPL102box1">
+                                    <div class="title">
+            <span class="insignia nation"><img src='img/Polish.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Warsaw Pact: Polishs: T-72M Tank Company            </b>
+            </span>
+            <span class="cardCode">TPL102</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-4-3                </div>
+            </div>
+
+    </span>
+        </div>
+                            </label>
+                        <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                                    </div>
+                    </div></div>                
+            <div id='outer2box' teams="T-55AM2" class='box'>
+                <b>T-55AM2</b>
+                                    <div class="platoon Polish" id="TPL110box">
+                                            <label for="TPL110box1">
+                        <span class='platoonImageSpan'>
+                                            <button type="button" class="info-btn" data-codes="[&quot;TPL110&quot;]">i</button>
+                                                                <img src="img/TS-T55AM.svg">
+                                            </span>
+                        </label>
+                                                <input 
+                            type="checkbox" 
+                             
+                            id="TPL110box1" 
+                            name="TPL110box" 
+                            platoonCheckbox
+                                                        value="TPL110"
+                            data-platoonInfo="{&quot;platoon&quot;:&quot;TPL110&quot;,&quot;title&quot;:&quot;Warsaw Pact: Polish Forces: T-55AM2 Tank Company&quot;,&quot;teams&quot;:&quot;T-55AM2&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Armour&quot;,&quot;box_nr&quot;:false,&quot;formation&quot;:false,&quot;nation&quot;:&quot;Polish&quot;,&quot;forceNation&quot;:&quot;Polish&quot;,&quot;book&quot;:&quot;Warsaw Pact: Polish Forces&quot;,&quot;boxPositionID&quot;:&quot;TPL110box&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;BlackBox&quot;}">
+                        <label for="TPL110box1">
+                                    <div class="title">
+            <span class="insignia nation"><img src='img/Polish.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Warsaw Pact: Polishs: T-55AM2 Tank Company            </b>
+            </span>
+            <span class="cardCode">TPL110</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-4-3                </div>
+            </div>
+
+    </span>
+        </div>
+                            </label>
+                        <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                                    </div>
+                    </div></div>                
+            <div id='outer3box' teams="T-55" class='box'>
+                <b>T-55</b>
+                                    <div class="platoon Polish" id="TPL130box">
+                                            <label for="TPL130box1">
+                        <span class='platoonImageSpan'>
+                                            <button type="button" class="info-btn" data-codes="[&quot;TPL130&quot;]">i</button>
+                                                                <img src="img/TS-T55AM.svg">
+                                            </span>
+                        </label>
+                                                <input 
+                            type="checkbox" 
+                             
+                            id="TPL130box1" 
+                            name="TPL130box" 
+                            platoonCheckbox
+                                                        value="TPL130"
+                            data-platoonInfo="{&quot;platoon&quot;:&quot;TPL130&quot;,&quot;title&quot;:&quot;Warsaw Pact: Polish Forces: T-55 Tank Company&quot;,&quot;teams&quot;:&quot;T-55&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Armour&quot;,&quot;box_nr&quot;:false,&quot;formation&quot;:false,&quot;nation&quot;:&quot;Polish&quot;,&quot;forceNation&quot;:&quot;Polish&quot;,&quot;book&quot;:&quot;Warsaw Pact: Polish Forces&quot;,&quot;boxPositionID&quot;:&quot;TPL130box&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;BlackBox&quot;}">
+                        <label for="TPL130box1">
+                                    <div class="title">
+            <span class="insignia nation"><img src='img/Polish.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Warsaw Pact: Polishs: T-55 Tank Company            </b>
+            </span>
+            <span class="cardCode">TPL130</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-4-3                </div>
+            </div>
+
+    </span>
+        </div>
+                            </label>
+                        <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                                    </div>
+                    </div></div>  </div>
+        </div>
+            <div class="header collapsible ">
+
+        <div class="formHeader">
+            <b>Formation Support: Infantry</b>
+</div>
+        <div class="Points">
+            <div>
+            0 Point            </div>
+        </div>
+    </div>
+            <div class="Formation">
+        <div class="grid">
+                        
+            <div id='outer4box' teams="AKM assault rifle team|RPG-7 anti-tank team|PKM LMG team|BMP-1" class='box'>
+                <b>AKM assault rifle, RPG-7, PKM LMG, BMP-1</b>
+                                    <div class="platoon Polish" id="TPL104box">
+                                            <label for="TPL104box1">
+                        <span class='platoonImageSpan'>
+                                            <button type="button" class="info-btn" data-codes="[&quot;TPL104&quot;]">i</button>
+                                                                <img src="img/TS-Infantry-MG5-4.svg">
+                                            <img src="img/TS-Infantry-RPG7.svg">
+                                            <img src="img/TS-Infantry-PKM.svg">
+                                            <img src="img/TS-BMP1.svg">
+                                            </span>
+                        </label>
+                                                <input 
+                            type="checkbox" 
+                             
+                            id="TPL104box1" 
+                            name="TPL104box" 
+                            platoonCheckbox
+                                                        value="TPL104"
+                            data-platoonInfo="{&quot;platoon&quot;:&quot;TPL104&quot;,&quot;title&quot;:&quot;Warsaw Pact: Polish Forces: BMP-1 Motor Rifle Company&quot;,&quot;teams&quot;:&quot;AKM assault rifle team|RPG-7 anti-tank team|PKM LMG team|BMP-1&quot;,&quot;unitType&quot;:&quot;Infantry&quot;,&quot;box_type&quot;:&quot;Infantry&quot;,&quot;box_nr&quot;:false,&quot;formation&quot;:false,&quot;nation&quot;:&quot;Polish&quot;,&quot;forceNation&quot;:&quot;Polish&quot;,&quot;book&quot;:&quot;Warsaw Pact: Polish Forces&quot;,&quot;boxPositionID&quot;:&quot;TPL104box&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;BlackBox&quot;}">
+                        <label for="TPL104box1">
+                                    <div class="title">
+            <span class="insignia nation"><img src='img/Polish.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Warsaw Pact: Polishs: BMP-1 Motor Rifle Company            </b>
+            </span>
+            <span class="cardCode">TPL104</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-4-3                </div>
+            </div>
+
+    </span>
+        </div>
+                            </label>
+                        <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                                    </div>
+                    </div></div>                
+            <div id='outer5box' teams="AKM assault rifle team|RPG-7 anti-tank team|PKM LMG team|BMP-2" class='box'>
+                <b>AKM assault rifle, RPG-7, PKM LMG, BMP-2</b>
+                                    <div class="platoon Polish" id="TPL106box">
+                                            <label for="TPL106box1">
+                        <span class='platoonImageSpan'>
+                                            <button type="button" class="info-btn" data-codes="[&quot;TPL106&quot;]">i</button>
+                                                                <img src="img/TS-Infantry-MG5-4.svg">
+                                            <img src="img/TS-Infantry-RPG7.svg">
+                                            <img src="img/TS-Infantry-PKM.svg">
+                                            <img src="img/TS-BMP2.svg">
+                                            </span>
+                        </label>
+                                                <input 
+                            type="checkbox" 
+                             
+                            id="TPL106box1" 
+                            name="TPL106box" 
+                            platoonCheckbox
+                                                        value="TPL106"
+                            data-platoonInfo="{&quot;platoon&quot;:&quot;TPL106&quot;,&quot;title&quot;:&quot;Warsaw Pact: Polish Forces: BMP-2 Motor Rifle Company&quot;,&quot;teams&quot;:&quot;AKM assault rifle team|RPG-7 anti-tank team|PKM LMG team|BMP-2&quot;,&quot;unitType&quot;:&quot;Infantry&quot;,&quot;box_type&quot;:&quot;Infantry&quot;,&quot;box_nr&quot;:false,&quot;formation&quot;:false,&quot;nation&quot;:&quot;Polish&quot;,&quot;forceNation&quot;:&quot;Polish&quot;,&quot;book&quot;:&quot;Warsaw Pact: Polish Forces&quot;,&quot;boxPositionID&quot;:&quot;TPL106box&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;BlackBox&quot;}">
+                        <label for="TPL106box1">
+                                    <div class="title">
+            <span class="insignia nation"><img src='img/Polish.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Warsaw Pact: Polishs: BMP-2 Motor Rifle Company            </b>
+            </span>
+            <span class="cardCode">TPL106</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-4-3                </div>
+            </div>
+
+    </span>
+        </div>
+                            </label>
+                        <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                                    </div>
+                    </div></div>                
+            <div id='outer6box' teams="AKM assault rifle team|RPG-7 anti-tank team|PKM LMG team|OT-64" class='box'>
+                <b>AKM assault rifle, RPG-7, PKM LMG, OT-64</b>
+                                    <div class="platoon Polish" id="TPL112box">
+                                            <label for="TPL112box1">
+                        <span class='platoonImageSpan'>
+                                            <button type="button" class="info-btn" data-codes="[&quot;TPL112&quot;]">i</button>
+                                                                <img src="img/TS-Infantry-MG5-4.svg">
+                                            <img src="img/TS-Infantry-RPG7.svg">
+                                            <img src="img/TS-Infantry-PKM.svg">
+                                            <img src="img/TS-BTR.svg">
+                                            </span>
+                        </label>
+                                                <input 
+                            type="checkbox" 
+                             
+                            id="TPL112box1" 
+                            name="TPL112box" 
+                            platoonCheckbox
+                                                        value="TPL112"
+                            data-platoonInfo="{&quot;platoon&quot;:&quot;TPL112&quot;,&quot;title&quot;:&quot;Warsaw Pact: Polish Forces: Wheeled Motor Rifle Company&quot;,&quot;teams&quot;:&quot;AKM assault rifle team|RPG-7 anti-tank team|PKM LMG team|OT-64&quot;,&quot;unitType&quot;:&quot;Infantry&quot;,&quot;box_type&quot;:&quot;Infantry&quot;,&quot;box_nr&quot;:false,&quot;formation&quot;:false,&quot;nation&quot;:&quot;Polish&quot;,&quot;forceNation&quot;:&quot;Polish&quot;,&quot;book&quot;:&quot;Warsaw Pact: Polish Forces&quot;,&quot;boxPositionID&quot;:&quot;TPL112box&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;BlackBox&quot;}">
+                        <label for="TPL112box1">
+                                    <div class="title">
+            <span class="insignia nation"><img src='img/Polish.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Warsaw Pact: Polishs: Wheeled Motor Rifle Company            </b>
+            </span>
+            <span class="cardCode">TPL112</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-4-3                </div>
+            </div>
+
+    </span>
+        </div>
+                            </label>
+                        <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                                    </div>
+                    </div></div>  </div>
+        </div>
+        
+<label for="customList">
+              <input 
+              type="checkbox" 
+              name="customList" 
+              id="customList" 
+              value="true" 
+                            onchange='this.form.submit();'
+              >Custom list (Not adhering to the Black box rules)
+          </label> 
+</div>
+<!-- Info Overlay -->
+<div id="infoOverlay" class="hidden">
+    <div id="infoContent">
+        <button type="button"  id="closeOverlay">Close</button>
+        <table id="platoonDetails"></table>
+    </div>
+</div>
+</form>
+</body>
+</html>

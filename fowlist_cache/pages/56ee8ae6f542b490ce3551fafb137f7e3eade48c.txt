@@ -1,0 +1,1100 @@
+<!DOCTYPE html><html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=0.7">
+
+    <meta http-equiv="Content-Type" content="text/html" charset="utf-8" />
+    <script src="jquery-3.7.0.min.js"></script>
+    <script src="masonry.pkgd.min.js"></script>
+    <script src="index.js?v=1.51"></script>
+    <link rel='stylesheet' href="css/menu.css?v=1.51">
+    <link rel='stylesheet' href='css/nations.css?v=1.51'>
+    <link rel='stylesheet' href='css/index.css?v=1.51'>
+    <link rel='stylesheet' href='css/cardNotes.css?v=1.51'>
+    <title>TY List - Nordic: Danish Forces</title>
+    <link rel="icon" type="image/x-icon" href="img/Danish.svg">
+    <script>
+        const linkQuery = "pd=TY&ntn=Danish&Book=TDK001";
+    </script>
+</head>
+<body>
+
+<header id="main-header">
+
+<div class="logo">
+  <span id="openMenuButtonSpan" class="hamburger" onclick="openNav()">☰</span>
+  <a href="index.php?pd=TY&ntn=Danish&Book=TDK001"> <img src="img/Card.svg" alt=""> <span id="fowListLogo">FOWList</span></a>
+</div>
+<nav>
+  <a href="showLists.php">View all lists</a>
+  <a listPrint href="listPrintGet.php?pd=TY&ntn=Danish&Book=TDK001&cost=S7QysKquBQA"><img class='buttonImage' src='img/viewList.svg' alt='View List' title='View List'> View List</a>
+  <a listPrintBf href="listPrintGetBFStyle.php?pd=TY&ntn=Danish&Book=TDK001&cost=S7QysKquBQA"><img class='buttonImage' src='img/viewListBF.svg' alt='View List Bf style' title='View List Bf style'> View List BF style</a>
+  <a id="manualLink" href="https://github.com/fowlist/FowList/wiki/User-Manual">User manual</a>
+  <a id="tyLink" href="https://fowlist.com">WWII</a>
+  
+</nav>
+      <div class="pointsSpacer"> </div>
+  
+</header>
+<nav class="sidebar" id="sidebar">
+  <span id="navClosebtn" class="closebtn" onclick="closeNav()">&times;</span>
+  
+  <form id="loginForm" method="post" action="/ty/index.php?pd=TY&ntn=Danish">
+          <div class="input-group">
+
+      </div>
+
+
+  
+              <div class="input-group">
+        <label>Username</label><br>
+        <input type="text" name="username">
+      </div>
+      <div class="input-group">
+        <label>Password</label><br>
+        <input type="password" name="password">
+      </div>
+      <div class="input-group">
+        <button type="submit" class="btn" name="login_user">Login</button>
+      </div>
+      <div class="input-group">
+        Not a member?
+        <a href="createUser.htm">Sign Up</a>
+      </div>   
+      <div class="input-group">
+        Forgot password?
+        <a href="initiate_reset_password.php"> Reset password</a>
+      </div>  
+        
+      <div class='input-group'></div>   </form>
+  <a href="https://breakthroughassault.co.uk/category/podcast/shoot-and-scoot/">    <div class="sponsor">
+        <div>
+        <img src="https://breakthroughassault.co.uk/wp-content/uploads/2022/07/newlogo_big-150x150.png" alt="shoot and scoot" style="width: 100px;">
+        </div>
+        <div>
+        Thanks to Shoot and scoot podcast for sponsoring the site.
+        </div>
+
+        </div></a>
+        <div class="disclaimer">Disclamer:<br>
+        This is a free unofficial alternative tool to generate lists for flames of war. It is a complement to the books and cards, bought either physical or from here: <a href="https://forces.flamesofwar.com">the official tool</a>. For validating lists for tournament play use official tool.</div>
+          <div class="theme-selector">
+            <label for="theme">Theme: </label>
+            <select id="theme" onchange="changeTheme(this.value)">
+              <option value="default">Default</option>
+              <option value="modern">Modern</option>
+              <option value="earthy">Earthy</option>
+              <option value="dark">Dark</option>
+              <option value="german">German</option>
+              <option value="american">American</option>
+              <option value="british">British</option>
+              <option value="soviet">Soviet</option>
+              <option value="finnish">Finnish</option>
+              <option value="hungarian">Hungarian</option>
+              <option value="romanian">Romanian</option>
+              <option value="italian">Italian</option>
+            </select>
+          </div>
+        </nav>
+
+              <div id="pointsOnTop" costArray="[]">
+            <div class='Points'>
+              <div>
+                  0 points 
+              </div>
+            </div>
+          </div>
+    <script>
+  function openNav() {
+    document.getElementById("sidebar").classList.add("open");
+    document.getElementById("navClosebtn").classList.add("open");
+  }
+  function closeNav() {
+    document.getElementById("sidebar").classList.remove("open");
+    document.getElementById("navClosebtn").classList.remove("open");
+  }
+
+  // Set a cookie
+  function setCookie(name, value, days) {
+      const expires = new Date(Date.now() + days * 86400000).toUTCString();
+      document.cookie = `${name}=${value}; expires=${expires}; path=/`;
+  }
+
+  // Get a cookie
+  function getCookie(name) {
+      const match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+      return match ? match[2] : null;
+  }
+
+  // Change theme and save to cookie
+  function changeTheme(theme) {
+      document.body.setAttribute('data-theme', theme);
+      setCookie('theme', theme, 30); // Save theme for 30 days
+      updateNationSpecificTheme();
+  }
+  function updateNationSpecificTheme() {
+    const theme = document.body.getAttribute('data-theme');
+    const nationDivs = document.querySelectorAll('.platoon, .blackbox, h2, h3, th, .header, .collapsible, .forceCard label');
+
+    nationDivs.forEach(div => {
+      if (theme === 'default'||theme === 'modern') {
+          // Remove the override class when the default theme is active
+          div.classList.remove('theme-overridden');
+      } else {
+          // Add the override class for other themes
+          div.classList.add('theme-overridden');
+      }
+    });
+  }
+  // Load saved theme from cookie on page load
+  document.addEventListener('DOMContentLoaded', () => {
+  const savedTheme = getCookie('theme') || 'default';
+      document.body.setAttribute('data-theme', savedTheme);
+      document.getElementById('theme').value = savedTheme;
+      updateNationSpecificTheme();
+      
+  });
+
+  function openSaveLoad() {
+  const overlay = document.getElementById("saveLoadOverlay");
+  if (!overlay) return;
+  overlay.classList.remove("hidden");
+};
+
+function closeSaveLoad() {
+  const overlay = document.getElementById("saveLoadOverlay");
+  if (!overlay) return;
+  overlay.classList.add("hidden");
+};
+const filterInput = document.getElementById('listFilterInput');
+const listItems = document.querySelectorAll('.list-item');
+
+if (filterInput) {
+  filterInput.addEventListener('input', () => {
+    const filter = filterInput.value.toLowerCase();
+
+    listItems.forEach(item => {
+      const text = item.querySelector('.list-text').textContent.toLowerCase();
+      const nation = item.dataset.nation.toLowerCase();
+      const period = item.dataset.period.toLowerCase();
+      const event = item.dataset.event.toLowerCase();
+
+      if (text.includes(filter) || nation.includes(filter) || period.includes(filter) || event.includes(filter)) {
+        item.style.display = '';
+      } else {
+        item.style.display = 'none';
+      }
+      
+    });
+  });
+}
+
+</script>    <form name="form" id="form" method="get" action="index.php">
+    <div  id="page-container" class="page-container">
+    <a href="#top">    
+        <div id="backToTopButton">
+            Back to Top
+        </div>
+    </a>
+    <button type="button" id="process-link">
+        <div id="viewlistOnTop">
+                View List
+        </div>
+    </button>
+
+        <div class="header">
+        <div  class="header collapsible Danish">
+         
+            <div class="formHeader">
+                <b>Nordic: Danish Forces</b>
+            </div>
+            
+                </div>
+        <div class="Formation">
+   
+            <button value='' onClick='pd.value =0; Book.value =0; ntn.value =0; this.form.submit();'><img src="img/new.svg" alt="new list" title="Clear all and start new list"></button>
+            <span>
+            <select name="pd" id="pd" onchange='this.form.submit()'>
+                <option value='' selected disabled hidden>Select period</option>
+                                    <option selected='selected'  value='TY'>Team Yankee</option>
+                                    <option  value='AT'>Asian Theatre (Custom Lists)</option>
+                                    <option  value='CpC'>Checkpoint Charlie</option>
+                            </select>
+            
+                    <button value='' onClick="clearParameterAndSubmit('pd', this.form)"><img src="img/filter.svg" alt="clear" title="Clear period"></button></span>
+            <span><select name='ntn' id='ntn' onchange=' this.form.submit();'>
+            <option value='' selecteddisabled hidden>Select Nation</option>
+<option value='ANZAC'>ANZAC</option>
+<option value='British'>British</option>
+<option value='Belgian'>Belgian</option>
+<option value='Canadian'>Canadian</option>
+<option value='Cuban'>Cuban</option>
+<option value='Czechoslovak'>Czechoslovak</option>
+<option selected='selected' value='Danish'>Danish</option>
+<option value='French'>French</option>
+<option value='Finnish'>Finnish</option>
+<option value='West German'>West German</option>
+<option value='Iraqi'>Iraqi</option>
+<option value='Iranian'>Iranian</option>
+<option value='Israel'>Israel</option>
+<option value='Dutch'>Dutch</option>
+<option value='Norwegian'>Norwegian</option>
+<option value='Polish'>Polish</option>
+<option value='Soviet'>Soviet</option>
+<option value='Swedish'>Swedish</option>
+<option value='Syrian'>Syrian</option>
+<option value='American'>American</option>
+<option value='East German'>East German</option>
+</select>
+                            <button value='' onClick="clearParameterAndSubmit('ntn', this.form)"><img src="img/filter.svg" alt="clear" title="Clear Nation"></button></span>
+            <span><select name='Book' id='Book' onchange=' this.form.submit();'>
+            <option value='' selecteddisabled hidden>Select Book</option>
+<option selected='selected' value='TDK001'>Nordic: Danish Forces</option>
+</select>
+                            <button value='' onClick="clearParameterAndSubmit('Book', this.form)"><img src="img/filter.svg" alt="clear" title="Clear Book"></button></span>
+        
+        <br>
+        <label for="dPs">
+            <input 
+            type="checkbox" 
+            name="dPs" 
+            id="dPs" 
+            value="true" 
+                        onchange='this.form.submit();'
+            >(2025) Dynamic Points
+        </label> 
+        <select name='nOF' id='nOF' onchange='this.form.submit();'>
+        
+            <option  value=0>
+            0 formations from this book 
+            </option>
+        
+            <option  selected  value=1>
+            1 formation from this book 
+            </option>
+        
+            <option  value=2>
+            2 formations from this book 
+            </option>
+        
+            <option  value=3>
+            3 formations from this book 
+            </option>
+        
+            <option  value=4>
+            4 formations from this book 
+            </option>
+        
+            <option  value=5>
+            5 formations from this book 
+            </option>
+        
+            <option  value=6>
+            6 formations from this book 
+            </option>
+                </select>
+        <select name='nOFoB' id='nOFoB' onchange='this.form.submit();'>
+                            <option  selected value=0>
+                    0 formations from other book
+                </option>
+                            <option value=1>
+                    1 formation from other book
+                </option>
+                            <option value=2>
+                    2 formations from other book
+                </option>
+                            <option value=3>
+                    3 formations from other book
+                </option>
+                        </select>
+        
+    </div>
+    </div>
+            <div  id="F1" class='header collapsible Danish'>
+            <div class="formHeader">No formation selected:</div>
+        </div>
+        <div class='Formation'>
+
+            <div class='grid'>
+                            <button type='submit' id="F1boxTDK101" name='F1' value='TDK101' class='platoon Danish'>
+            <span class='platoonImageSpan'>
+                <span class='topright'>
+                    <div class='MSI'>
+                        <div>
+                            4-4-4                        </div>
+                    </div>
+                </span>
+                                <img src='img/WG-Leo1.svg'>
+                                </span>
+                <div class='title'>
+                    <span class='left nation'>
+                        <img src='img/Danish.svg'>                                        </span>
+                    <span>
+                                                <span class="div_title"></span>
+                        <br>
+                                                Leopard 1 Tank Squadron<br>TDK101                    </span>
+                </div>
+            </button>
+        
+                    <button type='submit' id="F1boxTDK103" name='F1' value='TDK103' class='platoon Danish'>
+            <span class='platoonImageSpan'>
+                <span class='topright'>
+                    <div class='MSI'>
+                        <div>
+                            4-4-4                        </div>
+                    </div>
+                </span>
+                                <img src='img/TNO-Infantry-MGs5-4.svg'>
+                                    <img src='img/TG-M113.svg'>
+                                </span>
+                <div class='title'>
+                    <span class='left nation'>
+                        <img src='img/Danish.svg'>                                        </span>
+                    <span>
+                                                <span class="div_title"></span>
+                        <br>
+                                                M113 Armoured Infantry Company<br>TDK103                    </span>
+                </div>
+            </button>
+        
+                    <button type='submit' id="F1boxTDK117" name='F1' value='TDK117' class='platoon Danish'>
+            <span class='platoonImageSpan'>
+                <span class='topright'>
+                    <div class='MSI'>
+                        <div>
+                            4-4-4                        </div>
+                    </div>
+                </span>
+                                <img src='img/TSV-104.svg'>
+                                </span>
+                <div class='title'>
+                    <span class='left nation'>
+                        <img src='img/Danish.svg'>                                        </span>
+                    <span>
+                                                <span class="div_title"></span>
+                        <br>
+                                                Centurion Dk Tank Squadron<br>TDK117                    </span>
+                </div>
+            </button>
+        
+                    </div>
+        </div>
+            <div  id="F1" class='header collapsible Danish'>
+            <div class="formHeader"><b>Aditional formation</b></div>
+        </div>
+        <div class="Formation">
+            <button type="button" name="F2" class="addFormButton" onclick="incrementNOF('nOF')">Add one aditional formation from Nordic: Danish Forces</button>
+            <button type="button" name="F2" class="addFormButton" onclick="incrementNOF('nOFoB')">Add formation from other book</button>
+        </div>
+        <div class="header collapsible Danish">
+        <div class="formHeader">
+            <img src='img/Danish.svg'> 
+            <b>Nordic: Danish Forces Support</b>
+    </div>
+        <div class="Points">
+            <div>
+            0 Point            </div>
+        </div>
+    </div>
+
+        <div class="Formation">
+        <div class="grid">
+                    <div id='Sup-1box' class='box'><b>Artillery</b>
+                            <div class="platoon Danish">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TDK108&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-1boxTDK108" 
+                        name="Sup-1"
+                        platoonCheckbox
+                        value="TDK108"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TDK108&quot;,&quot;title&quot;:&quot;M109 SP Howitzer Battery&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Artillery&quot;,&quot;box_nr&quot;:&quot;1&quot;,&quot;formation&quot;:&quot;TY: Nordic: Danish Forces Support&quot;,&quot;nation&quot;:&quot;Danish&quot;,&quot;forceNation&quot;:&quot;Danish&quot;,&quot;book&quot;:&quot;Nordic: Danish Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-1&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-1boxTDK108">
+                        <span class='platoonImageSpan'>
+                        <img src="img/WG-M109A3G.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/Danish.svg'></span>
+            <span class="titleGrid">
+            <b>
+                M109 SP Howitzer Battery            </b>
+            </span>
+            <span class="cardCode">TDK108</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-2box' class='box'><b>Observer</b>
+                            <div class="platoon Danish">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TDK115&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-2boxTDK115" 
+                        name="Sup-2"
+                        platoonCheckbox
+                        value="TDK115"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TDK115&quot;,&quot;title&quot;:&quot;M113 OP Observation Post&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Observer&quot;,&quot;box_nr&quot;:&quot;2&quot;,&quot;formation&quot;:&quot;TY: Nordic: Danish Forces Support&quot;,&quot;nation&quot;:&quot;Danish&quot;,&quot;forceNation&quot;:&quot;Danish&quot;,&quot;book&quot;:&quot;Nordic: Danish Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-2&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-2boxTDK115">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TG-M113 OP.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/Danish.svg'></span>
+            <span class="titleGrid">
+            <b>
+                M113 OP Observation Post            </b>
+            </span>
+            <span class="cardCode">TDK115</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-3box' class='box'><b>Reconnaissance</b>
+                            <div class="platoon Danish">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TDK124&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-3boxTDK124" 
+                        name="Sup-3"
+                        platoonCheckbox
+                        value="TDK124"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TDK124&quot;,&quot;title&quot;:&quot;Scout Group&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Reconnaissance&quot;,&quot;box_nr&quot;:&quot;3&quot;,&quot;formation&quot;:&quot;TY: Nordic: Danish Forces Support&quot;,&quot;nation&quot;:&quot;Danish&quot;,&quot;forceNation&quot;:&quot;Danish&quot;,&quot;book&quot;:&quot;Nordic: Danish Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-3&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-3boxTDK124">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TDK-Mercedes.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/Danish.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Scout Group            </b>
+            </span>
+            <span class="cardCode">TDK124</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-4box' class='box'><b>Anti-Tank</b>
+                            <div class="platoon Danish">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TDK113&quot;,&quot;TDK116&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-4boxTDK113" 
+                        name="Sup-4"
+                        platoonCheckbox
+                        value="TDK113"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TDK113&quot;,&quot;title&quot;:&quot;Centurion Tank-Hunter Platoon&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Anti-Tank&quot;,&quot;box_nr&quot;:&quot;4&quot;,&quot;formation&quot;:&quot;TY: Nordic: Danish Forces Support&quot;,&quot;nation&quot;:&quot;Danish&quot;,&quot;forceNation&quot;:&quot;Danish&quot;,&quot;book&quot;:&quot;Nordic: Danish Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-4&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-4boxTDK113">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TSV-104.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/Danish.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Centurion Tank-Hunter Platoon            </b>
+            </span>
+            <span class="cardCode">TDK113</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div>                <div class="platoon Danish">
+                                    
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-4boxTDK116" 
+                        name="Sup-4"
+                        platoonCheckbox
+                        value="TDK116"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TDK116&quot;,&quot;title&quot;:&quot;Redeye Air Defence Group&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Infantry&quot;,&quot;box_type&quot;:&quot;Anti-Aircraft&quot;,&quot;box_nr&quot;:&quot;4&quot;,&quot;formation&quot;:&quot;TY: Nordic: Danish Forces Support&quot;,&quot;nation&quot;:&quot;Danish&quot;,&quot;forceNation&quot;:&quot;Danish&quot;,&quot;book&quot;:&quot;Nordic: Danish Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-4&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-4boxTDK116">
+                        <span class='platoonImageSpan'>
+                        <img src="img/WG-Redeye.svg"><img src="img/TG-M113.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/Danish.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Redeye Air Defence Group            </b>
+            </span>
+            <span class="cardCode">TDK116</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-5box' class='box'><b>Aircraft</b>
+                            <div class="platoon West German">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TG124&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-5boxTG124" 
+                        name="Sup-5"
+                        platoonCheckbox
+                        value="TG124"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TG124&quot;,&quot;title&quot;:&quot;Tornado Strike Flight&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Aircraft&quot;,&quot;box_type&quot;:&quot;Aircraft&quot;,&quot;box_nr&quot;:&quot;5&quot;,&quot;formation&quot;:&quot;TY: Nordic: Danish Forces Support&quot;,&quot;nation&quot;:&quot;Danish&quot;,&quot;forceNation&quot;:&quot;Danish&quot;,&quot;book&quot;:&quot;Nordic: Danish Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-5&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-5boxTG124">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TG-Tornado.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/West German.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Tornado Strike Flight            </b>
+            </span>
+            <span class="cardCode">TG124</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-6box' class='box'><b>Aircraft</b>
+                            <div class="platoon American">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TU158&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-6boxTU158" 
+                        name="Sup-6"
+                        platoonCheckbox
+                        value="TU158"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TU158&quot;,&quot;title&quot;:&quot;AV-8 Harrier Attack Flight&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Aircraft&quot;,&quot;box_type&quot;:&quot;Aircraft&quot;,&quot;box_nr&quot;:&quot;6&quot;,&quot;formation&quot;:&quot;TY: Nordic: Danish Forces Support&quot;,&quot;nation&quot;:&quot;Danish&quot;,&quot;forceNation&quot;:&quot;Danish&quot;,&quot;book&quot;:&quot;Nordic: Danish Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-6&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-6boxTU158">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TU-Harrier.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                AV-8 Harrier Attack Flight            </b>
+            </span>
+            <span class="cardCode">TU158</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-7box' class='box'><b>Armour</b>
+                            <div class="platoon West German">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TG102a&quot;,&quot;TG112a&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-7boxTG102a" 
+                        name="Sup-7"
+                        platoonCheckbox
+                        value="TG102a"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TG102a&quot;,&quot;title&quot;:&quot;Leopard 2 Panzer Zug&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Armour&quot;,&quot;box_nr&quot;:&quot;7&quot;,&quot;formation&quot;:&quot;TY: Nordic: Danish Forces Support&quot;,&quot;nation&quot;:&quot;Danish&quot;,&quot;forceNation&quot;:&quot;Danish&quot;,&quot;book&quot;:&quot;Nordic: Danish Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-7&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-7boxTG102a">
+                        <span class='platoonImageSpan'>
+                        <img src="img/WG-Leo2.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/West German.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Leopard 2 Panzer Zug            </b>
+            </span>
+            <span class="cardCode">TG102a</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div>                <div class="platoon West German">
+                                    
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-7boxTG112a" 
+                        name="Sup-7"
+                        platoonCheckbox
+                        value="TG112a"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TG112a&quot;,&quot;title&quot;:&quot;Leopard 1 Panzer Zug&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Armour&quot;,&quot;box_nr&quot;:&quot;7&quot;,&quot;formation&quot;:&quot;TY: Nordic: Danish Forces Support&quot;,&quot;nation&quot;:&quot;Danish&quot;,&quot;forceNation&quot;:&quot;Danish&quot;,&quot;book&quot;:&quot;Nordic: Danish Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-7&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-7boxTG112a">
+                        <span class='platoonImageSpan'>
+                        <img src="img/WG-Leo1.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/West German.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Leopard 1 Panzer Zug            </b>
+            </span>
+            <span class="cardCode">TG112a</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-8box' class='box'><b>Infantry</b>
+                            <div class="platoon West German">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TG105a&quot;,&quot;TG119&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-8boxTG105a" 
+                        name="Sup-8"
+                        platoonCheckbox
+                        value="TG105a"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TG105a&quot;,&quot;title&quot;:&quot;Marder Panzergrenadier Zug&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Infantry&quot;,&quot;box_type&quot;:&quot;Infantry&quot;,&quot;box_nr&quot;:&quot;8&quot;,&quot;formation&quot;:&quot;TY: Nordic: Danish Forces Support&quot;,&quot;nation&quot;:&quot;Danish&quot;,&quot;forceNation&quot;:&quot;Danish&quot;,&quot;book&quot;:&quot;Nordic: Danish Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-8&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-8boxTG105a">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TG-Infantry-MGs5-4-Pf.svg"><img src="img/WG-Infantry-Milan.svg"><img src="img/WG-Marder.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/West German.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Marder Panzergrenadier Zug            </b>
+            </span>
+            <span class="cardCode">TG105a</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div>                <div class="platoon West German">
+                                    
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-8boxTG119" 
+                        name="Sup-8"
+                        platoonCheckbox
+                        value="TG119"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TG119&quot;,&quot;title&quot;:&quot;M113 Panzergrenadier Zug&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Infantry&quot;,&quot;box_type&quot;:&quot;Infantry&quot;,&quot;box_nr&quot;:&quot;8&quot;,&quot;formation&quot;:&quot;TY: Nordic: Danish Forces Support&quot;,&quot;nation&quot;:&quot;Danish&quot;,&quot;forceNation&quot;:&quot;Danish&quot;,&quot;book&quot;:&quot;Nordic: Danish Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-8&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-8boxTG119">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TG-Infantry-MGs5-4-Pf.svg"><img src="img/WG-Infantry-Milan.svg"><img src="img/TG-M113.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/West German.svg'></span>
+            <span class="titleGrid">
+            <b>
+                M113 Panzergrenadier Zug            </b>
+            </span>
+            <span class="cardCode">TG119</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-9box' class='box'><b>Anti-Aircraft</b>
+                            <div class="platoon West German">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TG109a&quot;,&quot;TG122&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-9boxTG109a" 
+                        name="Sup-9"
+                        platoonCheckbox
+                        value="TG109a"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TG109a&quot;,&quot;title&quot;:&quot;Gepard Flakpanzer Batterie&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Anti-Aircraft&quot;,&quot;box_nr&quot;:&quot;9&quot;,&quot;formation&quot;:&quot;TY: Nordic: Danish Forces Support&quot;,&quot;nation&quot;:&quot;Danish&quot;,&quot;forceNation&quot;:&quot;Danish&quot;,&quot;book&quot;:&quot;Nordic: Danish Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-9&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-9boxTG109a">
+                        <span class='platoonImageSpan'>
+                        <img src="img/WG-Gepard.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/West German.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Gepard Flakpanzer Batterie            </b>
+            </span>
+            <span class="cardCode">TG109a</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div>                <div class="platoon West German">
+                                    
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-9boxTG122" 
+                        name="Sup-9"
+                        platoonCheckbox
+                        value="TG122"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TG122&quot;,&quot;title&quot;:&quot;Roland Flarakpanzer Batterie&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Anti-Aircraft&quot;,&quot;box_nr&quot;:&quot;9&quot;,&quot;formation&quot;:&quot;TY: Nordic: Danish Forces Support&quot;,&quot;nation&quot;:&quot;Danish&quot;,&quot;forceNation&quot;:&quot;Danish&quot;,&quot;book&quot;:&quot;Nordic: Danish Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-9&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-9boxTG122">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TG-Roland2.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/West German.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Roland Flarakpanzer Batterie            </b>
+            </span>
+            <span class="cardCode">TG122</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-10box' class='box'><b>Artillery</b>
+                            <div class="platoon West German">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TG120&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-10boxTG120" 
+                        name="Sup-10"
+                        platoonCheckbox
+                        value="TG120"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TG120&quot;,&quot;title&quot;:&quot;Lars Raketenwerfer Batterie&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Artillery&quot;,&quot;box_nr&quot;:&quot;10&quot;,&quot;formation&quot;:&quot;TY: Nordic: Danish Forces Support&quot;,&quot;nation&quot;:&quot;Danish&quot;,&quot;forceNation&quot;:&quot;Danish&quot;,&quot;book&quot;:&quot;Nordic: Danish Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-10&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-10boxTG120">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TG-LARS.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/West German.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Lars Raketenwerfer Batterie            </b>
+            </span>
+            <span class="cardCode">TG120</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-11box' class='box'><b>Aircraft</b>
+                            <div class="platoon West German">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TG123&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-11boxTG123" 
+                        name="Sup-11"
+                        platoonCheckbox
+                        value="TG123"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TG123&quot;,&quot;title&quot;:&quot;Pah Anti-Tank Helicopter Flight&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Aircraft&quot;,&quot;box_type&quot;:&quot;Aircraft&quot;,&quot;box_nr&quot;:&quot;11&quot;,&quot;formation&quot;:&quot;TY: Nordic: Danish Forces Support&quot;,&quot;nation&quot;:&quot;Danish&quot;,&quot;forceNation&quot;:&quot;Danish&quot;,&quot;book&quot;:&quot;Nordic: Danish Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-11&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-11boxTG123">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TG-PAH.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/West German.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Pah Anti-Tank Helicopter Flight            </b>
+            </span>
+            <span class="cardCode">TG123</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-12box' class='box'><b>Aircraft</b>
+                            <div class="platoon West German">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TG123&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-12boxTG123" 
+                        name="Sup-12"
+                        platoonCheckbox
+                        value="TG123"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TG123&quot;,&quot;title&quot;:&quot;Pah Anti-Tank Helicopter Flight&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Aircraft&quot;,&quot;box_type&quot;:&quot;Aircraft&quot;,&quot;box_nr&quot;:&quot;12&quot;,&quot;formation&quot;:&quot;TY: Nordic: Danish Forces Support&quot;,&quot;nation&quot;:&quot;Danish&quot;,&quot;forceNation&quot;:&quot;Danish&quot;,&quot;book&quot;:&quot;Nordic: Danish Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-12&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-12boxTG123">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TG-PAH.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/West German.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Pah Anti-Tank Helicopter Flight            </b>
+            </span>
+            <span class="cardCode">TG123</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>  </div>
+        </div>
+            <div class="header collapsible ">
+
+        <div class="formHeader">
+            <b>Formation Support: Armour</b>
+</div>
+        <div class="Points">
+            <div>
+            0 Point            </div>
+        </div>
+    </div>
+            <div class="Formation">
+        <div class="grid">
+                        
+            <div id='outer1box' teams="Leopard 1" class='box'>
+                <b>Leopard 1</b>
+                                    <div class="platoon Danish" id="TDK102box">
+                                            <label for="TDK102box1">
+                        <span class='platoonImageSpan'>
+                                            <button type="button" class="info-btn" data-codes="[&quot;TDK102&quot;]">i</button>
+                                                                <img src="img/WG-Leo1.svg">
+                                            </span>
+                        </label>
+                                                <input 
+                            type="checkbox" 
+                             
+                            id="TDK102box1" 
+                            name="TDK102box" 
+                            platoonCheckbox
+                                                        value="TDK102"
+                            data-platoonInfo="{&quot;platoon&quot;:&quot;TDK102&quot;,&quot;title&quot;:&quot;Nordic: Danish Forces: Leopard 1 Tank Platoon&quot;,&quot;teams&quot;:&quot;Leopard 1&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Armour&quot;,&quot;box_nr&quot;:false,&quot;formation&quot;:false,&quot;nation&quot;:&quot;Danish&quot;,&quot;forceNation&quot;:&quot;Danish&quot;,&quot;book&quot;:&quot;Nordic: Danish Forces&quot;,&quot;boxPositionID&quot;:&quot;TDK102box&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;BlackBox&quot;}">
+                        <label for="TDK102box1">
+                                    <div class="title">
+            <span class="insignia nation"><img src='img/Danish.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Nordic: Danishs: Leopard 1 Tank Platoon            </b>
+            </span>
+            <span class="cardCode">TDK102</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                            </label>
+                        <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                                    </div>
+                    </div></div>                
+            <div id='outer2box' teams="Centurion DK" class='box'>
+                <b>Centurion DK</b>
+                                    <div class="platoon Danish" id="TDK114box">
+                                            <label for="TDK114box1">
+                        <span class='platoonImageSpan'>
+                                            <button type="button" class="info-btn" data-codes="[&quot;TDK114&quot;]">i</button>
+                                                                <img src="img/TSV-104.svg">
+                                            </span>
+                        </label>
+                                                <input 
+                            type="checkbox" 
+                             
+                            id="TDK114box1" 
+                            name="TDK114box" 
+                            platoonCheckbox
+                                                        value="TDK114"
+                            data-platoonInfo="{&quot;platoon&quot;:&quot;TDK114&quot;,&quot;title&quot;:&quot;Nordic: Danish Forces: Centurion DK Tank Platoon&quot;,&quot;teams&quot;:&quot;Centurion DK&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Armour&quot;,&quot;box_nr&quot;:false,&quot;formation&quot;:false,&quot;nation&quot;:&quot;Danish&quot;,&quot;forceNation&quot;:&quot;Danish&quot;,&quot;book&quot;:&quot;Nordic: Danish Forces&quot;,&quot;boxPositionID&quot;:&quot;TDK114box&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;BlackBox&quot;}">
+                        <label for="TDK114box1">
+                                    <div class="title">
+            <span class="insignia nation"><img src='img/Danish.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Nordic: Danishs: Centurion DK Tank Platoon            </b>
+            </span>
+            <span class="cardCode">TDK114</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                            </label>
+                        <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                                    </div>
+                    </div></div>  </div>
+        </div>
+            <div class="header collapsible ">
+
+        <div class="formHeader">
+            <b>Formation Support: Infantry</b>
+</div>
+        <div class="Points">
+            <div>
+            0 Point            </div>
+        </div>
+    </div>
+            <div class="Formation">
+        <div class="grid">
+                        
+            <div id='outer3box' teams="MG3 team with M72 LAW anti-tank|Carl Gustav anti-tank team|M113" class='box'>
+                <b>MG3 w M72 LAW, Carl Gustav, M113</b>
+                                    <div class="platoon Danish" id="TDK104box">
+                                            <label for="TDK104box1">
+                        <span class='platoonImageSpan'>
+                                            <button type="button" class="info-btn" data-codes="[&quot;TDK104&quot;]">i</button>
+                                                                <img src="img/TNO-Infantry-MGs5-4.svg">
+                                            <img src="img/WG-Infantry-CG.svg">
+                                            <img src="img/TG-M113.svg">
+                                            </span>
+                        </label>
+                                                <input 
+                            type="checkbox" 
+                             
+                            id="TDK104box1" 
+                            name="TDK104box" 
+                            platoonCheckbox
+                                                        value="TDK104"
+                            data-platoonInfo="{&quot;platoon&quot;:&quot;TDK104&quot;,&quot;title&quot;:&quot;Nordic: Danish Forces: M113 Armoured Infantry Platoon&quot;,&quot;teams&quot;:&quot;MG3 team with M72 LAW anti-tank|Carl Gustav anti-tank team|M113&quot;,&quot;unitType&quot;:&quot;Infantry&quot;,&quot;box_type&quot;:&quot;Infantry&quot;,&quot;box_nr&quot;:false,&quot;formation&quot;:false,&quot;nation&quot;:&quot;Danish&quot;,&quot;forceNation&quot;:&quot;Danish&quot;,&quot;book&quot;:&quot;Nordic: Danish Forces&quot;,&quot;boxPositionID&quot;:&quot;TDK104box&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;BlackBox&quot;}">
+                        <label for="TDK104box1">
+                                    <div class="title">
+            <span class="insignia nation"><img src='img/Danish.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Nordic: Danishs: M113 Armoured Infantry Platoon            </b>
+            </span>
+            <span class="cardCode">TDK104</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                            </label>
+                        <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                                    </div>
+                    </div></div>  </div>
+        </div>
+        
+<label for="customList">
+              <input 
+              type="checkbox" 
+              name="customList" 
+              id="customList" 
+              value="true" 
+                            onchange='this.form.submit();'
+              >Custom list (Not adhering to the Black box rules)
+          </label> 
+</div>
+<!-- Info Overlay -->
+<div id="infoOverlay" class="hidden">
+    <div id="infoContent">
+        <button type="button"  id="closeOverlay">Close</button>
+        <table id="platoonDetails"></table>
+    </div>
+</div>
+</form>
+</body>
+</html>

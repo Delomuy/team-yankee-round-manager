@@ -1,0 +1,76 @@
+{
+  "format": "TY helper army",
+  "version": 1,
+  "army_name": "Player 2",
+  "nation": "Soviet",
+  "description": "",
+  "points_limit": 0,
+  "use_formations": false,
+  "formations": [],
+  "next_formation": 1,
+  "entries": [
+    {
+      "unit_id": "TS111",
+      "option_index": 2,
+      "upgrades": {},
+      "formation": "",
+      "slot": "",
+      "card": "BMP-2 Recon Platoon",
+      "size": "4x BMP-2",
+      "points": 6
+    },
+    {
+      "unit_id": "TS114a",
+      "option_index": 1,
+      "upgrades": {},
+      "formation": "",
+      "slot": "",
+      "card": "MI-24 Hind Assault Helicopter Company",
+      "size": "4x Mi-24 Hind (AT-9 Spiral-2)",
+      "points": 12
+    },
+    {
+      "unit_id": "TS133",
+      "option_index": 3,
+      "upgrades": {},
+      "formation": "",
+      "slot": "",
+      "card": "2S3 Acacia Heavy SP Howitzer Battery",
+      "size": "3x 2S3 Acacia with Krasnopol Projectiles",
+      "points": 7
+    },
+    {
+      "unit_id": "TS122a",
+      "option_index": 0,
+      "upgrades": {},
+      "formation": "",
+      "slot": "",
+      "card": "T-64 Tank Battalion HQ",
+      "size": "1x T-64",
+      "points": 6
+    },
+    {
+      "unit_id": "TS123",
+      "option_index": 0,
+      "upgrades": {},
+      "formation": "",
+      "slot": "",
+      "card": "T-64 Tank Company",
+      "size": "3x T-64",
+      "points": 13
+    },
+    {
+      "unit_id": "TS119a",
+      "option_index": 2,
+      "upgrades": {
+        "4": 1
+      },
+      "formation": "",
+      "slot": "",
+      "card": "Air Assault Company",
+      "size": "4x AK-74 team with RPG-18 anti-tank + 3x RPG-7 anti-tank team",
+      "points": 6
+    }
+  ],
+  "total_points": 50
+}

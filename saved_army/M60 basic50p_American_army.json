@@ -1,0 +1,86 @@
+{
+  "format": "TY helper army",
+  "version": 1,
+  "army_name": "M60 basic50p",
+  "nation": "American",
+  "description": "",
+  "points_limit": 0,
+  "use_formations": false,
+  "formations": [],
+  "next_formation": 8,
+  "entries": [
+    {
+      "unit_id": "TU168",
+      "option_index": 2,
+      "upgrades": {},
+      "formation": "",
+      "slot": "",
+      "card": "HMMWV Fire Support Platoon",
+      "size": "4x HMMWV-TOW",
+      "points": 4
+    },
+    {
+      "unit_id": "TU110",
+      "option_index": 0,
+      "upgrades": {},
+      "formation": "",
+      "slot": "",
+      "card": "M163 VADS AA Platoon",
+      "size": "2x M163 VADS",
+      "points": 3
+    },
+    {
+      "unit_id": "TU157",
+      "option_index": 0,
+      "upgrades": {},
+      "formation": "",
+      "slot": "",
+      "card": "Marine HMMWV OP Observation Post",
+      "size": "1x HMMWV OP",
+      "points": 1
+    },
+    {
+      "unit_id": "TU156",
+      "option_index": 1,
+      "upgrades": {
+        "1": 1
+      },
+      "formation": "",
+      "slot": "",
+      "card": "Marine M109 Artillery Battery",
+      "size": "3x M109",
+      "points": 10
+    },
+    {
+      "unit_id": "TU112",
+      "option_index": 0,
+      "upgrades": {},
+      "formation": "",
+      "slot": "",
+      "card": "A-10 Warthog Fighter Flight",
+      "size": "2x A-10 Warthog",
+      "points": 10
+    },
+    {
+      "unit_id": "TU142",
+      "option_index": 1,
+      "upgrades": {},
+      "formation": "",
+      "slot": "",
+      "card": "Marine M60 Patton Tank Platoon",
+      "size": "4x M60 Patton",
+      "points": 16
+    },
+    {
+      "unit_id": "TU142",
+      "option_index": 1,
+      "upgrades": {},
+      "formation": "",
+      "slot": "",
+      "card": "Marine M60 Patton Tank Platoon",
+      "size": "4x M60 Patton",
+      "points": 16
+    }
+  ],
+  "total_points": 60
+}

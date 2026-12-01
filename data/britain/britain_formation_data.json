@@ -18,16 +18,8 @@
   "nation": "British",
   "formations": [
     {
-      "id": "british_challenger_armoured_squadron_romor",
-      "name": "Challenger Armoured Squadron (ROMOR)",
-      "hq": "TB201r",
-      "slots": [],
-      "exclusive": []
-    },
-    {
       "id": "british_fv432_mechanised_company",
       "name": "FV432 Mechanised Company",
-      "division": "",
       "hq": "TB104a",
       "slots": [
         {
@@ -114,7 +106,6 @@
     {
       "id": "british_lynx_airmobile_company",
       "name": "Lynx Airmobile Company",
-      "division": "",
       "hq": "TB116",
       "slots": [
         {
@@ -152,7 +143,6 @@
     {
       "id": "british_spartan_recce_squadron",
       "name": "Medium Recce Squadron",
-      "division": "",
       "hq": "TB110",
       "slots": [
         {
@@ -209,7 +199,6 @@
     {
       "id": "british_warrior_mechanised_company",
       "name": "Warrior Mechanised Company",
-      "division": "",
       "hq": "TB203",
       "slots": [
         {
@@ -297,7 +286,6 @@
     {
       "id": "british_wheeled_recce_squadron",
       "name": "Wheeled Recce Squadron",
-      "division": "",
       "hq": "TB207",
       "slots": [
         {
@@ -359,7 +347,6 @@
     {
       "id": "british_challenger_armoured_squadron",
       "name": "Challenger Armoured Squadron",
-      "division": "",
       "hq": "TB201",
       "slots": [
         {
@@ -447,7 +434,6 @@
     {
       "id": "british_chieftain_armoured_squadron",
       "name": "Chieftain Armoured Squadron",
-      "division": "",
       "hq": "TB101a",
       "slots": [
         {
@@ -521,32 +507,6 @@
       "_fowlist": {
         "code": "TB101a",
         "book": "British Forces"
-      }
-    },
-    {
-      "id": "britain_tb104b",
-      "name": "Fv432 Mechanised Company",
-      "division": "Irish Guards",
-      "hq": "TB104b",
-      "slots": [],
-      "exclusive": [],
-      "_source": "fowlist.com (tools/fetch_fowlist.py)",
-      "_fowlist": {
-        "code": "TB104b",
-        "book": "British Forces 2026"
-      }
-    },
-    {
-      "id": "britain_tb116a",
-      "name": "Lynx Airmobile Company",
-      "division": "Gordon Highlanders",
-      "hq": "TB116a",
-      "slots": [],
-      "exclusive": [],
-      "_source": "fowlist.com (tools/fetch_fowlist.py)",
-      "_fowlist": {
-        "code": "TB116a",
-        "book": "British Forces 2026"
       }
     },
     {
@@ -904,22 +864,16 @@
       }
     },
     {
-      "id": "britain_tb407",
-      "name": "Parachute Company",
-      "division": "The Parachute Regiment",
-      "hq": "TB407",
-      "slots": [],
-      "exclusive": [],
-      "_source": "fowlist.com (tools/fetch_fowlist.py)",
-      "_fowlist": {
-        "code": "TB407",
-        "book": "British Forces 2026"
-      }
-    },
-    {
       "id": "british_challenger_2_armoured_squadron_cam",
       "name": "Challenger 2 Armoured Squadron (CAM)",
       "hq": "TB301c",
+      "slots": [],
+      "exclusive": []
+    },
+    {
+      "id": "british_challenger_armoured_squadron_romor",
+      "name": "Challenger Armoured Squadron (ROMOR)",
+      "hq": "TB201r",
       "slots": [],
       "exclusive": []
     }

@@ -10,7 +10,10 @@ extends RefCounted
 ## Every card face has a thin grey outline to cut along. Drawing needs a window: it does not work headless.
 
 const CARD_MM := Vector2(110, 80)
-const GAP_MM := 6.0
+const GAP_MM := 5.0                     # between the cut lines of neighbouring cards
+## The flag of every face reaches this far past its cut line (CardFace.BLEED): half the gap, so the flags of
+## neighbouring cards meet and a cut a little off the line shows flag, not white paper.
+const BLEED_MM := GAP_MM / 2.0
 const A4_MM := Vector2(210, 297)
 const PAGE_MM := Vector2(297, 210)       # A4 landscape
 const JPEG_QUALITY := 0.9
@@ -67,9 +70,11 @@ static func places() -> Array:
 
 
 ## Where every card face goes. `flip_long_edge` (double-sided only): the printer turns the sheet over its long edge,
-## so the backs swap top and bottom instead of left and right. Returns pages: [{"size": Vector2 mm, "faces":
+## so the backs swap top and bottom instead of left and right. `back_offset` (double-sided only, mm, + = right / down
+## on the back page): moves every back to make up for a printer that prints the back side a little off
+## (AppSettings.print_back_offset, set in CardAlignDialog). Returns pages: [{"size": Vector2 mm, "faces":
 ## [{"card": index, "back": bool, "rect": Rect2 mm from the top-left}]}].
-static func layout(count: int, duplex: bool, flip_long_edge: bool = false) -> Array:
+static func layout(count: int, duplex: bool, flip_long_edge: bool = false, back_offset: Vector2 = Vector2.ZERO) -> Array:
 	var pages: Array = []
 	var spots: Array = places()
 	if duplex:
@@ -84,6 +89,7 @@ static func layout(count: int, duplex: bool, flip_long_edge: bool = false) -> Ar
 					b.position.y = PAGE_MM.y - r.end.y
 				else:
 					b.position.x = PAGE_MM.x - r.end.x
+				b.position += back_offset
 				backs.append({"card": i, "back": true, "rect": b})
 			pages.append({"size": PAGE_MM, "faces": fronts})
 			pages.append({"size": PAGE_MM, "faces": backs})
@@ -98,6 +104,22 @@ static func layout(count: int, duplex: bool, flip_long_edge: bool = false) -> Ar
 	return pages
 
 
+## The back-page offset (mm, for `layout`) that moves the backs by `seen` as seen through the sheet from the front
+## (AppSettings.print_back_offset): turned over the short edge left and right swap, over the long edge top and bottom.
+static func back_shift(seen: Vector2, flip_long_edge: bool) -> Vector2:
+	return Vector2(seen.x, -seen.y) if flip_long_edge else Vector2(-seen.x, seen.y)
+
+
+## A back page as seen through the sheet from the front: mirrored like the sheet is turned over.
+static func seen_from_front(back_page: Image, flip_long_edge: bool) -> Image:
+	var img: Image = back_page.duplicate()
+	if flip_long_edge:
+		img.flip_y()
+	else:
+		img.flip_x()
+	return img
+
+
 ## "" when card faces can be drawn here, else why not.
 static func render_problem() -> String:
 	if DisplayServer.get_name() == "headless":
@@ -110,55 +132,28 @@ static func render_problem() -> String:
 ## ("<name> page 1.png" ..., 10 pixels per mm = 254 dpi; print it at actual size). Returns "" or the error text.
 ## Must be awaited.
 static func export_pdf(host: Node, cards: Array, duplex: bool, path: String, progress: Callable = Callable(),
-		png_pages: bool = false, flip_long_edge: bool = false) -> String:
-	var problem: String = render_problem()
-	if problem != "":
-		return problem
-	if not host.is_inside_tree():
-		return Lang.t("The cards can only be drawn from a window that is open.")
-	var vp: SubViewport = SubViewport.new()
-	vp.size = Vector2i(CardFace.SIZE)
-	vp.disable_3d = true
-	vp.transparent_bg = false
-	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
-	host.add_child(vp)
+		png_pages: bool = false, flip_long_edge: bool = false, back_offset: Vector2 = Vector2.ZERO) -> String:
+	var drawn: Dictionary = await render_faces(host, cards, progress)
+	if str(drawn["error"]) != "":
+		return str(drawn["error"])
+	var faces: Dictionary = drawn["faces"]
 	var pdf: PdfDocument = PdfDocument.new()
 	var images: Dictionary = {}                 # "card index|back" -> pdf image index
-	var faces: Dictionary = {}                  # "card index|back" -> Image (only for png_pages)
-	var total: int = cards.size() * 2
-	var done: int = 0
-	for i in cards.size():
-		for side: bool in [false, true]:
-			var face: CardFace = CardFace.new().setup(cards[i]["unit"], side)
-			vp.add_child(face)
-			await RenderingServer.frame_post_draw
-			await RenderingServer.frame_post_draw
-			var img: Image = vp.get_texture().get_image()
-			vp.remove_child(face)
-			face.free()
-			if img == null or img.is_empty():
-				vp.queue_free()
-				return Lang.t("Could not draw the card %s.") % (cards[i]["unit"] as UnitData).display_name
-			img.convert(Image.FORMAT_RGB8)
-			images["%d|%s" % [i, side]] = pdf.add_jpeg(img.save_jpg_to_buffer(JPEG_QUALITY), img.get_width(), img.get_height())
-			if png_pages:
-				faces["%d|%s" % [i, side]] = img
-			done += 1
-			if progress.is_valid():
-				progress.call(done, total)
-	vp.queue_free()
-	var pages: Array = layout(cards.size(), duplex, flip_long_edge)
+	for key: String in faces:
+		var img: Image = faces[key]
+		images[key] = pdf.add_jpeg(img.save_jpg_to_buffer(JPEG_QUALITY), img.get_width(), img.get_height())
+	var pages: Array = layout(cards.size(), duplex, flip_long_edge, back_offset)
 	for page: Dictionary in pages:
 		var size: Vector2 = page["size"]
 		var p: int = pdf.add_page(size.x * PdfDocument.MM, size.y * PdfDocument.MM)
-		for f: Dictionary in page["faces"]:
+		for f: Dictionary in page["faces"]:                     # the faces with their flag bleed first ...
+			var full: Rect2 = (f["rect"] as Rect2).grow(BLEED_MM)
+			pdf.draw_image(p, int(images["%d|%s" % [int(f["card"]), bool(f["back"])]]), full.position.x * PdfDocument.MM,
+					(size.y - full.end.y) * PdfDocument.MM, full.size.x * PdfDocument.MM, full.size.y * PdfDocument.MM)
+		for f: Dictionary in page["faces"]:                     # ... then every cut line on top
 			var r: Rect2 = f["rect"]
-			var x: float = r.position.x * PdfDocument.MM
-			var y: float = (size.y - r.end.y) * PdfDocument.MM     # PDF measures from the bottom
-			var w: float = r.size.x * PdfDocument.MM
-			var h: float = r.size.y * PdfDocument.MM
-			pdf.draw_image(p, int(images["%d|%s" % [int(f["card"]), bool(f["back"])]]), x, y, w, h)
-			pdf.stroke_rect(p, x, y, w, h)
+			pdf.stroke_rect(p, r.position.x * PdfDocument.MM, (size.y - r.end.y) * PdfDocument.MM,      # PDF measures from the bottom
+					r.size.x * PdfDocument.MM, r.size.y * PdfDocument.MM)
 	var err: String = pdf.save(path)
 	if err != "" or not png_pages:
 		return err
@@ -169,6 +164,49 @@ static func export_pdf(host: Node, cards: Array, duplex: bool, path: String, pro
 		if e != OK:
 			return Lang.t("Could not write %s (error %d)") % [png, e]
 	return ""
+
+
+## Draws the front and back of every card in a SubViewport inside `host` (a node in the tree). `progress` is called
+## with (done, total) after every face. Returns {"faces": {"card index|back" -> Image (RGB8, CardFace.SIZE plus the
+## flag bleed all round)},
+## "error": "" or why not}. Must be awaited.
+static func render_faces(host: Node, cards: Array, progress: Callable = Callable()) -> Dictionary:
+	var problem: String = render_problem()
+	if problem != "":
+		return {"faces": {}, "error": problem}
+	if not host.is_inside_tree():
+		return {"faces": {}, "error": Lang.t("The cards can only be drawn from a window that is open.")}
+	var vp: SubViewport = SubViewport.new()
+	vp.size = Vector2i(CardFace.SIZE + Vector2.ONE * 2.0 * CardFace.BLEED)     # the card and its flag bleed
+	vp.disable_3d = true
+	vp.transparent_bg = false
+	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	host.add_child(vp)
+	var faces: Dictionary = {}
+	var total: int = cards.size() * 2
+	var done: int = 0
+	for i in cards.size():
+		for side: bool in [false, true]:
+			var face: CardFace = CardFace.new().setup(cards[i]["unit"], side)
+			face.position = Vector2.ONE * CardFace.BLEED
+			vp.add_child(face)
+			await RenderingServer.frame_post_draw
+			await RenderingServer.frame_post_draw
+			if not is_instance_valid(vp):
+				return {"faces": {}, "error": Lang.t("The cards can only be drawn from a window that is open.")}
+			var img: Image = vp.get_texture().get_image()
+			vp.remove_child(face)
+			face.free()
+			if img == null or img.is_empty():
+				vp.queue_free()
+				return {"faces": {}, "error": Lang.t("Could not draw the card %s.") % (cards[i]["unit"] as UnitData).display_name}
+			img.convert(Image.FORMAT_RGB8)
+			faces["%d|%s" % [i, side]] = img
+			done += 1
+			if progress.is_valid():
+				progress.call(done, total)
+	vp.queue_free()
+	return {"faces": faces, "error": ""}
 
 
 ## "<pdf name without .pdf> page N.png" next to the PDF.
@@ -183,12 +221,14 @@ static func page_image(page: Dictionary, faces: Dictionary) -> Image:
 	var img: Image = Image.create_empty(px.x, px.y, false, Image.FORMAT_RGB8)
 	img.fill(Color.WHITE)
 	var grey: Color = Color(0.6, 0.6, 0.6)
-	for f: Dictionary in page["faces"]:
-		var r: Rect2 = f["rect"]
-		var at: Vector2i = Vector2i((r.position * 10.0).round())
+	for f: Dictionary in page["faces"]:                         # the faces with their flag bleed first ...
 		var face: Image = faces.get("%d|%s" % [int(f["card"]), bool(f["back"])])
 		if face != null:
-			img.blit_rect(face, Rect2i(Vector2i.ZERO, face.get_size()), at)
+			var corner: Vector2i = Vector2i((((f["rect"] as Rect2).position - Vector2.ONE * BLEED_MM) * 10.0).round())
+			img.blit_rect(face, Rect2i(Vector2i.ZERO, face.get_size()), corner)
+	for f: Dictionary in page["faces"]:                         # ... then every cut line on top
+		var r: Rect2 = f["rect"]
+		var at: Vector2i = Vector2i((r.position * 10.0).round())
 		var s: Vector2i = Vector2i((r.size * 10.0).round())
 		img.fill_rect(Rect2i(at.x - 1, at.y - 1, s.x + 2, 1), grey)
 		img.fill_rect(Rect2i(at.x - 1, at.y + s.y, s.x + 2, 1), grey)

@@ -174,7 +174,7 @@ static func _armour_save(state: BattleState, w: WeaponData, shooter: UnitInstanc
 	var facing: String = str(rctx.get("facing", "front"))
 	var rng: int = int(rctx.get("range_cm", 0))
 	var heat: bool = TYRules.weapon_has(w, "HEAT")
-	var armour: int = TYRules.armour_value(target, facing, w)
+	var armour: int = TYRules.armour_value(target, facing, w, team)
 	var bonus: int = 1 if (rng > TYRules.LONG_RANGE_CM and not heat) else 0
 	var at: int = w.anti_tank
 	var bounce: int = at - armour - bonus + 1          # the die that makes the hit bounce off ("needs" only if 2..6)
@@ -183,7 +183,7 @@ static func _armour_save(state: BattleState, w: WeaponData, shooter: UnitInstanc
 	var total: int = roll + armour + bonus
 	_note("armour", roll, total > at, "%s: %d + %d = %d against %d" % [team.code, roll, armour + bonus, total, at])
 	var notes: String = ""
-	var special: String = TYRules.armour_rule(target, facing, w)
+	var special: String = TYRules.armour_rule(target, facing, w, team)
 	if special != "":
 		notes += Lang.t(", special rule %s against HEAT") % special
 	if bonus > 0:
@@ -210,7 +210,25 @@ static func _armour_save(state: BattleState, w: WeaponData, shooter: UnitInstanc
 	return await _bail(state, target, team)
 
 
+## Battle statistics: `shooter` rolled `dice` to-hit dice and scored `hits` (no-op when the battle is not recorded).
+static func _stats_roll(state: BattleState, shooter: UnitInstance, dice: int, hits: int) -> void:
+	if state.stats != null:
+		state.stats.record_roll(shooter, dice, hits)
+
+
 static func _resolve_allocation(state: BattleState, w: WeaponData, shooter: UnitInstance, target: UnitInstance,
+		alloc: Array, rctx: Dictionary) -> Dictionary:
+	var before: Dictionary = BattleStats.snapshot(state) if state.stats != null else {}
+	var res: Dictionary = await _resolve_allocation_inner(state, w, shooter, target, alloc, rctx)
+	if state.stats != null:
+		var n: int = 0
+		for entry in alloc:
+			n += int(entry["count"])
+		state.stats.credit(state, shooter, w.weapon_name, target, n, before)
+	return res
+
+
+static func _resolve_allocation_inner(state: BattleState, w: WeaponData, shooter: UnitInstance, target: UnitInstance,
 		alloc: Array, rctx: Dictionary) -> Dictionary:
 	var destroyed: int = 0
 	var bailed: int = 0
@@ -423,6 +441,7 @@ static func fire_weapon(state: BattleState, shooter: UnitInstance, widx: int, te
 			Lang.t("%s: %s at %s with %s") % ["Defensive Fire" if defensive else "To hit", shooter.label, target.label, w.weapon_name])
 	var hits: int = roll["hits"]
 	state.log_line(Lang.t("   dice: %s  ->  [b]%d hit(s)[/b]") % [TYRules.fmt_dice(roll["results"]), hits])
+	_stats_roll(state, shooter, (roll["results"] as Array).size(), hits)
 
 	if not defensive:
 		shooter.fired_weapons[widx] = true
@@ -504,6 +523,7 @@ static func fire_models(state: BattleState, shooter: UnitInstance, models: Array
 		roll = await TYRules.roll_to_hit(plan["dice"], plan["needed"], what)
 		state.log_line(Lang.t("   dice: %s  ->  [b]%d hit(s)[/b]") % [TYRules.fmt_dice(roll["results"]), int(roll["hits"])])
 	var hits: int = roll["hits"]
+	_stats_roll(state, shooter, (roll["results"] as Array).size(), hits)
 	if not defensive:
 		for m: TeamState in models:
 			m.fired[widx] = true
@@ -654,9 +674,12 @@ static func volley_groups(state: BattleState, shooters: Array, weapon_name: Stri
 ## Splits a volley into parts with one shooting unit and one target unit each, the shape fire_models takes.
 ## shooters: models of one kind from any of the player's units; targets: models of any enemy units, shots[i] aimed
 ## at targets[i]. The shots are handed to the shooting units in the order they were picked, each up to its
-## models x ROF. Returns {"ok", "error", "groups" (volley_groups), "parts": [{"group", "shooter", "models", "widx",
+## models x ROF. `keys` (optional, one per target): targets of one unit with different keys go into different parts
+## (each target model has its own range and situation; the key says which models share one).
+## Returns {"ok", "error", "groups" (volley_groups), "parts": [{"group", "shooter", "models", "widx",
 ## "target", "targets", "shots"}]}.
-static func split_volley(state: BattleState, shooters: Array, weapon_name: String, targets: Array, shots: Array) -> Dictionary:
+static func split_volley(state: BattleState, shooters: Array, weapon_name: String, targets: Array, shots: Array,
+		keys: Array = []) -> Dictionary:
 	var groups: Array = volley_groups(state, shooters, weapon_name)
 	var out: Dictionary = {"ok": true, "error": "", "groups": groups, "parts": []}
 	if groups.is_empty():
@@ -684,7 +707,7 @@ static func split_volley(state: BattleState, shooters: Array, weapon_name: Strin
 				out["error"] = "More shots are aimed than the chosen models have (models x ROF)."
 				return out
 			var take: int = mini(n, left)
-			var key: String = "%d_%d" % [gi, tu.get_instance_id()]
+			var key: String = "%d_%d_%s" % [gi, tu.get_instance_id(), str(keys[i]) if i < keys.size() else ""]
 			if not lookup.has(key):
 				lookup[key] = (out["parts"] as Array).size()
 				var g: Dictionary = groups[gi]
@@ -702,14 +725,22 @@ static func split_volley(state: BattleState, shooters: Array, weapon_name: Strin
 	return out
 
 
-## Plans every part of a split volley (no rolling). ctx_for: target UnitInstance -> shooting ctx (range, facing,
-## concealed ...) for that target unit. Returns {"ok", "error", "plans" (one per part, same order)}.
+## The shooting ctx of one part of a volley: ctx_for keyed by the part's first target model, else by its target unit.
+static func part_ctx(ctx_for: Dictionary, part: Dictionary) -> Dictionary:
+	var tms: Array = part["targets"]
+	if not tms.is_empty() and ctx_for.has(tms[0]):
+		return (ctx_for[tms[0]] as Dictionary).duplicate()
+	return (ctx_for.get(part["target"], {}) as Dictionary).duplicate()
+
+
+## Plans every part of a split volley (no rolling). ctx_for: target TeamState (or target UnitInstance) -> shooting
+## ctx (range, facing, concealed ...) for it. Returns {"ok", "error", "plans" (one per part, same order)}.
 static func plan_volley(split: Dictionary, ctx_for: Dictionary) -> Dictionary:
 	if not split["ok"]:
 		return {"ok": false, "error": split["error"], "plans": []}
 	var plans: Array = []
 	for part in split["parts"]:
-		var c: Dictionary = (ctx_for.get(part["target"], {}) as Dictionary).duplicate()
+		var c: Dictionary = part_ctx(ctx_for, part)
 		c["shots"] = part["shots"]
 		var plan: Dictionary = plan_models(part["shooter"], part["models"], int(part["widx"]), part["target"], part["targets"], c)
 		if not plan["ok"]:
@@ -784,7 +815,7 @@ static func fire_volley(state: BattleState, split: Dictionary, ctx_for: Dictiona
 	var rolls_for: Array = await volley_dice(state, split["parts"], check["plans"])
 	for i in (split["parts"] as Array).size():
 		var part: Dictionary = split["parts"][i]
-		var c: Dictionary = (ctx_for.get(part["target"], {}) as Dictionary).duplicate()
+		var c: Dictionary = part_ctx(ctx_for, part)
 		c["shots"] = part["shots"]
 		c["volley"] = true
 		c["rolls"] = rolls_for[i]
@@ -898,6 +929,7 @@ static func bombard_under(state: BattleState, shooter: UnitInstance, widx: int, 
 			shooter.label, w.weapon_name, target.label])
 	var hits: int = roll["hits"]
 	state.log_line(Lang.t("   dice: %s  ->  [b]%d hit(s)[/b]") % [TYRules.fmt_dice(roll["results"]), hits])
+	_stats_roll(state, shooter, under, hits)
 
 	shooter.bombarded_this_turn = true
 	shooter.shot_this_turn = true
@@ -1023,6 +1055,7 @@ static func assault_attack(state: BattleState, attacker: UnitInstance, att_teams
 	var roll: Dictionary = await TYRules.roll_to_hit(dice, needed, Lang.t("Assault to hit: %s against %s") % [attacker.label, defender.label])
 	var hits: int = roll["hits"]
 	state.log_line(Lang.t("   dice: %s  ->  [b]%d hit(s)[/b]") % [TYRules.fmt_dice(roll["results"]), hits])
+	_stats_roll(state, attacker, dice, hits)
 	var destroyed: int = 0
 	var bailed: int = 0
 	if hits > 0:

@@ -1,0 +1,135 @@
+{
+  "_help": "Cards made, copied or changed in the program (Cards > New card / Edit / Copy). They replace the card with the same id in data/britain/britain_units.json. Remove one with 'Restore original' or 'Delete card'.",
+  "nation": "British",
+  "prefix": "britain",
+  "units": [
+    {
+      "id": "TB201",
+      "name": "Challenger Armoured Squadron",
+      "nation": "British",
+      "category": "armored",
+      "unit_type": "Tank Formation",
+      "special_rules": [
+        "Chobham Armour",
+        "Thermal Imaging"
+      ],
+      "tactical": 25,
+      "terrain_dash": 40,
+      "cross_dash": 60,
+      "road_dash": 70,
+      "cross_skill": 2,
+      "courage": 3,
+      "morale": 3,
+      "rally": 0,
+      "remount": 3,
+      "skill": 2,
+      "assault": 3,
+      "counterattack": 3,
+      "is_hit_on": 4,
+      "save": 0,
+      "armour_front": 20,
+      "armour_side": 8,
+      "armour_top": 2,
+      "options": [
+        {
+          "label": "1x Challenger",
+          "models": 1,
+          "transport_models": 0,
+          "points": 11,
+          "points_dynamic": 8,
+          "composition": [
+            {
+              "count": 1.0,
+              "name": "Challenger"
+            }
+          ]
+        },
+        {
+          "label": "1x Challenger (ROMOR)",
+          "models": 1,
+          "transport_models": 0,
+          "points": 13,
+          "points_dynamic": 9,
+          "composition": [
+            {
+              "count": 1.0,
+              "name": "Challenger (ROMOR)"
+            }
+          ]
+        },
+        {
+          "label": "2x Challenger",
+          "models": 2,
+          "transport_models": 0,
+          "points": 22,
+          "points_dynamic": 17,
+          "composition": [
+            {
+              "count": 2.0,
+              "name": "Challenger"
+            }
+          ]
+        },
+        {
+          "label": "2x Challenger (ROMOR)",
+          "models": 2,
+          "transport_models": 0,
+          "points": 26,
+          "points_dynamic": 18,
+          "composition": [
+            {
+              "count": 2.0,
+              "name": "Challenger (ROMOR)"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": "120mm L11 gun",
+          "range_cm_min": 0,
+          "range_cm": 100,
+          "rof_static": 2,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 22,
+          "firepower": 2,
+          "rules": [
+            "Brutal",
+            "Laser Rangefinder",
+            "Smoke",
+            "Stabiliser"
+          ]
+        },
+        {
+          "name": "7.62mm AA MG",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 3,
+          "rof_moving": 3,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        },
+        {
+          "name": "Additional 7.62mm MG",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    }
+  ]
+}

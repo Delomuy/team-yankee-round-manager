@@ -94,7 +94,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TSV102",
@@ -171,7 +172,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TSV108",
@@ -257,7 +259,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TSV104",
@@ -446,7 +449,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TSV111",
@@ -517,7 +521,8 @@
       ],
       "max_copies": 2,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TSV117",
@@ -587,7 +592,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TSV112",
@@ -675,7 +681,8 @@
       ],
       "max_copies": 2,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TSV113",
@@ -749,7 +756,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TSV106",
@@ -834,7 +842,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TSV114",
@@ -921,7 +930,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TSV110",
@@ -993,7 +1003,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TSV116",
@@ -1106,7 +1117,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TSV101",
@@ -1196,7 +1208,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": true
     },
     {
       "id": "TSV103",
@@ -1285,7 +1298,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": true
     },
     {
       "id": "TSV115",
@@ -1355,7 +1369,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     },
     {
       "id": "TSV107",
@@ -1454,7 +1469,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": true
     },
     {
       "id": "TSV105",
@@ -1514,7 +1530,8 @@
       ],
       "max_copies": 1,
       "exclusive_with": [],
-      "formation_only": false
+      "formation_only": false,
+      "hq": false
     }
   ]
 }

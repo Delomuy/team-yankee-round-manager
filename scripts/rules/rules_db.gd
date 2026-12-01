@@ -41,6 +41,17 @@ static func count() -> int:
 	return _count
 
 
+## The name of every rule that has a description (one per rule, as the file spells it).
+static func names() -> Array[String]:
+	_ensure_loaded()
+	var out: Array[String] = []
+	for k in _by_key:
+		var entries: Array = _by_key[k]
+		if not entries.is_empty():
+			out.append(str((entries[0] as Dictionary)["name"]))
+	return out
+
+
 static func _ensure_loaded() -> void:
 	if _loaded:
 		return
@@ -160,6 +171,75 @@ static func card_text(rule_name: String, nation: String = "") -> String:
 		if String(e["short"]) != "":
 			return String(e["short"])
 	return String((entries[0] as Dictionary)["text"]) if not entries.is_empty() else ""
+
+
+## Every version of a rule (used by RuleLibrary): your own descriptions first, then the general rule, then the
+## national versions by nation label. Unlike find(), versions of other nations are never left out.
+static func versions(rule_name: String) -> Array:
+	_ensure_loaded()
+	var hits: Array = []
+	for k in candidates(rule_name):
+		if _by_key.has(k):
+			hits = (_by_key[k] as Array).duplicate()
+			break
+	hits.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		var ra: int = 0 if bool(a["extra"]) else (1 if String(a["nation"]) == "" else 2)
+		var rb: int = 0 if bool(b["extra"]) else (1 if String(b["nation"]) == "" else 2)
+		if ra != rb:
+			return ra < rb
+		return nation_label(String(a["nation"])) < nation_label(String(b["nation"])))
+	return hits
+
+
+## Every rule name, sorted alphabetically (accents ignored).
+static func sorted_names() -> Array[String]:
+	var out: Array[String] = names()
+	out.sort_custom(func(a: String, b: String) -> bool: return make_key(a) < make_key(b))
+	return out
+
+
+## The rule's name, nations and texts in lower case, for searching inside the descriptions.
+static func search_text(rule_name: String) -> String:
+	var parts: PackedStringArray = [rule_name]
+	for e: Dictionary in versions(rule_name):
+		parts.append(nation_label(String(e["nation"])))
+		parts.append(String(e["category"]))
+		parts.append(String(e["flavor"]))
+		parts.append(String(e["text"]))
+	return " ".join(parts).to_lower()
+
+
+## "General" / the nations that have a version of the rule, e.g. "American, British".
+static func nations_text(rule_name: String) -> String:
+	var parts: PackedStringArray = []
+	for e: Dictionary in versions(rule_name):
+		var s: String = Lang.t("Your own") if bool(e["extra"]) else (Lang.t("General") if String(e["nation"]) == "" \
+				else nation_label(String(e["nation"])))
+		if not parts.has(s):
+			parts.append(s)
+	return ", ".join(parts)
+
+
+## The rule library's text for a rule: every version, each with its source line.
+static func library_bbcode(rule_name: String) -> String:
+	var entries: Array = versions(rule_name)
+	if entries.is_empty():
+		return describe_bbcode(rule_name)
+	var t: String = "[font_size=26][b]%s[/b][/font_size]\n" % _esc(String((entries[0] as Dictionary)["name"]))
+	if entries.size() > 1:
+		t += Lang.t("[color=#6b6b6b]%d versions: %s[/color]\n") % [entries.size(), _esc(nations_text(rule_name))]
+	for i in entries.size():
+		var e: Dictionary = entries[i]
+		t += "\n" if i == 0 else "\n[color=#555555]__________________________________________[/color]\n\n"
+		if entries.size() > 1:
+			var who: String = Lang.t("Your own description") if bool(e["extra"]) else (Lang.t("General rule") \
+					if String(e["nation"]) == "" else nation_label(String(e["nation"])))
+			t += "[font_size=19][b]%s[/b][/font_size]\n" % _esc(who)
+		t += "[color=#6b6b6b]%s[/color]\n\n" % _esc(source_line(e))
+		if String(e["flavor"]) != "":
+			t += "[i][color=#5c5c5c]%s[/color][/i]\n\n" % _esc(String(e["flavor"]))
+		t += _esc(String(e["text"])) + "\n"
+	return t
 
 
 static func has(rule_name: String, nation: String = "") -> bool:

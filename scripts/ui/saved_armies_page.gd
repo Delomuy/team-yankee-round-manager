@@ -1,7 +1,7 @@
 class_name SavedArmiesPage
 extends VBoxContainer
 ## The Saved armies page of the Armies section (ArmyFiles: one NAME_NATION_army.json per army in saved_army/).
-##   top:     Back, Import file..., Export all as .zip..., Import .zip..., Open folder
+##   top:     Back, Open folder (importing and exporting saved armies: Import, export and print, ExportDialog)
 ##   left:    the players' armies with whether each is saved, and Save / Save all
 ##   right:   every saved army (name, nation, formation, points, units, date) with Load as player N / as a new
 ##            player, Delete, and a description box written straight into the file (ArmyFiles.set_description)
@@ -18,7 +18,6 @@ var _status: Label
 var _players: VBoxContainer
 var _list: VBoxContainer
 var _folder_note: Label
-var _file_dialog: FileDialog
 
 
 func _init() -> void:
@@ -29,15 +28,6 @@ func _init() -> void:
 	var h: Label = UIUtil.heading("Saved armies")
 	h.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(h)
-	var imp: Button = UIUtil.button("Import file...", _on_import)
-	imp.tooltip_text = "Copy a saved army file from anywhere (another computer, a friend ...) into the saved_army folder"
-	top.add_child(imp)
-	var zip_out: Button = UIUtil.button("Export all as .zip...", _choose_zip.bind(true))
-	zip_out.tooltip_text = "Save every saved army in one .zip file"
-	top.add_child(zip_out)
-	var zip_in: Button = UIUtil.button("Import .zip...", _choose_zip.bind(false))
-	zip_in.tooltip_text = "Copy the saved armies of a .zip file into the saved_army folder (asks before replacing any)"
-	top.add_child(zip_in)
 	top.add_child(UIUtil.button("Open folder", func() -> void:
 		if not DirAccess.dir_exists_absolute(ArmyFiles.folder()):
 			DirAccess.make_dir_recursive_absolute(ArmyFiles.folder())
@@ -100,7 +90,7 @@ func _player_row(i: int) -> Control:
 	row.add_child(lbl)
 	row.add_child(UIUtil.button("Save", save_player.bind(i)))
 	v.add_child(row)
-	v.add_child(UIUtil.label(saved_text(a), UIUtil.GOOD if a.is_saved() else Color(0.35, 0.35, 0.35)))
+	v.add_child(UIUtil.label(saved_text(a), UIUtil.GOOD if a.is_saved() else UIUtil.MUTED))
 	return v
 
 
@@ -140,7 +130,7 @@ func _file_row(info: Dictionary) -> Control:
 		detail = Lang.t("%d pts, %d units, %s   -   %s   -   saved %s") % [int(info["points"]), int(info["units"]),
 				(Lang.t("formation: ") + str(info["formation"])) if str(info["formation"]) != "" else "no formation",
 				str(info["file"]), when]
-	var d: Label = UIUtil.label(detail, UIUtil.BAD if str(info["error"]) != "" else Color(0.3, 0.3, 0.3))
+	var d: Label = UIUtil.label(detail, UIUtil.BAD if str(info["error"]) != "" else UIUtil.MUTED)
 	d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(d)
 	if str(info["error"]) == "":
@@ -177,9 +167,25 @@ func _description_box(path: String, text: String) -> TextEdit:
 
 # ------------------------------------------------------------------ saving
 
-## Saves player `i`'s army (asks first when it would replace the file of another army).
+## Saves player `i`'s army: first asks for its name and description (filled in with the current ones; a name another
+## saved army or player's army has is refused, ArmyFiles.name_use).
 func save_player(i: int) -> void:
 	var a: Army = ArmyManager.roster[i]
+	ArmyNameDialog.open(self, Lang.t("Save army"), Lang.t("Save"),
+			Lang.t("Player %d's army is saved under this name and description.") % (i + 1), a.army_name, a.description,
+			func(n: String) -> String: return ArmyFiles.name_use(n, a, a.saved_path),
+			func(n: String, d: String) -> void: save_player_as(i, n, d))
+
+
+## Renames player `i`'s army, sets its description and saves it (asks first when it would still replace the file of
+## another army, e.g. one renamed by hand).
+func save_player_as(i: int, army_name: String, description: String) -> void:
+	var a: Army = ArmyManager.roster[i]
+	var renamed: bool = a.army_name != army_name
+	a.army_name = army_name
+	a.description = description
+	if renamed:
+		roster_changed.emit()
 	if ArmyFiles.would_replace_other(a):
 		_confirm("Replace saved army",
 				Lang.t("There is already a saved army called %s.\nReplace it with %s's army?") % [ArmyFiles.file_name(a), a.army_name],
@@ -200,7 +206,7 @@ func _on_save_all() -> void:
 	var done: PackedStringArray = []
 	var skipped: PackedStringArray = []
 	for a: Army in ArmyManager.roster:
-		if ArmyFiles.would_replace_other(a):
+		if ArmyFiles.would_replace_other(a) or ArmyFiles.name_use(a.army_name, a, a.saved_path) != "":
 			skipped.append(a.army_name)
 			continue
 		var err: String = ArmyFiles.save(a)
@@ -211,7 +217,7 @@ func _on_save_all() -> void:
 		done.append(a.army_name)
 	var text: String = Lang.t("Saved: %s.") % ", ".join(done) if not done.is_empty() else "Nothing saved."
 	if not skipped.is_empty():
-		text += Lang.t(" Not saved, a saved army with the same name and nation exists (use its own Save button to replace it): %s.") % ", ".join(skipped)
+		text += Lang.t(" Not saved, another army has the same name (use its own Save button to give it another one): %s.") % ", ".join(skipped)
 	_set_status(text, not skipped.is_empty())
 	refresh()
 
@@ -266,108 +272,6 @@ func _on_delete(info: Dictionary) -> void:
 				refresh())
 
 
-# ------------------------------------------------------------------ import from anywhere
-
-func _on_import() -> void:
-	if _file_dialog == null:
-		_file_dialog = FileDialog.new()
-		_file_dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
-		_file_dialog.access = FileDialog.ACCESS_FILESYSTEM
-		_file_dialog.title = "Import a saved army"
-		_file_dialog.filters = PackedStringArray(["*.json ; Saved armies"])
-		_file_dialog.use_native_dialog = true
-		_file_dialog.file_selected.connect(import_from)
-		add_child(_file_dialog)
-	_file_dialog.popup_centered_ratio(0.7)
-
-
-## Copies a saved army file into the saved_army folder (asks before replacing one with the same name and nation).
-func import_from(source: String) -> void:
-	var res: Dictionary = ArmyFiles.load_file(source)
-	var a: Army = res["army"]
-	if a == null:
-		_set_status(str(res["error"]), true)
-		return
-	var target: String = ArmyFiles.path_for(a)
-	if ProjectSettings.globalize_path(target) == ProjectSettings.globalize_path(source):
-		_set_status("That file is already in the saved_army folder.", false)
-		return
-	if FileAccess.file_exists(target):
-		_confirm("Replace saved army", Lang.t("There is already a saved army called %s.\nReplace it with the imported one?") % target.get_file(),
-				"Replace", _do_import.bind(source))
-		return
-	_do_import(source)
-
-
-func _do_import(source: String) -> void:
-	var r: Dictionary = ArmyFiles.import_file(source)
-	if str(r["error"]) != "":
-		_set_status(str(r["error"]), true)
-	else:
-		_set_status(Lang.t("Imported as %s. Load it into a player below.") % str(r["path"]).get_file(), false)
-	refresh()
-
-
-# ------------------------------------------------------------------ every saved army as one .zip file
-
-## Opens a file explorer to export (`save` true) or import a zip of saved armies.
-func _choose_zip(save: bool) -> void:
-	var fd: FileDialog = FileDialog.new()
-	fd.access = FileDialog.ACCESS_FILESYSTEM
-	fd.use_native_dialog = true
-	fd.filters = PackedStringArray(["*.zip ; Zip files"])
-	fd.file_mode = FileDialog.FILE_MODE_SAVE_FILE if save else FileDialog.FILE_MODE_OPEN_FILE
-	fd.title = Lang.t("Export all saved armies") if save else Lang.t("Import saved armies")
-	if save:
-		fd.current_file = "TY helper saved armies.zip"
-	fd.file_selected.connect(func(path: String) -> void:
-		fd.queue_free()
-		if save:
-			export_zip(path)
-		else:
-			import_zip(path))
-	fd.canceled.connect(fd.queue_free)
-	add_child(fd)
-	fd.popup_centered_ratio(0.7)
-
-
-func export_zip(path: String) -> void:
-	if path.get_extension().to_lower() != "zip":
-		path += ".zip"
-	var res: Dictionary = ArmyFiles.export_zip(path)
-	if str(res["error"]) != "":
-		_set_status(str(res["error"]), true)
-	else:
-		_set_status(Lang.t("%d saved army file(s) exported to %s") % [int(res["count"]), path], false)
-
-
-## Reads the zip and asks before copying its armies into the saved_army folder.
-func import_zip(path: String) -> void:
-	var read: Dictionary = ArmyFiles.read_zip(path)
-	var skipped: Array = read["skipped"]
-	var left_out: String = ""
-	if not skipped.is_empty():
-		left_out = "\n\n" + Lang.t("Left out (%d):") % skipped.size() + "\n- " + "\n- ".join(PackedStringArray(skipped.slice(0, 10)))
-		if skipped.size() > 10:
-			left_out += "\n- ..."
-	if str(read["error"]) != "":
-		_set_status(str(read["error"]) + left_out.replace("\n", " "), true)
-		return
-	var files: Dictionary = read["files"]
-	var replace: Array = read["replace"]
-	var text: String = Lang.t("The zip holds %d saved army file(s).") % files.size()
-	if not replace.is_empty():
-		text += "\n\n" + Lang.t("These replace saved armies with the same name and nation:") + "\n- " \
-				+ "\n- ".join(PackedStringArray(replace.slice(0, 15))) + ("\n- ..." if replace.size() > 15 else "")
-	_confirm("Import saved armies", text + left_out, "Import", func() -> void:
-		var res: Dictionary = ArmyFiles.import_zip_files(files)
-		if str(res["error"]) != "":
-			_set_status(str(res["error"]), true)
-		else:
-			_set_status(Lang.t("Imported %d saved army file(s). Load them into a player below.") % int(res["count"]), false)
-		refresh())
-
-
 # ------------------------------------------------------------------ small helpers
 
 func _set_status(text: String, bad: bool) -> void:
@@ -376,12 +280,4 @@ func _set_status(text: String, bad: bool) -> void:
 
 
 func _confirm(title_text: String, text: String, ok: String, action: Callable) -> void:
-	var dlg: ConfirmationDialog = ConfirmationDialog.new()
-	dlg.title = title_text
-	dlg.dialog_text = text
-	dlg.ok_button_text = ok
-	dlg.confirmed.connect(action)
-	dlg.confirmed.connect(dlg.queue_free)
-	dlg.canceled.connect(dlg.queue_free)
-	(get_tree().root if is_inside_tree() else self as Node).add_child(dlg)   # also when the page is hidden (overview)
-	dlg.popup_centered()
+	UIUtil.confirm(self, title_text, text, ok, action)

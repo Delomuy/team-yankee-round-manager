@@ -280,10 +280,10 @@ static func default_teams_for_weapon(u: UnitInstance, w: WeaponData) -> int:
 
 ## Special armour only counts against HEAT weapons. The Armour rating is the better of the basic
 ## rating and the special armour rating (FM101).
-static func special_armour_vs_heat(u: UnitInstance, facing: String, w: WeaponData) -> int:
+static func special_armour_vs_heat(u: UnitInstance, facing: String, w: WeaponData, model: TeamState = null) -> int:
 	var best: int = 0
 	var tandem: bool = weapon_has(w, "Tandem Warhead")
-	for r in u.data.special_rules:
+	for r in u.armour_rules(model):
 		var n: String = norm(r)
 		if n.begins_with("bazooka"):
 			if facing == "side" or (facing == "front" and BAZOOKA_FRONT_NATIONS.has(u.data.nation)):
@@ -304,13 +304,14 @@ static func special_armour_vs_heat(u: UnitInstance, facing: String, w: WeaponDat
 
 
 ## Which special armour rule gives the rating armour_value() returns ("" = the plain rating of the card).
-static func armour_rule(target: UnitInstance, facing: String, w: WeaponData) -> String:
+## `model` = the model hit (its armour version may have other ratings / rules); null = the card's.
+static func armour_rule(target: UnitInstance, facing: String, w: WeaponData, model: TeamState = null) -> String:
 	if not weapon_has(w, "HEAT"):
 		return ""
-	var special: int = special_armour_vs_heat(target, facing, w)
-	if special <= target.armour(facing):
+	var special: int = special_armour_vs_heat(target, facing, w, model)
+	if special <= target.armour(facing, model):
 		return ""
-	for r in target.data.special_rules:
+	for r in target.armour_rules(model):
 		var n: String = norm(r)
 		for key in ["bazooka", "bdd", "chobham", "era", "appliqu", "slat"]:
 			if n.begins_with(key):
@@ -318,11 +319,30 @@ static func armour_rule(target: UnitInstance, facing: String, w: WeaponData) -> 
 	return Lang.t("special armour")
 
 
-static func armour_value(target: UnitInstance, facing: String, w: WeaponData) -> int:
-	var base: int = target.armour(facing)
+static func armour_value(target: UnitInstance, facing: String, w: WeaponData, model: TeamState = null) -> int:
+	var base: int = target.armour(facing, model)
 	if weapon_has(w, "HEAT"):
-		base = maxi(base, special_armour_vs_heat(target, facing, w))
+		base = maxi(base, special_armour_vs_heat(target, facing, w, model))
 	return base
+
+
+## "" when every model of `models` has the same armour against `w`; else "Armour differs by version: 18 (TA1 M1
+## Abrams, TA2 M1 Abrams), 19 (TA3 IPM1 Abrams)." (a card with two armour types, ArmoredUnitData.armour_variants).
+static func armour_mix_text(target: UnitInstance, models: Array, facing: String, w: WeaponData) -> String:
+	var by: Dictionary = {}                 # armour -> Array of "code kind" (plain Array: packed arrays are values)
+	for m: TeamState in models:
+		var a: int = armour_value(target, facing, w, m)
+		if not by.has(a):
+			by[a] = []
+		(by[a] as Array).append("%s %s" % [m.code, m.shown_kind()])
+	if by.size() < 2:
+		return ""
+	var parts: PackedStringArray = []
+	var keys: Array = by.keys()
+	keys.sort()
+	for a in keys:
+		parts.append("%d (%s)" % [a, ", ".join(PackedStringArray(by[a]))])
+	return Lang.t("Armour differs by version: %s.") % ", ".join(parts)
 
 
 # ------------------------------------------------------------------ who can shoot what

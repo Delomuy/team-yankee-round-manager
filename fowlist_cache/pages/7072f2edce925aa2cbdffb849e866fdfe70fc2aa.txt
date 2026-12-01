@@ -1,0 +1,1644 @@
+<!DOCTYPE html><html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=0.7">
+
+    <meta http-equiv="Content-Type" content="text/html" charset="utf-8" />
+    <script src="jquery-3.7.0.min.js"></script>
+    <script src="masonry.pkgd.min.js"></script>
+    <script src="index.js?v=1.51"></script>
+    <link rel='stylesheet' href="css/menu.css?v=1.51">
+    <link rel='stylesheet' href='css/nations.css?v=1.51'>
+    <link rel='stylesheet' href='css/index.css?v=1.51'>
+    <link rel='stylesheet' href='css/cardNotes.css?v=1.51'>
+    <title>TY List - NATO: ANZAC Forces</title>
+    <link rel="icon" type="image/x-icon" href="img/ANZAC.svg">
+    <script>
+        const linkQuery = "pd=TY&ntn=ANZAC&Book=TAU001&nOF=1&F1=TAU103a&F1-1=TAU103a&F1-1c=1TAU103a1&F1-2=TAU104&F1-2c=7TAU1041&F1-3=TAU104&F1-3c=7TAU1041";
+    </script>
+</head>
+<body>
+
+<header id="main-header">
+
+<div class="logo">
+  <span id="openMenuButtonSpan" class="hamburger" onclick="openNav()">☰</span>
+  <a href="index.php?pd=TY&ntn=ANZAC&Book=TAU001&nOF=1&F1=TAU103a&F1-1=TAU103a&F1-1c=1TAU103a1&F1-2=TAU104&F1-2c=7TAU1041&F1-3=TAU104&F1-3c=7TAU1041"> <img src="img/Card.svg" alt=""> <span id="fowListLogo">FOWList</span></a>
+</div>
+<nav>
+  <a href="showLists.php">View all lists</a>
+  <a listPrint href="listPrintGet.php?pd=TY&ntn=ANZAC&Book=TAU001&nOF=1&F1=TAU103a&F1-1=TAU103a&F1-1c=1TAU103a1&F1-2=TAU104&F1-2c=7TAU1041&F1-3=TAU104&F1-3c=7TAU1041&cost=S7QysqoutjK2UkpyLlGyTrQytKrOtDIEMowhDAg2AmJzIDYG07W1YB1pKDqA2BQoAwA"><img class='buttonImage' src='img/viewList.svg' alt='View List' title='View List'> View List</a>
+  <a listPrintBf href="listPrintGetBFStyle.php?pd=TY&ntn=ANZAC&Book=TAU001&nOF=1&F1=TAU103a&F1-1=TAU103a&F1-1c=1TAU103a1&F1-2=TAU104&F1-2c=7TAU1041&F1-3=TAU104&F1-3c=7TAU1041&cost=S7QysqoutjK2UkpyLlGyTrQytKrOtDIEMowhDAg2AmJzIDYG07W1YB1pKDqA2BQoAwA"><img class='buttonImage' src='img/viewListBF.svg' alt='View List Bf style' title='View List Bf style'> View List BF style</a>
+  <a id="manualLink" href="https://github.com/fowlist/FowList/wiki/User-Manual">User manual</a>
+  <a id="tyLink" href="https://fowlist.com">WWII</a>
+  
+</nav>
+      <div class="pointsSpacer"> </div>
+  
+</header>
+<nav class="sidebar" id="sidebar">
+  <span id="navClosebtn" class="closebtn" onclick="closeNav()">&times;</span>
+  
+  <form id="loginForm" method="post" action="/ty/index.php?pd=TY&ntn=ANZAC&Book=TAU001&nOF=1&F1=TAU103a">
+          <div class="input-group">
+
+      </div>
+
+
+  
+              <div class="input-group">
+        <label>Username</label><br>
+        <input type="text" name="username">
+      </div>
+      <div class="input-group">
+        <label>Password</label><br>
+        <input type="password" name="password">
+      </div>
+      <div class="input-group">
+        <button type="submit" class="btn" name="login_user">Login</button>
+      </div>
+      <div class="input-group">
+        Not a member?
+        <a href="createUser.htm">Sign Up</a>
+      </div>   
+      <div class="input-group">
+        Forgot password?
+        <a href="initiate_reset_password.php"> Reset password</a>
+      </div>  
+        
+      <div class='input-group'></div>   </form>
+  <a href="https://breakthroughassault.co.uk/category/podcast/shoot-and-scoot/">    <div class="sponsor">
+        <div>
+        <img src="https://breakthroughassault.co.uk/wp-content/uploads/2022/07/newlogo_big-150x150.png" alt="shoot and scoot" style="width: 100px;">
+        </div>
+        <div>
+        Thanks to Shoot and scoot podcast for sponsoring the site.
+        </div>
+
+        </div></a>
+        <div class="disclaimer">Disclamer:<br>
+        This is a free unofficial alternative tool to generate lists for flames of war. It is a complement to the books and cards, bought either physical or from here: <a href="https://forces.flamesofwar.com">the official tool</a>. For validating lists for tournament play use official tool.</div>
+          <div class="theme-selector">
+            <label for="theme">Theme: </label>
+            <select id="theme" onchange="changeTheme(this.value)">
+              <option value="default">Default</option>
+              <option value="modern">Modern</option>
+              <option value="earthy">Earthy</option>
+              <option value="dark">Dark</option>
+              <option value="german">German</option>
+              <option value="american">American</option>
+              <option value="british">British</option>
+              <option value="soviet">Soviet</option>
+              <option value="finnish">Finnish</option>
+              <option value="hungarian">Hungarian</option>
+              <option value="romanian">Romanian</option>
+              <option value="italian">Italian</option>
+            </select>
+          </div>
+        </nav>
+
+              <div id="pointsOnTop" costArray="{&quot;bCt&quot;:{&quot;1&quot;:{&quot;1&quot;:1,&quot;2&quot;:7,&quot;3&quot;:7}},&quot;fCt&quot;:{&quot;1&quot;:15}}">
+            <div class='Points'>
+              <div>
+                  15 points 
+              </div>
+            </div>
+          </div>
+    <script>
+  function openNav() {
+    document.getElementById("sidebar").classList.add("open");
+    document.getElementById("navClosebtn").classList.add("open");
+  }
+  function closeNav() {
+    document.getElementById("sidebar").classList.remove("open");
+    document.getElementById("navClosebtn").classList.remove("open");
+  }
+
+  // Set a cookie
+  function setCookie(name, value, days) {
+      const expires = new Date(Date.now() + days * 86400000).toUTCString();
+      document.cookie = `${name}=${value}; expires=${expires}; path=/`;
+  }
+
+  // Get a cookie
+  function getCookie(name) {
+      const match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+      return match ? match[2] : null;
+  }
+
+  // Change theme and save to cookie
+  function changeTheme(theme) {
+      document.body.setAttribute('data-theme', theme);
+      setCookie('theme', theme, 30); // Save theme for 30 days
+      updateNationSpecificTheme();
+  }
+  function updateNationSpecificTheme() {
+    const theme = document.body.getAttribute('data-theme');
+    const nationDivs = document.querySelectorAll('.platoon, .blackbox, h2, h3, th, .header, .collapsible, .forceCard label');
+
+    nationDivs.forEach(div => {
+      if (theme === 'default'||theme === 'modern') {
+          // Remove the override class when the default theme is active
+          div.classList.remove('theme-overridden');
+      } else {
+          // Add the override class for other themes
+          div.classList.add('theme-overridden');
+      }
+    });
+  }
+  // Load saved theme from cookie on page load
+  document.addEventListener('DOMContentLoaded', () => {
+  const savedTheme = getCookie('theme') || 'default';
+      document.body.setAttribute('data-theme', savedTheme);
+      document.getElementById('theme').value = savedTheme;
+      updateNationSpecificTheme();
+      
+  });
+
+  function openSaveLoad() {
+  const overlay = document.getElementById("saveLoadOverlay");
+  if (!overlay) return;
+  overlay.classList.remove("hidden");
+};
+
+function closeSaveLoad() {
+  const overlay = document.getElementById("saveLoadOverlay");
+  if (!overlay) return;
+  overlay.classList.add("hidden");
+};
+const filterInput = document.getElementById('listFilterInput');
+const listItems = document.querySelectorAll('.list-item');
+
+if (filterInput) {
+  filterInput.addEventListener('input', () => {
+    const filter = filterInput.value.toLowerCase();
+
+    listItems.forEach(item => {
+      const text = item.querySelector('.list-text').textContent.toLowerCase();
+      const nation = item.dataset.nation.toLowerCase();
+      const period = item.dataset.period.toLowerCase();
+      const event = item.dataset.event.toLowerCase();
+
+      if (text.includes(filter) || nation.includes(filter) || period.includes(filter) || event.includes(filter)) {
+        item.style.display = '';
+      } else {
+        item.style.display = 'none';
+      }
+      
+    });
+  });
+}
+
+</script>    <form name="form" id="form" method="get" action="index.php">
+    <div  id="page-container" class="page-container">
+    <a href="#top">    
+        <div id="backToTopButton">
+            Back to Top
+        </div>
+    </a>
+    <button type="button" id="process-link">
+        <div id="viewlistOnTop">
+                View List
+        </div>
+    </button>
+
+        <div class="header">
+        <div  class="header collapsible ANZAC">
+         
+            <div class="formHeader">
+                <b>NATO: ANZAC Forces</b>
+            </div>
+            
+                </div>
+        <div class="Formation">
+   
+            <button value='' onClick='pd.value =0; Book.value =0; ntn.value =0; this.form.submit();'><img src="img/new.svg" alt="new list" title="Clear all and start new list"></button>
+            <span>
+            <select name="pd" id="pd" onchange='this.form.submit()'>
+                <option value='' selected disabled hidden>Select period</option>
+                                    <option selected='selected'  value='TY'>Team Yankee</option>
+                                    <option  value='AT'>Asian Theatre (Custom Lists)</option>
+                                    <option  value='CpC'>Checkpoint Charlie</option>
+                            </select>
+            
+                    <button value='' onClick="clearParameterAndSubmit('pd', this.form)"><img src="img/filter.svg" alt="clear" title="Clear period"></button></span>
+            <span><select name='ntn' id='ntn' onchange=' this.form.submit();'>
+            <option value='' selecteddisabled hidden>Select Nation</option>
+<option selected='selected' value='ANZAC'>ANZAC</option>
+<option value='British'>British</option>
+<option value='Belgian'>Belgian</option>
+<option value='Canadian'>Canadian</option>
+<option value='Cuban'>Cuban</option>
+<option value='Czechoslovak'>Czechoslovak</option>
+<option value='Danish'>Danish</option>
+<option value='French'>French</option>
+<option value='Finnish'>Finnish</option>
+<option value='West German'>West German</option>
+<option value='Iraqi'>Iraqi</option>
+<option value='Iranian'>Iranian</option>
+<option value='Israel'>Israel</option>
+<option value='Dutch'>Dutch</option>
+<option value='Norwegian'>Norwegian</option>
+<option value='Polish'>Polish</option>
+<option value='Soviet'>Soviet</option>
+<option value='Swedish'>Swedish</option>
+<option value='Syrian'>Syrian</option>
+<option value='American'>American</option>
+<option value='East German'>East German</option>
+</select>
+                            <button value='' onClick="clearParameterAndSubmit('ntn', this.form)"><img src="img/filter.svg" alt="clear" title="Clear Nation"></button></span>
+            <span><select name='Book' id='Book' onchange=' this.form.submit();'>
+            <option value='' selecteddisabled hidden>Select Book</option>
+<option selected='selected' value='TAU001'>NATO: ANZAC Forces</option>
+</select>
+                            <button value='' onClick="clearParameterAndSubmit('Book', this.form)"><img src="img/filter.svg" alt="clear" title="Clear Book"></button></span>
+        
+        <br>
+        <label for="dPs">
+            <input 
+            type="checkbox" 
+            name="dPs" 
+            id="dPs" 
+            value="true" 
+                        onchange='this.form.submit();'
+            >(2025) Dynamic Points
+        </label> 
+        <select name='nOF' id='nOF' onchange='this.form.submit();'>
+        
+            <option  value=0>
+            0 formations from this book 
+            </option>
+        
+            <option  selected  value=1>
+            1 formation from this book 
+            </option>
+        
+            <option  value=2>
+            2 formations from this book 
+            </option>
+        
+            <option  value=3>
+            3 formations from this book 
+            </option>
+        
+            <option  value=4>
+            4 formations from this book 
+            </option>
+        
+            <option  value=5>
+            5 formations from this book 
+            </option>
+        
+            <option  value=6>
+            6 formations from this book 
+            </option>
+                </select>
+        <select name='nOFoB' id='nOFoB' onchange='this.form.submit();'>
+                            <option  selected value=0>
+                    0 formations from other book
+                </option>
+                            <option value=1>
+                    1 formation from other book
+                </option>
+                            <option value=2>
+                    2 formations from other book
+                </option>
+                            <option value=3>
+                    3 formations from other book
+                </option>
+                        </select>
+        
+    </div>
+    </div>
+    
+    <div id="F1" class="header collapsible ANZAC">
+        <div class="formHeader">
+                        <img src='img/ANZAC.svg'> 
+
+        
+            <b>
+                                5th/7th Battalion, Royal Australian Regiment                M113 Mechanized Company            </b>
+        </div>
+        <div class="Points">
+            <div>
+            15 Points            </div>
+        </div>
+    </div>
+        <div class="Formation" id="F1box">
+        <div class="formConfig">
+
+
+        
+<div>
+    Switch formation: 
+    <select formSelect name="F1" id="F1" onchange='this.form.submit()'>
+        <option value='' selected>Select Formation</option>
+                    <option  value='TAU101a'>Leopard AS1 Armoured Squadron</option>
+                    <option selected='selected'  value='TAU103a'>M113 Mechanized Company</option>
+                    <option  value='TAU110'>M113 Cavalry Squadron</option>
+                    <option  value='TAU114'>LAV Trials Cavalry Squadron</option>
+                    <option  value='TNZ101'>Scorpion Armoured Squadron</option>
+            </select>
+    <button value='' name="F1" onClick="clearParameterAndSubmit('F1', this.form)"><img src="img/filter.svg" alt="clear" title="Clear Formation"></button>
+    
+</div>
+        <button type="button" class="addFormButton" onclick="decreaseNOF('nOF')"><img src="img/clear.svg" alt="Remove this formation from force"></button>
+            </div>
+
+  
+    <div class="grid">
+            <div id='F1-1box' class='box'><b>Headquarters</b>
+                    <div class="blackbox">
+                                        <button type="button" class="info-btn" data-codes="[&quot;TAU103a&quot;]">i</button>
+                                                                            <input 
+                    type="checkbox" 
+                    checked 
+                    id="F1-1boxTAU103a" 
+                    name="F1-1"
+                    platoonCheckbox
+                    value="TAU103a"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TAU103a&quot;,&quot;title&quot;:&quot;M113 Mechanised Company HQ&quot;,&quot;teams&quot;:&quot;SLR rifle team|M113 (T50 Turret)&quot;,&quot;unitType&quot;:&quot;Infantry&quot;,&quot;box_type&quot;:&quot;Headquarters&quot;,&quot;box_nr&quot;:&quot;1&quot;,&quot;formation&quot;:&quot;TAU103a&quot;,&quot;nation&quot;:&quot;ANZAC&quot;,&quot;forceNation&quot;:&quot;ANZAC&quot;,&quot;book&quot;:&quot;NATO: ANZAC Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-1&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-1boxTAU103a">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/TB-InfantryHQ.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/ANZAC.svg'></span>
+            <span class="titleGrid">
+            <b>
+                M113 Mechanised Company HQ            </b>
+            </span>
+            <span class="cardCode">TAU103a</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    2-2-4                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    selected" 
+                    currentNrOfTeams="2" 
+                    lastPrice="1"
+                    teamsNumbers="{&quot;SLR RIFLE TEAM&quot;:&quot;1&quot;,&quot;M113 (T50 TURRET)&quot;:&quot;1&quot;}"  >
+                                                <div class="configBox">
+                <select id="F1-1" name="F1-1c" class="select-element" currentCost="1">
+                                    <option 
+                        selected 
+                        value="1TAU103a1" 
+                        cost="1" 
+                        teamsNumbers="{&quot;SLR RIFLE TEAM&quot;:&quot;1&quot;,&quot;M113 (T50 TURRET)&quot;:&quot;1&quot;}"
+                        nrOfTeams="2">
+                    1x SLR rifle team
+1x M113 (T50 Turret) 1 points</option>
+                                </select>
+            </div>
+                                                                                                        <div class="Points">
+                        <div>
+                        1 Point                        </div>
+                    </div>
+                                </div>
+    </div></div>        <div id='F1-2box' class='box'><b>Infantry</b>
+                    <div class="blackbox">
+                                        <button type="button" class="info-btn" data-codes="[&quot;TAU104&quot;]">i</button>
+                                                                            <input 
+                    type="checkbox" 
+                    checked 
+                    id="F1-2boxTAU104" 
+                    name="F1-2"
+                    platoonCheckbox
+                    value="TAU104"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TAU104&quot;,&quot;title&quot;:&quot;M113 Mechanised Platoon&quot;,&quot;teams&quot;:&quot;M60 Team with LAW anti-tank|Carl Gustav Anti-Tank team|M113 (T50 Turret)&quot;,&quot;unitType&quot;:&quot;Infantry&quot;,&quot;box_type&quot;:&quot;Infantry&quot;,&quot;box_nr&quot;:&quot;2&quot;,&quot;formation&quot;:&quot;TAU103a&quot;,&quot;nation&quot;:&quot;ANZAC&quot;,&quot;forceNation&quot;:&quot;ANZAC&quot;,&quot;book&quot;:&quot;NATO: ANZAC Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-2&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-2boxTAU104">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/TAU-Infantry-MGs5-4.svg"><img src="img/WG-Infantry-CG.svg"><img src="img/TG-M113.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/ANZAC.svg'></span>
+            <span class="titleGrid">
+            <b>
+                M113 Mechanised Platoon            </b>
+            </span>
+            <span class="cardCode">TAU104</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    selected" 
+                    currentNrOfTeams="11" 
+                    lastPrice="7"
+                    teamsNumbers="{&quot;M60 TEAM WITH LAW ANTI-TANK&quot;:4,&quot;CARL GUSTAV ANTI-TANK TEAM&quot;:&quot;3&quot;,&quot;M113 (T50 TURRET)&quot;:&quot;4&quot;}"  >
+                                                <div class="configBox">
+                <select id="F1-2" name="F1-2c" class="select-element" currentCost="7">
+                                    <option 
+                        selected 
+                        value="7TAU1041" 
+                        cost="7" 
+                        teamsNumbers="{&quot;M60 TEAM WITH LAW ANTI-TANK&quot;:4,&quot;CARL GUSTAV ANTI-TANK TEAM&quot;:&quot;3&quot;,&quot;M113 (T50 TURRET)&quot;:&quot;4&quot;}"
+                        nrOfTeams="11">
+                    4x M60 Team with LAW anti-tank 
+3x Carl Gustav Anti-Tank team 
+4x M113 (T50 Turret) 7 points</option>
+                                    <option 
+                         
+                        value="5TAU1041" 
+                        cost="5" 
+                        teamsNumbers="{&quot;M60 TEAM WITH LAW ANTI-TANK&quot;:3,&quot;CARL GUSTAV ANTI-TANK TEAM&quot;:&quot;2&quot;,&quot;M113 (T50 TURRET)&quot;:&quot;3&quot;}"
+                        nrOfTeams="8">
+                    3x M60 Team with LAW anti-tank 
+2x Carl Gustav Anti-Tank team 
+3x M113 (T50 Turret) 5 points</option>
+                                </select>
+            </div>
+                                                                                                        <div class="Points">
+                        <div>
+                        7 Points                        </div>
+                    </div>
+                                </div>
+    </div></div>        <div id='F1-3box' class='box'><b>Infantry</b>
+                    <div class="blackbox">
+                                        <button type="button" class="info-btn" data-codes="[&quot;TAU104&quot;]">i</button>
+                                                                            <input 
+                    type="checkbox" 
+                    checked 
+                    id="F1-3boxTAU104" 
+                    name="F1-3"
+                    platoonCheckbox
+                    value="TAU104"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TAU104&quot;,&quot;title&quot;:&quot;M113 Mechanised Platoon&quot;,&quot;teams&quot;:&quot;M60 Team with LAW anti-tank|Carl Gustav Anti-Tank team|M113 (T50 Turret)&quot;,&quot;unitType&quot;:&quot;Infantry&quot;,&quot;box_type&quot;:&quot;Infantry&quot;,&quot;box_nr&quot;:&quot;3&quot;,&quot;formation&quot;:&quot;TAU103a&quot;,&quot;nation&quot;:&quot;ANZAC&quot;,&quot;forceNation&quot;:&quot;ANZAC&quot;,&quot;book&quot;:&quot;NATO: ANZAC Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-3&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-3boxTAU104">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/TAU-Infantry-MGs5-4.svg"><img src="img/WG-Infantry-CG.svg"><img src="img/TG-M113.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/ANZAC.svg'></span>
+            <span class="titleGrid">
+            <b>
+                M113 Mechanised Platoon            </b>
+            </span>
+            <span class="cardCode">TAU104</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    selected" 
+                    currentNrOfTeams="11" 
+                    lastPrice="7"
+                    teamsNumbers="{&quot;M60 TEAM WITH LAW ANTI-TANK&quot;:4,&quot;CARL GUSTAV ANTI-TANK TEAM&quot;:&quot;3&quot;,&quot;M113 (T50 TURRET)&quot;:&quot;4&quot;}"  >
+                                                <div class="configBox">
+                <select id="F1-3" name="F1-3c" class="select-element" currentCost="7">
+                                    <option 
+                        selected 
+                        value="7TAU1041" 
+                        cost="7" 
+                        teamsNumbers="{&quot;M60 TEAM WITH LAW ANTI-TANK&quot;:4,&quot;CARL GUSTAV ANTI-TANK TEAM&quot;:&quot;3&quot;,&quot;M113 (T50 TURRET)&quot;:&quot;4&quot;}"
+                        nrOfTeams="11">
+                    4x M60 Team with LAW anti-tank 
+3x Carl Gustav Anti-Tank team 
+4x M113 (T50 Turret) 7 points</option>
+                                    <option 
+                         
+                        value="5TAU1041" 
+                        cost="5" 
+                        teamsNumbers="{&quot;M60 TEAM WITH LAW ANTI-TANK&quot;:3,&quot;CARL GUSTAV ANTI-TANK TEAM&quot;:&quot;2&quot;,&quot;M113 (T50 TURRET)&quot;:&quot;3&quot;}"
+                        nrOfTeams="8">
+                    3x M60 Team with LAW anti-tank 
+2x Carl Gustav Anti-Tank team 
+3x M113 (T50 Turret) 5 points</option>
+                                </select>
+            </div>
+                                                                                                        <div class="Points">
+                        <div>
+                        7 Points                        </div>
+                    </div>
+                                </div>
+    </div></div>        <div id='F1-4box' class='box'><b>Infantry</b>
+                    <div class="platoon">
+                                        <button type="button" class="info-btn" data-codes="[&quot;TAU102&quot;,&quot;TAU104&quot;,&quot;TAU116&quot;]">i</button>
+                                                                            <input 
+                    type="checkbox" 
+                     
+                    id="F1-4boxTAU102" 
+                    name="F1-4"
+                    platoonCheckbox
+                    value="TAU102"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TAU102&quot;,&quot;title&quot;:&quot;Leopard AS1 Armoured Troop&quot;,&quot;teams&quot;:&quot;Leopard AS1&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Infantry&quot;,&quot;box_nr&quot;:&quot;4&quot;,&quot;formation&quot;:&quot;TAU103a&quot;,&quot;nation&quot;:&quot;ANZAC&quot;,&quot;forceNation&quot;:&quot;ANZAC&quot;,&quot;book&quot;:&quot;NATO: ANZAC Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-4&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-4boxTAU102">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/WG-Leo1.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/ANZAC.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Leopard AS1 Armoured Troop            </b>
+            </span>
+            <span class="cardCode">TAU102</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    " 
+                    currentNrOfTeams="" 
+                    lastPrice=""
+                    teamsNumbers="[]"  >
+                                </div>
+    </div>            <div class="platoon">
+                                <input 
+                    type="checkbox" 
+                     
+                    id="F1-4boxTAU104" 
+                    name="F1-4"
+                    platoonCheckbox
+                    value="TAU104"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TAU104&quot;,&quot;title&quot;:&quot;M113 Mechanised Platoon&quot;,&quot;teams&quot;:&quot;M60 Team with LAW anti-tank|Carl Gustav Anti-Tank team|M113 (T50 Turret)&quot;,&quot;unitType&quot;:&quot;Infantry&quot;,&quot;box_type&quot;:&quot;Infantry&quot;,&quot;box_nr&quot;:&quot;4&quot;,&quot;formation&quot;:&quot;TAU103a&quot;,&quot;nation&quot;:&quot;ANZAC&quot;,&quot;forceNation&quot;:&quot;ANZAC&quot;,&quot;book&quot;:&quot;NATO: ANZAC Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-4&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-4boxTAU104">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/TAU-Infantry-MGs5-4.svg"><img src="img/WG-Infantry-CG.svg"><img src="img/TG-M113.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/ANZAC.svg'></span>
+            <span class="titleGrid">
+            <b>
+                M113 Mechanised Platoon            </b>
+            </span>
+            <span class="cardCode">TAU104</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    " 
+                    currentNrOfTeams="" 
+                    lastPrice=""
+                    teamsNumbers="[]"  >
+                                </div>
+    </div>            <div class="platoon">
+                                <input 
+                    type="checkbox" 
+                     
+                    id="F1-4boxTAU116" 
+                    name="F1-4"
+                    platoonCheckbox
+                    value="TAU116"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TAU116&quot;,&quot;title&quot;:&quot;M1A1 Abrams Armoured Troop&quot;,&quot;teams&quot;:&quot;M1A1 Abrams&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Infantry&quot;,&quot;box_nr&quot;:&quot;4&quot;,&quot;formation&quot;:&quot;TAU103a&quot;,&quot;nation&quot;:&quot;ANZAC&quot;,&quot;forceNation&quot;:&quot;ANZAC&quot;,&quot;book&quot;:&quot;NATO: ANZAC Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-4&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-4boxTAU116">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/TU-M1A1-Abrams.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/ANZAC.svg'></span>
+            <span class="titleGrid">
+            <b>
+                M1A1 Abrams Armoured Troop            </b>
+            </span>
+            <span class="cardCode">TAU116</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    " 
+                    currentNrOfTeams="" 
+                    lastPrice=""
+                    teamsNumbers="[]"  >
+                                </div>
+    </div></div>        <div id='F1-5box' class='box'><b>Recon</b>
+                    <div class="platoon">
+                                        <button type="button" class="info-btn" data-codes="[&quot;TAU111a&quot;,&quot;TAU115&quot;]">i</button>
+                                                                            <input 
+                    type="checkbox" 
+                     
+                    id="F1-5boxTAU111a" 
+                    name="F1-5"
+                    platoonCheckbox
+                    value="TAU111a"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TAU111a&quot;,&quot;title&quot;:&quot;M113 Cavalry Troop&quot;,&quot;teams&quot;:&quot;M113 LRV&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Recon&quot;,&quot;box_nr&quot;:&quot;5&quot;,&quot;formation&quot;:&quot;TAU103a&quot;,&quot;nation&quot;:&quot;ANZAC&quot;,&quot;forceNation&quot;:&quot;ANZAC&quot;,&quot;book&quot;:&quot;NATO: ANZAC Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-5&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-5boxTAU111a">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/TG-M113 Pzm.svg"><img src="img/TG-M113 Pzm.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/ANZAC.svg'></span>
+            <span class="titleGrid">
+            <b>
+                M113 Cavalry Troop            </b>
+            </span>
+            <span class="cardCode">TAU111a</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    " 
+                    currentNrOfTeams="" 
+                    lastPrice=""
+                    teamsNumbers="[]"  >
+                                </div>
+    </div>            <div class="platoon">
+                                <input 
+                    type="checkbox" 
+                     
+                    id="F1-5boxTAU115" 
+                    name="F1-5"
+                    platoonCheckbox
+                    value="TAU115"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TAU115&quot;,&quot;title&quot;:&quot;LAV Cavalry Troop&quot;,&quot;teams&quot;:&quot;LAV-25&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Recon&quot;,&quot;box_nr&quot;:&quot;5&quot;,&quot;formation&quot;:&quot;TAU103a&quot;,&quot;nation&quot;:&quot;ANZAC&quot;,&quot;forceNation&quot;:&quot;ANZAC&quot;,&quot;book&quot;:&quot;NATO: ANZAC Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-5&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-5boxTAU115">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/TU-LAV25.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/ANZAC.svg'></span>
+            <span class="titleGrid">
+            <b>
+                LAV Cavalry Troop            </b>
+            </span>
+            <span class="cardCode">TAU115</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    " 
+                    currentNrOfTeams="" 
+                    lastPrice=""
+                    teamsNumbers="[]"  >
+                                </div>
+    </div></div>        <div id='F1-6box' class='box'><b>Recon</b>
+                    <div class="platoon">
+                                        <button type="button" class="info-btn" data-codes="[&quot;TAU111a&quot;,&quot;TAU115&quot;]">i</button>
+                                                                            <input 
+                    type="checkbox" 
+                     
+                    id="F1-6boxTAU111a" 
+                    name="F1-6"
+                    platoonCheckbox
+                    value="TAU111a"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TAU111a&quot;,&quot;title&quot;:&quot;M113 Cavalry Troop&quot;,&quot;teams&quot;:&quot;M113 LRV&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Recon&quot;,&quot;box_nr&quot;:&quot;6&quot;,&quot;formation&quot;:&quot;TAU103a&quot;,&quot;nation&quot;:&quot;ANZAC&quot;,&quot;forceNation&quot;:&quot;ANZAC&quot;,&quot;book&quot;:&quot;NATO: ANZAC Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-6&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-6boxTAU111a">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/TG-M113 Pzm.svg"><img src="img/TG-M113 Pzm.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/ANZAC.svg'></span>
+            <span class="titleGrid">
+            <b>
+                M113 Cavalry Troop            </b>
+            </span>
+            <span class="cardCode">TAU111a</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    " 
+                    currentNrOfTeams="" 
+                    lastPrice=""
+                    teamsNumbers="[]"  >
+                                </div>
+    </div>            <div class="platoon">
+                                <input 
+                    type="checkbox" 
+                     
+                    id="F1-6boxTAU115" 
+                    name="F1-6"
+                    platoonCheckbox
+                    value="TAU115"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TAU115&quot;,&quot;title&quot;:&quot;LAV Cavalry Troop&quot;,&quot;teams&quot;:&quot;LAV-25&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Recon&quot;,&quot;box_nr&quot;:&quot;6&quot;,&quot;formation&quot;:&quot;TAU103a&quot;,&quot;nation&quot;:&quot;ANZAC&quot;,&quot;forceNation&quot;:&quot;ANZAC&quot;,&quot;book&quot;:&quot;NATO: ANZAC Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-6&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-6boxTAU115">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/TU-LAV25.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/ANZAC.svg'></span>
+            <span class="titleGrid">
+            <b>
+                LAV Cavalry Troop            </b>
+            </span>
+            <span class="cardCode">TAU115</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    " 
+                    currentNrOfTeams="" 
+                    lastPrice=""
+                    teamsNumbers="[]"  >
+                                </div>
+    </div></div>        <div id='F1-8box' class='box'><b>Anti-Tank</b>
+                    <div class="platoon">
+                                        <button type="button" class="info-btn" data-codes="[&quot;TAU109a&quot;]">i</button>
+                                                                            <input 
+                    type="checkbox" 
+                     
+                    id="F1-8boxTAU109a" 
+                    name="F1-8"
+                    platoonCheckbox
+                    value="TAU109a"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TAU109a&quot;,&quot;title&quot;:&quot;MILAN Anti-Tank Section&quot;,&quot;teams&quot;:&quot;Milan Missile Team|M113 (T50 Turret)&quot;,&quot;unitType&quot;:&quot;Infantry&quot;,&quot;box_type&quot;:&quot;Anti-Tank&quot;,&quot;box_nr&quot;:&quot;8&quot;,&quot;formation&quot;:&quot;TAU103a&quot;,&quot;nation&quot;:&quot;ANZAC&quot;,&quot;forceNation&quot;:&quot;ANZAC&quot;,&quot;book&quot;:&quot;NATO: ANZAC Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-8&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-8boxTAU109a">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/WG-Infantry-Milan.svg"><img src="img/TG-M113.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/ANZAC.svg'></span>
+            <span class="titleGrid">
+            <b>
+                MILAN Anti-Tank Section            </b>
+            </span>
+            <span class="cardCode">TAU109a</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    " 
+                    currentNrOfTeams="" 
+                    lastPrice=""
+                    teamsNumbers="[]"  >
+                                </div>
+    </div></div>        <div id='F1-9box' class='box'><b>Anti-Tank</b>
+                    <div class="platoon">
+                                        <button type="button" class="info-btn" data-codes="[&quot;TAU109a&quot;]">i</button>
+                                                                            <input 
+                    type="checkbox" 
+                     
+                    id="F1-9boxTAU109a" 
+                    name="F1-9"
+                    platoonCheckbox
+                    value="TAU109a"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TAU109a&quot;,&quot;title&quot;:&quot;MILAN Anti-Tank Section&quot;,&quot;teams&quot;:&quot;Milan Missile Team|M113 (T50 Turret)&quot;,&quot;unitType&quot;:&quot;Infantry&quot;,&quot;box_type&quot;:&quot;Anti-Tank&quot;,&quot;box_nr&quot;:&quot;9&quot;,&quot;formation&quot;:&quot;TAU103a&quot;,&quot;nation&quot;:&quot;ANZAC&quot;,&quot;forceNation&quot;:&quot;ANZAC&quot;,&quot;book&quot;:&quot;NATO: ANZAC Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-9&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-9boxTAU109a">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/WG-Infantry-Milan.svg"><img src="img/TG-M113.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/ANZAC.svg'></span>
+            <span class="titleGrid">
+            <b>
+                MILAN Anti-Tank Section            </b>
+            </span>
+            <span class="cardCode">TAU109a</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    " 
+                    currentNrOfTeams="" 
+                    lastPrice=""
+                    teamsNumbers="[]"  >
+                                </div>
+    </div></div>        <div id='F1-10box' class='box'><b>Artillery</b>
+                    <div class="platoon">
+                                        <button type="button" class="info-btn" data-codes="[&quot;TAU106&quot;]">i</button>
+                                                                            <input 
+                    type="checkbox" 
+                     
+                    id="F1-10boxTAU106" 
+                    name="F1-10"
+                    platoonCheckbox
+                    value="TAU106"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TAU106&quot;,&quot;title&quot;:&quot;M125 Mortar Platoon&quot;,&quot;teams&quot;:&quot;M125&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Artillery&quot;,&quot;box_nr&quot;:&quot;10&quot;,&quot;formation&quot;:&quot;TAU103a&quot;,&quot;nation&quot;:&quot;ANZAC&quot;,&quot;forceNation&quot;:&quot;ANZAC&quot;,&quot;book&quot;:&quot;NATO: ANZAC Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-10&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-10boxTAU106">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/TG-M113 Pzm.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/ANZAC.svg'></span>
+            <span class="titleGrid">
+            <b>
+                M125 Mortar Platoon            </b>
+            </span>
+            <span class="cardCode">TAU106</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    " 
+                    currentNrOfTeams="" 
+                    lastPrice=""
+                    teamsNumbers="[]"  >
+                                </div>
+    </div></div>        </div>
+    </div>
+            <div  id="F1" class='header collapsible ANZAC'>
+            <div class="formHeader"><b>Aditional formation</b></div>
+        </div>
+        <div class="Formation">
+            <button type="button" name="F2" class="addFormButton" onclick="incrementNOF('nOF')">Add one aditional formation from NATO: ANZAC Forces</button>
+            <button type="button" name="F2" class="addFormButton" onclick="incrementNOF('nOFoB')">Add formation from other book</button>
+        </div>
+        <div class="header collapsible ANZAC">
+        <div class="formHeader">
+            <img src='img/ANZAC.svg'> 
+            <b>NATO: ANZAC Forces Support</b>
+    </div>
+        <div class="Points">
+            <div>
+            0 Point            </div>
+        </div>
+    </div>
+
+        <div class="Formation">
+        <div class="grid">
+                    <div id='Sup-1box' class='box'><b>Anti-Tank</b>
+                            <div class="platoon ANZAC">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TAU108&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-1boxTAU108" 
+                        name="Sup-1"
+                        platoonCheckbox
+                        value="TAU108"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TAU108&quot;,&quot;title&quot;:&quot;Anti-Tank Land Rover Section&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Anti-Tank&quot;,&quot;box_nr&quot;:&quot;1&quot;,&quot;formation&quot;:&quot;TY: NATO: ANZAC Forces Support&quot;,&quot;nation&quot;:&quot;ANZAC&quot;,&quot;forceNation&quot;:&quot;ANZAC&quot;,&quot;book&quot;:&quot;NATO: ANZAC Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-1&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-1boxTAU108">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TNZ-LR-AT.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/ANZAC.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Anti-Tank Land Rover Section            </b>
+            </span>
+            <span class="cardCode">TAU108</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-2box' class='box'><b>Anti-Tank</b>
+                            <div class="platoon ANZAC">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TAU108&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-2boxTAU108" 
+                        name="Sup-2"
+                        platoonCheckbox
+                        value="TAU108"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TAU108&quot;,&quot;title&quot;:&quot;Anti-Tank Land Rover Section&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Anti-Tank&quot;,&quot;box_nr&quot;:&quot;2&quot;,&quot;formation&quot;:&quot;TY: NATO: ANZAC Forces Support&quot;,&quot;nation&quot;:&quot;ANZAC&quot;,&quot;forceNation&quot;:&quot;ANZAC&quot;,&quot;book&quot;:&quot;NATO: ANZAC Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-2&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-2boxTAU108">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TNZ-LR-AT.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/ANZAC.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Anti-Tank Land Rover Section            </b>
+            </span>
+            <span class="cardCode">TAU108</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-3box' class='box'><b>Anti-Aircraft</b>
+                            <div class="platoon ANZAC">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TAU113a&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-3boxTAU113a" 
+                        name="Sup-3"
+                        platoonCheckbox
+                        value="TAU113a"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TAU113a&quot;,&quot;title&quot;:&quot;M113 SAM Section&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Anti-Aircraft&quot;,&quot;box_nr&quot;:&quot;3&quot;,&quot;formation&quot;:&quot;TY: NATO: ANZAC Forces Support&quot;,&quot;nation&quot;:&quot;ANZAC&quot;,&quot;forceNation&quot;:&quot;ANZAC&quot;,&quot;book&quot;:&quot;NATO: ANZAC Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-3&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-3boxTAU113a">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TG-M113 Pzm.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/ANZAC.svg'></span>
+            <span class="titleGrid">
+            <b>
+                M113 SAM Section            </b>
+            </span>
+            <span class="cardCode">TAU113a</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-4box' class='box'><b>Armour</b>
+                            <div class="platoon British">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TB102&quot;,&quot;TB202&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-4boxTB102" 
+                        name="Sup-4"
+                        platoonCheckbox
+                        value="TB102"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TB102&quot;,&quot;title&quot;:&quot;Chieftain Armoured Troop&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Armour&quot;,&quot;box_nr&quot;:&quot;4&quot;,&quot;formation&quot;:&quot;TY: NATO: ANZAC Forces Support&quot;,&quot;nation&quot;:&quot;ANZAC&quot;,&quot;forceNation&quot;:&quot;ANZAC&quot;,&quot;book&quot;:&quot;NATO: ANZAC Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-4&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-4boxTB102">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TB-Chieftain.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/BArmoured.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Chieftain Armoured Troop            </b>
+            </span>
+            <span class="cardCode">TB102</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div>                <div class="platoon British">
+                                    
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-4boxTB202" 
+                        name="Sup-4"
+                        platoonCheckbox
+                        value="TB202"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TB202&quot;,&quot;title&quot;:&quot;Challenger Armoured Troop&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Armour&quot;,&quot;box_nr&quot;:&quot;4&quot;,&quot;formation&quot;:&quot;TY: NATO: ANZAC Forces Support&quot;,&quot;nation&quot;:&quot;ANZAC&quot;,&quot;forceNation&quot;:&quot;ANZAC&quot;,&quot;book&quot;:&quot;NATO: ANZAC Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-4&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-4boxTB202">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TB-Challenger.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/BArmoured.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Challenger Armoured Troop            </b>
+            </span>
+            <span class="cardCode">TB202</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-5box' class='box'><b>Artillery</b>
+                            <div class="platoon British">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TB120&quot;,&quot;TB121&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-5boxTB120" 
+                        name="Sup-5"
+                        platoonCheckbox
+                        value="TB120"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TB120&quot;,&quot;title&quot;:&quot;Abbot Field Battery&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Artillery&quot;,&quot;box_nr&quot;:&quot;5&quot;,&quot;formation&quot;:&quot;TY: NATO: ANZAC Forces Support&quot;,&quot;nation&quot;:&quot;ANZAC&quot;,&quot;forceNation&quot;:&quot;ANZAC&quot;,&quot;book&quot;:&quot;NATO: ANZAC Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-5&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-5boxTB120">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TB-Abbot.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/British.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Abbot Field Battery            </b>
+            </span>
+            <span class="cardCode">TB120</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div>                <div class="platoon British">
+                                    
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-5boxTB121" 
+                        name="Sup-5"
+                        platoonCheckbox
+                        value="TB121"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TB121&quot;,&quot;title&quot;:&quot;M109 Field Battery&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Artillery&quot;,&quot;box_nr&quot;:&quot;5&quot;,&quot;formation&quot;:&quot;TY: NATO: ANZAC Forces Support&quot;,&quot;nation&quot;:&quot;ANZAC&quot;,&quot;forceNation&quot;:&quot;ANZAC&quot;,&quot;book&quot;:&quot;NATO: ANZAC Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-5&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-5boxTB121">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TB-M109.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/British.svg'></span>
+            <span class="titleGrid">
+            <b>
+                M109 Field Battery            </b>
+            </span>
+            <span class="cardCode">TB121</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-6box' class='box'><b>Artillery</b>
+                            <div class="platoon British">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TB127&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-6boxTB127" 
+                        name="Sup-6"
+                        platoonCheckbox
+                        value="TB127"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TB127&quot;,&quot;title&quot;:&quot;MLRS Medium Rocket Battery&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Artillery&quot;,&quot;box_nr&quot;:&quot;6&quot;,&quot;formation&quot;:&quot;TY: NATO: ANZAC Forces Support&quot;,&quot;nation&quot;:&quot;ANZAC&quot;,&quot;forceNation&quot;:&quot;ANZAC&quot;,&quot;book&quot;:&quot;NATO: ANZAC Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-6&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-6boxTB127">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TB-MLRS.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/British.svg'></span>
+            <span class="titleGrid">
+            <b>
+                MLRS Medium Rocket Battery            </b>
+            </span>
+            <span class="cardCode">TB127</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-7box' class='box'><b>Observer</b>
+                            <div class="platoon British">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TB122a&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-7boxTB122a" 
+                        name="Sup-7"
+                        platoonCheckbox
+                        value="TB122a"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TB122a&quot;,&quot;title&quot;:&quot;FV432 FOO&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Observer&quot;,&quot;box_nr&quot;:&quot;7&quot;,&quot;formation&quot;:&quot;TY: NATO: ANZAC Forces Support&quot;,&quot;nation&quot;:&quot;ANZAC&quot;,&quot;forceNation&quot;:&quot;ANZAC&quot;,&quot;book&quot;:&quot;NATO: ANZAC Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-7&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-7boxTB122a">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TB-FV432.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/British.svg'></span>
+            <span class="titleGrid">
+            <b>
+                FV432 FOO            </b>
+            </span>
+            <span class="cardCode">TB122a</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-8box' class='box'><b>Anti-Aircraft</b>
+                            <div class="platoon British">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TB124&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-8boxTB124" 
+                        name="Sup-8"
+                        platoonCheckbox
+                        value="TB124"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TB124&quot;,&quot;title&quot;:&quot;Tracked Rapier SAM Section&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Anti-Aircraft&quot;,&quot;box_nr&quot;:&quot;8&quot;,&quot;formation&quot;:&quot;TY: NATO: ANZAC Forces Support&quot;,&quot;nation&quot;:&quot;ANZAC&quot;,&quot;forceNation&quot;:&quot;ANZAC&quot;,&quot;book&quot;:&quot;NATO: ANZAC Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-8&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-8boxTB124">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TB-Tracker-R.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/British.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Tracked Rapier SAM Section            </b>
+            </span>
+            <span class="cardCode">TB124</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-9box' class='box'><b>Aircraft</b>
+                            <div class="platoon British">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TB125&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-9boxTB125" 
+                        name="Sup-9"
+                        platoonCheckbox
+                        value="TB125"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TB125&quot;,&quot;title&quot;:&quot;TOW Lynx HELARM Flight&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Aircraft&quot;,&quot;box_type&quot;:&quot;Aircraft&quot;,&quot;box_nr&quot;:&quot;9&quot;,&quot;formation&quot;:&quot;TY: NATO: ANZAC Forces Support&quot;,&quot;nation&quot;:&quot;ANZAC&quot;,&quot;forceNation&quot;:&quot;ANZAC&quot;,&quot;book&quot;:&quot;NATO: ANZAC Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-9&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-9boxTB125">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TB-Lynx.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/British.svg'></span>
+            <span class="titleGrid">
+            <b>
+                TOW Lynx HELARM Flight            </b>
+            </span>
+            <span class="cardCode">TB125</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-10box' class='box'><b>Aircraft</b>
+                            <div class="platoon British">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TB125&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-10boxTB125" 
+                        name="Sup-10"
+                        platoonCheckbox
+                        value="TB125"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TB125&quot;,&quot;title&quot;:&quot;TOW Lynx HELARM Flight&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Aircraft&quot;,&quot;box_type&quot;:&quot;Aircraft&quot;,&quot;box_nr&quot;:&quot;10&quot;,&quot;formation&quot;:&quot;TY: NATO: ANZAC Forces Support&quot;,&quot;nation&quot;:&quot;ANZAC&quot;,&quot;forceNation&quot;:&quot;ANZAC&quot;,&quot;book&quot;:&quot;NATO: ANZAC Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-10&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-10boxTB125">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TB-Lynx.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/British.svg'></span>
+            <span class="titleGrid">
+            <b>
+                TOW Lynx HELARM Flight            </b>
+            </span>
+            <span class="cardCode">TB125</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-11box' class='box'><b>Aircraft</b>
+                            <div class="platoon British">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TB126&quot;,&quot;TNZ103&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-11boxTB126" 
+                        name="Sup-11"
+                        platoonCheckbox
+                        value="TB126"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TB126&quot;,&quot;title&quot;:&quot;Harrier Close Air Support Flight&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Aircraft&quot;,&quot;box_type&quot;:&quot;Aircraft&quot;,&quot;box_nr&quot;:&quot;11&quot;,&quot;formation&quot;:&quot;TY: NATO: ANZAC Forces Support&quot;,&quot;nation&quot;:&quot;ANZAC&quot;,&quot;forceNation&quot;:&quot;ANZAC&quot;,&quot;book&quot;:&quot;NATO: ANZAC Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-11&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-11boxTB126">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TB-Harrier.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/British.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Harrier Close Air Support Flight            </b>
+            </span>
+            <span class="cardCode">TB126</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div>                <div class="platoon ANZAC-NZ">
+                                    
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-11boxTNZ103" 
+                        name="Sup-11"
+                        platoonCheckbox
+                        value="TNZ103"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TNZ103&quot;,&quot;title&quot;:&quot;A-4 Skyhawk Attack Flight&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Aircraft&quot;,&quot;box_type&quot;:&quot;Aircraft&quot;,&quot;box_nr&quot;:&quot;11&quot;,&quot;formation&quot;:&quot;TY: NATO: ANZAC Forces Support&quot;,&quot;nation&quot;:&quot;ANZAC&quot;,&quot;forceNation&quot;:&quot;ANZAC&quot;,&quot;book&quot;:&quot;NATO: ANZAC Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-11&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-11boxTNZ103">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TNZ-A-4.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/ANZAC-NZ.svg'></span>
+            <span class="titleGrid">
+            <b>
+                A-4 Skyhawk Attack Flight            </b>
+            </span>
+            <span class="cardCode">TNZ103</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>  </div>
+        </div>
+            <div class="header collapsible ">
+
+        <div class="formHeader">
+            <b>Formation Support: Armour</b>
+</div>
+        <div class="Points">
+            <div>
+            0 Point            </div>
+        </div>
+    </div>
+            <div class="Formation">
+        <div class="grid">
+                        
+            <div id='outer1box' teams="Leopard AS1" class='box'>
+                <b>Leopard AS1</b>
+                                    <div class="platoon ANZAC" id="TAU102box">
+                                            <label for="TAU102box1">
+                        <span class='platoonImageSpan'>
+                                            <button type="button" class="info-btn" data-codes="[&quot;TAU102&quot;]">i</button>
+                                                                <img src="img/WG-Leo1.svg">
+                                            </span>
+                        </label>
+                                                <input 
+                            type="checkbox" 
+                             
+                            id="TAU102box1" 
+                            name="TAU102box" 
+                            platoonCheckbox
+                                                        value="TAU102"
+                            data-platoonInfo="{&quot;platoon&quot;:&quot;TAU102&quot;,&quot;title&quot;:&quot;NATO: ANZAC Forces: Leopard AS1 Armoured Troop&quot;,&quot;teams&quot;:&quot;Leopard AS1&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Armour&quot;,&quot;box_nr&quot;:false,&quot;formation&quot;:false,&quot;nation&quot;:&quot;ANZAC&quot;,&quot;forceNation&quot;:&quot;ANZAC&quot;,&quot;book&quot;:&quot;NATO: ANZAC Forces&quot;,&quot;boxPositionID&quot;:&quot;TAU102box&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;BlackBox&quot;}">
+                        <label for="TAU102box1">
+                                    <div class="title">
+            <span class="insignia nation"><img src='img/ANZAC.svg'></span>
+            <span class="titleGrid">
+            <b>
+                NATO: ANZACs: Leopard AS1 Armoured Troop            </b>
+            </span>
+            <span class="cardCode">TAU102</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                            </label>
+                        <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                                    </div>
+                    </div></div>                
+            <div id='outer2box' teams="M1A1 Abrams" class='box'>
+                <b>M1A1 Abrams</b>
+                                    <div class="platoon ANZAC" id="TAU116box">
+                                            <label for="TAU116box1">
+                        <span class='platoonImageSpan'>
+                                            <button type="button" class="info-btn" data-codes="[&quot;TAU116&quot;]">i</button>
+                                                                <img src="img/TU-M1A1-Abrams.svg">
+                                            </span>
+                        </label>
+                                                <input 
+                            type="checkbox" 
+                             
+                            id="TAU116box1" 
+                            name="TAU116box" 
+                            platoonCheckbox
+                                                        value="TAU116"
+                            data-platoonInfo="{&quot;platoon&quot;:&quot;TAU116&quot;,&quot;title&quot;:&quot;NATO: ANZAC Forces: M1A1 Abrams Armoured Troop&quot;,&quot;teams&quot;:&quot;M1A1 Abrams&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Armour&quot;,&quot;box_nr&quot;:false,&quot;formation&quot;:false,&quot;nation&quot;:&quot;ANZAC&quot;,&quot;forceNation&quot;:&quot;ANZAC&quot;,&quot;book&quot;:&quot;NATO: ANZAC Forces&quot;,&quot;boxPositionID&quot;:&quot;TAU116box&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;BlackBox&quot;}">
+                        <label for="TAU116box1">
+                                    <div class="title">
+            <span class="insignia nation"><img src='img/ANZAC.svg'></span>
+            <span class="titleGrid">
+            <b>
+                NATO: ANZACs: M1A1 Abrams Armoured Troop            </b>
+            </span>
+            <span class="cardCode">TAU116</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                            </label>
+                        <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                                    </div>
+                    </div></div>                
+            <div id='outer3box' teams="Scorpion" class='box'>
+                <b>Scorpion</b>
+                                    <div class="platoon ANZAC" id="TNZ102box">
+                                            <label for="TNZ102box1">
+                        <span class='platoonImageSpan'>
+                                            <button type="button" class="info-btn" data-codes="[&quot;TNZ102&quot;]">i</button>
+                                                                <img src="img/TB-Scorpion.svg">
+                                            </span>
+                        </label>
+                                                <input 
+                            type="checkbox" 
+                             
+                            id="TNZ102box1" 
+                            name="TNZ102box" 
+                            platoonCheckbox
+                                                        value="TNZ102"
+                            data-platoonInfo="{&quot;platoon&quot;:&quot;TNZ102&quot;,&quot;title&quot;:&quot;NATO: ANZAC Forces: Scorpion Armoured Troop&quot;,&quot;teams&quot;:&quot;Scorpion&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Armour&quot;,&quot;box_nr&quot;:false,&quot;formation&quot;:false,&quot;nation&quot;:&quot;ANZAC&quot;,&quot;forceNation&quot;:&quot;ANZAC&quot;,&quot;book&quot;:&quot;NATO: ANZAC Forces&quot;,&quot;boxPositionID&quot;:&quot;TNZ102box&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;BlackBox&quot;}">
+                        <label for="TNZ102box1">
+                                    <div class="title">
+            <span class="insignia nation"><img src='img/ANZAC.svg'></span>
+            <span class="titleGrid">
+            <b>
+                NATO: ANZACs: Scorpion Armoured Troop            </b>
+            </span>
+            <span class="cardCode">TNZ102</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                            </label>
+                        <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                                    </div>
+                    </div></div>  </div>
+        </div>
+            <div class="header collapsible ">
+
+        <div class="formHeader">
+            <b>Formation Support: Recon</b>
+</div>
+        <div class="Points">
+            <div>
+            0 Point            </div>
+        </div>
+    </div>
+            <div class="Formation">
+        <div class="grid">
+                        
+            <div id='outer4box' teams="M113 LRV" class='box'>
+                <b>M113 LRV</b>
+                                    <div class="platoon ANZAC" id="TAU111abox">
+                                            <label for="TAU111abox1">
+                        <span class='platoonImageSpan'>
+                                            <button type="button" class="info-btn" data-codes="[&quot;TAU111a&quot;]">i</button>
+                                                                <img src="img/TG-M113 Pzm.svg">
+                                            <img src="img/TG-M113 Pzm.svg">
+                                            </span>
+                        </label>
+                                                <input 
+                            type="checkbox" 
+                             
+                            id="TAU111abox1" 
+                            name="TAU111abox" 
+                            platoonCheckbox
+                                                        value="TAU111a"
+                            data-platoonInfo="{&quot;platoon&quot;:&quot;TAU111a&quot;,&quot;title&quot;:&quot;NATO: ANZAC Forces: M113 Cavalry Troop&quot;,&quot;teams&quot;:&quot;M113 LRV&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Recon&quot;,&quot;box_nr&quot;:false,&quot;formation&quot;:false,&quot;nation&quot;:&quot;ANZAC&quot;,&quot;forceNation&quot;:&quot;ANZAC&quot;,&quot;book&quot;:&quot;NATO: ANZAC Forces&quot;,&quot;boxPositionID&quot;:&quot;TAU111abox&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;BlackBox&quot;}">
+                        <label for="TAU111abox1">
+                                    <div class="title">
+            <span class="insignia nation"><img src='img/ANZAC.svg'></span>
+            <span class="titleGrid">
+            <b>
+                NATO: ANZACs: M113 Cavalry Troop            </b>
+            </span>
+            <span class="cardCode">TAU111a</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                            </label>
+                        <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                                    </div>
+                    </div></div>                
+            <div id='outer5box' teams="LAV-25" class='box'>
+                <b>LAV-25</b>
+                                    <div class="platoon ANZAC" id="TAU115box">
+                                            <label for="TAU115box1">
+                        <span class='platoonImageSpan'>
+                                            <button type="button" class="info-btn" data-codes="[&quot;TAU115&quot;]">i</button>
+                                                                <img src="img/TU-LAV25.svg">
+                                            </span>
+                        </label>
+                                                <input 
+                            type="checkbox" 
+                             
+                            id="TAU115box1" 
+                            name="TAU115box" 
+                            platoonCheckbox
+                                                        value="TAU115"
+                            data-platoonInfo="{&quot;platoon&quot;:&quot;TAU115&quot;,&quot;title&quot;:&quot;NATO: ANZAC Forces: LAV Cavalry Troop&quot;,&quot;teams&quot;:&quot;LAV-25&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Recon&quot;,&quot;box_nr&quot;:false,&quot;formation&quot;:false,&quot;nation&quot;:&quot;ANZAC&quot;,&quot;forceNation&quot;:&quot;ANZAC&quot;,&quot;book&quot;:&quot;NATO: ANZAC Forces&quot;,&quot;boxPositionID&quot;:&quot;TAU115box&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;BlackBox&quot;}">
+                        <label for="TAU115box1">
+                                    <div class="title">
+            <span class="insignia nation"><img src='img/ANZAC.svg'></span>
+            <span class="titleGrid">
+            <b>
+                NATO: ANZACs: LAV Cavalry Troop            </b>
+            </span>
+            <span class="cardCode">TAU115</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                            </label>
+                        <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                                    </div>
+                    </div></div>  </div>
+        </div>
+        
+<label for="customList">
+              <input 
+              type="checkbox" 
+              name="customList" 
+              id="customList" 
+              value="true" 
+                            onchange='this.form.submit();'
+              >Custom list (Not adhering to the Black box rules)
+          </label> 
+</div>
+<!-- Info Overlay -->
+<div id="infoOverlay" class="hidden">
+    <div id="infoContent">
+        <button type="button"  id="closeOverlay">Close</button>
+        <table id="platoonDetails"></table>
+    </div>
+</div>
+</form>
+</body>
+</html>

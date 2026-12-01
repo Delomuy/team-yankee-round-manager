@@ -1,0 +1,194 @@
+{
+ "format": "TY helper infantry poses",
+ "version": 1,
+ "note": "Made by the Asset Explorer's tools/team_yankee/card_render/export_poses.py from the user's Blender animation files. Do not edit: edit the .blend files and export again.",
+ "unused": [
+  "bazooka_fire",
+  "fire",
+  "fire_mg",
+  "idle",
+  "idle2",
+  "idle_mg",
+  "idle_mg2"
+ ],
+ "animations": {
+  "aim": {
+   "weapons": {
+    "Armes__POL__AKM__AKM": "aim__Armes__POL__AKM__AKM.json",
+    "Armes__UK__L1A1_SLR": "aim__Armes__UK__L1A1_SLR.json",
+    "Armes__RFA__G3A4": "aim__Armes__RFA__G3A4.json",
+    "Armes__SOV__AK_74": "aim__Armes__SOV__AK_74.json",
+    "Armes__DK__G3A5__G3A5": "aim__Armes__DK__G3A5__G3A5.json",
+    "Armes__USA__M16A1": "aim__Armes__USA__M16A1.json",
+    "Armes__BEL__FAL_Energa__FAL_Energa": "aim__Armes__BEL__FAL_Energa__FAL_Energa.json",
+    "Armes__FR__Famas_F1": "aim__Armes__FR__Famas_F1.json",
+    "Armes__TCH__Vz_58_rifle__Vz_58_rifle": "aim__Armes__TCH__Vz_58_rifle__Vz_58_rifle.json",
+    "Armes__FR__FAMAS_AC58__FAMAS_AC58": "aim__Armes__FR__FAMAS_AC58__FAMAS_AC58.json"
+   },
+   "excluded": [],
+   "files": [
+    "aim.blend"
+   ]
+  },
+  "aim_mg": {
+   "weapons": {
+    "Armes__SOV__PKM": "aim_mg__Armes__SOV__PKM.json",
+    "Armes__UK__MAG_L7A2": "aim_mg__Armes__UK__MAG_L7A2.json",
+    "Armes__RFA__MG3": "aim_mg__Armes__RFA__MG3.json",
+    "Armes__SOV__RPK": "aim_mg__Armes__SOV__RPK.json",
+    "Armes__USA__M249": "aim_mg__Armes__USA__M249.json",
+    "Armes__USA__M60": "aim_mg__Armes__USA__M60.json",
+    "Armes__SOV__RPK74__RPK74": "aim_mg__Armes__SOV__RPK74__RPK74.json",
+    "Armes__UK__Bren": "aim_mg__Armes__UK__Bren.json",
+    "Armes__USA__M1919__M1919": "aim_mg__Armes__USA__M1919__M1919.json",
+    "Armes__BEL__FALO__FALO": "aim_mg__Armes__BEL__FALO__FALO.json",
+    "Armes__FR__AANF1": "aim_mg__Armes__FR__AANF1.json"
+   },
+   "excluded": [
+    "Armes__TCH__UK_vz_59__UK_vz_59"
+   ],
+   "files": [
+    "aim_mg.blend"
+   ]
+  },
+  "bazooka": {
+   "weapons": {
+    "Armes__USA__FIM-92_Stinger": "bazooka__Armes__USA__FIM-92_Stinger.json",
+    "Armes__SOV__SA7_Grail": "bazooka__Armes__SOV__SA7_Grail.json",
+    "Armes__USA__FIM_43_Redeye": "bazooka__Armes__USA__FIM_43_Redeye.json",
+    "Armes__DDR__RPG_7V": "bazooka__Armes__DDR__RPG_7V.json",
+    "Armes__BEL__RL_83__RL_83": "bazooka__Armes__BEL__RL_83__RL_83.json",
+    "Armes__FR__LRAC_F1": "bazooka__Armes__FR__LRAC_F1.json",
+    "Armes__RFA__Carl_Gustav_M2": "bazooka__Armes__RFA__Carl_Gustav_M2.json",
+    "Armes__RFA__Panzerfaust_44": "bazooka__Armes__RFA__Panzerfaust_44.json",
+    "Armes__USA__AT_4": "bazooka__Armes__USA__AT_4.json",
+    "Armes__USA__M72A4": "bazooka__Armes__USA__M72A4.json",
+    "Armes__SOV__RPG_18": "bazooka__Armes__SOV__RPG_18.json",
+    "Armes__TCH__RPG_75__RPG_75": "bazooka__Armes__TCH__RPG_75__RPG_75.json",
+    "Armes__UK__LAW_80": "bazooka__Armes__UK__LAW_80.json"
+   },
+   "excluded": [],
+   "files": [
+    "bazooka - AA launcher.blend",
+    "bazooka - Launcher with handles.blend",
+    "bazooka - Tube launcher.blend"
+   ]
+  },
+  "crouch": {
+   "weapons": {
+    "Armes__POL__AKM__AKM": "crouch__Armes__POL__AKM__AKM.json",
+    "Armes__UK__L1A1_SLR": "crouch__Armes__UK__L1A1_SLR.json",
+    "Armes__RFA__G3A4": "crouch__Armes__RFA__G3A4.json",
+    "Armes__SOV__AK_74": "crouch__Armes__SOV__AK_74.json",
+    "Armes__DK__G3A5__G3A5": "crouch__Armes__DK__G3A5__G3A5.json",
+    "Armes__SOV__PKM": "crouch__Armes__SOV__PKM.json",
+    "Armes__USA__M16A1": "crouch__Armes__USA__M16A1.json",
+    "Armes__USA__M72A4": "crouch__Armes__USA__M72A4.json",
+    "Armes__BEL__FAL_Energa__FAL_Energa": "crouch__Armes__BEL__FAL_Energa__FAL_Energa.json",
+    "Armes__FR__Famas_F1": "crouch__Armes__FR__Famas_F1.json",
+    "Armes__DDR__RPG_7V": "crouch__Armes__DDR__RPG_7V.json",
+    "Armes__TCH__Vz_58_rifle__Vz_58_rifle": "crouch__Armes__TCH__Vz_58_rifle__Vz_58_rifle.json",
+    "Armes__RFA__Carl_Gustav_M2": "crouch__Armes__RFA__Carl_Gustav_M2.json",
+    "Armes__UK__MAG_L7A2": "crouch__Armes__UK__MAG_L7A2.json",
+    "Armes__RFA__MG3": "crouch__Armes__RFA__MG3.json",
+    "Armes__SOV__RPG_18": "crouch__Armes__SOV__RPG_18.json",
+    "Armes__SOV__RPK": "crouch__Armes__SOV__RPK.json",
+    "Armes__RFA__Panzerfaust_44": "crouch__Armes__RFA__Panzerfaust_44.json",
+    "Armes__USA__M249": "crouch__Armes__USA__M249.json",
+    "Armes__USA__FIM_43_Redeye": "crouch__Armes__USA__FIM_43_Redeye.json",
+    "Armes__USA__M60": "crouch__Armes__USA__M60.json",
+    "Armes__SOV__RPK74__RPK74": "crouch__Armes__SOV__RPK74__RPK74.json",
+    "Armes__SOV__SA7_Grail": "crouch__Armes__SOV__SA7_Grail.json",
+    "Armes__USA__M1919__M1919": "crouch__Armes__USA__M1919__M1919.json",
+    "Armes__FR__AANF1": "crouch__Armes__FR__AANF1.json",
+    "Armes__FR__FAMAS_AC58__FAMAS_AC58": "crouch__Armes__FR__FAMAS_AC58__FAMAS_AC58.json",
+    "Armes__FR__LRAC_F1": "crouch__Armes__FR__LRAC_F1.json",
+    "Armes__UK__LAW_80": "crouch__Armes__UK__LAW_80.json",
+    "Armes__UK__Bren": "crouch__Armes__UK__Bren.json",
+    "Armes__USA__FIM-92_Stinger": "crouch__Armes__USA__FIM-92_Stinger.json",
+    "Armes__USA__AT_4": "crouch__Armes__USA__AT_4.json",
+    "Armes__BEL__RL_83__RL_83": "crouch__Armes__BEL__RL_83__RL_83.json",
+    "Armes__BEL__FALO__FALO": "crouch__Armes__BEL__FALO__FALO.json",
+    "Armes__TCH__RPG_75__RPG_75": "crouch__Armes__TCH__RPG_75__RPG_75.json"
+   },
+   "excluded": [
+    "Armes__TCH__UK_vz_59__UK_vz_59"
+   ],
+   "files": [
+    "crouch.blend"
+   ]
+  },
+  "crouch2": {
+   "weapons": {
+    "Armes__POL__AKM__AKM": "crouch2__Armes__POL__AKM__AKM.json",
+    "Armes__UK__L1A1_SLR": "crouch2__Armes__UK__L1A1_SLR.json",
+    "Armes__RFA__G3A4": "crouch2__Armes__RFA__G3A4.json",
+    "Armes__SOV__AK_74": "crouch2__Armes__SOV__AK_74.json",
+    "Armes__DK__G3A5__G3A5": "crouch2__Armes__DK__G3A5__G3A5.json",
+    "Armes__USA__M16A1": "crouch2__Armes__USA__M16A1.json",
+    "Armes__BEL__FAL_Energa__FAL_Energa": "crouch2__Armes__BEL__FAL_Energa__FAL_Energa.json",
+    "Armes__FR__Famas_F1": "crouch2__Armes__FR__Famas_F1.json",
+    "Armes__TCH__Vz_58_rifle__Vz_58_rifle": "crouch2__Armes__TCH__Vz_58_rifle__Vz_58_rifle.json",
+    "Armes__FR__FAMAS_AC58__FAMAS_AC58": "crouch2__Armes__FR__FAMAS_AC58__FAMAS_AC58.json"
+   },
+   "excluded": [],
+   "files": [
+    "crouch2.blend"
+   ]
+  },
+  "look": {
+   "weapons": {
+    "Armes__POL__AKM__AKM": "look__Armes__POL__AKM__AKM.json",
+    "Armes__UK__L1A1_SLR": "look__Armes__UK__L1A1_SLR.json",
+    "Armes__RFA__G3A4": "look__Armes__RFA__G3A4.json",
+    "Armes__SOV__AK_74": "look__Armes__SOV__AK_74.json",
+    "Armes__DK__G3A5__G3A5": "look__Armes__DK__G3A5__G3A5.json",
+    "Armes__USA__M16A1": "look__Armes__USA__M16A1.json",
+    "Armes__BEL__FAL_Energa__FAL_Energa": "look__Armes__BEL__FAL_Energa__FAL_Energa.json",
+    "Armes__FR__Famas_F1": "look__Armes__FR__Famas_F1.json",
+    "Armes__TCH__Vz_58_rifle__Vz_58_rifle": "look__Armes__TCH__Vz_58_rifle__Vz_58_rifle.json",
+    "Armes__FR__FAMAS_AC58__FAMAS_AC58": "look__Armes__FR__FAMAS_AC58__FAMAS_AC58.json"
+   },
+   "excluded": [],
+   "files": [
+    "look.blend"
+   ]
+  },
+  "run": {
+   "weapons": {
+    "Armes__POL__AKM__AKM": "run__Armes__POL__AKM__AKM.json",
+    "Armes__UK__L1A1_SLR": "run__Armes__UK__L1A1_SLR.json",
+    "Armes__RFA__G3A4": "run__Armes__RFA__G3A4.json",
+    "Armes__SOV__AK_74": "run__Armes__SOV__AK_74.json",
+    "Armes__DK__G3A5__G3A5": "run__Armes__DK__G3A5__G3A5.json",
+    "Armes__USA__M16A1": "run__Armes__USA__M16A1.json",
+    "Armes__BEL__FAL_Energa__FAL_Energa": "run__Armes__BEL__FAL_Energa__FAL_Energa.json",
+    "Armes__FR__Famas_F1": "run__Armes__FR__Famas_F1.json",
+    "Armes__TCH__Vz_58_rifle__Vz_58_rifle": "run__Armes__TCH__Vz_58_rifle__Vz_58_rifle.json",
+    "Armes__FR__FAMAS_AC58__FAMAS_AC58": "run__Armes__FR__FAMAS_AC58__FAMAS_AC58.json"
+   },
+   "excluded": [],
+   "files": [
+    "run.blend"
+   ]
+  },
+  "walk": {
+   "weapons": {
+    "Armes__POL__AKM__AKM": "walk__Armes__POL__AKM__AKM.json",
+    "Armes__UK__L1A1_SLR": "walk__Armes__UK__L1A1_SLR.json",
+    "Armes__RFA__G3A4": "walk__Armes__RFA__G3A4.json",
+    "Armes__SOV__AK_74": "walk__Armes__SOV__AK_74.json",
+    "Armes__DK__G3A5__G3A5": "walk__Armes__DK__G3A5__G3A5.json",
+    "Armes__USA__M16A1": "walk__Armes__USA__M16A1.json",
+    "Armes__BEL__FAL_Energa__FAL_Energa": "walk__Armes__BEL__FAL_Energa__FAL_Energa.json",
+    "Armes__FR__Famas_F1": "walk__Armes__FR__Famas_F1.json",
+    "Armes__TCH__Vz_58_rifle__Vz_58_rifle": "walk__Armes__TCH__Vz_58_rifle__Vz_58_rifle.json",
+    "Armes__FR__FAMAS_AC58__FAMAS_AC58": "walk__Armes__FR__FAMAS_AC58__FAMAS_AC58.json"
+   },
+   "excluded": [],
+   "files": [
+    "walk.blend"
+   ]
+  }
+ }
+}

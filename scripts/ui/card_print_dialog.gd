@@ -1,6 +1,6 @@
 class_name CardPrintDialog
 extends ConfirmationDialog
-## "Print cards..." (Armies overview, and the Cards section for a nation): prints cards to an A4 PDF (CardPrint), each
+## "Print cards..." (Import, export and print, ExportDialog): prints cards to an A4 PDF (CardPrint), each
 ## card 11 x 8 cm, 4 a page. The cards come from one of the players' armies or from a whole nation; every card has a
 ## tick box, so cards can be left out before the PDF is made. Options: double-sided (fronts and backs line up, and
 ## over which edge the printer turns the sheet) or single-sided (front and back side by side), one card per unit or per
@@ -20,6 +20,8 @@ var _flip_opt: OptionButton
 var _flip_row: HBoxContainer
 var _every: CheckBox
 var _review_btn: Button
+var _align_row: HBoxContainer
+var _align_label: Label
 var _png: CheckBox
 var _summary: Label
 var _status: Label
@@ -99,6 +101,20 @@ func _build(army: Army, nation: String) -> void:
 	_flip_opt.tooltip_text = "Choose the same in the printer's double-sided setting. If the backs come out swapped, use the other one."
 	_flip_row.add_child(_flip_opt)
 	v.add_child(_flip_row)
+	_align_row = UIUtil.hbox(8)
+	var check: Button = UIUtil.button("Check front / back alignment...", func() -> void:
+		var list: Array = cards()
+		if list.is_empty():
+			return
+		var d: CardAlignDialog = CardAlignDialog.open(self, list, _flip_opt.get_selected_id() == FLIP_LONG)
+		d.tree_exited.connect(func() -> void:
+			if is_instance_valid(self) and is_inside_tree():
+				_update()))
+	check.tooltip_text = "See the fronts and backs of the first page laid over each other, and move the backs if your printer prints them a little off"
+	_align_row.add_child(check)
+	_align_label = UIUtil.label("")
+	_align_row.add_child(_align_label)
+	v.add_child(_align_row)
 	_every = UIUtil.check("One card for every unit (a card taken twice is printed twice)", false)
 	_every.toggled.connect(func(_on: bool) -> void: _fill_cards())
 	v.add_child(_every)
@@ -190,6 +206,10 @@ func _review() -> void:
 
 func _update() -> void:
 	_flip_row.visible = _duplex.button_pressed
+	_align_row.visible = _duplex.button_pressed
+	var seen: Vector2 = AppSettings.print_back_offset()
+	_align_label.text = Lang.t("Backs moved: %s, %s") % [CardAlignDialog._mm_text(seen.x, Lang.t("right"), Lang.t("left")),
+			CardAlignDialog._mm_text(seen.y, Lang.t("down"), Lang.t("up"))]
 	var n: int = cards().size()
 	var pages: int = CardPrint.layout(n, _duplex.button_pressed).size()
 	_summary.text = Lang.t("%d of %d card(s) ticked, %d page(s)") % [n, _cards.size(), pages]
@@ -205,20 +225,9 @@ func _choose_file() -> void:
 	if problem != "":
 		_set_status(problem, true)
 		return
-	var fd: FileDialog = FileDialog.new()
-	fd.access = FileDialog.ACCESS_FILESYSTEM
-	fd.use_native_dialog = true
-	fd.file_mode = FileDialog.FILE_MODE_SAVE_FILE
-	fd.filters = PackedStringArray(["*.pdf ; PDF files"])
-	fd.title = Lang.t("Save the cards as PDF")
 	var a: Army = _army()
-	fd.current_file = ArmyFiles._safe(a.army_name if a != null else RulesDB.nation_label(_nation())) + " cards.pdf"
-	fd.file_selected.connect(func(path: String) -> void:
-		fd.queue_free()
-		_export(path))
-	fd.canceled.connect(fd.queue_free)
-	add_child(fd)
-	fd.popup_centered_ratio(0.7)
+	UIUtil.file_dialog(self, Lang.t("Save the cards as PDF"), ["*.pdf ; PDF files"], true,
+			ArmyFiles._safe(a.army_name if a != null else RulesDB.nation_label(_nation())) + " cards.pdf", _export)
 
 
 func _export(path: String) -> void:
@@ -230,7 +239,8 @@ func _export(path: String) -> void:
 	var list: Array = cards()
 	var err: String = await CardPrint.export_pdf(self, list, _duplex.button_pressed, path, func(done: int, total: int) -> void:
 		_set_status(Lang.t("Drawing the cards: %d of %d sides ...") % [done, total], false),
-		_png.button_pressed, _flip_opt.get_selected_id() == FLIP_LONG)
+		_png.button_pressed, _flip_opt.get_selected_id() == FLIP_LONG,
+		CardPrint.back_shift(AppSettings.print_back_offset(), _flip_opt.get_selected_id() == FLIP_LONG))
 	_busy = false
 	if _close_after:
 		queue_free()

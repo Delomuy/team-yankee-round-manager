@@ -85,6 +85,7 @@ static func parse(text: String, nation: String) -> Dictionary:
 		u["max_copies"] = 2 if _is_artillery(u) or _is_aa(u) else 1
 		u["exclusive_with"] = []
 		u["formation_only"] = false
+		u["hq"] = UnitData.guess_hq(str(u.get("unit_type", "")), str(u.get("name", "")))
 	return {"units": units, "warnings": warnings}
 
 

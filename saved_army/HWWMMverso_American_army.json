@@ -1,0 +1,94 @@
+{
+  "format": "TY helper army",
+  "version": 1,
+  "army_name": "HWWMMverso",
+  "nation": "American",
+  "description": "",
+  "points_limit": 0,
+  "use_formations": false,
+  "formations": [],
+  "next_formation": 1,
+  "entries": [
+    {
+      "unit_id": "TU169",
+      "option_index": 0,
+      "upgrades": {},
+      "formation": "",
+      "slot": "",
+      "card": "9Th Motor HMMWV Scout Section",
+      "size": "2x HMMWV-M2 + 1x HMMWV-MK19 + 1x HMMWV-TOW",
+      "points": 4
+    },
+    {
+      "unit_id": "TU168",
+      "option_index": 3,
+      "upgrades": {},
+      "formation": "",
+      "slot": "",
+      "card": "HMMWV Fire Support Platoon",
+      "size": "4x HMMWV-TOW-2",
+      "points": 5
+    },
+    {
+      "unit_id": "TU130",
+      "option_index": 1,
+      "upgrades": {},
+      "formation": "",
+      "slot": "",
+      "card": "HMMWV SAM Platoon",
+      "size": "4x HMMWV Stinger",
+      "points": 4
+    },
+    {
+      "unit_id": "TU173",
+      "option_index": 1,
+      "upgrades": {},
+      "formation": "",
+      "slot": "",
+      "card": "M270 MLRS Rocket Launcher Battery",
+      "size": "3x M270 MLRS",
+      "points": 9
+    },
+    {
+      "unit_id": "TU172",
+      "option_index": 0,
+      "upgrades": {},
+      "formation": "",
+      "slot": "",
+      "card": "AH-64 Apache Attack Helicopter Platoon",
+      "size": "2x AH-64 Apache",
+      "points": 12
+    },
+    {
+      "unit_id": "TU127",
+      "option_index": 0,
+      "upgrades": {},
+      "formation": "",
+      "slot": "",
+      "card": "M551 Sheridan Tank Platoon",
+      "size": "5x M551 Sheridan",
+      "points": 10
+    },
+    {
+      "unit_id": "TU126a",
+      "option_index": 1,
+      "upgrades": {},
+      "formation": "",
+      "slot": "",
+      "card": "HMMWV-TOW Anti-Tank Platoon",
+      "size": "2x HMMWV-TOW-2",
+      "points": 3
+    },
+    {
+      "unit_id": "TU144a",
+      "option_index": 1,
+      "upgrades": {},
+      "formation": "",
+      "slot": "",
+      "card": "HMMWV-TOW Anti-Tank Squad",
+      "size": "2x HMMWV-TOW-2",
+      "points": 3
+    }
+  ],
+  "total_points": 50
+}

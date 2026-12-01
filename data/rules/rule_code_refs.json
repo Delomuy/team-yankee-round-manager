@@ -1,0 +1,1378 @@
+{
+	"_help": "Made by RuleCode (scripts/rules/rule_code.gd) when the program runs from the editor: where the code names each special rule. Read only by exported builds; do not edit.",
+	"refs": {
+		"AA MG": [
+			{
+				"code": "for r in [\"AA\", \"AA MG\", \"Dedicated AA\", \"Guided AA\"]:",
+				"func": "TYRules.is_aa_weapon()",
+				"line": 210,
+				"path": "res://scripts/rules/ty_rules.gd",
+				"test": false
+			}
+		],
+		"Accurate": [
+			{
+				"code": "{\"rule\": \"Accurate\", \"on\": \"a_weapon\", \"a\": \"Main battle tank\", \"a_set\": {\"rules\": \"\", \"weapons\": [[\"105mm ...",
+				"func": "RuleTests",
+				"line": 45,
+				"path": "res://scripts/rules/rule_tests.gd",
+				"test": true
+			},
+			{
+				"code": "elif weapon_has(w, \"Accurate\") and not shooter.moved():",
+				"func": "TYRules.to_hit_needed()",
+				"line": 425,
+				"path": "res://scripts/rules/ty_rules.gd",
+				"test": false
+			},
+			{
+				"code": "waived = \"Accurate\"",
+				"func": "TYRules.to_hit_needed()",
+				"line": 426,
+				"path": "res://scripts/rules/ty_rules.gd",
+				"test": false
+			}
+		],
+		"Advanced Stabilisers": [
+			{
+				"code": "and not (TYRules.weapon_has(w, \"Stabiliser\") or TYRules.weapon_has(w, \"Advanced Stabiliser\")):",
+				"func": "Combat.plan_shot()",
+				"line": 338,
+				"path": "res://scripts/rules/combat.gd",
+				"test": false
+			},
+			{
+				"code": "\"Advanced Stabiliser\" if TYRules.weapon_has(w, \"Advanced Stabiliser\") else \"Stabiliser\", TYRules.STAB_LIMIT...",
+				"func": "Combat.plan_shot()",
+				"line": 385,
+				"path": "res://scripts/rules/combat.gd",
+				"test": false
+			},
+			{
+				"code": "{\"rule\": \"Advanced Stabiliser\", \"on\": \"a_weapon\", \"a\": \"Main battle tank\", \"a_set\": {\"rules\": \"\", \"weapons\"...",
+				"func": "RuleTests",
+				"line": 52,
+				"path": "res://scripts/rules/rule_tests.gd",
+				"test": true
+			},
+			{
+				"code": "if not (TYRules.weapon_has(pw, \"Stabiliser\") or TYRules.weapon_has(pw, \"Advanced Stabiliser\")):",
+				"func": "smoke_test._test_rulebook()",
+				"line": 1552,
+				"path": "res://scripts/tests/smoke_test.gd",
+				"test": true
+			},
+			{
+				"code": "if TYRules.weapon_has(ww, \"Stabiliser\") or TYRules.weapon_has(ww, \"Advanced Stabiliser\"):",
+				"func": "smoke_test._test_rulebook()",
+				"line": 1566,
+				"path": "res://scripts/tests/smoke_test.gd",
+				"test": true
+			},
+			{
+				"code": "_check(RulesDB.has(\"Advanced Stabiliser\"), \"Advanced Stabiliser finds 'Advanced Stabilisers'\")",
+				"func": "smoke_test._test_rules()",
+				"line": 2185,
+				"path": "res://scripts/tests/smoke_test.gd",
+				"test": true
+			},
+			{
+				"code": "_check(RuleCode.refs(\"Advanced Stabilisers\").size() > 0 or RuleCode.refs(\"Advanced Stabiliser\").size() > 0,",
+				"func": "smoke_test._test_rule_library()",
+				"line": 2283,
+				"path": "res://scripts/tests/smoke_test.gd",
+				"test": true
+			},
+			{
+				"code": "if TYRules.weapon_has(w, \"Stabiliser\") or TYRules.weapon_has(w, \"Advanced Stabiliser\"):",
+				"func": "AssaultPanel._can_assault()",
+				"line": 161,
+				"path": "res://scripts/ui/step_assault.gd",
+				"test": false
+			},
+			{
+				"code": "if TYRules.weapon_has(w, \"Stabiliser\") or TYRules.weapon_has(w, \"Advanced Stabiliser\"):",
+				"func": "MovementPanel.model_stabilised()",
+				"line": 123,
+				"path": "res://scripts/ui/step_movement.gd",
+				"test": false
+			}
+		],
+		"Anti-Helicopter": [
+			{
+				"code": "[\"20mm gun\", 20, 0, 3, 3, 5, 5, 0, \"Anti-helicopter\"]]},",
+				"func": "TestUnits",
+				"line": 76,
+				"path": "res://scripts/data/test_units.gd",
+				"test": true
+			},
+			{
+				"code": "{\"rule\": \"Anti-helicopter\", \"on\": \"a_weapon\", \"a\": \"Attack helicopter\", \"a_set\": {\"rules\": \"\", \"weapons\": [...",
+				"func": "RuleTests",
+				"line": 33,
+				"path": "res://scripts/rules/rule_tests.gd",
+				"test": true
+			},
+			{
+				"code": "if weapon_has(w, \"Anti-helicopter\") and target.is_helicopter():",
+				"func": "TYRules.target_eligibility()",
+				"line": 359,
+				"path": "res://scripts/rules/ty_rules.gd",
+				"test": false
+			},
+			{
+				"code": "if weapon_has(w, \"Anti-helicopter\"):",
+				"func": "TYRules.target_eligibility()",
+				"line": 366,
+				"path": "res://scripts/rules/ty_rules.gd",
+				"test": false
+			}
+		],
+		"Appliqué Armour": [
+			{
+				"code": "{\"rule\": \"Applique Armour\", \"on\": \"b_unit\", \"a\": \"Anti-tank missile team\", \"a_set\": {\"weapons\": [[\"Missile\"...",
+				"func": "RuleTests",
+				"line": 107,
+				"path": "res://scripts/rules/rule_tests.gd",
+				"test": true
+			},
+			{
+				"code": "_check(su.armour(\"front\", su.teams[0]) == 5 and su.armour_rules(su.teams[0]).has(\"Appliqué Armour\")",
+				"func": "smoke_test._test_armour_variants()",
+				"line": 197,
+				"path": "res://scripts/tests/smoke_test.gd",
+				"test": true
+			},
+			{
+				"code": "and not su.armour_rules(null).has(\"Appliqué Armour\"),",
+				"func": "smoke_test._test_armour_variants()",
+				"line": 198,
+				"path": "res://scripts/tests/smoke_test.gd",
+				"test": true
+			},
+			{
+				"code": "_check(RulesDB.has(\"Infra-Red (IR)\") and RulesDB.has(\"Appliqué Armour\", \"American\"), \"brackets and accents ...",
+				"func": "smoke_test._test_rules()",
+				"line": 2186,
+				"path": "res://scripts/tests/smoke_test.gd",
+				"test": true
+			}
+		],
+		"Assault #": [
+			{
+				"code": "lab.use_rule_test(RuleTests.free_test(\"Assault 4+\"), true)",
+				"func": "smoke_test._test_rule_tests()",
+				"line": 1758,
+				"path": "res://scripts/tests/smoke_test.gd",
+				"test": true
+			},
+			{
+				"code": "_check(TYRules.unit_has(lab.make_unit(0), \"Assault 4+\"), \"a described-only rule is put on unit A for a free...",
+				"func": "smoke_test._test_rule_tests()",
+				"line": 1759,
+				"path": "res://scripts/tests/smoke_test.gd",
+				"test": true
+			},
+			{
+				"code": "_check(RulesDB.has(\"Assault +1\", \"Soviet\") and RulesDB.has(\"Assault 5+\", \"American\"), \"Assault +1 / 5+ find...",
+				"func": "smoke_test._test_rules()",
+				"line": 2182,
+				"path": "res://scripts/tests/smoke_test.gd",
+				"test": true
+			}
+		],
+		"BDD Armour": [
+			{
+				"code": "{\"rule\": \"BDD Armour\", \"on\": \"b_unit\", \"a\": \"Anti-tank missile team\", \"a_set\": {\"weapons\": [[\"Missile\", 60,...",
+				"func": "RuleTests",
+				"line": 101,
+				"path": "res://scripts/rules/rule_tests.gd",
+				"test": true
+			}
+		],
+		"Bazooka Skirts": [
+			{
+				"code": "{\"rule\": \"Bazooka Skirts\", \"on\": \"b_unit\", \"a\": \"Anti-tank missile team\", \"a_set\": {\"weapons\": [[\"Missile\",...",
+				"func": "RuleTests",
+				"line": 104,
+				"path": "res://scripts/rules/rule_tests.gd",
+				"test": true
+			}
+		],
+		"Brutal": [
+			{
+				"code": "if TYRules.weapon_has(w, \"Brutal\") and (target.is_ground() or target.is_unarmoured()):",
+				"func": "Combat.resolve_hit()",
+				"line": 144,
+				"path": "res://scripts/rules/combat.gd",
+				"test": false
+			},
+			{
+				"code": "if TYRules.weapon_has(w, \"Brutal\"):",
+				"func": "Combat.plan_shot()",
+				"line": 403,
+				"path": "res://scripts/rules/combat.gd",
+				"test": false
+			},
+			{
+				"code": "if TYRules.weapon_has(w, \"Brutal\") and (target.is_ground() or target.is_unarmoured()):",
+				"func": "Odds.hit_effect()",
+				"line": 56,
+				"path": "res://scripts/rules/odds.gd",
+				"test": false
+			},
+			{
+				"code": "{\"rule\": \"Brutal\", \"on\": \"a_weapon\", \"a\": \"Infantry platoon\", \"a_set\": {\"rules\": \"\", \"weapons\": [[\"Mortar\",...",
+				"func": "RuleTests",
+				"line": 21,
+				"path": "res://scripts/rules/rule_tests.gd",
+				"test": true
+			},
+			{
+				"code": "_check(RulesDB.has(\"Brutal\"), \"Brutal has a description\")",
+				"func": "smoke_test._test_rules()",
+				"line": 2181,
+				"path": "res://scripts/tests/smoke_test.gd",
+				"test": true
+			},
+			{
+				"code": "_check(lib.shown_names().has(\"Brutal\") and lib.shown_names().size() < all_n, \"rule library: search by name ...",
+				"func": "smoke_test._test_rule_library()",
+				"line": 2251,
+				"path": "res://scripts/tests/smoke_test.gd",
+				"test": true
+			},
+			{
+				"code": "_check(lib.select_rule(\"Brutal\") and lib.shown_text().contains(\"Brutal\") and lib.shown_text().length() > 60,",
+				"func": "smoke_test._test_rule_library()",
+				"line": 2252,
+				"path": "res://scripts/tests/smoke_test.gd",
+				"test": true
+			},
+			{
+				"code": "var words: PackedStringArray = String((RulesDB.versions(\"Brutal\")[0] as Dictionary)[\"text\"]).split(\" \", false)",
+				"func": "smoke_test._test_rule_library()",
+				"line": 2269,
+				"path": "res://scripts/tests/smoke_test.gd",
+				"test": true
+			},
+			{
+				"code": "var by_name: bool = lib.shown_names().has(\"Brutal\")",
+				"func": "smoke_test._test_rule_library()",
+				"line": 2272,
+				"path": "res://scripts/tests/smoke_test.gd",
+				"test": true
+			},
+			{
+				"code": "_check(not by_name and lib.shown_names().has(\"Brutal\"), \"rule library: searching the texts finds '%s' in Br...",
+				"func": "smoke_test._test_rule_library()",
+				"line": 2274,
+				"path": "res://scripts/tests/smoke_test.gd",
+				"test": true
+			},
+			{
+				"code": "if TYRules.weapon_has(w, \"Brutal\") and (t.is_ground() or t.is_unarmoured()):",
+				"func": "ShootingPanel._explain_hit()",
+				"line": 947,
+				"path": "res://scripts/ui/step_shooting.gd",
+				"test": false
+			}
+		],
+		"Chobham Armour": [
+			{
+				"code": "{\"rule\": \"Chobham Armour\", \"on\": \"b_unit\", \"a\": \"Anti-tank missile team\", \"a_set\": {\"weapons\": [[\"Missile\",...",
+				"func": "RuleTests",
+				"line": 95,
+				"path": "res://scripts/rules/rule_tests.gd",
+				"test": true
+			}
+		],
+		"Dedicated AA": [
+			{
+				"code": "elif TYRules.weapon_has(w, \"Dedicated AA\") or TYRules.weapon_has(w, \"Guided AA\"):",
+				"func": "Combat.plan_shot()",
+				"line": 395,
+				"path": "res://scripts/rules/combat.gd",
+				"test": false
+			},
+			{
+				"code": "notes.append(Lang.t(\"%s: full ROF against Aircraft\") % (\"Dedicated AA\" if TYRules.weapon_has(w, \"Dedicated ...",
+				"func": "Combat.plan_shot()",
+				"line": 396,
+				"path": "res://scripts/rules/combat.gd",
+				"test": false
+			},
+			{
+				"code": "{\"rule\": \"Dedicated AA\", \"on\": \"a_weapon\", \"a\": \"Anti-aircraft gun\", \"a_set\": {\"weapons\": [[\"Quad 23mm AA g...",
+				"func": "RuleTests",
+				"line": 30,
+				"path": "res://scripts/rules/rule_tests.gd",
+				"test": true
+			},
+			{
+				"code": "{\"rule\": \"Radar\", \"on\": \"a_weapon\", \"a\": \"Anti-aircraft gun\", \"a_set\": {\"weapons\": [[\"Quad 23mm AA gun\", 40...",
+				"func": "RuleTests",
+				"line": 36,
+				"path": "res://scripts/rules/rule_tests.gd",
+				"test": true
+			},
+			{
+				"code": "{\"rule\": \"Hunter-Killer\", \"on\": \"b_unit\", \"a\": \"Anti-aircraft gun\", \"a_set\": {\"weapons\": [[\"Quad 23mm AA gu...",
+				"func": "RuleTests",
+				"line": 86,
+				"path": "res://scripts/rules/rule_tests.gd",
+				"test": true
+			},
+			{
+				"code": "for r in [\"AA\", \"AA MG\", \"Dedicated AA\", \"Guided AA\"]:",
+				"func": "TYRules.is_aa_weapon()",
+				"line": 210,
+				"path": "res://scripts/rules/ty_rules.gd",
+				"test": false
+			},
+			{
+				"code": "res[\"rof_one\"] = not (weapon_has(w, \"Dedicated AA\") or weapon_has(w, \"Guided AA\"))",
+				"func": "TYRules.target_eligibility()",
+				"line": 363,
+				"path": "res://scripts/rules/ty_rules.gd",
+				"test": false
+			}
+		],
+		"ERA Armour": [
+			{
+				"code": "\"b\": \"Main battle tank\", \"b_set\": {\"rules\": \"ERA\", \"armour_side\": 9}, \"step\": 3, \"sim\": \"shoot\", \"ctx\": {\"r...",
+				"func": "RuleTests",
+				"line": 78,
+				"path": "res://scripts/rules/rule_tests.gd",
+				"test": true
+			},
+			{
+				"code": "{\"rule\": \"ERA\", \"on\": \"b_unit\", \"a\": \"Anti-tank missile team\", \"a_set\": {\"weapons\": [[\"Missile\", 60, 0, 1, ...",
+				"func": "RuleTests",
+				"line": 98,
+				"path": "res://scripts/rules/rule_tests.gd",
+				"test": true
+			},
+			{
+				"code": "d[\"armour_variants\"] = [{\"name\": \"IPM1 Abrams\", \"front\": 19.0, \"side\": 9.0, \"top\": 2.0, \"rules\": [\"ERA\"]}]",
+				"func": "smoke_test._test_armour_variants()",
+				"line": 92,
+				"path": "res://scripts/tests/smoke_test.gd",
+				"test": true
+			},
+			{
+				"code": "_check(back.get(\"armour_variants\", []) == [{\"name\": \"IPM1 Abrams\", \"front\": 19, \"side\": 9, \"top\": 2, \"rules...",
+				"func": "smoke_test._test_armour_variants()",
+				"line": 98,
+				"path": "res://scripts/tests/smoke_test.gd",
+				"test": true
+			},
+			{
+				"code": "_check(u.armour_rules(m0).has(\"ERA\") and not u.armour_rules(last).has(\"ERA\")",
+				"func": "smoke_test._test_armour_variants()",
+				"line": 128,
+				"path": "res://scripts/tests/smoke_test.gd",
+				"test": true
+			},
+			{
+				"code": "_check(view.contains(\"IPM1 Abrams\") and view.contains(\"ERA\"), \"armour variants: the card text lists both ar...",
+				"func": "smoke_test._test_armour_variants()",
+				"line": 162,
+				"path": "res://scripts/tests/smoke_test.gd",
+				"test": true
+			},
+			{
+				"code": "_check(RulesDB.has(\"ERA\", \"Soviet\"), \"ERA finds 'ERA Armour'\")",
+				"func": "smoke_test._test_rules()",
+				"line": 2184,
+				"path": "res://scripts/tests/smoke_test.gd",
+				"test": true
+			},
+			{
+				"code": "r.placeholder_text = \"ERA\"",
+				"func": "UnitEditor._armour_variants_box()",
+				"line": 264,
+				"path": "res://scripts/ui/unit_editor.gd",
+				"test": false
+			}
+		],
+		"Guided": [
+			{
+				"code": "and not TYRules.weapon_has(w, \"Guided\") and not TYRules.weapon_has(w, \"Guided AA\")",
+				"func": "Combat._fp_reroll_applies()",
+				"line": 79,
+				"path": "res://scripts/rules/combat.gd",
+				"test": false
+			},
+			{
+				"code": "{\"rule\": \"Guided\", \"on\": \"a_weapon\", \"a\": \"Anti-tank missile team\", \"a_set\": {\"weapons\": [[\"Missile\", 100, ...",
+				"func": "RuleTests",
+				"line": 24,
+				"path": "res://scripts/rules/rule_tests.gd",
+				"test": true
+			},
+			{
+				"code": "if weapon_has(w, \"Guided\"):",
+				"func": "TYRules.target_eligibility()",
+				"line": 369,
+				"path": "res://scripts/rules/ty_rules.gd",
+				"test": false
+			},
+			{
+				"code": "if weapon_has(w, \"Guided\") and target.is_ground() and not (target_stationary and bulletproof):",
+				"func": "TYRules.target_eligibility()",
+				"line": 379,
+				"path": "res://scripts/rules/ty_rules.gd",
+				"test": false
+			},
+			{
+				"code": "if weapon_has(w, \"Guided\") or weapon_has(w, \"Guided AA\"):",
+				"func": "TYRules.to_hit_needed()",
+				"line": 419,
+				"path": "res://scripts/rules/ty_rules.gd",
+				"test": false
+			},
+			{
+				"code": "waived = \"Guided\"",
+				"func": "TYRules.to_hit_needed()",
+				"line": 420,
+				"path": "res://scripts/rules/ty_rules.gd",
+				"test": false
+			},
+			{
+				"code": "if TYRules.is_bombardment(w) or TYRules.weapon_has(w, \"Guided\") or TYRules.weapon_has(w, \"Guided AA\") or w....",
+				"func": "AssaultPanel._fill_attack_options()",
+				"line": 315,
+				"path": "res://scripts/ui/step_assault.gd",
+				"test": false
+			}
+		],
+		"Guided AA": [
+			{
+				"code": "[\"Stinger SAM\", 80, 20, 1, 1, 7, 4, 0, \"Guided AA\"]]},",
+				"func": "TestUnits",
+				"line": 42,
+				"path": "res://scripts/data/test_units.gd",
+				"test": true
+			},
+			{
+				"code": "and not TYRules.weapon_has(w, \"Guided\") and not TYRules.weapon_has(w, \"Guided AA\")",
+				"func": "Combat._fp_reroll_applies()",
+				"line": 79,
+				"path": "res://scripts/rules/combat.gd",
+				"test": false
+			},
+			{
+				"code": "elif TYRules.weapon_has(w, \"Dedicated AA\") or TYRules.weapon_has(w, \"Guided AA\"):",
+				"func": "Combat.plan_shot()",
+				"line": 395,
+				"path": "res://scripts/rules/combat.gd",
+				"test": false
+			},
+			{
+				"code": "notes.append(Lang.t(\"%s: full ROF against Aircraft\") % (\"Dedicated AA\" if TYRules.weapon_has(w, \"Dedicated ...",
+				"func": "Combat.plan_shot()",
+				"line": 396,
+				"path": "res://scripts/rules/combat.gd",
+				"test": false
+			},
+			{
+				"code": "{\"rule\": \"Guided AA\", \"on\": \"a_weapon\", \"a\": \"Anti-aircraft missile team\", \"a_set\": {\"weapons\": [[\"SAM laun...",
+				"func": "RuleTests",
+				"line": 27,
+				"path": "res://scripts/rules/rule_tests.gd",
+				"test": true
+			},
+			{
+				"code": "for r in [\"AA\", \"AA MG\", \"Dedicated AA\", \"Guided AA\"]:",
+				"func": "TYRules.is_aa_weapon()",
+				"line": 210,
+				"path": "res://scripts/rules/ty_rules.gd",
+				"test": false
+			},
+			{
+				"code": "res[\"rof_one\"] = not (weapon_has(w, \"Dedicated AA\") or weapon_has(w, \"Guided AA\"))",
+				"func": "TYRules.target_eligibility()",
+				"line": 363,
+				"path": "res://scripts/rules/ty_rules.gd",
+				"test": false
+			},
+			{
+				"code": "if weapon_has(w, \"Guided AA\"):",
+				"func": "TYRules.target_eligibility()",
+				"line": 377,
+				"path": "res://scripts/rules/ty_rules.gd",
+				"test": false
+			},
+			{
+				"code": "if weapon_has(w, \"Guided\") or weapon_has(w, \"Guided AA\"):",
+				"func": "TYRules.to_hit_needed()",
+				"line": 419,
+				"path": "res://scripts/rules/ty_rules.gd",
+				"test": false
+			},
+			{
+				"code": "if TYRules.is_bombardment(w) or TYRules.weapon_has(w, \"Guided\") or TYRules.weapon_has(w, \"Guided AA\") or w....",
+				"func": "AssaultPanel._fill_attack_options()",
+				"line": 315,
+				"path": "res://scripts/ui/step_assault.gd",
+				"test": false
+			}
+		],
+		"HEAT": [
+			{
+				"code": "var heat: bool = TYRules.weapon_has(w, \"HEAT\")",
+				"func": "Combat._armour_save()",
+				"line": 176,
+				"path": "res://scripts/rules/combat.gd",
+				"test": false
+			},
+			{
+				"code": "if TYRules.weapon_has(w, \"HEAT\"):",
+				"func": "Combat.plan_shot()",
+				"line": 399,
+				"path": "res://scripts/rules/combat.gd",
+				"test": false
+			},
+			{
+				"code": "var heat: bool = TYRules.weapon_has(w, \"HEAT\")",
+				"func": "Odds.hit_effect()",
+				"line": 38,
+				"path": "res://scripts/rules/odds.gd",
+				"test": false
+			},
+			{
+				"code": "{\"rule\": \"HEAT\", \"on\": \"a_weapon\", \"a\": \"Infantry platoon\", \"a_set\": {\"rules\": \"\", \"weapons\": [[\"Recoilless...",
+				"func": "RuleTests",
+				"line": 18,
+				"path": "res://scripts/rules/rule_tests.gd",
+				"test": true
+			},
+			{
+				"code": "{\"rule\": \"Guided\", \"on\": \"a_weapon\", \"a\": \"Anti-tank missile team\", \"a_set\": {\"weapons\": [[\"Missile\", 100, ...",
+				"func": "RuleTests",
+				"line": 24,
+				"path": "res://scripts/rules/rule_tests.gd",
+				"test": true
+			},
+			{
+				"code": "{\"rule\": \"NLOS\", \"on\": \"a_weapon\", \"a\": \"Anti-tank missile team\", \"a_set\": {\"weapons\": [[\"NLOS missile\", 12...",
+				"func": "RuleTests",
+				"line": 42,
+				"path": "res://scripts/rules/rule_tests.gd",
+				"test": true
+			},
+			{
+				"code": "{\"rule\": \"One Shot\", \"on\": \"a_weapon\", \"a\": \"Infantry platoon\", \"a_set\": {\"rules\": \"\", \"weapons\": [[\"Rocket...",
+				"func": "RuleTests",
+				"line": 74,
+				"path": "res://scripts/rules/rule_tests.gd",
+				"test": true
+			},
+			{
+				"code": "{\"rule\": \"Tandem Warhead\", \"on\": \"a_weapon\", \"a\": \"Anti-tank missile team\", \"a_set\": {\"weapons\": [[\"Missile...",
+				"func": "RuleTests",
+				"line": 77,
+				"path": "res://scripts/rules/rule_tests.gd",
+				"test": true
+			},
+			{
+				"code": "{\"rule\": \"Chobham Armour\", \"on\": \"b_unit\", \"a\": \"Anti-tank missile team\", \"a_set\": {\"weapons\": [[\"Missile\",...",
+				"func": "RuleTests",
+				"line": 95,
+				"path": "res://scripts/rules/rule_tests.gd",
+				"test": true
+			},
+			{
+				"code": "{\"rule\": \"ERA\", \"on\": \"b_unit\", \"a\": \"Anti-tank missile team\", \"a_set\": {\"weapons\": [[\"Missile\", 60, 0, 1, ...",
+				"func": "RuleTests",
+				"line": 98,
+				"path": "res://scripts/rules/rule_tests.gd",
+				"test": true
+			},
+			{
+				"code": "{\"rule\": \"BDD Armour\", \"on\": \"b_unit\", \"a\": \"Anti-tank missile team\", \"a_set\": {\"weapons\": [[\"Missile\", 60,...",
+				"func": "RuleTests",
+				"line": 101,
+				"path": "res://scripts/rules/rule_tests.gd",
+				"test": true
+			},
+			{
+				"code": "{\"rule\": \"Bazooka Skirts\", \"on\": \"b_unit\", \"a\": \"Anti-tank missile team\", \"a_set\": {\"weapons\": [[\"Missile\",...",
+				"func": "RuleTests",
+				"line": 104,
+				"path": "res://scripts/rules/rule_tests.gd",
+				"test": true
+			},
+			{
+				"code": "{\"rule\": \"Applique Armour\", \"on\": \"b_unit\", \"a\": \"Anti-tank missile team\", \"a_set\": {\"weapons\": [[\"Missile\"...",
+				"func": "RuleTests",
+				"line": 107,
+				"path": "res://scripts/rules/rule_tests.gd",
+				"test": true
+			},
+			{
+				"code": "{\"rule\": \"Slat Armour\", \"on\": \"b_unit\", \"a\": \"Anti-tank missile team\", \"a_set\": {\"weapons\": [[\"Missile\", 60...",
+				"func": "RuleTests",
+				"line": 110,
+				"path": "res://scripts/rules/rule_tests.gd",
+				"test": true
+			},
+			{
+				"code": "if not weapon_has(w, \"HEAT\"):",
+				"func": "TYRules.armour_rule()",
+				"line": 309,
+				"path": "res://scripts/rules/ty_rules.gd",
+				"test": false
+			},
+			{
+				"code": "if weapon_has(w, \"HEAT\"):",
+				"func": "TYRules.armour_value()",
+				"line": 324,
+				"path": "res://scripts/rules/ty_rules.gd",
+				"test": false
+			},
+			{
+				"code": "heat.rules = PackedStringArray([\"HEAT\"])",
+				"func": "smoke_test._test_armour_variants()",
+				"line": 127,
+				"path": "res://scripts/tests/smoke_test.gd",
+				"test": true
+			},
+			{
+				"code": "_check(rules.has(\"HEAT\") and rules.has(\"One Shot\") and (not RulesDB.has(\"Strike Aircraft\") or rules.has(\"St...",
+				"func": "smoke_test._test_card_print()",
+				"line": 2146,
+				"path": "res://scripts/tests/smoke_test.gd",
+				"test": true
+			},
+			{
+				"code": "var heat: Array = RuleCode.refs(\"HEAT\")",
+				"func": "smoke_test._test_rule_library()",
+				"line": 2280,
+				"path": "res://scripts/tests/smoke_test.gd",
+				"test": true
+			},
+			{
+				"code": "if int(r[\"line\"]) < 1 or int(r[\"line\"]) > lines.size() or not lines[int(r[\"line\"]) - 1].contains(\"HEAT\"):",
+				"func": "smoke_test._test_rule_library()",
+				"line": 2288,
+				"path": "res://scripts/tests/smoke_test.gd",
+				"test": true
+			},
+			{
+				"code": "lib.select_rule(\"HEAT\")",
+				"func": "smoke_test._test_rule_library()",
+				"line": 2292,
+				"path": "res://scripts/tests/smoke_test.gd",
+				"test": true
+			},
+			{
+				"code": "_check(applied > 10 and applied < all_n and lib.shown_names().has(\"HEAT\"),",
+				"func": "smoke_test._test_rule_library()",
+				"line": 2297,
+				"path": "res://scripts/tests/smoke_test.gd",
+				"test": true
+			}
+		],
+		"Heavy Weapon": [
+			{
+				"code": "return shooter.is_ground() and not TYRules.weapon_has(w, \"Heavy Weapon\") \\",
+				"func": "Combat._fp_reroll_applies()",
+				"line": 78,
+				"path": "res://scripts/rules/combat.gd",
+				"test": false
+			},
+			{
+				"code": "{\"rule\": \"Heavy Weapon\", \"on\": \"a_weapon\", \"a\": \"Infantry platoon\", \"a_set\": {\"rules\": \"\", \"weapons\": [[\"He...",
+				"func": "RuleTests",
+				"line": 68,
+				"path": "res://scripts/rules/rule_tests.gd",
+				"test": true
+			},
+			{
+				"code": "if shooter.is_ground() and not weapon_has(w, \"Heavy Weapon\"):",
+				"func": "TYRules.target_eligibility()",
+				"line": 372,
+				"path": "res://scripts/rules/ty_rules.gd",
+				"test": false
+			}
+		],
+		"Helicopter": [
+			{
+				"code": "const TYPE_NAMES := {\"I\": \"Infantry\", \"T\": \"Tanks\", \"A\": \"Artillery\", \"C\": \"Carriers / transports\", \"H\": \"H...",
+				"func": "BattleState",
+				"line": 26,
+				"path": "res://scripts/battle/battle_state.gd",
+				"test": false
+			},
+			{
+				"code": "const KIND_NAMES := [\"Infantry / gun teams\", \"Armoured tank\", \"Unarmoured vehicle\", \"Helicopter\", \"Strike a...",
+				"func": "TestUnits",
+				"line": 12,
+				"path": "res://scripts/data/test_units.gd",
+				"test": true
+			}
+		],
+		"Hunter-Killer": [
+			{
+				"code": "\"road_dash\": 0, \"rules\": \"Hunter-Killer\", \"weapons\": [",
+				"func": "TestUnits",
+				"line": 74,
+				"path": "res://scripts/data/test_units.gd",
+				"test": true
+			},
+			{
+				"code": "return data.has_rule(\"Scout\") or data.has_rule(\"Hunter-Killer\")",
+				"func": "UnitInstance.is_gone_to_ground()",
+				"line": 311,
+				"path": "res://scripts/data/unit_instance.gd",
+				"test": false
+			},
+			{
+				"code": "{\"rule\": \"Hunter-Killer\", \"on\": \"b_unit\", \"a\": \"Anti-aircraft gun\", \"a_set\": {\"weapons\": [[\"Quad 23mm AA gu...",
+				"func": "RuleTests",
+				"line": 86,
+				"path": "res://scripts/rules/rule_tests.gd",
+				"test": true
+			}
+		],
+		"Infra-Red": [
+			{
+				"code": "_check(RulesDB.has(\"Infra-Red (IR)\") and RulesDB.has(\"Appliqué Armour\", \"American\"), \"brackets and accents ...",
+				"func": "smoke_test._test_rules()",
+				"line": 2186,
+				"path": "res://scripts/tests/smoke_test.gd",
+				"test": true
+			}
+		],
+		"Jump Jet": [
+			{
+				"code": "{\"rule\": \"Jump Jet\", \"on\": \"a_unit\", \"a\": \"Strike aircraft\", \"a_set\": {\"rules\": \"\"}, \"b\": \"Infantry platoon...",
+				"func": "RuleTests",
+				"line": 119,
+				"path": "res://scripts/rules/rule_tests.gd",
+				"test": true
+			},
+			{
+				"code": "var arrive: int = 3 if TYRules.unit_has(u.data, \"Jump Jet\") else 4",
+				"func": "StartingPanel.build()",
+				"line": 37,
+				"path": "res://scripts/ui/step_starting.gd",
+				"test": false
+			}
+		],
+		"Laser Rangefinder": [
+			{
+				"code": "{\"rule\": \"Laser Rangefinder\", \"on\": \"a_weapon\", \"a\": \"Main battle tank\", \"a_set\": {\"rules\": \"\", \"weapons\": ...",
+				"func": "RuleTests",
+				"line": 39,
+				"path": "res://scripts/rules/rule_tests.gd",
+				"test": true
+			},
+			{
+				"code": "elif weapon_has(w, \"Laser Rangefinder\"):",
+				"func": "TYRules.to_hit_needed()",
+				"line": 421,
+				"path": "res://scripts/rules/ty_rules.gd",
+				"test": false
+			},
+			{
+				"code": "waived = \"Laser Rangefinder\"",
+				"func": "TYRules.to_hit_needed()",
+				"line": 422,
+				"path": "res://scripts/rules/ty_rules.gd",
+				"test": false
+			},
+			{
+				"code": "_check(far[\"ok\"] and \", \".join(far[\"parts\"]).contains(\"Laser Rangefinder\"), \"Laser Rangefinder is named whe...",
+				"func": "smoke_test._test_rulebook()",
+				"line": 1615,
+				"path": "res://scripts/tests/smoke_test.gd",
+				"test": true
+			}
+		],
+		"MLRS": [
+			{
+				"code": "\"tactical\": 25, \"terrain_dash\": 35, \"cross_dash\": 45, \"road_dash\": 55, \"rules\": \"MLRS\", \"weapons\": [",
+				"func": "TestUnits",
+				"line": 63,
+				"path": "res://scripts/data/test_units.gd",
+				"test": true
+			},
+			{
+				"code": "if TYRules.unit_has(shooter.data, \"MLRS\"):",
+				"func": "Combat.bombard_models()",
+				"line": 887,
+				"path": "res://scripts/rules/combat.gd",
+				"test": false
+			},
+			{
+				"code": "if TYRules.unit_has(shooter.data, \"MLRS\"):",
+				"func": "Combat.bombard_under()",
+				"line": 926,
+				"path": "res://scripts/rules/combat.gd",
+				"test": false
+			},
+			{
+				"code": "{\"rule\": \"MLRS\", \"on\": \"a_unit\", \"a\": \"Rocket launcher battery\", \"a_set\": {\"rules\": \"\"}, \"b\": \"Infantry pla...",
+				"func": "RuleTests",
+				"line": 92,
+				"path": "res://scripts/rules/rule_tests.gd",
+				"test": true
+			},
+			{
+				"code": "if str(t[\"rule\"]) == \"MLRS\":                      # A = rocket launcher battery, B = infantry platoon",
+				"func": "smoke_test._test_step_skipping()",
+				"line": 1679,
+				"path": "res://scripts/tests/smoke_test.gd",
+				"test": true
+			},
+			{
+				"code": "var n_with: int = (w[1] as UnitInstance).teams.size() * (2 if TYRules.unit_has((w[1] as UnitInstance).data,...",
+				"func": "smoke_test._test_rule_tests()",
+				"line": 1730,
+				"path": "res://scripts/tests/smoke_test.gd",
+				"test": true
+			},
+			{
+				"code": "var n_wo: int = (wo[1] as UnitInstance).teams.size() * (2 if TYRules.unit_has((wo[1] as UnitInstance).data,...",
+				"func": "smoke_test._test_rule_tests()",
+				"line": 1731,
+				"path": "res://scripts/tests/smoke_test.gd",
+				"test": true
+			},
+			{
+				"code": "if _shooter_unit != null and TYRules.unit_has(_shooter_unit.data, \"MLRS\"):",
+				"func": "ArtilleryPanel.weapons_firing()",
+				"line": 542,
+				"path": "res://scripts/ui/step_artillery.gd",
+				"test": false
+			}
+		],
+		"NLOS (Non Line of Sight)": [
+			{
+				"code": "{\"rule\": \"NLOS\", \"on\": \"a_weapon\", \"a\": \"Anti-tank missile team\", \"a_set\": {\"weapons\": [[\"NLOS missile\", 12...",
+				"func": "RuleTests",
+				"line": 42,
+				"path": "res://scripts/rules/rule_tests.gd",
+				"test": true
+			},
+			{
+				"code": "elif weapon_has(w, \"NLOS\"):",
+				"func": "TYRules.to_hit_needed()",
+				"line": 423,
+				"path": "res://scripts/rules/ty_rules.gd",
+				"test": false
+			},
+			{
+				"code": "waived = \"NLOS\"",
+				"func": "TYRules.to_hit_needed()",
+				"line": 424,
+				"path": "res://scripts/rules/ty_rules.gd",
+				"test": false
+			}
+		],
+		"Observer": [
+			{
+				"code": "if TYRules.unit_has(spotter.data, \"Observer\"):",
+				"func": "Combat.range_in_needed()",
+				"line": 993,
+				"path": "res://scripts/rules/combat.gd",
+				"test": false
+			},
+			{
+				"code": "{\"rule\": \"Observer\", \"on\": \"a_unit\", \"a\": \"Artillery battery\", \"a_set\": {\"rules\": \"\"}, \"b\": \"Infantry plato...",
+				"func": "RuleTests",
+				"line": 89,
+				"path": "res://scripts/rules/rule_tests.gd",
+				"test": true
+			}
+		],
+		"One Shot": [
+			{
+				"code": "var used_once: Dictionary = {}      # weapon index -> true (\"One Shot\", \"Smoke Bombardment\")",
+				"func": "UnitInstance",
+				"line": 41,
+				"path": "res://scripts/data/unit_instance.gd",
+				"test": false
+			},
+			{
+				"code": "if TYRules.weapon_has(w, \"One Shot\") and shooter.used_once.has(widx):",
+				"func": "Combat.plan_shot()",
+				"line": 340,
+				"path": "res://scripts/rules/combat.gd",
+				"test": false
+			},
+			{
+				"code": "if TYRules.weapon_has(w, \"One Shot\"):",
+				"func": "Combat.plan_shot()",
+				"line": 397,
+				"path": "res://scripts/rules/combat.gd",
+				"test": false
+			},
+			{
+				"code": "if TYRules.weapon_has(w, \"One Shot\"):",
+				"func": "Combat.fire_weapon()",
+				"line": 449,
+				"path": "res://scripts/rules/combat.gd",
+				"test": false
+			},
+			{
+				"code": "if TYRules.weapon_has(w, \"One Shot\"):",
+				"func": "Combat.fire_models()",
+				"line": 532,
+				"path": "res://scripts/rules/combat.gd",
+				"test": false
+			},
+			{
+				"code": "if TYRules.weapon_has(w, \"One Shot\") and shooter.used_once.has(widx) and not bool(ctx.get(\"continue\", false)):",
+				"func": "Combat.bombard_under()",
+				"line": 916,
+				"path": "res://scripts/rules/combat.gd",
+				"test": false
+			},
+			{
+				"code": "if TYRules.weapon_has(w, \"One Shot\"):",
+				"func": "Combat.bombard_under()",
+				"line": 937,
+				"path": "res://scripts/rules/combat.gd",
+				"test": false
+			},
+			{
+				"code": "{\"rule\": \"One Shot\", \"on\": \"a_weapon\", \"a\": \"Infantry platoon\", \"a_set\": {\"rules\": \"\", \"weapons\": [[\"Rocket...",
+				"func": "RuleTests",
+				"line": 74,
+				"path": "res://scripts/rules/rule_tests.gd",
+				"test": true
+			},
+			{
+				"code": "var one_shot: Dictionary = await RuleTests.compare(RuleTests.find_test(\"One Shot\"), 4)",
+				"func": "smoke_test._test_rule_tests()",
+				"line": 1754,
+				"path": "res://scripts/tests/smoke_test.gd",
+				"test": true
+			},
+			{
+				"code": "_check(rules.has(\"HEAT\") and rules.has(\"One Shot\") and (not RulesDB.has(\"Strike Aircraft\") or rules.has(\"St...",
+				"func": "smoke_test._test_card_print()",
+				"line": 2146,
+				"path": "res://scripts/tests/smoke_test.gd",
+				"test": true
+			}
+		],
+		"Overhead Fire": [
+			{
+				"code": "{\"rule\": \"Overhead Fire\", \"on\": \"a_weapon\", \"a\": \"Infantry platoon\", \"a_set\": {\"rules\": \"\", \"weapons\": [[\"L...",
+				"func": "RuleTests",
+				"line": 71,
+				"path": "res://scripts/rules/rule_tests.gd",
+				"test": true
+			},
+			{
+				"code": "if weapon_has(w, \"Overhead Fire\"):",
+				"func": "TYRules.target_eligibility()",
+				"line": 356,
+				"path": "res://scripts/rules/ty_rules.gd",
+				"test": false
+			}
+		],
+		"Overworked": [
+			{
+				"code": "{\"rule\": \"Overworked\", \"on\": \"a_weapon\", \"a\": \"Main battle tank\", \"a_set\": {\"rules\": \"\", \"weapons\": [[\"Heav...",
+				"func": "RuleTests",
+				"line": 60,
+				"path": "res://scripts/rules/rule_tests.gd",
+				"test": true
+			},
+			{
+				"code": "if shooter.moved() and (weapon_has(w, \"Slow Firing\") or weapon_has(w, \"Overworked\")):",
+				"func": "TYRules.to_hit_needed()",
+				"line": 462,
+				"path": "res://scripts/rules/ty_rules.gd",
+				"test": false
+			},
+			{
+				"code": "parts.append(Lang.t(\"+1 moved (special rule %s)\") % (\"Slow Firing\" if weapon_has(w, \"Slow Firing\") else \"Ov...",
+				"func": "TYRules.to_hit_needed()",
+				"line": 464,
+				"path": "res://scripts/rules/ty_rules.gd",
+				"test": false
+			}
+		],
+		"Passengers #": [
+			{
+				"code": "\"rules\": \"Passengers 2\", \"weapons\": [[\".50 cal AA MG\", 50, 0, 3, 2, 4, 5, 0, \"\"]]},",
+				"func": "TestUnits",
+				"line": 71,
+				"path": "res://scripts/data/test_units.gd",
+				"test": true
+			},
+			{
+				"code": "{\"rule\": \"Passengers 2\", \"on\": \"a_unit\", \"a\": \"Infantry fighting vehicle (transport)\", \"a_set\": {\"rules\": \"...",
+				"func": "RuleTests",
+				"line": 122,
+				"path": "res://scripts/rules/rule_tests.gd",
+				"test": true
+			},
+			{
+				"code": "_check(truck != null and truck.is_attachment and truck.options.is_empty() and truck.special_rules.has(\"Pass...",
+				"func": "smoke_test._test_unit_editor()",
+				"line": 728,
+				"path": "res://scripts/tests/smoke_test.gd",
+				"test": true
+			},
+			{
+				"code": "_check(RulesDB.has(\"Passengers 2\", \"Soviet\"), \"Passengers 2 finds 'Passengers #'\")",
+				"func": "smoke_test._test_rules()",
+				"line": 2183,
+				"path": "res://scripts/tests/smoke_test.gd",
+				"test": true
+			}
+		],
+		"Pinned ROF 1": [
+			{
+				"code": "[\"Rifle team\", 20, 0, 2, 1, 1, 6, 0, \"Pinned ROF 1\"],",
+				"func": "TestUnits",
+				"line": 32,
+				"path": "res://scripts/data/test_units.gd",
+				"test": true
+			},
+			{
+				"code": "if shooter.pinned and TYRules.weapon_has(w, \"Pinned ROF 1\"):",
+				"func": "Combat.plan_shot()",
+				"line": 386,
+				"path": "res://scripts/rules/combat.gd",
+				"test": false
+			},
+			{
+				"code": "{\"rule\": \"Pinned ROF 1\", \"on\": \"a_weapon\", \"a\": \"Infantry platoon\", \"a_set\": {\"rules\": \"\", \"weapons\": [[\"Ma...",
+				"func": "RuleTests",
+				"line": 64,
+				"path": "res://scripts/rules/rule_tests.gd",
+				"test": true
+			},
+			{
+				"code": "if shooter.pinned and weapon_has(w, \"Pinned ROF 1\") and rof > 1:",
+				"func": "TYRules.effective_rof()",
+				"line": 401,
+				"path": "res://scripts/rules/ty_rules.gd",
+				"test": false
+			}
+		],
+		"Radar": [
+			{
+				"code": "if target.is_air() and TYRules.weapon_has(w, \"Radar\"):",
+				"func": "Combat.plan_shot()",
+				"line": 390,
+				"path": "res://scripts/rules/combat.gd",
+				"test": false
+			},
+			{
+				"code": "{\"rule\": \"Radar\", \"on\": \"a_weapon\", \"a\": \"Anti-aircraft gun\", \"a_set\": {\"weapons\": [[\"Quad 23mm AA gun\", 40...",
+				"func": "RuleTests",
+				"line": 36,
+				"path": "res://scripts/rules/rule_tests.gd",
+				"test": true
+			},
+			{
+				"code": "if target.is_air() and weapon_has(w, \"Radar\"):",
+				"func": "TYRules.max_range()",
+				"line": 386,
+				"path": "res://scripts/rules/ty_rules.gd",
+				"test": false
+			},
+			{
+				"code": "elif target.is_air() and weapon_has(w, \"Radar\"):",
+				"func": "TYRules.to_hit_needed()",
+				"line": 427,
+				"path": "res://scripts/rules/ty_rules.gd",
+				"test": false
+			},
+			{
+				"code": "waived = \"Radar\"",
+				"func": "TYRules.to_hit_needed()",
+				"line": 428,
+				"path": "res://scripts/rules/ty_rules.gd",
+				"test": false
+			}
+		],
+		"Scout": [
+			{
+				"code": "return data.has_rule(\"Scout\") or data.has_rule(\"Hunter-Killer\")",
+				"func": "UnitInstance.is_gone_to_ground()",
+				"line": 311,
+				"path": "res://scripts/data/unit_instance.gd",
+				"test": false
+			},
+			{
+				"code": "{\"rule\": \"Scout\", \"on\": \"b_unit\", \"a\": \"Infantry platoon\", \"a_set\": {\"rules\": \"\", \"weapons\": [[\"Machine-gun...",
+				"func": "RuleTests",
+				"line": 83,
+				"path": "res://scripts/rules/rule_tests.gd",
+				"test": true
+			},
+			{
+				"code": "if target.moved() and unit_has(target.data, \"Scout\"):",
+				"func": "TYRules.bombard_needed()",
+				"line": 138,
+				"path": "res://scripts/rules/ty_rules.gd",
+				"test": false
+			}
+		],
+		"Slat Armour": [
+			{
+				"code": "{\"rule\": \"Slat Armour\", \"on\": \"b_unit\", \"a\": \"Anti-tank missile team\", \"a_set\": {\"weapons\": [[\"Missile\", 60...",
+				"func": "RuleTests",
+				"line": 110,
+				"path": "res://scripts/rules/rule_tests.gd",
+				"test": true
+			}
+		],
+		"Slow Firing": [
+			{
+				"code": "{\"rule\": \"Slow Firing\", \"on\": \"a_weapon\", \"a\": \"Main battle tank\", \"a_set\": {\"rules\": \"\", \"weapons\": [[\"Hea...",
+				"func": "RuleTests",
+				"line": 56,
+				"path": "res://scripts/rules/rule_tests.gd",
+				"test": true
+			},
+			{
+				"code": "if shooter.moved() and (weapon_has(w, \"Slow Firing\") or weapon_has(w, \"Overworked\")):",
+				"func": "TYRules.to_hit_needed()",
+				"line": 462,
+				"path": "res://scripts/rules/ty_rules.gd",
+				"test": false
+			},
+			{
+				"code": "parts.append(Lang.t(\"+1 moved (special rule %s)\") % (\"Slow Firing\" if weapon_has(w, \"Slow Firing\") else \"Ov...",
+				"func": "TYRules.to_hit_needed()",
+				"line": 464,
+				"path": "res://scripts/rules/ty_rules.gd",
+				"test": false
+			}
+		],
+		"Smoke": [
+			{
+				"code": "{\"rule\": \"Smoke\", \"on\": \"a_weapon\", \"a\": \"Main battle tank\", \"a_set\": {\"rules\": \"\", \"weapons\": [[\"120mm gun...",
+				"func": "RuleTests",
+				"line": 113,
+				"path": "res://scripts/rules/rule_tests.gd",
+				"test": true
+			},
+			{
+				"code": "var can_smoke: bool = _weapon >= 0 and _shooter_unit != null and TYRules.weapon_has(_shooter_unit.data.weap...",
+				"func": "ShootingPanel._fit_smoke()",
+				"line": 725,
+				"path": "res://scripts/ui/step_shooting.gd",
+				"test": false
+			}
+		],
+		"Smoke Bombardment": [
+			{
+				"code": "[\"155mm howitzer (bombardment)\", 240, 0, 1, 1, 4, 2, 1, \"Smoke Bombardment\"],",
+				"func": "TestUnits",
+				"line": 58,
+				"path": "res://scripts/data/test_units.gd",
+				"test": true
+			},
+			{
+				"code": "var used_once: Dictionary = {}      # weapon index -> true (\"One Shot\", \"Smoke Bombardment\")",
+				"func": "UnitInstance",
+				"line": 41,
+				"path": "res://scripts/data/unit_instance.gd",
+				"test": false
+			},
+			{
+				"code": "{\"rule\": \"Smoke Bombardment\", \"on\": \"a_weapon\", \"a\": \"Artillery battery\", \"a_set\": {\"weapons\": [[\"155mm how...",
+				"func": "RuleTests",
+				"line": 116,
+				"path": "res://scripts/rules/rule_tests.gd",
+				"test": true
+			},
+			{
+				"code": "return _shooter_unit != null and _weapon >= 0 and TYRules.weapon_has(_shooter_unit.data.weapons[_weapon], \"...",
+				"func": "ArtilleryPanel._is_smoke()",
+				"line": 205,
+				"path": "res://scripts/ui/step_artillery.gd",
+				"test": false
+			}
+		],
+		"Stabiliser": [
+			{
+				"code": "and not (TYRules.weapon_has(w, \"Stabiliser\") or TYRules.weapon_has(w, \"Advanced Stabiliser\")):",
+				"func": "Combat.plan_shot()",
+				"line": 338,
+				"path": "res://scripts/rules/combat.gd",
+				"test": false
+			},
+			{
+				"code": "\"Advanced Stabiliser\" if TYRules.weapon_has(w, \"Advanced Stabiliser\") else \"Stabiliser\", TYRules.STAB_LIMIT...",
+				"func": "Combat.plan_shot()",
+				"line": 385,
+				"path": "res://scripts/rules/combat.gd",
+				"test": false
+			},
+			{
+				"code": "{\"rule\": \"Stabiliser\", \"on\": \"a_weapon\", \"a\": \"Main battle tank\", \"a_set\": {\"rules\": \"\", \"weapons\": [[\"105m...",
+				"func": "RuleTests",
+				"line": 48,
+				"path": "res://scripts/rules/rule_tests.gd",
+				"test": true
+			},
+			{
+				"code": "and weapon_has(w, \"Stabiliser\"):",
+				"func": "TYRules.to_hit_needed()",
+				"line": 466,
+				"path": "res://scripts/rules/ty_rules.gd",
+				"test": false
+			},
+			{
+				"code": "if not (TYRules.weapon_has(pw, \"Stabiliser\") or TYRules.weapon_has(pw, \"Advanced Stabiliser\")):",
+				"func": "smoke_test._test_rulebook()",
+				"line": 1552,
+				"path": "res://scripts/tests/smoke_test.gd",
+				"test": true
+			},
+			{
+				"code": "if TYRules.weapon_has(ww, \"Stabiliser\") or TYRules.weapon_has(ww, \"Advanced Stabiliser\"):",
+				"func": "smoke_test._test_rulebook()",
+				"line": 1566,
+				"path": "res://scripts/tests/smoke_test.gd",
+				"test": true
+			},
+			{
+				"code": "if TYRules.weapon_has(w, \"Stabiliser\") or TYRules.weapon_has(w, \"Advanced Stabiliser\"):",
+				"func": "AssaultPanel._can_assault()",
+				"line": 161,
+				"path": "res://scripts/ui/step_assault.gd",
+				"test": false
+			},
+			{
+				"code": "if TYRules.weapon_has(w, \"Stabiliser\") or TYRules.weapon_has(w, \"Advanced Stabiliser\"):",
+				"func": "MovementPanel.model_stabilised()",
+				"line": 123,
+				"path": "res://scripts/ui/step_movement.gd",
+				"test": false
+			}
+		],
+		"Strike Aircraft": [
+			{
+				"code": "const KIND_NAMES := [\"Infantry / gun teams\", \"Armoured tank\", \"Unarmoured vehicle\", \"Helicopter\", \"Strike a...",
+				"func": "TestUnits",
+				"line": 12,
+				"path": "res://scripts/data/test_units.gd",
+				"test": true
+			},
+			{
+				"code": "\"Strike aircraft\": {\"name\": \"Strike aircraft flight\", \"kind\": Kind.STRIKE, \"models\": 2, \"is_hit_on\": 4, \"sa...",
+				"func": "TestUnits",
+				"line": 77,
+				"path": "res://scripts/data/test_units.gd",
+				"test": true
+			},
+			{
+				"code": "\"a\": \"Anti-aircraft gun\", \"b\": \"Strike aircraft\", \"step\": 3,",
+				"func": "TestUnits",
+				"line": 108,
+				"path": "res://scripts/data/test_units.gd",
+				"test": true
+			},
+			{
+				"code": "\"a_choices\": [\"Anti-aircraft gun\", \"Anti-aircraft missile team\", \"Main battle tank\"], \"b_choices\": [\"Strike...",
+				"func": "TestUnits",
+				"line": 109,
+				"path": "res://scripts/data/test_units.gd",
+				"test": true
+			},
+			{
+				"code": "\"a\": \"Strike aircraft\", \"b\": \"Infantry platoon\", \"step\": 1,",
+				"func": "TestUnits",
+				"line": 114,
+				"path": "res://scripts/data/test_units.gd",
+				"test": true
+			},
+			{
+				"code": "\"a_choices\": [\"Strike aircraft\"], \"b_choices\": [\"Infantry platoon\", \"Main battle tank\", \"Truck (unarmoured)...",
+				"func": "TestUnits",
+				"line": 115,
+				"path": "res://scripts/data/test_units.gd",
+				"test": true
+			},
+			{
+				"code": "\"b\": \"Strike aircraft\", \"b_set\": {\"rules\": \"\"}, \"step\": 3, \"sim\": \"shoot\", \"ctx\": {\"range_cm\": 60},",
+				"func": "RuleTests",
+				"line": 37,
+				"path": "res://scripts/rules/rule_tests.gd",
+				"test": true
+			},
+			{
+				"code": "{\"rule\": \"Jump Jet\", \"on\": \"a_unit\", \"a\": \"Strike aircraft\", \"a_set\": {\"rules\": \"\"}, \"b\": \"Infantry platoon...",
+				"func": "RuleTests",
+				"line": 119,
+				"path": "res://scripts/rules/rule_tests.gd",
+				"test": true
+			},
+			{
+				"code": "_check(rules.has(\"HEAT\") and rules.has(\"One Shot\") and (not RulesDB.has(\"Strike Aircraft\") or rules.has(\"St...",
+				"func": "smoke_test._test_card_print()",
+				"line": 2146,
+				"path": "res://scripts/tests/smoke_test.gd",
+				"test": true
+			}
+		],
+		"Tandem Warhead": [
+			{
+				"code": "if TYRules.weapon_has(w, \"Tandem Warhead\"):",
+				"func": "Combat.plan_shot()",
+				"line": 401,
+				"path": "res://scripts/rules/combat.gd",
+				"test": false
+			},
+			{
+				"code": "{\"rule\": \"Tandem Warhead\", \"on\": \"a_weapon\", \"a\": \"Anti-tank missile team\", \"a_set\": {\"weapons\": [[\"Missile...",
+				"func": "RuleTests",
+				"line": 77,
+				"path": "res://scripts/rules/rule_tests.gd",
+				"test": true
+			},
+			{
+				"code": "var tandem: bool = weapon_has(w, \"Tandem Warhead\")",
+				"func": "TYRules.special_armour_vs_heat()",
+				"line": 285,
+				"path": "res://scripts/rules/ty_rules.gd",
+				"test": false
+			}
+		],
+		"Thermal Imaging": [
+			{
+				"code": "{\"rule\": \"Thermal Imaging\", \"on\": \"a_unit\", \"a\": \"Main battle tank\", \"a_set\": {\"rules\": \"\", \"weapons\": [[\"1...",
+				"func": "RuleTests",
+				"line": 80,
+				"path": "res://scripts/rules/rule_tests.gd",
+				"test": true
+			},
+			{
+				"code": "var thermal: bool = unit_has(shooter.data, \"Thermal Imaging\") or weapon_has(w, \"Thermal Imaging\")",
+				"func": "TYRules.bombard_needed()",
+				"line": 144,
+				"path": "res://scripts/rules/ty_rules.gd",
+				"test": false
+			},
+			{
+				"code": "var thermal: bool = unit_has(shooter.data, \"Thermal Imaging\") or weapon_has(w, \"Thermal Imaging\")",
+				"func": "TYRules.to_hit_needed()",
+				"line": 415,
+				"path": "res://scripts/rules/ty_rules.gd",
+				"test": false
+			},
+			{
+				"code": "_check(\", \".join(smoke[\"parts\"]).contains(\"Thermal Imaging\") and int(smoke[\"needed\"]) == inf.data.is_hit_on...",
+				"func": "smoke_test._test_rulebook()",
+				"line": 1617,
+				"path": "res://scripts/tests/smoke_test.gd",
+				"test": true
+			}
+		]
+	}
+}

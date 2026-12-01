@@ -1,0 +1,1527 @@
+<!DOCTYPE html><html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=0.7">
+
+    <meta http-equiv="Content-Type" content="text/html" charset="utf-8" />
+    <script src="jquery-3.7.0.min.js"></script>
+    <script src="masonry.pkgd.min.js"></script>
+    <script src="index.js?v=1.51"></script>
+    <link rel='stylesheet' href="css/menu.css?v=1.51">
+    <link rel='stylesheet' href='css/nations.css?v=1.51'>
+    <link rel='stylesheet' href='css/index.css?v=1.51'>
+    <link rel='stylesheet' href='css/cardNotes.css?v=1.51'>
+    <title>TY List - Oil War: Syrian Forces</title>
+    <link rel="icon" type="image/x-icon" href="img/Syrian.svg">
+    <script>
+        const linkQuery = "pd=TY&ntn=Syrian&Book=TSY001&nOF=1&F1=TSY112&F1-1=TSY112&F1-1c=1TSY112TSY1172&F1-2=TSY113&F1-2c=10TSY113TSY1151&F1-3=TSY113&F1-3c=10TSY113TSY1151";
+    </script>
+</head>
+<body>
+
+<header id="main-header">
+
+<div class="logo">
+  <span id="openMenuButtonSpan" class="hamburger" onclick="openNav()">☰</span>
+  <a href="index.php?pd=TY&ntn=Syrian&Book=TSY001&nOF=1&F1=TSY112&F1-1=TSY112&F1-1c=1TSY112TSY1172&F1-2=TSY113&F1-2c=10TSY113TSY1151&F1-3=TSY113&F1-3c=10TSY113TSY1151"> <img src="img/Card.svg" alt=""> <span id="fowListLogo">FOWList</span></a>
+</div>
+<nav>
+  <a href="showLists.php">View all lists</a>
+  <a listPrint href="listPrintGet.php?pd=TY&ntn=Syrian&Book=TSY001&nOF=1&F1=TSY112&F1-1=TSY112&F1-1c=1TSY112TSY1172&F1-2=TSY113&F1-2c=10TSY113TSY1151&F1-3=TSY113&F1-3c=10TSY113TSY1151&cost=S7QysqoutjK2UkpyLlGyTrQytKrOtDIEMowhDAg2AtEGQMIYwqitBetJQ9EDVGYIlAEA"><img class='buttonImage' src='img/viewList.svg' alt='View List' title='View List'> View List</a>
+  <a listPrintBf href="listPrintGetBFStyle.php?pd=TY&ntn=Syrian&Book=TSY001&nOF=1&F1=TSY112&F1-1=TSY112&F1-1c=1TSY112TSY1172&F1-2=TSY113&F1-2c=10TSY113TSY1151&F1-3=TSY113&F1-3c=10TSY113TSY1151&cost=S7QysqoutjK2UkpyLlGyTrQytKrOtDIEMowhDAg2AtEGQMIYwqitBetJQ9EDVGYIlAEA"><img class='buttonImage' src='img/viewListBF.svg' alt='View List Bf style' title='View List Bf style'> View List BF style</a>
+  <a id="manualLink" href="https://github.com/fowlist/FowList/wiki/User-Manual">User manual</a>
+  <a id="tyLink" href="https://fowlist.com">WWII</a>
+  
+</nav>
+      <div class="pointsSpacer"> </div>
+  
+</header>
+<nav class="sidebar" id="sidebar">
+  <span id="navClosebtn" class="closebtn" onclick="closeNav()">&times;</span>
+  
+  <form id="loginForm" method="post" action="/ty/index.php?pd=TY&ntn=Syrian&Book=TSY001&nOF=1&F1=TSY112">
+          <div class="input-group">
+
+      </div>
+
+
+  
+              <div class="input-group">
+        <label>Username</label><br>
+        <input type="text" name="username">
+      </div>
+      <div class="input-group">
+        <label>Password</label><br>
+        <input type="password" name="password">
+      </div>
+      <div class="input-group">
+        <button type="submit" class="btn" name="login_user">Login</button>
+      </div>
+      <div class="input-group">
+        Not a member?
+        <a href="createUser.htm">Sign Up</a>
+      </div>   
+      <div class="input-group">
+        Forgot password?
+        <a href="initiate_reset_password.php"> Reset password</a>
+      </div>  
+        
+      <div class='input-group'></div>   </form>
+  <a href="https://breakthroughassault.co.uk/category/podcast/shoot-and-scoot/">    <div class="sponsor">
+        <div>
+        <img src="https://breakthroughassault.co.uk/wp-content/uploads/2022/07/newlogo_big-150x150.png" alt="shoot and scoot" style="width: 100px;">
+        </div>
+        <div>
+        Thanks to Shoot and scoot podcast for sponsoring the site.
+        </div>
+
+        </div></a>
+        <div class="disclaimer">Disclamer:<br>
+        This is a free unofficial alternative tool to generate lists for flames of war. It is a complement to the books and cards, bought either physical or from here: <a href="https://forces.flamesofwar.com">the official tool</a>. For validating lists for tournament play use official tool.</div>
+          <div class="theme-selector">
+            <label for="theme">Theme: </label>
+            <select id="theme" onchange="changeTheme(this.value)">
+              <option value="default">Default</option>
+              <option value="modern">Modern</option>
+              <option value="earthy">Earthy</option>
+              <option value="dark">Dark</option>
+              <option value="german">German</option>
+              <option value="american">American</option>
+              <option value="british">British</option>
+              <option value="soviet">Soviet</option>
+              <option value="finnish">Finnish</option>
+              <option value="hungarian">Hungarian</option>
+              <option value="romanian">Romanian</option>
+              <option value="italian">Italian</option>
+            </select>
+          </div>
+        </nav>
+
+              <div id="pointsOnTop" costArray="{&quot;bCt&quot;:{&quot;1&quot;:{&quot;1&quot;:1,&quot;2&quot;:10,&quot;3&quot;:10}},&quot;fCt&quot;:{&quot;1&quot;:21}}">
+            <div class='Points'>
+              <div>
+                  21 points 
+              </div>
+            </div>
+          </div>
+    <script>
+  function openNav() {
+    document.getElementById("sidebar").classList.add("open");
+    document.getElementById("navClosebtn").classList.add("open");
+  }
+  function closeNav() {
+    document.getElementById("sidebar").classList.remove("open");
+    document.getElementById("navClosebtn").classList.remove("open");
+  }
+
+  // Set a cookie
+  function setCookie(name, value, days) {
+      const expires = new Date(Date.now() + days * 86400000).toUTCString();
+      document.cookie = `${name}=${value}; expires=${expires}; path=/`;
+  }
+
+  // Get a cookie
+  function getCookie(name) {
+      const match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+      return match ? match[2] : null;
+  }
+
+  // Change theme and save to cookie
+  function changeTheme(theme) {
+      document.body.setAttribute('data-theme', theme);
+      setCookie('theme', theme, 30); // Save theme for 30 days
+      updateNationSpecificTheme();
+  }
+  function updateNationSpecificTheme() {
+    const theme = document.body.getAttribute('data-theme');
+    const nationDivs = document.querySelectorAll('.platoon, .blackbox, h2, h3, th, .header, .collapsible, .forceCard label');
+
+    nationDivs.forEach(div => {
+      if (theme === 'default'||theme === 'modern') {
+          // Remove the override class when the default theme is active
+          div.classList.remove('theme-overridden');
+      } else {
+          // Add the override class for other themes
+          div.classList.add('theme-overridden');
+      }
+    });
+  }
+  // Load saved theme from cookie on page load
+  document.addEventListener('DOMContentLoaded', () => {
+  const savedTheme = getCookie('theme') || 'default';
+      document.body.setAttribute('data-theme', savedTheme);
+      document.getElementById('theme').value = savedTheme;
+      updateNationSpecificTheme();
+      
+  });
+
+  function openSaveLoad() {
+  const overlay = document.getElementById("saveLoadOverlay");
+  if (!overlay) return;
+  overlay.classList.remove("hidden");
+};
+
+function closeSaveLoad() {
+  const overlay = document.getElementById("saveLoadOverlay");
+  if (!overlay) return;
+  overlay.classList.add("hidden");
+};
+const filterInput = document.getElementById('listFilterInput');
+const listItems = document.querySelectorAll('.list-item');
+
+if (filterInput) {
+  filterInput.addEventListener('input', () => {
+    const filter = filterInput.value.toLowerCase();
+
+    listItems.forEach(item => {
+      const text = item.querySelector('.list-text').textContent.toLowerCase();
+      const nation = item.dataset.nation.toLowerCase();
+      const period = item.dataset.period.toLowerCase();
+      const event = item.dataset.event.toLowerCase();
+
+      if (text.includes(filter) || nation.includes(filter) || period.includes(filter) || event.includes(filter)) {
+        item.style.display = '';
+      } else {
+        item.style.display = 'none';
+      }
+      
+    });
+  });
+}
+
+</script>    <form name="form" id="form" method="get" action="index.php">
+    <div  id="page-container" class="page-container">
+    <a href="#top">    
+        <div id="backToTopButton">
+            Back to Top
+        </div>
+    </a>
+    <button type="button" id="process-link">
+        <div id="viewlistOnTop">
+                View List
+        </div>
+    </button>
+
+        <div class="header">
+        <div  class="header collapsible Syrian">
+         
+            <div class="formHeader">
+                <b>Oil War: Syrian Forces</b>
+            </div>
+            
+                </div>
+        <div class="Formation">
+   
+            <button value='' onClick='pd.value =0; Book.value =0; ntn.value =0; this.form.submit();'><img src="img/new.svg" alt="new list" title="Clear all and start new list"></button>
+            <span>
+            <select name="pd" id="pd" onchange='this.form.submit()'>
+                <option value='' selected disabled hidden>Select period</option>
+                                    <option selected='selected'  value='TY'>Team Yankee</option>
+                                    <option  value='AT'>Asian Theatre (Custom Lists)</option>
+                                    <option  value='CpC'>Checkpoint Charlie</option>
+                            </select>
+            
+                    <button value='' onClick="clearParameterAndSubmit('pd', this.form)"><img src="img/filter.svg" alt="clear" title="Clear period"></button></span>
+            <span><select name='ntn' id='ntn' onchange=' this.form.submit();'>
+            <option value='' selecteddisabled hidden>Select Nation</option>
+<option value='ANZAC'>ANZAC</option>
+<option value='British'>British</option>
+<option value='Belgian'>Belgian</option>
+<option value='Canadian'>Canadian</option>
+<option value='Cuban'>Cuban</option>
+<option value='Czechoslovak'>Czechoslovak</option>
+<option value='Danish'>Danish</option>
+<option value='French'>French</option>
+<option value='Finnish'>Finnish</option>
+<option value='West German'>West German</option>
+<option value='Iraqi'>Iraqi</option>
+<option value='Iranian'>Iranian</option>
+<option value='Israel'>Israel</option>
+<option value='Dutch'>Dutch</option>
+<option value='Norwegian'>Norwegian</option>
+<option value='Polish'>Polish</option>
+<option value='Soviet'>Soviet</option>
+<option value='Swedish'>Swedish</option>
+<option selected='selected' value='Syrian'>Syrian</option>
+<option value='American'>American</option>
+<option value='East German'>East German</option>
+</select>
+                            <button value='' onClick="clearParameterAndSubmit('ntn', this.form)"><img src="img/filter.svg" alt="clear" title="Clear Nation"></button></span>
+            <span><select name='Book' id='Book' onchange=' this.form.submit();'>
+            <option value='' selecteddisabled hidden>Select Book</option>
+<option selected='selected' value='TSY001'>Oil War: Syrian Forces</option>
+</select>
+                            <button value='' onClick="clearParameterAndSubmit('Book', this.form)"><img src="img/filter.svg" alt="clear" title="Clear Book"></button></span>
+        
+        <br>
+        <label for="dPs">
+            <input 
+            type="checkbox" 
+            name="dPs" 
+            id="dPs" 
+            value="true" 
+                        onchange='this.form.submit();'
+            >(2025) Dynamic Points
+        </label> 
+        <select name='nOF' id='nOF' onchange='this.form.submit();'>
+        
+            <option  value=0>
+            0 formations from this book 
+            </option>
+        
+            <option  selected  value=1>
+            1 formation from this book 
+            </option>
+        
+            <option  value=2>
+            2 formations from this book 
+            </option>
+        
+            <option  value=3>
+            3 formations from this book 
+            </option>
+        
+            <option  value=4>
+            4 formations from this book 
+            </option>
+        
+            <option  value=5>
+            5 formations from this book 
+            </option>
+        
+            <option  value=6>
+            6 formations from this book 
+            </option>
+                </select>
+        <select name='nOFoB' id='nOFoB' onchange='this.form.submit();'>
+                            <option  selected value=0>
+                    0 formations from other book
+                </option>
+                            <option value=1>
+                    1 formation from other book
+                </option>
+                            <option value=2>
+                    2 formations from other book
+                </option>
+                            <option value=3>
+                    3 formations from other book
+                </option>
+                        </select>
+        
+    </div>
+    </div>
+    
+    <div id="F1" class="header collapsible Syrian">
+        <div class="formHeader">
+                        <img src='img/Syrian.svg'> 
+
+        
+            <b>
+                                                BTR Mech Battalion            </b>
+        </div>
+        <div class="Points">
+            <div>
+            21 Points            </div>
+        </div>
+    </div>
+        <div class="Formation" id="F1box">
+        <div class="formConfig">
+
+
+        
+<div>
+    Switch formation: 
+    <select formSelect name="F1" id="F1" onchange='this.form.submit()'>
+        <option value='' selected>Select Formation</option>
+                    <option  value='TSY101'>T-62 Tank Battalion</option>
+                    <option  value='TSY103'>T-55 Tank Battalion</option>
+                    <option  value='TSY105'>T-72M Tank Battalion</option>
+                    <option  value='TSY109'>BMP-1 Mech Battalion</option>
+                    <option selected='selected'  value='TSY112'>BTR Mech Battalion</option>
+            </select>
+    <button value='' name="F1" onClick="clearParameterAndSubmit('F1', this.form)"><img src="img/filter.svg" alt="clear" title="Clear Formation"></button>
+    
+</div>
+        <button type="button" class="addFormButton" onclick="decreaseNOF('nOF')"><img src="img/clear.svg" alt="Remove this formation from force"></button>
+            </div>
+
+  
+    <div class="grid">
+            <div id='F1-1box' class='box'><b>Headquarters</b>
+                    <div class="blackbox">
+                                        <button type="button" class="info-btn" data-codes="[&quot;TSY112&quot;]">i</button>
+                                                                            <input 
+                    type="checkbox" 
+                    checked 
+                    id="F1-1boxTSY112" 
+                    name="F1-1"
+                    platoonCheckbox
+                    value="TSY112"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TSY112&quot;,&quot;title&quot;:&quot;BTR Mech Battalion HQ&quot;,&quot;teams&quot;:&quot;AK-47 assault rifle team|BTR-60&quot;,&quot;unitType&quot;:&quot;Infantry&quot;,&quot;box_type&quot;:&quot;Headquarters|Attachment|Attachment&quot;,&quot;box_nr&quot;:&quot;1&quot;,&quot;formation&quot;:&quot;TSY112&quot;,&quot;nation&quot;:&quot;Syrian&quot;,&quot;forceNation&quot;:&quot;Syrian&quot;,&quot;book&quot;:&quot;Oil War: Syrian Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-1&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-1boxTSY112">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/TIQ-InfantryHQ.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/Syrian.svg'></span>
+            <span class="titleGrid">
+            <b>
+                BTR Mech Battalion HQ            </b>
+            </span>
+            <span class="cardCode">TSY112</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-4-3                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    selected" 
+                    currentNrOfTeams="2" 
+                    lastPrice="1"
+                    teamsNumbers="{&quot;AK-47 ASSAULT RIFLE TEAM&quot;:&quot;1&quot;,&quot;OT-64&quot;:&quot;1&quot;}"  >
+                                                <div class="configBox">
+                <select id="F1-1" name="F1-1c" class="select-element" currentCost="1">
+                                    <option 
+                        selected 
+                        value="1TSY112TSY1172" 
+                        cost="1" 
+                        teamsNumbers="{&quot;AK-47 ASSAULT RIFLE TEAM&quot;:&quot;1&quot;,&quot;OT-64&quot;:&quot;1&quot;}"
+                        nrOfTeams="2">
+                    1x AK-47 assault rifle team
+1x OT-64 (TSY117) 1 points</option>
+                                    <option 
+                         
+                        value="1TSY112TSY1151" 
+                        cost="1" 
+                        teamsNumbers="{&quot;AK-47 ASSAULT RIFLE TEAM&quot;:&quot;1&quot;,&quot;BTR-60&quot;:&quot;1&quot;}"
+                        nrOfTeams="2">
+                    1x AK-47 assault rifle team
+1x BTR-60 (TSY115) 1 points</option>
+                                </select>
+            </div>
+                                                                                                        <div class="Points">
+                        <div>
+                        1 Point                        </div>
+                    </div>
+                                </div>
+    </div></div>        <div id='F1-2box' class='box'><b>Infantry</b>
+                    <div class="blackbox">
+                                        <button type="button" class="info-btn" data-codes="[&quot;TSY113&quot;]">i</button>
+                                                                            <input 
+                    type="checkbox" 
+                    checked 
+                    id="F1-2boxTSY113" 
+                    name="F1-2"
+                    platoonCheckbox
+                    value="TSY113"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TSY113&quot;,&quot;title&quot;:&quot;BTR Mech Company&quot;,&quot;teams&quot;:&quot;AK-47 assault rifle team|RPG-7 anti-tank team|PKM LMG team|BTR-60&quot;,&quot;unitType&quot;:&quot;Infantry&quot;,&quot;box_type&quot;:&quot;Infantry|Attachment|Attachment|Attachment&quot;,&quot;box_nr&quot;:&quot;2&quot;,&quot;formation&quot;:&quot;TSY112&quot;,&quot;nation&quot;:&quot;Syrian&quot;,&quot;forceNation&quot;:&quot;Syrian&quot;,&quot;book&quot;:&quot;Oil War: Syrian Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-2&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-2boxTSY113">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/TIQ-Infantry-MG5-4.svg"><img src="img/TS-Infantry-RPG7.svg"><img src="img/TS-Infantry-PKM.svg"><img src="img/TS-BTR.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/Syrian.svg'></span>
+            <span class="titleGrid">
+            <b>
+                BTR Mech Company            </b>
+            </span>
+            <span class="cardCode">TSY113</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-5-3                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    selected" 
+                    currentNrOfTeams="36" 
+                    lastPrice="10"
+                    teamsNumbers="{&quot;AK-47 ASSAULT RIFLE TEAM&quot;:19,&quot;RPG-7 ANTI-TANK TEAM&quot;:&quot;3&quot;,&quot;PKM LMG TEAM&quot;:&quot;2&quot;,&quot;BTR-60&quot;:&quot;12&quot;}"  >
+                                                <div class="configBox">
+                <select id="F1-2" name="F1-2c" class="select-element" currentCost="10">
+                                    <option 
+                        selected 
+                        value="10TSY113TSY1151" 
+                        cost="10" 
+                        teamsNumbers="{&quot;AK-47 ASSAULT RIFLE TEAM&quot;:19,&quot;RPG-7 ANTI-TANK TEAM&quot;:&quot;3&quot;,&quot;PKM LMG TEAM&quot;:&quot;2&quot;,&quot;BTR-60&quot;:&quot;12&quot;}"
+                        nrOfTeams="36">
+                    19x AK-47 assault rifle team
+3x RPG-7 anti-tank team
+2x PKM LMG team
+12x BTR-60 (TSY115) 10 points</option>
+                                    <option 
+                         
+                        value="7TSY113TSY1151" 
+                        cost="7" 
+                        teamsNumbers="{&quot;AK-47 ASSAULT RIFLE TEAM&quot;:13,&quot;RPG-7 ANTI-TANK TEAM&quot;:&quot;2&quot;,&quot;PKM LMG TEAM&quot;:&quot;2&quot;,&quot;BTR-60&quot;:&quot;9&quot;}"
+                        nrOfTeams="26">
+                    13x AK-47 assault rifle team
+2x RPG-7 anti-tank team
+2x PKM LMG team
+9x BTR-60 (TSY115) 7 points</option>
+                                    <option 
+                         
+                        value="4TSY113TSY1152" 
+                        cost="4" 
+                        teamsNumbers="{&quot;AK-47 ASSAULT RIFLE TEAM&quot;:7,&quot;RPG-7 ANTI-TANK TEAM&quot;:&quot;1&quot;,&quot;BTR-60&quot;:&quot;4&quot;}"
+                        nrOfTeams="12">
+                    7x AK-47 assault rifle team
+1x RPG-7 anti-tank team
+4x BTR-60 (TSY115) 4 points</option>
+                                </select>
+            </div>
+                                                                                                        <div class="Points">
+                        <div>
+                        10 Points                        </div>
+                    </div>
+                                </div>
+    </div></div>        <div id='F1-3box' class='box'><b>Infantry</b>
+                    <div class="blackbox">
+                                        <button type="button" class="info-btn" data-codes="[&quot;TSY113&quot;]">i</button>
+                                                                            <input 
+                    type="checkbox" 
+                    checked 
+                    id="F1-3boxTSY113" 
+                    name="F1-3"
+                    platoonCheckbox
+                    value="TSY113"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TSY113&quot;,&quot;title&quot;:&quot;BTR Mech Company&quot;,&quot;teams&quot;:&quot;AK-47 assault rifle team|RPG-7 anti-tank team|PKM LMG team|BTR-60&quot;,&quot;unitType&quot;:&quot;Infantry&quot;,&quot;box_type&quot;:&quot;Infantry|Attachment|Attachment|Attachment&quot;,&quot;box_nr&quot;:&quot;3&quot;,&quot;formation&quot;:&quot;TSY112&quot;,&quot;nation&quot;:&quot;Syrian&quot;,&quot;forceNation&quot;:&quot;Syrian&quot;,&quot;book&quot;:&quot;Oil War: Syrian Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-3&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-3boxTSY113">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/TIQ-Infantry-MG5-4.svg"><img src="img/TS-Infantry-RPG7.svg"><img src="img/TS-Infantry-PKM.svg"><img src="img/TS-BTR.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/Syrian.svg'></span>
+            <span class="titleGrid">
+            <b>
+                BTR Mech Company            </b>
+            </span>
+            <span class="cardCode">TSY113</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-5-3                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    selected" 
+                    currentNrOfTeams="36" 
+                    lastPrice="10"
+                    teamsNumbers="{&quot;AK-47 ASSAULT RIFLE TEAM&quot;:19,&quot;RPG-7 ANTI-TANK TEAM&quot;:&quot;3&quot;,&quot;PKM LMG TEAM&quot;:&quot;2&quot;,&quot;BTR-60&quot;:&quot;12&quot;}"  >
+                                                <div class="configBox">
+                <select id="F1-3" name="F1-3c" class="select-element" currentCost="10">
+                                    <option 
+                        selected 
+                        value="10TSY113TSY1151" 
+                        cost="10" 
+                        teamsNumbers="{&quot;AK-47 ASSAULT RIFLE TEAM&quot;:19,&quot;RPG-7 ANTI-TANK TEAM&quot;:&quot;3&quot;,&quot;PKM LMG TEAM&quot;:&quot;2&quot;,&quot;BTR-60&quot;:&quot;12&quot;}"
+                        nrOfTeams="36">
+                    19x AK-47 assault rifle team
+3x RPG-7 anti-tank team
+2x PKM LMG team
+12x BTR-60 (TSY115) 10 points</option>
+                                    <option 
+                         
+                        value="7TSY113TSY1151" 
+                        cost="7" 
+                        teamsNumbers="{&quot;AK-47 ASSAULT RIFLE TEAM&quot;:13,&quot;RPG-7 ANTI-TANK TEAM&quot;:&quot;2&quot;,&quot;PKM LMG TEAM&quot;:&quot;2&quot;,&quot;BTR-60&quot;:&quot;9&quot;}"
+                        nrOfTeams="26">
+                    13x AK-47 assault rifle team
+2x RPG-7 anti-tank team
+2x PKM LMG team
+9x BTR-60 (TSY115) 7 points</option>
+                                    <option 
+                         
+                        value="4TSY113TSY1152" 
+                        cost="4" 
+                        teamsNumbers="{&quot;AK-47 ASSAULT RIFLE TEAM&quot;:7,&quot;RPG-7 ANTI-TANK TEAM&quot;:&quot;1&quot;,&quot;BTR-60&quot;:&quot;4&quot;}"
+                        nrOfTeams="12">
+                    7x AK-47 assault rifle team
+1x RPG-7 anti-tank team
+4x BTR-60 (TSY115) 4 points</option>
+                                </select>
+            </div>
+                                                                                                        <div class="Points">
+                        <div>
+                        10 Points                        </div>
+                    </div>
+                                </div>
+    </div></div>        <div id='F1-4box' class='box'><b>Infantry</b>
+                    <div class="platoon">
+                                        <button type="button" class="info-btn" data-codes="[&quot;TSY113&quot;]">i</button>
+                                                                            <input 
+                    type="checkbox" 
+                     
+                    id="F1-4boxTSY113" 
+                    name="F1-4"
+                    platoonCheckbox
+                    value="TSY113"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TSY113&quot;,&quot;title&quot;:&quot;BTR Mech Company&quot;,&quot;teams&quot;:&quot;AK-47 assault rifle team|RPG-7 anti-tank team|PKM LMG team|BTR-60&quot;,&quot;unitType&quot;:&quot;Infantry&quot;,&quot;box_type&quot;:&quot;Infantry&quot;,&quot;box_nr&quot;:&quot;4&quot;,&quot;formation&quot;:&quot;TSY112&quot;,&quot;nation&quot;:&quot;Syrian&quot;,&quot;forceNation&quot;:&quot;Syrian&quot;,&quot;book&quot;:&quot;Oil War: Syrian Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-4&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-4boxTSY113">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/TIQ-Infantry-MG5-4.svg"><img src="img/TS-Infantry-RPG7.svg"><img src="img/TS-Infantry-PKM.svg"><img src="img/TS-BTR.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/Syrian.svg'></span>
+            <span class="titleGrid">
+            <b>
+                BTR Mech Company            </b>
+            </span>
+            <span class="cardCode">TSY113</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-5-3                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    " 
+                    currentNrOfTeams="" 
+                    lastPrice=""
+                    teamsNumbers="[]"  >
+                                </div>
+    </div></div>        <div id='F1-5box' class='box'><b>Armour</b>
+                    <div class="platoon">
+                                        <button type="button" class="info-btn" data-codes="[&quot;TSY102&quot;,&quot;TSY104&quot;,&quot;TSY106&quot;]">i</button>
+                                                                            <input 
+                    type="checkbox" 
+                     
+                    id="F1-5boxTSY102" 
+                    name="F1-5"
+                    platoonCheckbox
+                    value="TSY102"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TSY102&quot;,&quot;title&quot;:&quot;T-62 Tank Company&quot;,&quot;teams&quot;:&quot;T-62&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Armour&quot;,&quot;box_nr&quot;:&quot;5&quot;,&quot;formation&quot;:&quot;TSY112&quot;,&quot;nation&quot;:&quot;Syrian&quot;,&quot;forceNation&quot;:&quot;Syrian&quot;,&quot;book&quot;:&quot;Oil War: Syrian Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-5&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-5boxTSY102">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/TS-T62M.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/Syrian.svg'></span>
+            <span class="titleGrid">
+            <b>
+                T-62 Tank Company            </b>
+            </span>
+            <span class="cardCode">TSY102</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-5-3                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    " 
+                    currentNrOfTeams="" 
+                    lastPrice=""
+                    teamsNumbers="[]"  >
+                                </div>
+    </div>            <div class="platoon">
+                                <input 
+                    type="checkbox" 
+                     
+                    id="F1-5boxTSY104" 
+                    name="F1-5"
+                    platoonCheckbox
+                    value="TSY104"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TSY104&quot;,&quot;title&quot;:&quot;T-55 Tank Company&quot;,&quot;teams&quot;:&quot;T-55&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Armour&quot;,&quot;box_nr&quot;:&quot;5&quot;,&quot;formation&quot;:&quot;TSY112&quot;,&quot;nation&quot;:&quot;Syrian&quot;,&quot;forceNation&quot;:&quot;Syrian&quot;,&quot;book&quot;:&quot;Oil War: Syrian Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-5&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-5boxTSY104">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/TS-T55AM.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/Syrian.svg'></span>
+            <span class="titleGrid">
+            <b>
+                T-55 Tank Company            </b>
+            </span>
+            <span class="cardCode">TSY104</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-5-3                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    " 
+                    currentNrOfTeams="" 
+                    lastPrice=""
+                    teamsNumbers="[]"  >
+                                </div>
+    </div>            <div class="platoon">
+                                <input 
+                    type="checkbox" 
+                     
+                    id="F1-5boxTSY106" 
+                    name="F1-5"
+                    platoonCheckbox
+                    value="TSY106"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TSY106&quot;,&quot;title&quot;:&quot;T-72M Tank Company&quot;,&quot;teams&quot;:&quot;T-72M&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Armour&quot;,&quot;box_nr&quot;:&quot;5&quot;,&quot;formation&quot;:&quot;TSY112&quot;,&quot;nation&quot;:&quot;Syrian&quot;,&quot;forceNation&quot;:&quot;Syrian&quot;,&quot;book&quot;:&quot;Oil War: Syrian Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-5&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-5boxTSY106">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/TS-T72.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/Syrian.svg'></span>
+            <span class="titleGrid">
+            <b>
+                T-72M Tank Company            </b>
+            </span>
+            <span class="cardCode">TSY106</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-5-3                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    " 
+                    currentNrOfTeams="" 
+                    lastPrice=""
+                    teamsNumbers="[]"  >
+                                </div>
+    </div></div>        <div id='F1-6box' class='box'><b>Artillery</b>
+                    <div class="platoon">
+                                        <button type="button" class="info-btn" data-codes="[&quot;TSY128&quot;]">i</button>
+                                                                            <input 
+                    type="checkbox" 
+                     
+                    id="F1-6boxTSY128" 
+                    name="F1-6"
+                    platoonCheckbox
+                    value="TSY128"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TSY128&quot;,&quot;title&quot;:&quot;2S1 Carnation SP Howitzer Battery&quot;,&quot;teams&quot;:&quot;2S1 Carnation&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Artillery&quot;,&quot;box_nr&quot;:&quot;6&quot;,&quot;formation&quot;:&quot;TSY112&quot;,&quot;nation&quot;:&quot;Syrian&quot;,&quot;forceNation&quot;:&quot;Syrian&quot;,&quot;book&quot;:&quot;Oil War: Syrian Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-6&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-6boxTSY128">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/TS-2S1.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/Syrian.svg'></span>
+            <span class="titleGrid">
+            <b>
+                2S1 Carnation SP Howitzer Battery            </b>
+            </span>
+            <span class="cardCode">TSY128</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-5-3                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    " 
+                    currentNrOfTeams="" 
+                    lastPrice=""
+                    teamsNumbers="[]"  >
+                                </div>
+    </div></div>        <div id='F1-7box' class='box'><b>Anti-Tank</b>
+                    <div class="platoon">
+                                        <button type="button" class="info-btn" data-codes="[&quot;TSY120&quot;]">i</button>
+                                                                            <input 
+                    type="checkbox" 
+                     
+                    id="F1-7boxTSY120" 
+                    name="F1-7"
+                    platoonCheckbox
+                    value="TSY120"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TSY120&quot;,&quot;title&quot;:&quot;Spandrel Anti-Tank Platoon&quot;,&quot;teams&quot;:&quot;Spandrel&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Anti-Tank&quot;,&quot;box_nr&quot;:&quot;7&quot;,&quot;formation&quot;:&quot;TSY112&quot;,&quot;nation&quot;:&quot;Syrian&quot;,&quot;forceNation&quot;:&quot;Syrian&quot;,&quot;book&quot;:&quot;Oil War: Syrian Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-7&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-7boxTSY120">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/TS-Spandrel.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/Syrian.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Spandrel Anti-Tank Platoon            </b>
+            </span>
+            <span class="cardCode">TSY120</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-5-3                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    " 
+                    currentNrOfTeams="" 
+                    lastPrice=""
+                    teamsNumbers="[]"  >
+                                </div>
+    </div></div>        <div id='F1-8box' class='box'><b>Anti-Aircraft</b>
+                    <div class="platoon">
+                                        <button type="button" class="info-btn" data-codes="[&quot;TSY107&quot;,&quot;TSY108&quot;]">i</button>
+                                                                            <input 
+                    type="checkbox" 
+                     
+                    id="F1-8boxTSY107" 
+                    name="F1-8"
+                    platoonCheckbox
+                    value="TSY107"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TSY107&quot;,&quot;title&quot;:&quot;ZSU-23-4 Shilka AA Company&quot;,&quot;teams&quot;:&quot;ZSU-23-4 Shilka&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Anti-Aircraft&quot;,&quot;box_nr&quot;:&quot;8&quot;,&quot;formation&quot;:&quot;TSY112&quot;,&quot;nation&quot;:&quot;Syrian&quot;,&quot;forceNation&quot;:&quot;Syrian&quot;,&quot;book&quot;:&quot;Oil War: Syrian Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-8&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-8boxTSY107">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/TS-ZSU23.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/Syrian.svg'></span>
+            <span class="titleGrid">
+            <b>
+                ZSU-23-4 Shilka AA Company            </b>
+            </span>
+            <span class="cardCode">TSY107</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-5-3                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    " 
+                    currentNrOfTeams="" 
+                    lastPrice=""
+                    teamsNumbers="[]"  >
+                                </div>
+    </div>            <div class="platoon">
+                                <input 
+                    type="checkbox" 
+                     
+                    id="F1-8boxTSY108" 
+                    name="F1-8"
+                    platoonCheckbox
+                    value="TSY108"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TSY108&quot;,&quot;title&quot;:&quot;ZSU-57-2 AA Company&quot;,&quot;teams&quot;:&quot;ZSU-57-2&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Anti-Aircraft&quot;,&quot;box_nr&quot;:&quot;8&quot;,&quot;formation&quot;:&quot;TSY112&quot;,&quot;nation&quot;:&quot;Syrian&quot;,&quot;forceNation&quot;:&quot;Syrian&quot;,&quot;book&quot;:&quot;Oil War: Syrian Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-8&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-8boxTSY108">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/TS-ZSU57.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/Syrian.svg'></span>
+            <span class="titleGrid">
+            <b>
+                ZSU-57-2 AA Company            </b>
+            </span>
+            <span class="cardCode">TSY108</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-5-3                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    " 
+                    currentNrOfTeams="" 
+                    lastPrice=""
+                    teamsNumbers="[]"  >
+                                </div>
+    </div></div>        </div>
+    </div>
+            <div  id="F1" class='header collapsible Syrian'>
+            <div class="formHeader"><b>Aditional formation</b></div>
+        </div>
+        <div class="Formation">
+            <button type="button" name="F2" class="addFormButton" onclick="incrementNOF('nOF')">Add one aditional formation from Oil War: Syrian Forces</button>
+            <button type="button" name="F2" class="addFormButton" onclick="incrementNOF('nOFoB')">Add formation from other book</button>
+        </div>
+        <div class="header collapsible Syrian">
+        <div class="formHeader">
+            <img src='img/Syrian.svg'> 
+            <b>Oil War: Syrian Forces Support</b>
+    </div>
+        <div class="Points">
+            <div>
+            0 Point            </div>
+        </div>
+    </div>
+
+        <div class="Formation">
+        <div class="grid">
+                    <div id='Sup-1box' class='box'><b>Artillery</b>
+                            <div class="platoon Syrian">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TSY128&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-1boxTSY128" 
+                        name="Sup-1"
+                        platoonCheckbox
+                        value="TSY128"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TSY128&quot;,&quot;title&quot;:&quot;2S1 Carnation SP Howitzer Battery&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Artillery&quot;,&quot;box_nr&quot;:&quot;1&quot;,&quot;formation&quot;:&quot;TY: Oil War: Syrian Forces Support&quot;,&quot;nation&quot;:&quot;Syrian&quot;,&quot;forceNation&quot;:&quot;Syrian&quot;,&quot;book&quot;:&quot;Oil War: Syrian Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-1&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-1boxTSY128">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TS-2S1.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/Syrian.svg'></span>
+            <span class="titleGrid">
+            <b>
+                2S1 Carnation SP Howitzer Battery            </b>
+            </span>
+            <span class="cardCode">TSY128</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-5-3                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-2box' class='box'><b>Artillery</b>
+                            <div class="platoon Syrian">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TSY130&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-2boxTSY130" 
+                        name="Sup-2"
+                        platoonCheckbox
+                        value="TSY130"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TSY130&quot;,&quot;title&quot;:&quot;2S3 Acacia SP Howitzer Battery&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Artillery&quot;,&quot;box_nr&quot;:&quot;2&quot;,&quot;formation&quot;:&quot;TY: Oil War: Syrian Forces Support&quot;,&quot;nation&quot;:&quot;Syrian&quot;,&quot;forceNation&quot;:&quot;Syrian&quot;,&quot;book&quot;:&quot;Oil War: Syrian Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-2&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-2boxTSY130">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TS-2S3.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/Syrian.svg'></span>
+            <span class="titleGrid">
+            <b>
+                2S3 Acacia SP Howitzer Battery            </b>
+            </span>
+            <span class="cardCode">TSY130</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-5-3                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-3box' class='box'><b>Artillery</b>
+                            <div class="platoon Syrian">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TSY131&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-3boxTSY131" 
+                        name="Sup-3"
+                        platoonCheckbox
+                        value="TSY131"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TSY131&quot;,&quot;title&quot;:&quot;BM-21 Hail Rocket Battery&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Artillery&quot;,&quot;box_nr&quot;:&quot;3&quot;,&quot;formation&quot;:&quot;TY: Oil War: Syrian Forces Support&quot;,&quot;nation&quot;:&quot;Syrian&quot;,&quot;forceNation&quot;:&quot;Syrian&quot;,&quot;book&quot;:&quot;Oil War: Syrian Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-3&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-3boxTSY131">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TS-BM21.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/Syrian.svg'></span>
+            <span class="titleGrid">
+            <b>
+                BM-21 Hail Rocket Battery            </b>
+            </span>
+            <span class="cardCode">TSY131</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-5-3                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-4box' class='box'><b>Observer</b>
+                            <div class="platoon Syrian">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TSY138&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-4boxTSY138" 
+                        name="Sup-4"
+                        platoonCheckbox
+                        value="TSY138"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TSY138&quot;,&quot;title&quot;:&quot;BTR-60 OP Artillery Observer&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Observer&quot;,&quot;box_nr&quot;:&quot;4&quot;,&quot;formation&quot;:&quot;TY: Oil War: Syrian Forces Support&quot;,&quot;nation&quot;:&quot;Syrian&quot;,&quot;forceNation&quot;:&quot;Syrian&quot;,&quot;book&quot;:&quot;Oil War: Syrian Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-4&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-4boxTSY138">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TS-BTR.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/Syrian.svg'></span>
+            <span class="titleGrid">
+            <b>
+                BTR-60 OP Artillery Observer            </b>
+            </span>
+            <span class="cardCode">TSY138</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-5-3                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-5box' class='box'><b>Anti-Tank</b>
+                            <div class="platoon Syrian">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TSY120&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-5boxTSY120" 
+                        name="Sup-5"
+                        platoonCheckbox
+                        value="TSY120"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TSY120&quot;,&quot;title&quot;:&quot;Spandrel Anti-Tank Platoon&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Anti-Tank&quot;,&quot;box_nr&quot;:&quot;5&quot;,&quot;formation&quot;:&quot;TY: Oil War: Syrian Forces Support&quot;,&quot;nation&quot;:&quot;Syrian&quot;,&quot;forceNation&quot;:&quot;Syrian&quot;,&quot;book&quot;:&quot;Oil War: Syrian Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-5&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-5boxTSY120">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TS-Spandrel.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/Syrian.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Spandrel Anti-Tank Platoon            </b>
+            </span>
+            <span class="cardCode">TSY120</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-5-3                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-6box' class='box'><b>Recon </b>
+                            <div class="platoon Syrian">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TSY119&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-6boxTSY119" 
+                        name="Sup-6"
+                        platoonCheckbox
+                        value="TSY119"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TSY119&quot;,&quot;title&quot;:&quot;BRDM-2 Scout Platoon&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Recon &quot;,&quot;box_nr&quot;:&quot;6&quot;,&quot;formation&quot;:&quot;TY: Oil War: Syrian Forces Support&quot;,&quot;nation&quot;:&quot;Syrian&quot;,&quot;forceNation&quot;:&quot;Syrian&quot;,&quot;book&quot;:&quot;Oil War: Syrian Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-6&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-6boxTSY119">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TS-BRDM.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/Syrian.svg'></span>
+            <span class="titleGrid">
+            <b>
+                BRDM-2 Scout Platoon            </b>
+            </span>
+            <span class="cardCode">TSY119</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-5-3                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-7box' class='box'><b>Anti-Aircraft</b>
+                            <div class="platoon Syrian">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TSY132&quot;,&quot;TSY133&quot;,&quot;TSY135&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-7boxTSY132" 
+                        name="Sup-7"
+                        platoonCheckbox
+                        value="TSY132"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TSY132&quot;,&quot;title&quot;:&quot;SA-9 Gaskin SAM Platoon&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Anti-Aircraft&quot;,&quot;box_nr&quot;:&quot;7&quot;,&quot;formation&quot;:&quot;TY: Oil War: Syrian Forces Support&quot;,&quot;nation&quot;:&quot;Syrian&quot;,&quot;forceNation&quot;:&quot;Syrian&quot;,&quot;book&quot;:&quot;Oil War: Syrian Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-7&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-7boxTSY132">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TS-SA9.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/Syrian.svg'></span>
+            <span class="titleGrid">
+            <b>
+                SA-9 Gaskin SAM Platoon            </b>
+            </span>
+            <span class="cardCode">TSY132</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-5-3                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div>                <div class="platoon Syrian">
+                                    
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-7boxTSY133" 
+                        name="Sup-7"
+                        platoonCheckbox
+                        value="TSY133"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TSY133&quot;,&quot;title&quot;:&quot;SA-13 Gopher SAM Platoon&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Anti-Aircraft&quot;,&quot;box_nr&quot;:&quot;7&quot;,&quot;formation&quot;:&quot;TY: Oil War: Syrian Forces Support&quot;,&quot;nation&quot;:&quot;Syrian&quot;,&quot;forceNation&quot;:&quot;Syrian&quot;,&quot;book&quot;:&quot;Oil War: Syrian Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-7&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-7boxTSY133">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TS-SA13.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/Syrian.svg'></span>
+            <span class="titleGrid">
+            <b>
+                SA-13 Gopher SAM Platoon            </b>
+            </span>
+            <span class="cardCode">TSY133</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-5-3                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div>                <div class="platoon Syrian">
+                                    
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-7boxTSY135" 
+                        name="Sup-7"
+                        platoonCheckbox
+                        value="TSY135"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TSY135&quot;,&quot;title&quot;:&quot;SA-8 Gecko SAM Platoon&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Anti-Aircraft&quot;,&quot;box_nr&quot;:&quot;7&quot;,&quot;formation&quot;:&quot;TY: Oil War: Syrian Forces Support&quot;,&quot;nation&quot;:&quot;Syrian&quot;,&quot;forceNation&quot;:&quot;Syrian&quot;,&quot;book&quot;:&quot;Oil War: Syrian Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-7&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-7boxTSY135">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TS-SA8.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/Syrian.svg'></span>
+            <span class="titleGrid">
+            <b>
+                SA-8 Gecko SAM Platoon            </b>
+            </span>
+            <span class="cardCode">TSY135</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-5-3                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-8box' class='box'><b>Aircraft</b>
+                            <div class="platoon Syrian">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TSY136&quot;,&quot;TSY137&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-8boxTSY136" 
+                        name="Sup-8"
+                        platoonCheckbox
+                        value="TSY136"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TSY136&quot;,&quot;title&quot;:&quot;MI-24 Hind Assault Helicopter Company&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Aircraft&quot;,&quot;box_type&quot;:&quot;Aircraft&quot;,&quot;box_nr&quot;:&quot;8&quot;,&quot;formation&quot;:&quot;TY: Oil War: Syrian Forces Support&quot;,&quot;nation&quot;:&quot;Syrian&quot;,&quot;forceNation&quot;:&quot;Syrian&quot;,&quot;book&quot;:&quot;Oil War: Syrian Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-8&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-8boxTSY136">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TS-Hind.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/Syrian.svg'></span>
+            <span class="titleGrid">
+            <b>
+                MI-24 Hind Assault Helicopter Company            </b>
+            </span>
+            <span class="cardCode">TSY136</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-5-3                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div>                <div class="platoon Syrian">
+                                    
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-8boxTSY137" 
+                        name="Sup-8"
+                        platoonCheckbox
+                        value="TSY137"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TSY137&quot;,&quot;title&quot;:&quot;Gazelle HOT Anti-Tank Helicopter Company&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Aircraft&quot;,&quot;box_type&quot;:&quot;Aircraft&quot;,&quot;box_nr&quot;:&quot;8&quot;,&quot;formation&quot;:&quot;TY: Oil War: Syrian Forces Support&quot;,&quot;nation&quot;:&quot;Syrian&quot;,&quot;forceNation&quot;:&quot;Syrian&quot;,&quot;book&quot;:&quot;Oil War: Syrian Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-8&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-8boxTSY137">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TF-Gazelle.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/Syrian.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Gazelle HOT Anti-Tank Helicopter Company            </b>
+            </span>
+            <span class="cardCode">TSY137</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-5-3                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-9box' class='box'><b>Aircraft</b>
+                            <div class="platoon Syrian">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TSY136&quot;,&quot;TSY137&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-9boxTSY136" 
+                        name="Sup-9"
+                        platoonCheckbox
+                        value="TSY136"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TSY136&quot;,&quot;title&quot;:&quot;MI-24 Hind Assault Helicopter Company&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Aircraft&quot;,&quot;box_type&quot;:&quot;Aircraft&quot;,&quot;box_nr&quot;:&quot;9&quot;,&quot;formation&quot;:&quot;TY: Oil War: Syrian Forces Support&quot;,&quot;nation&quot;:&quot;Syrian&quot;,&quot;forceNation&quot;:&quot;Syrian&quot;,&quot;book&quot;:&quot;Oil War: Syrian Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-9&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-9boxTSY136">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TS-Hind.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/Syrian.svg'></span>
+            <span class="titleGrid">
+            <b>
+                MI-24 Hind Assault Helicopter Company            </b>
+            </span>
+            <span class="cardCode">TSY136</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-5-3                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div>                <div class="platoon Syrian">
+                                    
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-9boxTSY137" 
+                        name="Sup-9"
+                        platoonCheckbox
+                        value="TSY137"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TSY137&quot;,&quot;title&quot;:&quot;Gazelle HOT Anti-Tank Helicopter Company&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Aircraft&quot;,&quot;box_type&quot;:&quot;Aircraft&quot;,&quot;box_nr&quot;:&quot;9&quot;,&quot;formation&quot;:&quot;TY: Oil War: Syrian Forces Support&quot;,&quot;nation&quot;:&quot;Syrian&quot;,&quot;forceNation&quot;:&quot;Syrian&quot;,&quot;book&quot;:&quot;Oil War: Syrian Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-9&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-9boxTSY137">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TF-Gazelle.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/Syrian.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Gazelle HOT Anti-Tank Helicopter Company            </b>
+            </span>
+            <span class="cardCode">TSY137</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-5-3                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>  </div>
+        </div>
+            <div class="header collapsible ">
+
+        <div class="formHeader">
+            <b>Formation Support: Armour</b>
+</div>
+        <div class="Points">
+            <div>
+            0 Point            </div>
+        </div>
+    </div>
+            <div class="Formation">
+        <div class="grid">
+                        
+            <div id='outer1box' teams="T-62" class='box'>
+                <b>T-62</b>
+                                    <div class="platoon Syrian" id="TSY102box">
+                                            <label for="TSY102box1">
+                        <span class='platoonImageSpan'>
+                                            <button type="button" class="info-btn" data-codes="[&quot;TSY102&quot;]">i</button>
+                                                                <img src="img/TS-T62M.svg">
+                                            </span>
+                        </label>
+                                                <input 
+                            type="checkbox" 
+                             
+                            id="TSY102box1" 
+                            name="TSY102box" 
+                            platoonCheckbox
+                                                        value="TSY102"
+                            data-platoonInfo="{&quot;platoon&quot;:&quot;TSY102&quot;,&quot;title&quot;:&quot;Oil War: Syrian Forces: T-62 Tank Company&quot;,&quot;teams&quot;:&quot;T-62&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Armour&quot;,&quot;box_nr&quot;:false,&quot;formation&quot;:false,&quot;nation&quot;:&quot;Syrian&quot;,&quot;forceNation&quot;:&quot;Syrian&quot;,&quot;book&quot;:&quot;Oil War: Syrian Forces&quot;,&quot;boxPositionID&quot;:&quot;TSY102box&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;BlackBox&quot;}">
+                        <label for="TSY102box1">
+                                    <div class="title">
+            <span class="insignia nation"><img src='img/Syrian.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Oil War: Syrians: T-62 Tank Company            </b>
+            </span>
+            <span class="cardCode">TSY102</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-5-3                </div>
+            </div>
+
+    </span>
+        </div>
+                            </label>
+                        <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                                    </div>
+                    </div></div>                
+            <div id='outer2box' teams="T-55" class='box'>
+                <b>T-55</b>
+                                    <div class="platoon Syrian" id="TSY104box">
+                                            <label for="TSY104box1">
+                        <span class='platoonImageSpan'>
+                                            <button type="button" class="info-btn" data-codes="[&quot;TSY104&quot;]">i</button>
+                                                                <img src="img/TS-T55AM.svg">
+                                            </span>
+                        </label>
+                                                <input 
+                            type="checkbox" 
+                             
+                            id="TSY104box1" 
+                            name="TSY104box" 
+                            platoonCheckbox
+                                                        value="TSY104"
+                            data-platoonInfo="{&quot;platoon&quot;:&quot;TSY104&quot;,&quot;title&quot;:&quot;Oil War: Syrian Forces: T-55 Tank Company&quot;,&quot;teams&quot;:&quot;T-55&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Armour&quot;,&quot;box_nr&quot;:false,&quot;formation&quot;:false,&quot;nation&quot;:&quot;Syrian&quot;,&quot;forceNation&quot;:&quot;Syrian&quot;,&quot;book&quot;:&quot;Oil War: Syrian Forces&quot;,&quot;boxPositionID&quot;:&quot;TSY104box&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;BlackBox&quot;}">
+                        <label for="TSY104box1">
+                                    <div class="title">
+            <span class="insignia nation"><img src='img/Syrian.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Oil War: Syrians: T-55 Tank Company            </b>
+            </span>
+            <span class="cardCode">TSY104</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-5-3                </div>
+            </div>
+
+    </span>
+        </div>
+                            </label>
+                        <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                                    </div>
+                    </div></div>                
+            <div id='outer3box' teams="T-72M" class='box'>
+                <b>T-72M</b>
+                                    <div class="platoon Syrian" id="TSY106box">
+                                            <label for="TSY106box1">
+                        <span class='platoonImageSpan'>
+                                            <button type="button" class="info-btn" data-codes="[&quot;TSY106&quot;]">i</button>
+                                                                <img src="img/TS-T72.svg">
+                                            </span>
+                        </label>
+                                                <input 
+                            type="checkbox" 
+                             
+                            id="TSY106box1" 
+                            name="TSY106box" 
+                            platoonCheckbox
+                                                        value="TSY106"
+                            data-platoonInfo="{&quot;platoon&quot;:&quot;TSY106&quot;,&quot;title&quot;:&quot;Oil War: Syrian Forces: T-72M Tank Company&quot;,&quot;teams&quot;:&quot;T-72M&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Armour&quot;,&quot;box_nr&quot;:false,&quot;formation&quot;:false,&quot;nation&quot;:&quot;Syrian&quot;,&quot;forceNation&quot;:&quot;Syrian&quot;,&quot;book&quot;:&quot;Oil War: Syrian Forces&quot;,&quot;boxPositionID&quot;:&quot;TSY106box&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;BlackBox&quot;}">
+                        <label for="TSY106box1">
+                                    <div class="title">
+            <span class="insignia nation"><img src='img/Syrian.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Oil War: Syrians: T-72M Tank Company            </b>
+            </span>
+            <span class="cardCode">TSY106</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-5-3                </div>
+            </div>
+
+    </span>
+        </div>
+                            </label>
+                        <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                                    </div>
+                    </div></div>  </div>
+        </div>
+            <div class="header collapsible ">
+
+        <div class="formHeader">
+            <b>Formation Support: Infantry</b>
+</div>
+        <div class="Points">
+            <div>
+            0 Point            </div>
+        </div>
+    </div>
+            <div class="Formation">
+        <div class="grid">
+                        
+            <div id='outer4box' teams="AK-47 assault rifle team|RPG-7 anti-tank team|PKM LMG team|BMP-1" class='box'>
+                <b>AK-47 assault rifle, RPG-7, PKM LMG, BMP-1</b>
+                                    <div class="platoon Syrian" id="TSY110box">
+                                            <label for="TSY110box1">
+                        <span class='platoonImageSpan'>
+                                            <button type="button" class="info-btn" data-codes="[&quot;TSY110&quot;]">i</button>
+                                                                <img src="img/TIQ-Infantry-MG5-4.svg">
+                                            <img src="img/TS-Infantry-RPG7.svg">
+                                            <img src="img/TS-Infantry-PKM.svg">
+                                            <img src="img/TS-BMP1.svg">
+                                            </span>
+                        </label>
+                                                <input 
+                            type="checkbox" 
+                             
+                            id="TSY110box1" 
+                            name="TSY110box" 
+                            platoonCheckbox
+                                                        value="TSY110"
+                            data-platoonInfo="{&quot;platoon&quot;:&quot;TSY110&quot;,&quot;title&quot;:&quot;Oil War: Syrian Forces: BMP-1 Mech Company&quot;,&quot;teams&quot;:&quot;AK-47 assault rifle team|RPG-7 anti-tank team|PKM LMG team|BMP-1&quot;,&quot;unitType&quot;:&quot;Infantry&quot;,&quot;box_type&quot;:&quot;Infantry&quot;,&quot;box_nr&quot;:false,&quot;formation&quot;:false,&quot;nation&quot;:&quot;Syrian&quot;,&quot;forceNation&quot;:&quot;Syrian&quot;,&quot;book&quot;:&quot;Oil War: Syrian Forces&quot;,&quot;boxPositionID&quot;:&quot;TSY110box&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;BlackBox&quot;}">
+                        <label for="TSY110box1">
+                                    <div class="title">
+            <span class="insignia nation"><img src='img/Syrian.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Oil War: Syrians: BMP-1 Mech Company            </b>
+            </span>
+            <span class="cardCode">TSY110</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-5-3                </div>
+            </div>
+
+    </span>
+        </div>
+                            </label>
+                        <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                                    </div>
+                    </div></div>  </div>
+        </div>
+        
+<label for="customList">
+              <input 
+              type="checkbox" 
+              name="customList" 
+              id="customList" 
+              value="true" 
+                            onchange='this.form.submit();'
+              >Custom list (Not adhering to the Black box rules)
+          </label> 
+</div>
+<!-- Info Overlay -->
+<div id="infoOverlay" class="hidden">
+    <div id="infoContent">
+        <button type="button"  id="closeOverlay">Close</button>
+        <table id="platoonDetails"></table>
+    </div>
+</div>
+</form>
+</body>
+</html>

@@ -1,0 +1,2242 @@
+{
+  "units": [
+    {
+      "id": "TIR121",
+      "name": "M109 SP Artillery Battery",
+      "nation": "Iranian",
+      "category": "armored",
+      "unit_type": "Tank Unit",
+      "special_rules": [],
+      "tactical": 25,
+      "terrain_dash": 40,
+      "cross_dash": 60,
+      "road_dash": 70,
+      "cross_skill": 3,
+      "courage": 3,
+      "morale": 3,
+      "remount": 3,
+      "skill": 5,
+      "assault": 6,
+      "counterattack": 4,
+      "is_hit_on": 3,
+      "armour_front": 2,
+      "armour_side": 2,
+      "armour_top": 1,
+      "options": [
+        {
+          "label": "6x M109 (155mm)",
+          "models": 6,
+          "transport_models": 0,
+          "points": 10,
+          "points_dynamic": 10,
+          "composition": [
+            {
+              "count": 6,
+              "name": "M109 (155mm)"
+            }
+          ]
+        },
+        {
+          "label": "3x M109 (155mm)",
+          "models": 3,
+          "transport_models": 0,
+          "points": 5,
+          "points_dynamic": 5,
+          "composition": [
+            {
+              "count": 3,
+              "name": "M109 (155mm)"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": ".50 cal AA MG",
+          "range_cm_min": 0,
+          "range_cm": 50,
+          "rof_static": 3,
+          "rof_moving": 2,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 4,
+          "firepower": 5,
+          "rules": []
+        },
+        {
+          "name": "M185 155mm howitzer",
+          "range_cm_min": 0,
+          "range_cm": 240,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": true,
+          "anti_tank": 4,
+          "firepower": 2,
+          "rules": [
+            "Smoke Bombardment"
+          ]
+        },
+        {
+          "name": "M185 155mm howitzer or Direct Fire",
+          "range_cm_min": 0,
+          "range_cm": 90,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 15,
+          "firepower": 1,
+          "rules": [
+            "Brutal",
+            "Slow Firing",
+            "Smoke"
+          ]
+        }
+      ],
+      "max_copies": 2,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TIR122",
+      "name": "BM-21 Hail Rocket Battery",
+      "nation": "Iranian",
+      "category": "armored",
+      "unit_type": "Unarmoured Tank Unit",
+      "special_rules": [],
+      "tactical": 20,
+      "terrain_dash": 20,
+      "cross_dash": 35,
+      "road_dash": 90,
+      "cross_skill": 4,
+      "courage": 3,
+      "morale": 3,
+      "remount": 3,
+      "skill": 5,
+      "is_hit_on": 3,
+      "save": 5,
+      "options": [
+        {
+          "label": "3x BM-21 Hail",
+          "models": 3,
+          "transport_models": 0,
+          "points": 3,
+          "points_dynamic": 3,
+          "composition": [
+            {
+              "count": 3,
+              "name": "BM-21 Hail"
+            }
+          ]
+        },
+        {
+          "label": "6x BM-21 Hail",
+          "models": 6,
+          "transport_models": 0,
+          "points": 6,
+          "points_dynamic": 6,
+          "composition": [
+            {
+              "count": 6,
+              "name": "BM-21 Hail"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": "BM-21 rocket launcher",
+          "range_cm_min": 0,
+          "range_cm": 240,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": true,
+          "artillery": false,
+          "anti_tank": 3,
+          "firepower": 4,
+          "rules": [
+            "Smoke Bombardment"
+          ]
+        }
+      ],
+      "max_copies": 2,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TIR126",
+      "name": "M113 OP Artillery Observer",
+      "nation": "Iranian",
+      "category": "armored",
+      "unit_type": "Independent Tank Unit",
+      "special_rules": [
+        "Amphibious",
+        "Observer",
+        "Scout"
+      ],
+      "tactical": 25,
+      "terrain_dash": 40,
+      "cross_dash": 60,
+      "road_dash": 80,
+      "cross_skill": 3,
+      "courage": 3,
+      "morale": 3,
+      "remount": 3,
+      "skill": 5,
+      "assault": 6,
+      "counterattack": 5,
+      "is_hit_on": 3,
+      "armour_front": 3,
+      "armour_side": 2,
+      "armour_top": 1,
+      "options": [
+        {
+          "label": "1x M113 OP",
+          "models": 1,
+          "transport_models": 0,
+          "points": 1,
+          "points_dynamic": 1,
+          "composition": [
+            {
+              "count": 1,
+              "name": "M113 OP"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": "7.62mm AA MG",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 3,
+          "rof_moving": 3,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TIR120",
+      "name": "Jeep (TOW) Anti-Tank Group",
+      "nation": "Iranian",
+      "category": "armored",
+      "unit_type": "Unarmoured Tank Unit",
+      "special_rules": [
+        "Infra-Red (IR)",
+        "Scout"
+      ],
+      "tactical": 25,
+      "terrain_dash": 30,
+      "cross_dash": 50,
+      "road_dash": 120,
+      "cross_skill": 4,
+      "courage": 3,
+      "morale": 3,
+      "remount": 3,
+      "skill": 5,
+      "is_hit_on": 3,
+      "save": 4,
+      "options": [
+        {
+          "label": "2x Jeep (TOW)",
+          "models": 2,
+          "transport_models": 0,
+          "points": 2,
+          "points_dynamic": 2,
+          "composition": [
+            {
+              "count": 2,
+              "name": "Jeep (TOW)"
+            }
+          ]
+        },
+        {
+          "label": "4x Jeep (TOW)",
+          "models": 4,
+          "transport_models": 0,
+          "points": 4,
+          "points_dynamic": 4,
+          "composition": [
+            {
+              "count": 4,
+              "name": "Jeep (TOW)"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": "Improved TOW missile",
+          "range_cm_min": 20,
+          "range_cm": 120,
+          "rof_static": 1,
+          "rof_moving": 0,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 21,
+          "firepower": 3,
+          "rules": [
+            "Guided",
+            "HEAT"
+          ]
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TIR119",
+      "name": "Scorpion Recce Group",
+      "nation": "Iranian",
+      "category": "armored",
+      "unit_type": "Tank Unit",
+      "special_rules": [
+        "Infra-Red (IR)",
+        "Scout",
+        "Spearhead"
+      ],
+      "tactical": 15,
+      "terrain_dash": 50,
+      "cross_dash": 70,
+      "road_dash": 90,
+      "cross_skill": 3,
+      "courage": 3,
+      "morale": 3,
+      "remount": 3,
+      "skill": 5,
+      "assault": 5,
+      "counterattack": 4,
+      "is_hit_on": 3,
+      "armour_front": 2,
+      "armour_side": 1,
+      "armour_top": 1,
+      "options": [
+        {
+          "label": "2x Scorpion",
+          "models": 2,
+          "transport_models": 0,
+          "points": 2,
+          "points_dynamic": 2,
+          "composition": [
+            {
+              "count": 2,
+              "name": "Scorpion"
+            }
+          ]
+        },
+        {
+          "label": "4x Scorpion",
+          "models": 4,
+          "transport_models": 0,
+          "points": 4,
+          "points_dynamic": 4,
+          "composition": [
+            {
+              "count": 4,
+              "name": "Scorpion"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": "7.62mm MG",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 3,
+          "rof_moving": 3,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        },
+        {
+          "name": "76mm L23 gun",
+          "range_cm_min": 0,
+          "range_cm": 60,
+          "rof_static": 2,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 14,
+          "firepower": 2,
+          "rules": [
+            "HEAT",
+            "Smoke",
+            "Sneak and Peek"
+          ]
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TIR123",
+      "name": "ZSU-57-2 AA Group",
+      "nation": "Iranian",
+      "category": "armored",
+      "unit_type": "Tank Unit",
+      "special_rules": [],
+      "tactical": 25,
+      "terrain_dash": 35,
+      "cross_dash": 50,
+      "road_dash": 60,
+      "cross_skill": 3,
+      "courage": 3,
+      "morale": 3,
+      "remount": 3,
+      "skill": 5,
+      "assault": 6,
+      "counterattack": 4,
+      "is_hit_on": 3,
+      "armour_front": 2,
+      "armour_side": 1,
+      "armour_top": 0,
+      "options": [
+        {
+          "label": "2x ZSU-57-2",
+          "models": 2,
+          "transport_models": 0,
+          "points": 1,
+          "points_dynamic": 1,
+          "composition": [
+            {
+              "count": 2,
+              "name": "ZSU-57-2"
+            }
+          ]
+        },
+        {
+          "label": "4x ZSU-57-2",
+          "models": 4,
+          "transport_models": 0,
+          "points": 2,
+          "points_dynamic": 2,
+          "composition": [
+            {
+              "count": 4,
+              "name": "ZSU-57-2"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": "57mm Twin S-60 AA gun",
+          "range_cm_min": 0,
+          "range_cm": 60,
+          "rof_static": 3,
+          "rof_moving": 2,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 9,
+          "firepower": 4,
+          "rules": [
+            "Dedicated AA",
+            "Manual Tracking"
+          ]
+        }
+      ],
+      "max_copies": 2,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TIR124",
+      "name": "ZSU-23-4 Shilka AA Group",
+      "nation": "Iranian",
+      "category": "armored",
+      "unit_type": "Tank Unit",
+      "special_rules": [],
+      "tactical": 25,
+      "terrain_dash": 35,
+      "cross_dash": 50,
+      "road_dash": 60,
+      "cross_skill": 3,
+      "courage": 3,
+      "morale": 3,
+      "remount": 3,
+      "skill": 5,
+      "assault": 6,
+      "counterattack": 4,
+      "is_hit_on": 3,
+      "armour_front": 1,
+      "armour_side": 1,
+      "armour_top": 1,
+      "options": [
+        {
+          "label": "2x ZSU-23-4 Shilka",
+          "models": 2,
+          "transport_models": 0,
+          "points": 2,
+          "points_dynamic": 3,
+          "composition": [
+            {
+              "count": 2,
+              "name": "ZSU-23-4 Shilka"
+            }
+          ]
+        },
+        {
+          "label": "4x ZSU-23-4 Shilka",
+          "models": 4,
+          "transport_models": 0,
+          "points": 4,
+          "points_dynamic": 5,
+          "composition": [
+            {
+              "count": 4,
+              "name": "ZSU-23-4 Shilka"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": "23mm 2A7 AA gun",
+          "range_cm_min": 0,
+          "range_cm": 50,
+          "rof_static": 6,
+          "rof_moving": 4,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 6,
+          "firepower": 5,
+          "rules": [
+            "Dedicated AA",
+            "Radar"
+          ]
+        }
+      ],
+      "max_copies": 2,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TIR125",
+      "name": "AH-1 Cobra Attack Helicopter Group",
+      "nation": "Iranian",
+      "category": "air",
+      "unit_type": "Helicopter Aircraft Unit",
+      "aircraft_type": "helicopter",
+      "special_rules": [
+        "Hunter-Killer",
+        "Thermal Imaging"
+      ],
+      "tactical": -1,
+      "terrain_dash": -1,
+      "cross_dash": -1,
+      "road_dash": -1,
+      "cross_skill": -1,
+      "courage": 3,
+      "morale": 3,
+      "skill": 5,
+      "is_hit_on": 4,
+      "save": 5,
+      "options": [
+        {
+          "label": "4x AH-1 Cobra",
+          "models": 4,
+          "transport_models": 0,
+          "points": 14,
+          "points_dynamic": 13,
+          "composition": [
+            {
+              "count": 4,
+              "name": "AH-1 Cobra"
+            }
+          ]
+        },
+        {
+          "label": "2x AH-1 Cobra",
+          "models": 2,
+          "transport_models": 0,
+          "points": 7,
+          "points_dynamic": 7,
+          "composition": [
+            {
+              "count": 2,
+              "name": "AH-1 Cobra"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": "Improved TOW missile",
+          "range_cm_min": 20,
+          "range_cm": 120,
+          "rof_static": 1,
+          "rof_moving": 0,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 21,
+          "firepower": 3,
+          "rules": [
+            "Guided",
+            "HEAT"
+          ]
+        },
+        {
+          "name": "M159 rocket launcher",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": true,
+          "artillery": false,
+          "anti_tank": 4,
+          "firepower": 6,
+          "rules": [
+            "One Shot"
+          ]
+        },
+        {
+          "name": "M197 20mm Vulcan Gatling gun",
+          "range_cm_min": 0,
+          "range_cm": 20,
+          "rof_static": 6,
+          "rof_moving": 3,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 6,
+          "firepower": 5,
+          "rules": [
+            "Anti-helicopter"
+          ]
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TIR101",
+      "name": "Chieftain Tank Company HQ",
+      "nation": "Iranian",
+      "category": "armored",
+      "unit_type": "Tank Formation",
+      "special_rules": [
+        "Bazooka Skirts",
+        "Infra-Red (IR)"
+      ],
+      "tactical": 25,
+      "terrain_dash": 40,
+      "cross_dash": 60,
+      "road_dash": 70,
+      "cross_skill": 2,
+      "courage": 2,
+      "morale": 2,
+      "remount": 2,
+      "skill": 4,
+      "assault": 5,
+      "counterattack": 2,
+      "is_hit_on": 3,
+      "armour_front": 17,
+      "armour_side": 6,
+      "armour_top": 2,
+      "options": [
+        {
+          "label": "1x Chieftain",
+          "models": 1,
+          "transport_models": 0,
+          "points": 4,
+          "points_dynamic": 4,
+          "composition": [
+            {
+              "count": 1,
+              "name": "Chieftain"
+            }
+          ]
+        },
+        {
+          "label": "2x Chieftain",
+          "models": 2,
+          "transport_models": 0,
+          "points": 7,
+          "points_dynamic": 7,
+          "composition": [
+            {
+              "count": 2,
+              "name": "Chieftain"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": "120mm L11 gun (A)",
+          "range_cm_min": 0,
+          "range_cm": 100,
+          "rof_static": 2,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 22,
+          "firepower": 2,
+          "rules": [
+            "Accurate Brutal",
+            "Smoke",
+            "Stabiliser"
+          ]
+        },
+        {
+          "name": "7.62mm AA MG",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 3,
+          "rof_moving": 3,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        },
+        {
+          "name": "Additional 7.62mm MG",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TIR102",
+      "name": "Chieftain Tank Group",
+      "nation": "Iranian",
+      "category": "armored",
+      "unit_type": "Tank Unit",
+      "special_rules": [
+        "Bazooka Skirts",
+        "Infra-Red (IR)"
+      ],
+      "tactical": 25,
+      "terrain_dash": 40,
+      "cross_dash": 60,
+      "road_dash": 70,
+      "cross_skill": 2,
+      "courage": 3,
+      "morale": 3,
+      "remount": 3,
+      "skill": 5,
+      "assault": 5,
+      "counterattack": 3,
+      "is_hit_on": 3,
+      "armour_front": 17,
+      "armour_side": 6,
+      "armour_top": 2,
+      "options": [
+        {
+          "label": "3x Chieftain",
+          "models": 3,
+          "transport_models": 0,
+          "points": 10,
+          "points_dynamic": 10,
+          "composition": [
+            {
+              "count": 3,
+              "name": "Chieftain"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": "120mm L11 gun (A)",
+          "range_cm_min": 0,
+          "range_cm": 100,
+          "rof_static": 2,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 22,
+          "firepower": 2,
+          "rules": [
+            "Accurate Brutal",
+            "Smoke",
+            "Stabiliser"
+          ]
+        },
+        {
+          "name": "7.62mm AA MG",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 3,
+          "rof_moving": 3,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        },
+        {
+          "name": "Additional 7.62mm MG",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TIR106",
+      "name": "Mechanised Group",
+      "nation": "Iranian",
+      "category": "ground",
+      "unit_type": "Infantry Unit",
+      "special_rules": [],
+      "tactical": 20,
+      "terrain_dash": 20,
+      "cross_dash": 30,
+      "road_dash": 30,
+      "cross_skill": -1,
+      "courage": 3,
+      "morale": 3,
+      "rally": 3,
+      "skill": 6,
+      "assault": 6,
+      "counterattack": 3,
+      "is_hit_on": 3,
+      "save": 3,
+      "options": [
+        {
+          "label": "3x MG3 team + 2x RPG-7 anti-tank team + 3x M113",
+          "models": 5,
+          "transport_models": 3,
+          "points": 3,
+          "points_dynamic": 3,
+          "composition": [
+            {
+              "count": 3,
+              "name": "MG3 team"
+            },
+            {
+              "count": 2,
+              "name": "RPG-7 anti-tank team"
+            },
+            {
+              "count": 3,
+              "name": "M113",
+              "unit_id": "TIR107"
+            }
+          ]
+        },
+        {
+          "label": "4x MG3 team + 3x RPG-7 anti-tank team + 4x M113",
+          "models": 7,
+          "transport_models": 4,
+          "points": 4,
+          "points_dynamic": 4,
+          "composition": [
+            {
+              "count": 4,
+              "name": "MG3 team"
+            },
+            {
+              "count": 3,
+              "name": "RPG-7 anti-tank team"
+            },
+            {
+              "count": 4,
+              "name": "M113",
+              "unit_id": "TIR107"
+            }
+          ]
+        }
+      ],
+      "upgrades": [
+        {
+          "text": "Add 1x M47 Dragon misile team for +1 point.",
+          "cost": 1,
+          "per_model": false
+        },
+        {
+          "text": "Add 1x SA-7 Grail AA misile team for +1 point.",
+          "cost": 1,
+          "per_model": false
+        },
+        {
+          "text": "Replace all M113 with BMP-1 (TIR110) for +1 point.",
+          "cost": 1,
+          "per_model": false
+        },
+        {
+          "text": "Replace all M113 with BTR-60 (TIR108) at no cost.",
+          "cost": 0,
+          "per_model": false
+        }
+      ],
+      "transport_id": "TIR107",
+      "transport_name": "M113",
+      "transport_ids": [
+        "TIR107"
+      ],
+      "weapons": [
+        {
+          "name": "MG3 team",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 3,
+          "rof_moving": 2,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 5,
+          "rules": []
+        },
+        {
+          "name": "RPG-7 anti-tank team",
+          "range_cm_min": 0,
+          "range_cm": 30,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 17,
+          "firepower": 4,
+          "rules": [
+            "Assault +1",
+            "HEAT",
+            "Slow Firing"
+          ]
+        },
+        {
+          "name": "7.62mm AA MG",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 3,
+          "rof_moving": 3,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        },
+        {
+          "name": "M47 Dragon missile",
+          "range_cm_min": 20,
+          "range_cm": 70,
+          "rof_static": 1,
+          "rof_moving": 0,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 18,
+          "firepower": 3,
+          "rules": [
+            "Assault +1",
+            "Guided",
+            "HEAT"
+          ]
+        },
+        {
+          "name": "ITO 78 (SA-7 Grail) AA missile team",
+          "range_cm_min": 0,
+          "range_cm": 120,
+          "rof_static": 3,
+          "rof_moving": 0,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 0,
+          "firepower": 5,
+          "rules": [
+            "Guided AA"
+          ]
+        },
+        {
+          "name": "7.62mm MG",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 3,
+          "rof_moving": 3,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        },
+        {
+          "name": "73mm 2A28 gun",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 12,
+          "firepower": 3,
+          "rules": [
+            "HEAT"
+          ]
+        },
+        {
+          "name": "AT-3 Sagger missile",
+          "range_cm_min": 40,
+          "range_cm": 110,
+          "rof_static": 1,
+          "rof_moving": 0,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 19,
+          "firepower": 3,
+          "rules": [
+            "Guided",
+            "HEAT"
+          ]
+        },
+        {
+          "name": "14.5mm MG",
+          "range_cm_min": 0,
+          "range_cm": 50,
+          "rof_static": 3,
+          "rof_moving": 2,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 5,
+          "firepower": 5,
+          "rules": []
+        },
+        {
+          "name": "Additional 7.62mm MG",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TIR103",
+      "name": "M60 Patton Tank Company HQ",
+      "nation": "Iranian",
+      "category": "armored",
+      "unit_type": "Tank Formation",
+      "special_rules": [
+        "Infra-Red (IR)"
+      ],
+      "tactical": 25,
+      "terrain_dash": 35,
+      "cross_dash": 50,
+      "road_dash": 60,
+      "cross_skill": 2,
+      "courage": 2,
+      "morale": 2,
+      "remount": 2,
+      "skill": 4,
+      "assault": 5,
+      "counterattack": 2,
+      "is_hit_on": 3,
+      "armour_front": 15,
+      "armour_side": 8,
+      "armour_top": 2,
+      "options": [
+        {
+          "label": "1x M60 Patton",
+          "models": 1,
+          "transport_models": 0,
+          "points": 2,
+          "points_dynamic": 2,
+          "composition": [
+            {
+              "count": 1,
+              "name": "M60 Patton"
+            }
+          ]
+        },
+        {
+          "label": "2x M60 Patton",
+          "models": 2,
+          "transport_models": 0,
+          "points": 5,
+          "points_dynamic": 5,
+          "composition": [
+            {
+              "count": 2,
+              "name": "M60 Patton"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": ".50 cal AA MG",
+          "range_cm_min": 0,
+          "range_cm": 50,
+          "rof_static": 3,
+          "rof_moving": 2,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 4,
+          "firepower": 5,
+          "rules": []
+        },
+        {
+          "name": "7.62mm MG",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 3,
+          "rof_moving": 3,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        },
+        {
+          "name": "M68 105mm gun (stbl)",
+          "range_cm_min": 0,
+          "range_cm": 100,
+          "rof_static": 2,
+          "rof_moving": 2,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 20,
+          "firepower": 2,
+          "rules": [
+            "Laser Rangefinder",
+            "Stabiliser"
+          ]
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TIR104",
+      "name": "M60 Patton Tank Group",
+      "nation": "Iranian",
+      "category": "armored",
+      "unit_type": "Tank Unit",
+      "special_rules": [
+        "Infra-Red (IR)"
+      ],
+      "tactical": 25,
+      "terrain_dash": 35,
+      "cross_dash": 50,
+      "road_dash": 60,
+      "cross_skill": 2,
+      "courage": 3,
+      "morale": 3,
+      "remount": 3,
+      "skill": 5,
+      "assault": 5,
+      "counterattack": 3,
+      "is_hit_on": 3,
+      "armour_front": 15,
+      "armour_side": 8,
+      "armour_top": 2,
+      "options": [
+        {
+          "label": "3x M60 Patton",
+          "models": 3,
+          "transport_models": 0,
+          "points": 6,
+          "points_dynamic": 6,
+          "composition": [
+            {
+              "count": 3,
+              "name": "M60 Patton"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": ".50 cal AA MG",
+          "range_cm_min": 0,
+          "range_cm": 50,
+          "rof_static": 3,
+          "rof_moving": 2,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 4,
+          "firepower": 5,
+          "rules": []
+        },
+        {
+          "name": "7.62mm MG",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 3,
+          "rof_moving": 3,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        },
+        {
+          "name": "M68 105mm gun (stbl)",
+          "range_cm_min": 0,
+          "range_cm": 100,
+          "rof_static": 2,
+          "rof_moving": 2,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 20,
+          "firepower": 2,
+          "rules": [
+            "Laser Rangefinder",
+            "Stabiliser"
+          ]
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TIR105",
+      "name": "Mechanised Company HQ",
+      "nation": "Iranian",
+      "category": "ground",
+      "unit_type": "Infantry Formation",
+      "special_rules": [
+        "HQ Transport"
+      ],
+      "tactical": 20,
+      "terrain_dash": 20,
+      "cross_dash": 30,
+      "road_dash": 30,
+      "cross_skill": -1,
+      "courage": 2,
+      "morale": 2,
+      "rally": 2,
+      "skill": 4,
+      "assault": 5,
+      "counterattack": 2,
+      "is_hit_on": 3,
+      "save": 3,
+      "options": [
+        {
+          "label": "1x G3 rifle team, and + 1x M113",
+          "models": 1,
+          "transport_models": 1,
+          "points": 1,
+          "points_dynamic": 1,
+          "composition": [
+            {
+              "count": 1,
+              "name": "G3 rifle team, and"
+            },
+            {
+              "count": 1,
+              "name": "M113",
+              "unit_id": "TIR107"
+            }
+          ]
+        }
+      ],
+      "upgrades": [
+        {
+          "text": "Replace all M113 with BMP-1 (TIR110) for +1 point.",
+          "cost": 1,
+          "per_model": false
+        },
+        {
+          "text": "Replace all M113 with BTR-60 (TIR108) at no cost.",
+          "cost": 0,
+          "per_model": false
+        }
+      ],
+      "transport_id": "TIR107",
+      "transport_name": "M113",
+      "transport_ids": [
+        "TIR107"
+      ],
+      "weapons": [
+        {
+          "name": "G3 rifle team",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        },
+        {
+          "name": "7.62mm AA MG",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 3,
+          "rof_moving": 3,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        },
+        {
+          "name": "7.62mm MG",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 3,
+          "rof_moving": 3,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        },
+        {
+          "name": "73mm 2A28 gun",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 12,
+          "firepower": 3,
+          "rules": [
+            "HEAT"
+          ]
+        },
+        {
+          "name": "AT-3 Sagger missile",
+          "range_cm_min": 40,
+          "range_cm": 110,
+          "rof_static": 1,
+          "rof_moving": 0,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 19,
+          "firepower": 3,
+          "rules": [
+            "Guided",
+            "HEAT"
+          ]
+        },
+        {
+          "name": "14.5mm MG",
+          "range_cm_min": 0,
+          "range_cm": 50,
+          "rof_static": 3,
+          "rof_moving": 2,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 5,
+          "firepower": 5,
+          "rules": []
+        },
+        {
+          "name": "Additional 7.62mm MG",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TIR117",
+      "name": "T-62 Tank Group",
+      "nation": "Iranian",
+      "category": "armored",
+      "unit_type": "Tank Unit",
+      "special_rules": [
+        "Infra-Red (IR)"
+      ],
+      "tactical": 25,
+      "terrain_dash": 35,
+      "cross_dash": 50,
+      "road_dash": 60,
+      "cross_skill": 4,
+      "courage": 3,
+      "morale": 3,
+      "remount": 3,
+      "skill": 5,
+      "assault": 5,
+      "counterattack": 3,
+      "is_hit_on": 3,
+      "armour_front": 13,
+      "armour_side": 9,
+      "armour_top": 2,
+      "options": [
+        {
+          "label": "3x T-62",
+          "models": 3,
+          "transport_models": 0,
+          "points": 4,
+          "points_dynamic": 4,
+          "composition": [
+            {
+              "count": 3,
+              "name": "T-62"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": "115mm 2A20 gun",
+          "range_cm_min": 0,
+          "range_cm": 80,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 21,
+          "firepower": 2,
+          "rules": [
+            "Brutal",
+            "Laser Rangefinder"
+          ]
+        },
+        {
+          "name": "12.7mm AA MG",
+          "range_cm_min": 0,
+          "range_cm": 50,
+          "rof_static": 3,
+          "rof_moving": 2,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 4,
+          "firepower": 5,
+          "rules": []
+        },
+        {
+          "name": "7.62mm MG",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 3,
+          "rof_moving": 3,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TIR118",
+      "name": "T-55 Tank Group",
+      "nation": "Iranian",
+      "category": "armored",
+      "unit_type": "Tank Unit",
+      "special_rules": [
+        "Infra-Red (IR)"
+      ],
+      "tactical": 25,
+      "terrain_dash": 35,
+      "cross_dash": 50,
+      "road_dash": 60,
+      "cross_skill": 4,
+      "courage": 3,
+      "morale": 3,
+      "remount": 3,
+      "skill": 5,
+      "assault": 5,
+      "counterattack": 3,
+      "is_hit_on": 3,
+      "armour_front": 13,
+      "armour_side": 9,
+      "armour_top": 2,
+      "options": [
+        {
+          "label": "3x T-55",
+          "models": 3,
+          "transport_models": 0,
+          "points": 3,
+          "points_dynamic": 3,
+          "composition": [
+            {
+              "count": 3,
+              "name": "T-55"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": "100mm D10-T gun (T-55)",
+          "range_cm_min": 0,
+          "range_cm": 80,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 17,
+          "firepower": 2,
+          "rules": [
+            "Slow Firing"
+          ]
+        },
+        {
+          "name": "12.7mm AA MG",
+          "range_cm_min": 0,
+          "range_cm": 50,
+          "rof_static": 3,
+          "rof_moving": 2,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 4,
+          "firepower": 5,
+          "rules": []
+        },
+        {
+          "name": "7.62mm MG",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 3,
+          "rof_moving": 3,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TIR112",
+      "name": "M125 Mortar Platoon",
+      "nation": "Iranian",
+      "category": "armored",
+      "unit_type": "Tank Unit",
+      "special_rules": [
+        "Amphibious"
+      ],
+      "tactical": 25,
+      "terrain_dash": 40,
+      "cross_dash": 60,
+      "road_dash": 80,
+      "cross_skill": 3,
+      "courage": 3,
+      "morale": 3,
+      "remount": 3,
+      "skill": 5,
+      "is_hit_on": 3,
+      "armour_front": 3,
+      "armour_side": 2,
+      "armour_top": 0,
+      "options": [
+        {
+          "label": "2x M125 (81mm)",
+          "models": 2,
+          "transport_models": 0,
+          "points": 1,
+          "points_dynamic": 1,
+          "composition": [
+            {
+              "count": 2,
+              "name": "M125 (81mm)"
+            }
+          ]
+        },
+        {
+          "label": "3x M125 (81mm)",
+          "models": 3,
+          "transport_models": 0,
+          "points": 2,
+          "points_dynamic": 2,
+          "composition": [
+            {
+              "count": 3,
+              "name": "M125 (81mm)"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": ".50 cal AA MG",
+          "range_cm_min": 0,
+          "range_cm": 50,
+          "rof_static": 3,
+          "rof_moving": 2,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 4,
+          "firepower": 5,
+          "rules": []
+        },
+        {
+          "name": "M29 81mm mortar",
+          "range_cm_min": 0,
+          "range_cm": 140,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": true,
+          "anti_tank": 1,
+          "firepower": 4,
+          "rules": [
+            "Smoke Bombardment"
+          ]
+        }
+      ],
+      "max_copies": 2,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TIR111",
+      "name": "M113 106mm Anti-Tank Group",
+      "nation": "Iranian",
+      "category": "armored",
+      "unit_type": "Tank Unit",
+      "special_rules": [
+        "Amphibious",
+        "Infra-Red (IR)"
+      ],
+      "tactical": 25,
+      "terrain_dash": 40,
+      "cross_dash": 60,
+      "road_dash": 80,
+      "cross_skill": 3,
+      "courage": 3,
+      "morale": 3,
+      "remount": 3,
+      "skill": 3,
+      "assault": 6,
+      "counterattack": 5,
+      "is_hit_on": 3,
+      "armour_front": 3,
+      "armour_side": 2,
+      "armour_top": 0,
+      "options": [
+        {
+          "label": "2x M113 106mm",
+          "models": 2,
+          "transport_models": 0,
+          "points": 1,
+          "points_dynamic": 1,
+          "composition": [
+            {
+              "count": 2,
+              "name": "M113 106mm"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": ".50 cal AA MG",
+          "range_cm_min": 0,
+          "range_cm": 50,
+          "rof_static": 3,
+          "rof_moving": 2,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 4,
+          "firepower": 5,
+          "rules": []
+        },
+        {
+          "name": "106mm recoilless rifle",
+          "range_cm_min": 0,
+          "range_cm": 60,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 17,
+          "firepower": 2,
+          "rules": [
+            "Accurate",
+            "Brutal",
+            "HEAT",
+            "Recoilless",
+            "Slow Firing"
+          ]
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TIR127",
+      "name": "M150 (TOW) Anti-Tank Group",
+      "nation": "Iranian",
+      "category": "armored",
+      "unit_type": "Tank Unit",
+      "special_rules": [
+        "Amphibious"
+      ],
+      "tactical": 25,
+      "terrain_dash": 40,
+      "cross_dash": 60,
+      "road_dash": 80,
+      "cross_skill": 3,
+      "courage": 3,
+      "morale": 3,
+      "remount": 3,
+      "skill": 5,
+      "assault": 6,
+      "counterattack": 4,
+      "is_hit_on": 3,
+      "armour_front": 3,
+      "armour_side": 2,
+      "armour_top": 0,
+      "options": [
+        {
+          "label": "2x M150 (TOW)",
+          "models": 2,
+          "transport_models": 0,
+          "points": 2,
+          "points_dynamic": 2,
+          "composition": [
+            {
+              "count": 2,
+              "name": "M150 (TOW)"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": ".50 cal AA MG",
+          "range_cm_min": 0,
+          "range_cm": 50,
+          "rof_static": 3,
+          "rof_moving": 2,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 4,
+          "firepower": 5,
+          "rules": []
+        },
+        {
+          "name": "Improved TOW missile",
+          "range_cm_min": 20,
+          "range_cm": 120,
+          "rof_static": 1,
+          "rof_moving": 0,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 21,
+          "firepower": 3,
+          "rules": [
+            "Guided",
+            "HEAT"
+          ]
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TIR113",
+      "name": "Basij Infantry Battalion HQ",
+      "nation": "Iranian",
+      "category": "ground",
+      "unit_type": "Infantry Formation",
+      "special_rules": [
+        "Basij Assault",
+        "Martyrs"
+      ],
+      "tactical": 20,
+      "terrain_dash": 20,
+      "cross_dash": 30,
+      "road_dash": 30,
+      "cross_skill": -1,
+      "courage": 2,
+      "morale": 2,
+      "rally": 2,
+      "skill": 4,
+      "assault": 5,
+      "counterattack": 2,
+      "is_hit_on": 3,
+      "save": 3,
+      "options": [
+        {
+          "label": "1x AK-47M assault rifle team",
+          "models": 1,
+          "transport_models": 0,
+          "points": 1,
+          "points_dynamic": 1,
+          "composition": [
+            {
+              "count": 1,
+              "name": "AK-47M assault rifle team"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": "AKM assault rifle team",
+          "range_cm_min": 0,
+          "range_cm": 20,
+          "rof_static": 3,
+          "rof_moving": 3,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 1,
+          "firepower": 6,
+          "rules": [
+            "Pinned ROF 1"
+          ]
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TIR114",
+      "name": "Basij Infantry Company",
+      "nation": "Iranian",
+      "category": "ground",
+      "unit_type": "Infantry Unit",
+      "special_rules": [
+        "Basij Assault",
+        "Martyrs"
+      ],
+      "tactical": 20,
+      "terrain_dash": 20,
+      "cross_dash": 30,
+      "road_dash": 30,
+      "cross_skill": -1,
+      "courage": 3,
+      "morale": 3,
+      "rally": 3,
+      "skill": 5,
+      "assault": 5,
+      "counterattack": 3,
+      "is_hit_on": 3,
+      "save": 3,
+      "options": [
+        {
+          "label": "17x AK-47M assault rifle team + 8x RPG-7 anti-tank team",
+          "models": 25,
+          "transport_models": 0,
+          "points": 14,
+          "points_dynamic": 14,
+          "composition": [
+            {
+              "count": 17,
+              "name": "AK-47M assault rifle team"
+            },
+            {
+              "count": 8,
+              "name": "RPG-7 anti-tank team"
+            }
+          ]
+        },
+        {
+          "label": "25x AK-47M assault rifle team + 12x RPG-7 anti-tank team",
+          "models": 37,
+          "transport_models": 0,
+          "points": 22,
+          "points_dynamic": 22,
+          "composition": [
+            {
+              "count": 25,
+              "name": "AK-47M assault rifle team"
+            },
+            {
+              "count": 12,
+              "name": "RPG-7 anti-tank team"
+            }
+          ]
+        },
+        {
+          "label": "9x AK-47M assault rifle team + 4x RPG-7 anti-tank team",
+          "models": 13,
+          "transport_models": 0,
+          "points": 7,
+          "points_dynamic": 7,
+          "composition": [
+            {
+              "count": 9,
+              "name": "AK-47M assault rifle team"
+            },
+            {
+              "count": 4,
+              "name": "RPG-7 anti-tank team"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": "AKM assault rifle team",
+          "range_cm_min": 0,
+          "range_cm": 20,
+          "rof_static": 3,
+          "rof_moving": 3,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 1,
+          "firepower": 6,
+          "rules": [
+            "Pinned ROF 1"
+          ]
+        },
+        {
+          "name": "RPG-7 anti-tank team",
+          "range_cm_min": 0,
+          "range_cm": 30,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 17,
+          "firepower": 4,
+          "rules": [
+            "Assault +1",
+            "HEAT",
+            "Slow Firing"
+          ]
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TIR115",
+      "name": "Anti-Tank Jeep Group",
+      "nation": "Iranian",
+      "category": "armored",
+      "unit_type": "Unarmoured Tank Unit",
+      "special_rules": [
+        "Scout"
+      ],
+      "tactical": 25,
+      "terrain_dash": 30,
+      "cross_dash": 50,
+      "road_dash": 120,
+      "cross_skill": 4,
+      "courage": 3,
+      "morale": 3,
+      "remount": 3,
+      "skill": 5,
+      "is_hit_on": 3,
+      "save": 4,
+      "options": [
+        {
+          "label": "2x Anti-Tank Jeep",
+          "models": 2,
+          "transport_models": 0,
+          "points": 1,
+          "points_dynamic": 1,
+          "composition": [
+            {
+              "count": 2,
+              "name": "Anti-Tank Jeep"
+            }
+          ]
+        },
+        {
+          "label": "4x Anti-Tank Jeep",
+          "models": 4,
+          "transport_models": 0,
+          "points": 2,
+          "points_dynamic": 2,
+          "composition": [
+            {
+              "count": 4,
+              "name": "Anti-Tank Jeep"
+            }
+          ]
+        },
+        {
+          "label": "6x Anti-Tank Jeep",
+          "models": 6,
+          "transport_models": 0,
+          "points": 3,
+          "points_dynamic": 3,
+          "composition": [
+            {
+              "count": 6,
+              "name": "Anti-Tank Jeep"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": "106mm recoilless rifle",
+          "range_cm_min": 0,
+          "range_cm": 60,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 17,
+          "firepower": 2,
+          "rules": [
+            "Accurate",
+            "Brutal",
+            "HEAT",
+            "Recoilless",
+            "Slow Firing"
+          ]
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TIR116",
+      "name": "T-62 Tank Company HQ",
+      "nation": "Iranian",
+      "category": "armored",
+      "unit_type": "Tank Formation",
+      "special_rules": [
+        "Infra-Red (IR)"
+      ],
+      "tactical": 25,
+      "terrain_dash": 35,
+      "cross_dash": 50,
+      "road_dash": 60,
+      "cross_skill": 4,
+      "courage": 2,
+      "morale": 2,
+      "remount": 2,
+      "skill": 4,
+      "assault": 5,
+      "counterattack": 2,
+      "is_hit_on": 3,
+      "armour_front": 13,
+      "armour_side": 9,
+      "armour_top": 2,
+      "options": [
+        {
+          "label": "1x T-62",
+          "models": 1,
+          "transport_models": 0,
+          "points": 2,
+          "points_dynamic": 2,
+          "composition": [
+            {
+              "count": 1,
+              "name": "T-62"
+            }
+          ]
+        },
+        {
+          "label": "2x T-62",
+          "models": 2,
+          "transport_models": 0,
+          "points": 3,
+          "points_dynamic": 3,
+          "composition": [
+            {
+              "count": 2,
+              "name": "T-62"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": "115mm 2A20 gun",
+          "range_cm_min": 0,
+          "range_cm": 80,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 21,
+          "firepower": 2,
+          "rules": [
+            "Brutal",
+            "Laser Rangefinder"
+          ]
+        },
+        {
+          "name": "12.7mm AA MG",
+          "range_cm_min": 0,
+          "range_cm": 50,
+          "rof_static": 3,
+          "rof_moving": 2,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 4,
+          "firepower": 5,
+          "rules": []
+        },
+        {
+          "name": "7.62mm MG",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 3,
+          "rof_moving": 3,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TIR107",
+      "name": "M113 Transport",
+      "nation": "Iranian",
+      "category": "armored",
+      "unit_type": "Tank Attachment",
+      "special_rules": [
+        "Amphibious",
+        "Dragon Mount",
+        "Passengers 3"
+      ],
+      "is_attachment": true,
+      "passengers": 3,
+      "tactical": 25,
+      "terrain_dash": 40,
+      "cross_dash": 60,
+      "road_dash": 80,
+      "cross_skill": 3,
+      "courage": 3,
+      "morale": 3,
+      "remount": 3,
+      "skill": 5,
+      "assault": 6,
+      "counterattack": 4,
+      "is_hit_on": 3,
+      "armour_front": 3,
+      "armour_side": 2,
+      "armour_top": 1,
+      "options": [],
+      "weapons": [
+        {
+          "name": "7.62mm AA MG",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 3,
+          "rof_moving": 3,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TIR108",
+      "name": "BTR-60 Transport",
+      "nation": "Iranian",
+      "category": "armored",
+      "unit_type": "Tank Attachment",
+      "special_rules": [
+        "Amphibious",
+        "Passengers 2"
+      ],
+      "is_attachment": true,
+      "passengers": 2,
+      "tactical": 25,
+      "terrain_dash": 25,
+      "cross_dash": 40,
+      "road_dash": 90,
+      "cross_skill": 4,
+      "courage": 3,
+      "morale": 3,
+      "remount": 3,
+      "skill": 5,
+      "assault": 6,
+      "counterattack": 5,
+      "is_hit_on": 3,
+      "armour_front": 1,
+      "armour_side": 0,
+      "armour_top": 0,
+      "options": [],
+      "weapons": [],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TIR110",
+      "name": "BMP-1 Transport",
+      "nation": "Iranian",
+      "category": "armored",
+      "unit_type": "Tank Attachment",
+      "special_rules": [
+        "Amphibious",
+        "Infra-Red (IR)",
+        "Passengers 2"
+      ],
+      "is_attachment": true,
+      "passengers": 2,
+      "tactical": 25,
+      "terrain_dash": 40,
+      "cross_dash": 70,
+      "road_dash": 80,
+      "cross_skill": 3,
+      "courage": 3,
+      "morale": 3,
+      "remount": 3,
+      "skill": 5,
+      "assault": 6,
+      "counterattack": 4,
+      "is_hit_on": 3,
+      "armour_front": 2,
+      "armour_side": 2,
+      "armour_top": 1,
+      "options": [],
+      "weapons": [],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    }
+  ]
+}

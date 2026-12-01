@@ -1,0 +1,24 @@
+ANZAC: 26 cards with a picture
+British: 48 cards with a picture
+Belgian: 20 cards with a picture
+Canadian: 41 cards with a picture
+Cuban: 26 cards with a picture
+Czechoslovak: 29 cards with a picture
+Danish: 16 cards with a picture
+French: 26 cards with a picture
+Finnish: 28 cards with a picture
+West German: 35 cards with a picture
+Iraqi: 26 cards with a picture
+Iranian: 24 cards with a picture
+Israel: 27 cards with a picture
+Dutch: 22 cards with a picture
+Norwegian: 19 cards with a picture
+Polish: 26 cards with a picture
+Soviet: 58 cards with a picture
+Swedish: 10 cards with a picture
+Syrian: 23 cards with a picture
+American: 52 cards with a picture
+East German: 28 cards with a picture
+pictures: 198 in model_icons/fowlist/ (0 downloaded now); 676 cards mapped (68 by a matching name)
+could not download: TNO-NM135-scout.svg (HTTP Error 404: Not Found)
+no picture for 18 card(s): TBE121, TCA117, TCA123, TCU112, TCZ114, TCZ127, TFI112, TG114a, TG116a, TIQ111, TIQ117, TIR108, TPL113, TPL114, TSY111, TSY117, TU147, TV114

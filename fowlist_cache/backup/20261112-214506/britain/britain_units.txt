@@ -1,0 +1,1445 @@
+Chieftain Armoured Troop TB102
+Tank Unit, Bazooka Skirts, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	24"/60cm 	28"/70cm 	2+
+
+    2x Chieftain (12/dynamic: 11 points)
+    3x Chieftain (18/dynamic: 17 points)
+
+    Replace any or all Chieftain tanks with Chieftain Stillbrew (TB102a) for +1 point each
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+120mm L11 gun 	40”/100cm 	2 	1 	22 	2+ 	Brutal, Laser Rangefinder, Smoke, Stabiliser
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+Additional 7.62mm MG 	16”/40cm 	1 	1 	2 	6 	
+	
+COURAGE 4+
+Morale 4+
+Remount 3+
+SKILL 3+
+Assault 3+
+Counterattack 4+
+IS HIT ON 4+
+FRONT 17
+SIDE 6
+TOP 2
+Challenger Armoured Troop TB202
+Tank Unit, Chobham Armour, Thermal Imaging
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	24"/60cm 	28"/70cm 	2+
+
+    2x Challenger (22/dynamic: 17 points)
+    3x Challenger (33/dynamic: 25 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+120mm L11 gun 	40”/100cm 	2 	1 	22 	2+ 	Brutal, Laser Rangefinder, Smoke, Stabiliser
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+Additional 7.62mm MG 	16”/40cm 	1 	1 	2 	6 	
+	
+COURAGE 4+
+Morale 4+
+Remount 3+
+SKILL 3+
+Assault 3+
+Counterattack 4+
+IS HIT ON 4+
+FRONT 20
+SIDE 8
+TOP 2
+Abbot Field Battery TB120
+Tank Unit
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	14"/35cm 	20"/50cm 	24"/60cm 	3+
+
+    8x Abbot (12 points)
+    2x Abbot (3 points)
+    4x Abbot (6 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+105mm L13 gun 	88"/220cm 	ARTILLERY 	ARTILLERY 	4 	4+ 	Smoke Bombardment
+105mm L13 gun or Direct Fire 	28"/70cm 	1 	1 	17 	1+ 	Brutal, HEAT, Slow Firing, Smoke
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 3+
+Assault 4+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 1
+SIDE 1
+TOP 1
+M109 Field Battery TB121
+Tank Unit
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	24"/60cm 	28"/70cm 	3+
+
+    4x M109 (10 points)
+    8x M109 (20 points)
+    2x M109 (5 points)
+    3x M109 (8 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+M185 155mm howitzer 	96"/240cm 	ARTILLERY 	ARTILLERY 	4 	2+ 	Smoke Bombardment
+M185 155mm howitzer or Direct Fire 	36"/90cm 	1 	1 	15 	1+ 	Brutal, Slow Firing, Smoke
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 3+
+Assault 4+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 2
+SIDE 2
+TOP 1
+MLRS Medium Rocket Battery TB127
+Tank Unit, Minelets, MLRS
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	24"/60cm 	32"/80cm 	2+
+
+    4x MLRS (12 points)
+    2x MLRS (6 points)
+    3x MLRS (9 points)
+
+    Arm all MLRS with Minelets for +1 point for the battery
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+M269 MLRS 	120"/300cm 	SALVO 	SALVO 	3 	5+ 	
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 3+
+Assault -+
+Counterattack -+
+IS HIT ON 4+
+FRONT 0
+SIDE 0
+TOP 1
+FV432 FOO TB122a
+Independent Tank Unit, Observer, Scout, Thermal Imaging
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	20"/50cm 	24"/60cm 	3+
+
+    1x FV432 FOO (1 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 3+
+Assault 4+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 1
+SIDE 1
+TOP 1
+Tracked Rapier SAM Section TB124
+Tank Unit, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	14"/35cm 	20"/50cm 	24"/60cm 	3+
+
+    2x Tracked Rapier (3/dynamic: 6 points)
+    4x Tracked Rapier (6/dynamic: 12 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+Rapier missile 	64"/160cm 	3 	- 	- 	3+ 	Guided AA
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 3+
+IS HIT ON 4+
+FRONT 1
+SIDE 1
+TOP 1
+TOW Lynx HELARM Flight TB125
+Helicopter Aircraft Unit, Hunter-Killer, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+Unlimited 	Unlimited 	Unlimited 	Unlimited 	AUTO
+
+    4x TOW Lynx (12/dynamic: 11 points)
+    2x TOW Lynx (6 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+Improved TOW missile 	8"/20cm - 48"/120cm 	1 	- 	21 	3+ 	Guided, HEAT
+	
+COURAGE 4+
+Morale 4+
+SKILL 3+
+IS HIT ON 4+
+Aircraft 5+
+Harrier Close Air Support Flight TB126
+Strike Aircraft Unit, Jump Jet
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+Unlimited 	Unlimited 	Unlimited 	Unlimited 	AUTO
+
+    4x Harrier (10 points)
+    2x Harrier (5 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+30mm Aden gun 	8"/20cm 	- 	3 	7 	5+ 	Anti-helicopter
+BL-755 cluster bombs 	6"/15cm 	SALVO 	SALVO 	8 	3+ 	
+	
+COURAGE 4+
+Morale 4+
+SKILL 3+
+IS HIT ON 4+
+Aircraft 5+
+Spartan Blowpipe SAM Section TB123
+Tank Unit, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	20"/50cm 	28"/70cm 	36"/90cm 	3+
+
+    2x Spartan Blowpipe (3/dynamic: 4 points)
+    4x Spartan Blowpipe (6/dynamic: 8 points)
+    6x Spartan Blowpipe (9/dynamic: 12 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+Blowpipe AA missile 	48"/120cm 	2 	- 	- 	4+ 	Guided AA
+Blowpipe or Firing at Tanks and Infantry 	16"/40cm - 32"/80cm 	1 	- 	12 	4+ 	Guided, HEAT
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 3+
+Assault 4+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 2
+SIDE 1
+TOP 1
+Chieftain Marksman Battery TB128
+Tank Unit, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	14"/35cm 	18"/45cm 	20"/50cm 	3+
+
+    2x Chieftain Marksman (4/dynamic: 5 points)
+    3x Chieftain Marksman (6/dynamic: 8 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+Twin 35mm L/90 gun 	28”/70cm 	5 	4 	11 	4+ 	Dedicated AA, Radar
+	
+COURAGE 4+
+Morale 4+
+Remount 3+
+SKILL 3+
+Assault 3+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 6
+SIDE 3
+TOP 1
+Chieftain Armoured Squadron HQ TB101a
+Tank Formation, Bazooka Skirts, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	24"/60cm 	28"/70cm 	2+
+
+    2x Chieftain (12/dynamic: 11 points)
+    1x Chieftain (6 points)
+
+    Replace any or all Chieftain tanks with Chieftain Stillbrew (TB102a) for +1 point each
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+120mm L11 gun 	40”/100cm 	2 	1 	22 	2+ 	Brutal, Laser Rangefinder, Smoke, Stabiliser
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+Additional 7.62mm MG 	16”/40cm 	1 	1 	2 	6 	
+	
+COURAGE 3+
+Morale 3+
+Remount 3+
+SKILL 2+
+Assault 3+
+Counterattack 3+
+IS HIT ON 4+
+FRONT 17
+SIDE 6
+TOP 2
+Swingfire Guided Weapons Troop TB103
+Tank Unit, Swingfire, Thermal Imaging
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	14"/35cm 	20"/50cm 	24"/60cm 	3+
+
+    2x Swingfire (4 points)
+    3x Swingfire (6 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+Swingfire Missile 	8”/20cm -  48”/120cm 	1 	- 	23 	3+ 	Guided, HEAT
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 3+
+Assault 4+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 1
+SIDE 1
+TOP 1
+Scorpion Recce Troop TB112
+Tank Unit, Infra-Red (IR), Scout, Spearhead
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+6"/15cm 	20"/50cm 	28"/70cm 	36"/90cm 	3+
+
+    2x Scorpion (2 points)
+    4x Scorpion (4 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+76mm L23 gun 	24"/60cm 	2 	1 	14 	2+ 	HEAT, Smoke, Sneak and Peek
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 3+
+Assault 3+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 2
+SIDE 1
+TOP 1
+FV432 Mechanised Platoon TB105
+Infantry Unit, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	12"/30cm 	12"/30cm 	AUTO
+
+    3x GPMG team with 66mm anti-tank
+    2x Carl Gustav anti-tank team
+    1x 2" mortar team
+    3x FV432 (TB106) (5 points)
+    4x GPMG team with 66mm anti-tank
+    3x Carl Gustav anti-tank team
+    1x 2" mortar team
+    4x FV432 (TB106) (7 points)
+
+    Add two Milan missile teams & one FV432 for +2 points
+    Replace the Milan missile teams with Milan 2 missile teams for +1 point per team
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+66mm anti-tank 	12”/30cm 	1 	1 	12 	5+ 	HEAT, Slow Firing
+GPMG team 	16"/40cm 	3 	2 	2 	6 	
+Carl Gustav anti-tank team 	16”/40cm 	1 	1 	17 	3+ 	HEAT, Slow Firing
+2" mortar team 	16"/40cm 	1 	1 	2 	4+ 	Assault +1, Overhead Fire, Slow Firing, Smoke
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+Milan Missile team (A4) 	8”/20cm -  36”/90cm 	1 	- 	21 	3+ 	Assault 4, Assault 4+, Guided, HEAT
+Milan 2 missile team (A4) 	8”/20cm -  36”/90cm 	1 	- 	24 	3+ 	Assault 4+,  Guided,  HEAT, Guided, HEAT, Thermal Imaging
+	
+COURAGE 4+
+Morale 4+
+Rally 4+
+SKILL 3+
+Assault 3+
+Counterattack 3+
+IS HIT ON 4+
+Infantry 3+
+Warrior Mechanised Platoon TB204
+Infantry Unit, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	12"/30cm 	12"/30cm 	AUTO
+
+    3x GPMG team with 66mm anti-tank
+    2x Carl Gustav anti-tank team
+    1x 2" mortar team
+    3x Warrior (TB205) (10/dynamic: 9 points)
+    4x GPMG team with 66mm anti-tank
+    3x Carl Gustav anti-tank team
+    1x 2" mortar team
+    4x Warrior (TB205) (14/dynamic: 12 points)
+
+    Add two Milan missile teams & one Warrior [TB205] for +4 points
+    Replace all Warrior with Warrior (Uparmoured) [TB209] for +1 point
+    Replace the Milan missile teams with Milan 2 missile teams for +1 point per team
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+66mm anti-tank 	12”/30cm 	1 	1 	12 	5+ 	HEAT, Slow Firing
+GPMG team 	16"/40cm 	3 	2 	2 	6 	
+Carl Gustav anti-tank team 	16”/40cm 	1 	1 	17 	3+ 	HEAT, Slow Firing
+2" mortar team 	16"/40cm 	1 	1 	2 	4+ 	Assault +1, Overhead Fire, Slow Firing, Smoke
+30mm Rarden gun 	24"/60cm 	3 	2 	10 	5+ 	Anti-helicopter, Sneak and Peek
+7.62mm co-ax chain gun 	16"/40cm 	4 	3 	2 	6 	
+Milan Missile team (A4) 	8”/20cm -  36”/90cm 	1 	- 	21 	3+ 	Assault 4, Assault 4+, Guided, HEAT
+Passenger-fired Milan Missle 	8”/20cm -  36”/90cm 	1 	- 	21 	3+ 	, Guided, HEAT
+Milan 2 missile team (A4) 	8”/20cm -  36”/90cm 	1 	- 	24 	3+ 	Assault 4+,  Guided,  HEAT, Guided, HEAT, Thermal Imaging
+	
+COURAGE 4+
+Morale 4+
+Rally 4+
+SKILL 3+
+Assault 3+
+Counterattack 3+
+IS HIT ON 4+
+Infantry 3+
+FV432 Mechanised Company HQ TB104a
+Infantry Formation, HQ Transport
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	12"/30cm 	12"/30cm 	AUTO
+
+    1x SLR rifle team
+    1x FV432 (TB106) (1 points)
+
+    Add up to two SF GPMG teams for +1 point each
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+SLR rifle team 	16”/40cm 	1 	1 	2 	6 	
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+SF GPMG or Artillery 	40"/100cm 	ARTILLERY 	ARTILLERY 	1 	6 	
+SF GPMG team 	24"/60cm 	6 	2 	2 	6 	Assault +1, Heavy Weapon
+	
+COURAGE 3+
+Morale 3+
+Rally 3+
+SKILL 2+
+Assault 3+
+Counterattack 2+
+IS HIT ON 4+
+Infantry 3+
+FV432 Milan Section TB108
+Infantry Unit, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	12"/30cm 	12"/30cm 	AUTO
+
+    2x Milan missile team
+    1x FV432 (TB106) (2 points)
+    4x Milan missile team
+    2x FV432 (TB106) (4 points)
+
+    Replace the Milan missile teams with Milan 2 missile teams for +1 point per team
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+Milan Missile team 	8”/20cm -  36”/90cm 	1 	- 	21 	3+ 	Guided, HEAT
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+Milan 2 missile team 	8”/20cm -  36”/90cm 	1 	- 	24 	3+ 	Guided, HEAT, Thermal Imaging, Assault 5+
+	
+COURAGE 4+
+Morale 4+
+Rally 4+
+SKILL 3+
+Assault 4+
+Counterattack 5+
+IS HIT ON 4+
+Infantry 3+
+Spartan MCT Mobile Milan Section TB109
+Tank Unit, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	20"/50cm 	28"/70cm 	36"/90cm 	3+
+
+    2x Spartan MCT (2 points)
+    4x Spartan MCT (4 points)
+    2x Spartan MCT (Milan 2) (4 points)
+    4x Spartan MCT (Milan 2) (8 points)
+
+    Replace all Spartan MCT with Spartan MCT Milan 2 for +1 point each
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+Milan missile 	8”/20cm -  36”/90cm 	1 	- 	21 	3+ 	Guided, HEAT
+Milan 2 missile 	8”/20cm -  36”/90cm 	1 	- 	24 	3+ 	Guided, HEAT, Thermal Imaging
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 3+
+Assault 4+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 2
+SIDE 1
+TOP 1
+FV432 Mortar Platoon TB107
+Tank Unit
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	14"/35cm 	20"/50cm 	24"/60cm 	3+
+
+    2x FV432 mortar carrier (1 points)
+    4x FV432 mortar carrier (2 points)
+    8x FV432 mortar carrier (4 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+81mm L16 mortar 	56"/140cm 	ARTILLERY 	ARTILLERY 	1 	4+ 	Smoke Bombardment
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 3+
+Assault -+
+Counterattack -+
+IS HIT ON 4+
+FRONT 1
+SIDE 1
+TOP 0
+Scimitar Recce Troop TB111
+Tank Unit, Infra-Red (IR), Scout, Spearhead
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+6"/15cm 	20"/50cm 	28"/70cm 	36"/90cm 	3+
+
+    2x Scimitar (2 points)
+    4x Scimitar (4 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+30mm L21 Rarden gun 	24"/60cm 	3 	2 	10 	5+ 	Sneak and Peek
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 3+
+Assault 3+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 2
+SIDE 1
+TOP 1
+Spartan Recce Squadron HQ TB110
+Tank Formation, Scout
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	20"/50cm 	28"/70cm 	36"/90cm 	3+
+
+    2x Spartan (1 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 3+
+Morale 3+
+Remount 4+
+SKILL 2+
+Assault 3+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 2
+SIDE 1
+TOP 1
+Striker Guided Weapons Troop TB113
+Tank Unit, Swingfire, Thermal Imaging
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	20"/50cm 	28"/70cm 	36"/90cm 	3+
+
+    4x Striker (10 points)
+    2x Striker (5 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+Swingfire Missile 	8”/20cm -  48”/120cm 	1 	- 	23 	3+ 	Guided, HEAT
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 3+
+Assault 4+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 2
+SIDE 1
+TOP 1
+Spartan Support Troop TB114
+Infantry Unit
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	12"/30cm 	12"/30cm 	AUTO
+
+    3x GPMG team with 66mm anti-tank
+    3x Spartan (TB115) (3 points)
+    4x GPMG team with 66mm anti-tank
+    4x Spartan (TB115) (4 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+66mm anti-tank 	12”/30cm 	1 	1 	12 	5+ 	HEAT, Slow Firing
+GPMG team 	16"/40cm 	3 	2 	2 	6 	
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 4+
+Morale 4+
+Rally 4+
+SKILL 3+
+Assault 3+
+Counterattack 3+
+IS HIT ON 4+
+Infantry 3+
+Lynx Airmobile Company HQ TB116
+Infantry Formation
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	12"/30cm 	12"/30cm 	AUTO
+
+    1x SLR rifle team (1 points)
+
+    Add up to two SF GPMG teams for +1 point each
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+SLR rifle team 	16”/40cm 	1 	1 	2 	6 	
+SF GPMG or Artillery 	40"/100cm 	ARTILLERY 	ARTILLERY 	1 	6 	
+SF GPMG team 	24"/60cm 	6 	2 	2 	6 	Assault +1, Heavy Weapon
+	
+COURAGE 3+
+Morale 3+
+Rally 3+
+SKILL 2+
+Assault 3+
+Counterattack 2+
+IS HIT ON 4+
+Infantry 3+
+Lynx Airmobile Platoon TB117
+Infantry Unit, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	12"/30cm 	12"/30cm 	AUTO
+
+    3x GPMG team with 66mm anti-tank
+    2x Milan missile team
+    1x 2" mortar team
+    2x Lynx (TB119) (5 points)
+    4x GPMG team with 66mm anti-tank
+    3x Milan missile team
+    1x 2" mortar team
+    3x Lynx (TB119) (7 points)
+
+    Replace the Milan missile teams with Milan 2 missile teams for +1 point per team
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+66mm anti-tank 	12”/30cm 	1 	1 	12 	5+ 	HEAT, Slow Firing
+GPMG team 	16"/40cm 	3 	2 	2 	6 	
+Milan Missile team (A4) 	8”/20cm -  36”/90cm 	1 	- 	21 	3+ 	Assault 4, Assault 4+, Guided, HEAT
+2" mortar team 	16"/40cm 	1 	1 	2 	4+ 	Assault +1, Overhead Fire, Slow Firing, Smoke
+Milan 2 missile team (A4) 	8”/20cm -  36”/90cm 	1 	- 	24 	3+ 	Assault 4+,  Guided,  HEAT, Guided, HEAT, Thermal Imaging
+	
+COURAGE 4+
+Morale 4+
+Rally 4+
+SKILL 3+
+Assault 3+
+Counterattack 3+
+IS HIT ON 4+
+Infantry 3+
+Lynx Milan Platoon TB118
+Infantry Unit, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	12"/30cm 	12"/30cm 	AUTO
+
+    8x Milan missile team
+    3x Lynx (TB119) (11 points)
+    4x Milan missile team
+    2x Lynx (TB119) (5 points)
+    6x Milan missile team
+    2x Lynx (TB119) (8 points)
+
+    Replace the Milan missile teams with Milan 2 missile teams for +1 point per team
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+Milan Missile team 	8”/20cm -  36”/90cm 	1 	- 	21 	3+ 	Guided, HEAT
+Milan 2 missile team 	8”/20cm -  36”/90cm 	1 	- 	24 	3+ 	Guided, HEAT, Thermal Imaging, Assault 5+
+	
+COURAGE 4+
+Morale 4+
+Rally 4+
+SKILL 3+
+Assault 4+
+Counterattack -+
+IS HIT ON 4+
+Infantry 3+
+Challenger Armoured Squadron HQ TB201
+Tank Formation, Chobham Armour, Thermal Imaging
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	24"/60cm 	28"/70cm 	2+
+
+    1x Challenger (11/dynamic: 8 points)
+    1x Challenger (ROMOR) (13/dynamic: 9 points)
+    2x Challenger (22/dynamic: 17 points)
+    2x Challenger (ROMOR) (26/dynamic: 18 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+120mm L11 gun 	40”/100cm 	2 	1 	22 	2+ 	Brutal, Laser Rangefinder, Smoke, Stabiliser
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+Additional 7.62mm MG 	16”/40cm 	1 	1 	2 	6 	
+	
+COURAGE 3+
+Morale 3+
+Remount 3+
+SKILL 2+
+Assault 3+
+Counterattack 3+
+IS HIT ON 4+
+FRONT 20
+SIDE 8
+TOP 2
+Challenger Armoured Squadron HQ (ROMOR) TB201r
+Tank Formation, Chobham Armour, Thermal Imaging
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	24"/60cm 	28"/70cm 	2+
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+120mm L11 gun 	40”/100cm 	2 	1 	22 	2+ 	Brutal, Laser Rangefinder, Smoke, Stabiliser
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+Additional 7.62mm MG 	16”/40cm 	1 	1 	2 	6 	
+	
+COURAGE 3+
+Morale 3+
+Remount 3+
+SKILL 2+
+Assault 3+
+Counterattack 3+
+IS HIT ON 4+
+FRONT 21
+SIDE 10
+TOP 2
+Challenger Armoured Troop (ROMOR) TB202r
+Tank Unit, Chobham Armour, Thermal Imaging
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	24"/60cm 	28"/70cm 	2+
+
+    2x Challenger (ROMOR) (26/dynamic: 18 points)
+    3x Challenger (ROMOR) (39/dynamic: 28 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+120mm L11 gun 	40”/100cm 	2 	1 	22 	2+ 	Brutal, Laser Rangefinder, Smoke, Stabiliser
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+Additional 7.62mm MG 	16”/40cm 	1 	1 	2 	6 	
+	
+COURAGE 4+
+Morale 4+
+Remount 3+
+SKILL 3+
+Assault 3+
+Counterattack 4+
+IS HIT ON 4+
+FRONT 21
+SIDE 10
+TOP 2
+Warrior Anti-Tank Section TB212
+Tank Attachment, Appliqué Armour, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+6"/15cm 	18"/45cm 	28"/70cm 	36"/90cm 	3+
+
+    2x Warrior (Milan) (4 points)
+
+    Replace all Warrior (Milan) with Warrior (Milan 2) for +1 point each
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+30mm Rarden gun 	24"/60cm 	3 	2 	10 	5+ 	Anti-helicopter, Sneak and Peek
+7.62mm co-ax chain gun 	16"/40cm 	4 	3 	2 	6 	
+Milan Missile (Warrior) 	8”/20cm -  36”/90cm 	1 	- 	21 	3+ 	Guided, HEAT
+Milan 2 Missile (Warrior) 	8”/20cm -  36”/90cm 	1 	- 	24 	3+ 	Guided, HEAT, Thermal Imaging
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 3+
+Assault 3+
+Counterattack 4+
+IS HIT ON 4+
+FRONT 5
+SIDE 3
+TOP 1
+Warrior Mechanised Company HQ TB203
+Infantry Formation, HQ Transport
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	12"/30cm 	12"/30cm 	AUTO
+
+    1x SLR rifle team
+    1x Warrior (TB205) (1 points)
+
+    Add up to two SF GPMG teams for +1 point each
+    Replace Warrior with Warrior (Uparmoured) [TB209] for +1 point
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+SLR rifle team 	16”/40cm 	1 	1 	2 	6 	
+30mm Rarden gun 	24"/60cm 	3 	2 	10 	5+ 	Anti-helicopter, Sneak and Peek
+7.62mm co-ax chain gun 	16"/40cm 	4 	3 	2 	6 	
+SF GPMG or Artillery 	40"/100cm 	ARTILLERY 	ARTILLERY 	1 	6 	
+SF GPMG team 	24"/60cm 	6 	2 	2 	6 	Assault +1, Heavy Weapon
+Passenger-fired Milan Missle 	8”/20cm -  36”/90cm 	1 	- 	21 	3+ 	, Guided, HEAT
+	
+COURAGE 3+
+Morale 3+
+Rally 3+
+SKILL 2+
+Assault 3+
+Counterattack 2+
+IS HIT ON 4+
+Infantry 3+
+Warrior Milan Section TB206
+Infantry Unit, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	12"/30cm 	12"/30cm 	AUTO
+
+    2x Milan missile team
+    1x Warrior (TB205) (3 points)
+    4x Milan missile team
+    2x Warrior (TB205) (7 points)
+
+    Replace all Warrior with Warrior (Uparmoured) [TB209] for +1 point
+    Replace the Milan missile teams with Milan 2 missile teams for +1 point per team
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+Milan Missile team 	8”/20cm -  36”/90cm 	1 	- 	21 	3+ 	Guided, HEAT
+30mm Rarden gun 	24"/60cm 	3 	2 	10 	5+ 	Anti-helicopter, Sneak and Peek
+7.62mm co-ax chain gun 	16"/40cm 	4 	3 	2 	6 	
+Passenger-fired Milan Missle 	8”/20cm -  36”/90cm 	1 	- 	21 	3+ 	, Guided, HEAT
+Milan 2 missile team 	8”/20cm -  36”/90cm 	1 	- 	24 	3+ 	Guided, HEAT, Thermal Imaging, Assault 5+
+	
+COURAGE 4+
+Morale 4+
+Rally 4+
+SKILL 3+
+Assault 4+
+Counterattack 5+
+IS HIT ON 4+
+Infantry 3+
+Wheeled Recce Squadron HQ TB207
+Tank Formation, Scout
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	20"/50cm 	28"/70cm 	36"/90cm 	3+
+
+    2x Spartan (1 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 4+
+Morale 5+
+Remount 5+
+SKILL 3+
+Assault 4+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 2
+SIDE 1
+TOP 1
+Fox Recce Troop TB208
+Tank Unit, Infra-Red (IR), Scout, Spearhead
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+6"/15cm 	12"/30cm 	20"/50cm 	48"/120cm 	4+
+
+    4x Fox (3 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+30mm L21 Rarden gun 	24"/60cm 	3 	2 	10 	5+ 	Sneak and Peek
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 5+
+Morale 5+
+Remount 5+
+SKILL 4+
+Assault 4+
+Counterattack 6+
+IS HIT ON 4+
+FRONT 2
+SIDE 1
+TOP 0
+155mm Field Battery TB129
+Gun Unit, Large Gun
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+- 	2"/5cm 	4"/10cm 	6"/15cm 	5+
+
+    6x 155mm howitzer (10 points)
+    3x 155mm howitzer (5 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+155mm howitzer 	112”/280cm 	ARTILLERY 	ARTILLERY 	4 	2+ 	Forward Firing,  Smoke Bombardment, Smoke Bombardment
+155mm howitzer or Direct Fire 	24"/60cm 	1 	1 	15 	1+ 	Brutal,  Forward Firing,  HEAT,  Slow Firing,  Smoke, Forward Firing, Slow Firing, Smoke
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 3+
+Assault 4+
+Counterattack 4+
+IS HIT ON 4+
+Gun Save 4+
+105mm Field Battery TB412
+Gun Unit
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+2"/5cm 	2"/5cm 	6"/15cm 	8"/20cm 	5+
+
+    6x 105mm light gun (8 points)
+    3x 105mm light gun (4 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+105mm light gun 	88"/220cm 	ARTILLERY 	ARTILLERY 	3 	3+ 	, Forward Firing, Smoke Bombardment
+105mm light gun or Direct Fire 	28”/70cm 	1 	1 	17 	2+ 	, Brutal, Forward Firing, HEAT, Slow Firing, Smoke
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 3+
+Assault 3+
+Counterattack 4+
+IS HIT ON 4+
+Gun Save 3+
+FV432 FOO TB122b
+Independent Tank Unit, Observer, Scout, Thermal Imaging
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	20"/50cm 	24"/60cm 	3+
+
+    1x FV432 FOO (1 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 3+
+Assault 4+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 1
+SIDE 1
+TOP 1
+Apache AH1 Attack Helicopter Flight TB319
+Helicopter Aircraft Unit, Hunter-Killer, Infra-Red (IR), Scout helicopter, Hunter-Killer, Longbow FCR, Thermal Imaging
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+Unlimited 	Unlimited 	Unlimited 	Unlimited 	AUTO
+
+    2x Apache AH1 (13/dynamic: 11 points)
+    4x Apache AH1 (26/dynamic: 22 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+AGM-117 Hellfire missile 	16”/40cm - 64"/160cm 	1 	- 	25 	3+ 	Guided, HEAT
+CVR7 rocket launcher 	16"/40cm 	SALVO 	SALVO 	4 	6 	One Shot
+M230 30mm chain gun 	6"/15cm 	6 	3 	8 	5+ 	Anti-helicopter, HEAT
+	
+COURAGE 4+
+Morale 4+
+SKILL 3+
+IS HIT ON 4+
+Aircraft 4+
+Gazelle Scout Flight TB415
+Helicopter Aircraft Unit, Hunter-Killer, Infra-Red (IR), Scout helicopter
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+Unlimited 	Unlimited 	Unlimited 	Unlimited 	Auto
+
+    2x Gazelle (4 points)
+    4x Gazelle (8 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+7.62mm GPMG 	16”/40cm 	3 	3 	2 	6 	Anti-helicopter
+SNEB 68mm rocket pod 	20”/50cm 	SALVO 	SALVO 	3 	4+ 	One Shot
+	
+COURAGE 4+
+Morale 4+
+SKILL 3+
+IS HIT ON 4+
+Aircraft 5+
+Spartan Starstreak SAM Section TB312
+Tank Unit, Thermal Imaging
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	20"/50cm 	28"/70cm 	36"/90cm 	3+
+
+    6x Spartan Starstreak (11/dynamic: 15 points)
+    2x Spartan Starstreak (4/dynamic: 5 points)
+    4x Spartan Starstreak (7/dynamic: 10 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+Starstreak AA missile 	64"/160cm 	3 	- 	- 	4+ 	Guided AA
+Starstreak AA missile or Firing at Tanks, Guns, and Infantry 	16”/40cm - 48"/120cm 	1 	- 	8 	4+ 	Guided, HEAT
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 3+
+Assault 4+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 2
+SIDE 1
+TOP 1
+Rapier Anti-Aircraft Battery TB414
+Gun Unit
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+2"/5cm 	2"/5cm 	4"/10cm 	4"/10cm 	6
+
+    2x Rapier AA missile (2/dynamic: 4 points)
+    4x Rapier AA missile (4/dynamic: 8 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+Rapier AA missile 	64"/160cm 	2 	- 	- 	3+ 	Guided AA
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 3+
+Assault 4+
+Counterattack 4+
+IS HIT ON 4+
+Gun Save 4+
+Challenger Armoured Squadron HQ TB201a
+Tank Formation, Chobham Armour, Thermal Imaging
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	24"/60cm 	28"/70cm 	2+
+
+    1x Challenger (11 points)
+    1x Challenger (ROMOR) (TB201r) (13 points)
+    2x Challenger (22 points)
+    2x Challenger (ROMOR) (TB201r) (26 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+120mm L11 gun 	40”/100cm 	2 	1 	22 	2+ 	Brutal, Laser Rangefinder, Smoke, Stabiliser
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+Additional 7.62mm MG 	16”/40cm 	1 	1 	2 	6 	
+	
+COURAGE 3+
+Morale 3+
+Remount 3+
+SKILL 2+
+Assault 3+
+Counterattack 3+
+IS HIT ON 4+
+FRONT 20
+SIDE 8
+TOP 2
+Challenger 2 Armoured Troop TB302
+Tank Unit, Dorchester Armour, Thermal Imaging
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+14"/35cm 	16"/40cm 	24"/60cm 	28"/70cm 	4+
+
+    2x Challenger 2 (37/dynamic: 23 points)
+    2x Challenger 2 (CAM) (TB302c) (38/dynamic: 24 points)
+    3x Challenger 2 (55/dynamic: 34 points)
+    3x Challenger 2 (CAM) (TB302c) (57/dynamic: 36 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+120mm L30A1 gun 	48"/120cm 	2 	2 	25 	2+ 	Advanced Stabiliser, Brutal, Laser Rangefinder, Smoke
+7.62mm AA MG (ROF1) 	16”/40cm 	1 	1 	2 	6 	
+7.62mm Chain Gun MG 	16"/40cm 	4 	3 	2 	6 	
+	
+COURAGE 4+
+Morale 4+
+Remount 3+
+SKILL 3+
+Assault 3+
+Counterattack 4+
+IS HIT ON 4+
+FRONT 22
+SIDE 10
+TOP 2
+Warrior (WRAP2) Anti-Tank Section TB213
+Tank Unit, Dorchester Armour, Thermal Imaging
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+6"/15cm 	18"/45cm 	28"/70cm 	36"/90cm 	3+
+
+    2x Warrior (Milan) (5 points)
+    2x Warrior (Milan 2) (7 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+30mm Rarden gun 	24"/60cm 	3 	2 	10 	5+ 	Anti-helicopter, Sneak and Peek
+7.62mm co-ax chain gun 	16"/40cm 	4 	3 	2 	6 	
+Milan Missile (Warrior) 	8”/20cm -  36”/90cm 	1 	- 	21 	3+ 	Guided, HEAT
+Milan 2 Missile (Warrior) 	8”/20cm -  36”/90cm 	1 	- 	24 	3+ 	Guided, HEAT, Thermal Imaging
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 3+
+Assault 3+
+Counterattack 4+
+IS HIT ON 4+
+FRONT 7
+SIDE 5
+TOP 1
+FV432 Mechanised Platoon TB105a
+Infantry Unit, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	12"/30cm 	12"/30cm 	AUTO
+
+    3x GPMG team with LAW80 anti-tank
+    2x Carl Gustav anti-tank team
+    1x 2" mortar team
+    3x FV432 (TB106) (11 points)
+    4x GPMG team with LAW80 anti-tank
+    3x Carl Gustav anti-tank team
+    1x 2" mortar team
+    4x FV432 (TB106) (15 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+GPMG team 	16"/40cm 	3 	2 	2 	6 	
+LAW80 anti-tank 	16"/40cm 	1 	1 	21 	4+ 	HEAT, Slow Firing
+Carl Gustav anti-tank team 	16”/40cm 	1 	1 	17 	3+ 	HEAT, Slow Firing
+2" mortar team 	16"/40cm 	1 	1 	2 	4+ 	Assault +1, Overhead Fire, Slow Firing, Smoke
+30mm Rarden gun 	24"/60cm 	3 	2 	10 	5+ 	Anti-helicopter, Sneak and Peek
+7.62mm co-ax chain gun 	16"/40cm 	4 	3 	2 	6 	
+	
+COURAGE 4+
+Morale 4+
+Rally 4+
+SKILL 3+
+Assault 3+
+Counterattack 3+
+IS HIT ON 4+
+Infantry 3+
+Warrior Mechanised Platoon TB204a
+Infantry Unit, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	12"/30cm 	12"/30cm 	AUTO
+
+    3x GPMG team with LAW80 anti-tank
+    2x Carl Gustav anti-tank team
+    1x 2" mortar team
+    3x Warrior (TB205) (11/dynamic: 10 points)
+    4x GPMG team with LAW80 anti-tank
+    3x Carl Gustav anti-tank team
+    1x 2" mortar team
+    4x Warrior (TB205) (15/dynamic: 13 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+GPMG team 	16"/40cm 	3 	2 	2 	6 	
+LAW80 anti-tank 	16"/40cm 	1 	1 	21 	4+ 	HEAT, Slow Firing
+Carl Gustav anti-tank team 	16”/40cm 	1 	1 	17 	3+ 	HEAT, Slow Firing
+2" mortar team 	16"/40cm 	1 	1 	2 	4+ 	Assault +1, Overhead Fire, Slow Firing, Smoke
+30mm Rarden gun 	24"/60cm 	3 	2 	10 	5+ 	Anti-helicopter, Sneak and Peek
+7.62mm co-ax chain gun 	16"/40cm 	4 	3 	2 	6 	
+	
+COURAGE 4+
+Morale 4+
+Rally 4+
+SKILL 3+
+Assault 3+
+Counterattack 3+
+IS HIT ON 4+
+Infantry 3+
+Warrior Mechanised Company HQ TB203a
+Infantry Formation, HQ Transport
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	12"/30cm 	12"/30cm 	AUTO
+
+    1x Automatic rifle team
+    1x Warrior (TB205) (1 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+Automatic rifle team 	16"/40cm 	1 	1 	2 	6 	TB-InfantryHQ
+30mm Rarden gun 	24"/60cm 	3 	2 	10 	5+ 	Anti-helicopter, Sneak and Peek
+7.62mm co-ax chain gun 	16"/40cm 	4 	3 	2 	6 	
+	
+COURAGE 4+
+Morale 4+
+Rally 4+
+SKILL 3+
+Assault 3+
+Counterattack 3+
+IS HIT ON 4+
+Infantry 3+
+Challenger 2 Armoured Squadron HQ TB301
+Tank Formation, Dorchester Armour, Thermal Imaging
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+14"/35cm 	16"/40cm 	24"/60cm 	28"/70cm 	4+
+
+    1x Challenger 2 (18/dynamic: 11 points)
+    1x Challenger 2 (CAM) (TB301c) (19/dynamic: 12 points)
+    2x Challenger 2 (37/dynamic: 23 points)
+    2x Challenger 2 (CAM) (TB301c) (38/dynamic: 24 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+120mm L30A1 gun 	48"/120cm 	2 	2 	25 	2+ 	Advanced Stabiliser, Brutal, Laser Rangefinder, Smoke
+7.62mm AA MG (ROF1) 	16”/40cm 	1 	1 	2 	6 	
+7.62mm Chain Gun MG 	16"/40cm 	4 	3 	2 	6 	
+	
+COURAGE 3+
+Morale 3+
+Remount 3+
+SKILL 2+
+Assault 3+
+Counterattack 3+
+IS HIT ON 4+
+FRONT 22
+SIDE 10
+TOP 2
+Challenger 2 Armoured Squadron HQ (CAM) TB301c
+Tank Formation, Dorchester Armour, Thermal Imaging
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+14"/35cm 	16"/40cm 	24"/60cm 	28"/70cm 	4+
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+120mm L30A1 gun 	48"/120cm 	2 	2 	25 	2+ 	Advanced Stabiliser, Brutal, Laser Rangefinder, Smoke
+7.62mm AA MG (ROF1) 	16”/40cm 	1 	1 	2 	6 	
+7.62mm Chain Gun MG 	16"/40cm 	4 	3 	2 	6 	
+	
+COURAGE 3+
+Morale 3+
+Remount 3+
+SKILL 2+
+Assault 3+
+Counterattack 3+
+IS HIT ON 4+
+FRONT 23
+SIDE 12
+TOP 2
+Commando Company HQ TB401
+Infantry Formation, Infra-Red (IR), Mountaineers
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	14"/35cm 	16"/40cm 	AUTO
+
+    1x SLR rifle team (1 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+SLR rifle team 	16”/40cm 	1 	1 	2 	6 	
+	
+COURAGE 2+
+Morale 2+
+Rally 2+
+SKILL 2+
+Assault 2+
+Counterattack 2+
+IS HIT ON 4+
+Infantry 3+
+Commando Troop TB402
+Infantry Unit, Infra-Red (IR), Mountaineers
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	14"/35cm 	16"/40cm 	AUTO
+
+    3x GPMG team with 66mm anti-tank
+    2x Bren MG team with Carl Gustav anti-tank
+    1x 2" mortar team (5 points)
+    4x GPMG team with 66mm anti-tank
+    3x Bren MG team with Carl Gustav anti-tank
+    1x 2" mortar team (7 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+66mm anti-tank 	12”/30cm 	1 	1 	12 	5+ 	HEAT, Slow Firing
+GPMG team 	16"/40cm 	3 	2 	2 	6 	
+Bren MG 	16"/40cm 	3 	2 	2 	6 	
+Carl Gustav anti-tank 	16”/40cm 	1 	1 	17 	3+ 	Assault +1, HEAT, Slow Firing , Slow Firing
+2" mortar team 	16"/40cm 	1 	1 	2 	4+ 	Assault +1, Overhead Fire, Slow Firing, Smoke
+	
+COURAGE 3+
+Morale 3+
+Rally 3+
+SKILL 3+
+Assault 2+
+Counterattack 3+
+IS HIT ON 4+
+Infantry 3+
+Commando MG Troop TB404
+Infantry Unit, Heavy Weapon, Infra-Red (IR), Mountaineers
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	14"/35cm 	16"/40cm 	AUTO
+
+    3x SF GPMG team (3 points)
+    6x SF GPMG team (6 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+SF GPMG or Artillery 	40"/100cm 	ARTILLERY 	ARTILLERY 	1 	6 	
+SF GPMG team 	24"/60cm 	6 	2 	2 	6 	Assault +1, Heavy Weapon
+	
+COURAGE 3+
+Morale 3+
+Rally 3+
+SKILL 3+
+Assault 3+
+Counterattack 3+
+IS HIT ON 4+
+Infantry 3+
+Commando Milan Section TB405
+Infantry Unit, Mountaineers
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	14"/35cm 	16"/40cm 	AUTO
+
+    4x Milan 2 Missile Team (10 points)
+    2x Milan missile team (3 points)
+    2x Milan 2 Missile Team (5 points)
+    4x Milan missile team (6 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+Milan Missile team 	8”/20cm -  36”/90cm 	1 	- 	21 	3+ 	Guided, HEAT
+Milan 2 missile team 	8”/20cm -  36”/90cm 	1 	- 	24 	3+ 	Guided, HEAT, Thermal Imaging, Assault 5+
+	
+COURAGE 3+
+Morale 3+
+Rally 3+
+SKILL 3+
+Assault 3+
+Counterattack 3+
+IS HIT ON 4+
+Infantry 3+
+Commando Mortar Troop TB403
+Infantry Unit, Heavy Weapon, Infra-Red (IR), Mountaineers
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	10"/25cm 	10"/25cm 	AUTO
+
+    2x 81mm mortar team (2 points)
+    4x 81mm mortar team (3 points)
+    6x 81mm mortar team (4 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+81mm Mortar 	56"/140cm 	ARTILLERY 	ARTILLERY 	1 	4+ 	Smoke Bombardment
+	
+COURAGE 3+
+Morale 3+
+Rally 3+
+SKILL 3+
+Assault 3+
+Counterattack 3+
+IS HIT ON 4+
+Infantry 3+
+105mm Commando Battery TB406
+Gun Unit
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+2"/5cm 	2"/5cm 	6"/15cm 	8"/20cm 	5+
+
+    6x 105mm light gun (10 points)
+    3x 105mm light gun (5 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+105mm light gun 	88"/220cm 	ARTILLERY 	ARTILLERY 	3 	3+ 	, Forward Firing, Smoke Bombardment
+105mm light gun or Direct Fire 	28”/70cm 	1 	1 	17 	2+ 	, Brutal, Forward Firing, HEAT, Slow Firing, Smoke
+	
+COURAGE 3+
+Morale 3+
+Remount 3+
+SKILL 3+
+Assault 3+
+Counterattack 3+
+IS HIT ON 4+
+Gun Save 3+
+Blowpipe Air Defence Detachment TB413
+Infantry Unit, Heavy Weapon, Infra-Red (IR), Mountaineers, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	12"/30cm 	12"/30cm 	Auto
+
+    2x Blowpipe missile team (3/dynamic: 4 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+Blowpipe AA missile 	48"/120cm 	2 	- 	- 	4+ 	Guided AA
+Blowpipe or Firing at Tanks and Infantry 	16"/40cm - 32"/80cm 	1 	- 	12 	4+ 	Guided, HEAT
+	
+COURAGE 4+
+Morale 4+
+Rally 4+
+SKILL 3+
+Assault 4+
+Counterattack 4+
+IS HIT ON 4+
+Infantry 3+
+Chieftain Stillbrew TB102a
+Tank Attachment, Bazooka Skirts, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	24"/60cm 	28"/70cm 	2+
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+120mm L11 gun 	40”/100cm 	2 	1 	22 	2+ 	Brutal, Laser Rangefinder, Smoke, Stabiliser
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+Additional 7.62mm MG 	16”/40cm 	1 	1 	2 	6 	
+	
+COURAGE 4+
+Morale 4+
+Remount 3+
+SKILL 3+
+Assault 3+
+Counterattack 4+
+IS HIT ON 4+
+FRONT 17
+SIDE 6
+TOP 2
+FV432 Transport TB106
+Tank Attachment, Passengers 3
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	14"/35cm 	20"/50cm 	24"/60cm 	3+
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 3+
+Assault 4+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 1
+SIDE 1
+TOP 1
+Spartan Transport TB115
+Tank Attachment, Passengers 1
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	20"/50cm 	28"/70cm 	36"/90cm 	3+
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 3+
+Assault 4+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 2
+SIDE 1
+TOP 1
+Lynx Transport Helicopter TB119
+Helicopter Aircraft Attachment, Passengers 3
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+Unlimited 	Unlimited 	Unlimited 	Unlimited 	AUTO
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+	
+COURAGE 4+
+Morale 4+
+SKILL 3+
+IS HIT ON 4+
+Aircraft 5+
+Warrior Transport TB205
+Tank Attachment, Infra-Red (IR), Passengers 3
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+6"/15cm 	18"/45cm 	28"/70cm 	36"/90cm 	3+
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+30mm Rarden gun 	24"/60cm 	3 	2 	10 	5+ 	Anti-helicopter, Sneak and Peek
+7.62mm co-ax chain gun 	16"/40cm 	4 	3 	2 	6 	
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 3+
+Assault 4+
+Counterattack 4+
+IS HIT ON 4+
+FRONT 3
+SIDE 2
+TOP 1
+Warrior (Uparmoured) Transport TB209
+Tank Attachment, Appliqué Armour, Infra-Red (IR), Milan Mount, Passengers 3
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+6"/15cm 	18"/45cm 	28"/70cm 	36"/90cm 	3+
+
+    1x Warrior (Uparmoured) (0 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+30mm Rarden gun 	24"/60cm 	3 	2 	10 	5+ 	Anti-helicopter, Sneak and Peek
+7.62mm co-ax chain gun 	16"/40cm 	4 	3 	2 	6 	
+Passenger-fired Milan Missle 	8”/20cm -  36”/90cm 	1 	- 	21 	3+ 	, Guided, HEAT
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 3+
+Assault 4+
+Counterattack 4+
+IS HIT ON 4+
+FRONT 5
+SIDE 3
+TOP 1
+Challenger 2 Armoured Troop (CAM) TB302c
+Tank Attachment, Dorchester Armour, Thermal Imaging
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+14"/35cm 	16"/40cm 	24"/60cm 	28"/70cm 	4+
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+120mm L30A1 gun 	48"/120cm 	2 	2 	25 	2+ 	Advanced Stabiliser, Brutal, Laser Rangefinder, Smoke
+7.62mm AA MG (ROF1) 	16”/40cm 	1 	1 	2 	6 	
+7.62mm Chain Gun MG 	16"/40cm 	4 	3 	2 	6 	
+	
+COURAGE 4+
+Morale 4+
+Remount 3+
+SKILL 3+
+Assault 3+
+Counterattack 4+
+IS HIT ON 4+
+FRONT 23
+SIDE 12
+TOP 2

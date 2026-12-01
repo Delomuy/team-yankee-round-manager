@@ -1,0 +1,2597 @@
+{
+  "units": [
+    {
+      "id": "TCU119",
+      "name": "2S1 Carnation Batería De Artillería",
+      "nation": "Cuban",
+      "category": "armored",
+      "unit_type": "Tank Unit",
+      "special_rules": [
+        "Amphibious",
+        "Infra-Red (IR)"
+      ],
+      "tactical": 25,
+      "terrain_dash": 40,
+      "cross_dash": 60,
+      "road_dash": 70,
+      "cross_skill": 3,
+      "courage": 4,
+      "morale": 3,
+      "remount": 4,
+      "skill": 4,
+      "assault": 6,
+      "counterattack": 5,
+      "is_hit_on": 3,
+      "armour_front": 2,
+      "armour_side": 1,
+      "armour_top": 1,
+      "options": [
+        {
+          "label": "6x 2S1 Carnation",
+          "models": 6,
+          "transport_models": 0,
+          "points": 12,
+          "points_dynamic": 12,
+          "composition": [
+            {
+              "count": 6,
+              "name": "2S1 Carnation"
+            }
+          ]
+        },
+        {
+          "label": "3x 2S1 Carnation",
+          "models": 3,
+          "transport_models": 0,
+          "points": 6,
+          "points_dynamic": 6,
+          "composition": [
+            {
+              "count": 3,
+              "name": "2S1 Carnation"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": "122mm 2A31 howitzer",
+          "range_cm_min": 0,
+          "range_cm": 220,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": true,
+          "anti_tank": 4,
+          "firepower": 3,
+          "rules": [
+            "Smoke Bombardment"
+          ]
+        },
+        {
+          "name": "122mm 2A31 howitzer Direct fire",
+          "range_cm_min": 0,
+          "range_cm": 60,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 21,
+          "firepower": 2,
+          "rules": [
+            "Brutal",
+            "HEAT",
+            "Slow Firing",
+            "Smoke"
+          ]
+        }
+      ],
+      "max_copies": 2,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TCU120",
+      "name": "2S3 Acacia Batería De Artillería",
+      "nation": "Cuban",
+      "category": "armored",
+      "unit_type": "Tank Unit",
+      "special_rules": [
+        "Infra-Red (IR)"
+      ],
+      "tactical": 25,
+      "terrain_dash": 40,
+      "cross_dash": 60,
+      "road_dash": 70,
+      "cross_skill": 4,
+      "courage": 4,
+      "morale": 3,
+      "remount": 4,
+      "skill": 4,
+      "assault": 6,
+      "counterattack": 5,
+      "is_hit_on": 3,
+      "armour_front": 2,
+      "armour_side": 1,
+      "armour_top": 1,
+      "options": [
+        {
+          "label": "6x 2S3 Acacia",
+          "models": 6,
+          "transport_models": 0,
+          "points": 12,
+          "points_dynamic": 12,
+          "composition": [
+            {
+              "count": 6,
+              "name": "2S3 Acacia"
+            }
+          ]
+        },
+        {
+          "label": "3x 2S3 Acacia",
+          "models": 3,
+          "transport_models": 0,
+          "points": 6,
+          "points_dynamic": 6,
+          "composition": [
+            {
+              "count": 3,
+              "name": "2S3 Acacia"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": "152mm howitzer",
+          "range_cm_min": 0,
+          "range_cm": 220,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": true,
+          "anti_tank": 4,
+          "firepower": 2,
+          "rules": [
+            "Smoke Bombardment"
+          ]
+        },
+        {
+          "name": "152mm howitzer Direct fire",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 14,
+          "firepower": -1,
+          "rules": [
+            "Brutal",
+            "HEAT",
+            "Slow Firing",
+            "Smoke"
+          ]
+        },
+        {
+          "name": "7.62mm AA MG",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 3,
+          "rof_moving": 3,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        }
+      ],
+      "max_copies": 2,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TCU121",
+      "name": "BM-21 Hail Batería De Lanzacohetes",
+      "nation": "Cuban",
+      "category": "armored",
+      "unit_type": "Unarmoured Tank Unit",
+      "special_rules": [],
+      "tactical": 20,
+      "terrain_dash": 20,
+      "cross_dash": 35,
+      "road_dash": 90,
+      "cross_skill": 4,
+      "courage": 4,
+      "morale": 3,
+      "remount": 4,
+      "skill": 4,
+      "is_hit_on": 3,
+      "save": 5,
+      "options": [
+        {
+          "label": "6x BM-21 Hail",
+          "models": 6,
+          "transport_models": 0,
+          "points": 10,
+          "points_dynamic": 10,
+          "composition": [
+            {
+              "count": 6,
+              "name": "BM-21 Hail"
+            }
+          ]
+        },
+        {
+          "label": "3x BM-21 Hail",
+          "models": 3,
+          "transport_models": 0,
+          "points": 5,
+          "points_dynamic": 5,
+          "composition": [
+            {
+              "count": 3,
+              "name": "BM-21 Hail"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": "BM-21 rocket launcher",
+          "range_cm_min": 0,
+          "range_cm": 240,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": true,
+          "artillery": false,
+          "anti_tank": 3,
+          "firepower": 4,
+          "rules": [
+            "Smoke Bombardment"
+          ]
+        }
+      ],
+      "max_copies": 2,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TCU122",
+      "name": "BMP-1 OP Observation Post",
+      "nation": "Cuban",
+      "category": "armored",
+      "unit_type": "Independent Tank Unit",
+      "special_rules": [
+        "Amphibious",
+        "Infra-Red (IR)",
+        "Observer",
+        "Scout"
+      ],
+      "tactical": 25,
+      "terrain_dash": 40,
+      "cross_dash": 70,
+      "road_dash": 80,
+      "cross_skill": 3,
+      "courage": 4,
+      "morale": 3,
+      "remount": 4,
+      "skill": 4,
+      "assault": 6,
+      "counterattack": 5,
+      "is_hit_on": 3,
+      "armour_front": 2,
+      "armour_side": 2,
+      "armour_top": 1,
+      "options": [
+        {
+          "label": "1x BMP-1 OP",
+          "models": 1,
+          "transport_models": 0,
+          "points": 1,
+          "points_dynamic": 1,
+          "composition": [
+            {
+              "count": 1,
+              "name": "BMP-1 OP"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": "7.62mm MG",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 3,
+          "rof_moving": 3,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TCU116",
+      "name": "SA-13 Gopher Pelotón Antiaéreo",
+      "nation": "Cuban",
+      "category": "armored",
+      "unit_type": "Tank Unit",
+      "special_rules": [],
+      "tactical": 25,
+      "terrain_dash": 40,
+      "cross_dash": 60,
+      "road_dash": 70,
+      "cross_skill": 3,
+      "courage": 4,
+      "morale": 3,
+      "remount": 4,
+      "skill": 4,
+      "is_hit_on": 3,
+      "armour_front": 1,
+      "armour_side": 1,
+      "armour_top": 1,
+      "options": [
+        {
+          "label": "2x SA-13 Gopher",
+          "models": 2,
+          "transport_models": 0,
+          "points": 2,
+          "points_dynamic": 3,
+          "composition": [
+            {
+              "count": 2,
+              "name": "SA-13 Gopher"
+            }
+          ]
+        },
+        {
+          "label": "4x SA-13 Gopher",
+          "models": 4,
+          "transport_models": 0,
+          "points": 4,
+          "points_dynamic": 5,
+          "composition": [
+            {
+              "count": 4,
+              "name": "SA-13 Gopher"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": "SA-13 Gopher AA missile",
+          "range_cm_min": 0,
+          "range_cm": 140,
+          "rof_static": 2,
+          "rof_moving": 0,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 0,
+          "firepower": 4,
+          "rules": [
+            "Guided AA"
+          ]
+        }
+      ],
+      "max_copies": 2,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TCU117",
+      "name": "SA-9 Gaskin Pelotón Antiaéreo",
+      "nation": "Cuban",
+      "category": "armored",
+      "unit_type": "Tank Unit",
+      "special_rules": [
+        "Amphibious"
+      ],
+      "tactical": 25,
+      "terrain_dash": 25,
+      "cross_dash": 45,
+      "road_dash": 110,
+      "cross_skill": 4,
+      "courage": 4,
+      "morale": 3,
+      "remount": 4,
+      "skill": 4,
+      "is_hit_on": 3,
+      "armour_front": 1,
+      "armour_side": 0,
+      "armour_top": 0,
+      "options": [
+        {
+          "label": "2x SA-9 Gaskin",
+          "models": 2,
+          "transport_models": 0,
+          "points": 1,
+          "points_dynamic": 2,
+          "composition": [
+            {
+              "count": 2,
+              "name": "SA-9 Gaskin"
+            }
+          ]
+        },
+        {
+          "label": "4x SA-9 Gaskin",
+          "models": 4,
+          "transport_models": 0,
+          "points": 2,
+          "points_dynamic": 3,
+          "composition": [
+            {
+              "count": 4,
+              "name": "SA-9 Gaskin"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": "SA-9 Gaskin AA missile",
+          "range_cm_min": 0,
+          "range_cm": 120,
+          "rof_static": 2,
+          "rof_moving": 0,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 0,
+          "firepower": 5,
+          "rules": [
+            "Guided AA"
+          ]
+        }
+      ],
+      "max_copies": 2,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TCU125",
+      "name": "SA-8 Gecko Pelotón Antiaéreo",
+      "nation": "Cuban",
+      "category": "armored",
+      "unit_type": "Unarmoured Tank Unit",
+      "special_rules": [
+        "Amphibious",
+        "Thermal Imaging"
+      ],
+      "tactical": 25,
+      "terrain_dash": 25,
+      "cross_dash": 40,
+      "road_dash": 90,
+      "cross_skill": 5,
+      "courage": 4,
+      "morale": 3,
+      "remount": 4,
+      "skill": 4,
+      "is_hit_on": 3,
+      "save": 5,
+      "options": [
+        {
+          "label": "2x SA-8 Gecko",
+          "models": 2,
+          "transport_models": 0,
+          "points": 4,
+          "points_dynamic": 5,
+          "composition": [
+            {
+              "count": 2,
+              "name": "SA-8 Gecko"
+            }
+          ]
+        },
+        {
+          "label": "4x SA-8 Gecko",
+          "models": 4,
+          "transport_models": 0,
+          "points": 8,
+          "points_dynamic": 10,
+          "composition": [
+            {
+              "count": 4,
+              "name": "SA-8 Gecko"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": "SA-8 Gecko AA missile",
+          "range_cm_min": 0,
+          "range_cm": 180,
+          "rof_static": 3,
+          "rof_moving": 0,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 0,
+          "firepower": 3,
+          "rules": [
+            "Guided AA"
+          ]
+        }
+      ],
+      "max_copies": 2,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TCU114",
+      "name": "BMP-1 Pelotón De Exploradores",
+      "nation": "Cuban",
+      "category": "armored",
+      "unit_type": "Tank Unit",
+      "special_rules": [
+        "Amphibious",
+        "Infra-Red (IR)",
+        "Spearhead"
+      ],
+      "tactical": 25,
+      "terrain_dash": 40,
+      "cross_dash": 70,
+      "road_dash": 80,
+      "cross_skill": 3,
+      "courage": 4,
+      "morale": 3,
+      "remount": 4,
+      "skill": 4,
+      "assault": 5,
+      "counterattack": 4,
+      "is_hit_on": 3,
+      "armour_front": 2,
+      "armour_side": 2,
+      "armour_top": 1,
+      "options": [
+        {
+          "label": "2x BMP-1 Scout",
+          "models": 2,
+          "transport_models": 0,
+          "points": 2,
+          "points_dynamic": 2,
+          "composition": [
+            {
+              "count": 2,
+              "name": "BMP-1 Scout"
+            }
+          ]
+        },
+        {
+          "label": "3x BMP-1 Scout",
+          "models": 3,
+          "transport_models": 0,
+          "points": 3,
+          "points_dynamic": 3,
+          "composition": [
+            {
+              "count": 3,
+              "name": "BMP-1 Scout"
+            }
+          ]
+        },
+        {
+          "label": "4x BMP-1 Scout",
+          "models": 4,
+          "transport_models": 0,
+          "points": 4,
+          "points_dynamic": 4,
+          "composition": [
+            {
+              "count": 4,
+              "name": "BMP-1 Scout"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": "7.62mm MG",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 3,
+          "rof_moving": 3,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        },
+        {
+          "name": "73mm 2A28 gun",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 12,
+          "firepower": 3,
+          "rules": [
+            "HEAT"
+          ]
+        },
+        {
+          "name": "AT-3 Sagger missile",
+          "range_cm_min": 40,
+          "range_cm": 110,
+          "rof_static": 1,
+          "rof_moving": 0,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 19,
+          "firepower": 3,
+          "rules": [
+            "Guided",
+            "HEAT"
+          ]
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TCU115",
+      "name": "BRDM-2 Pelotón De Exploradores",
+      "nation": "Cuban",
+      "category": "armored",
+      "unit_type": "Tank Unit",
+      "special_rules": [
+        "Amphibious",
+        "Infra-Red (IR)",
+        "Spearhead"
+      ],
+      "tactical": 25,
+      "terrain_dash": 25,
+      "cross_dash": 45,
+      "road_dash": 110,
+      "cross_skill": 4,
+      "courage": 4,
+      "morale": 3,
+      "remount": 4,
+      "skill": 4,
+      "assault": 6,
+      "counterattack": 5,
+      "is_hit_on": 3,
+      "armour_front": 1,
+      "armour_side": 0,
+      "armour_top": 0,
+      "options": [
+        {
+          "label": "2x BRDM-2",
+          "models": 2,
+          "transport_models": 0,
+          "points": 1,
+          "points_dynamic": 1,
+          "composition": [
+            {
+              "count": 2,
+              "name": "BRDM-2"
+            }
+          ]
+        },
+        {
+          "label": "4x BRDM-2",
+          "models": 4,
+          "transport_models": 0,
+          "points": 2,
+          "points_dynamic": 2,
+          "composition": [
+            {
+              "count": 4,
+              "name": "BRDM-2"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": "14.5mm MG",
+          "range_cm_min": 0,
+          "range_cm": 50,
+          "rof_static": 3,
+          "rof_moving": 2,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 5,
+          "firepower": 5,
+          "rules": []
+        },
+        {
+          "name": "Additional 7.62mm MG",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TCU118",
+      "name": "Spandrel Pelotón Antitanque",
+      "nation": "Cuban",
+      "category": "armored",
+      "unit_type": "Tank Unit",
+      "special_rules": [
+        "Amphibious",
+        "Infra-Red (IR)"
+      ],
+      "tactical": 25,
+      "terrain_dash": 25,
+      "cross_dash": 45,
+      "road_dash": 110,
+      "cross_skill": 4,
+      "courage": 4,
+      "morale": 3,
+      "remount": 4,
+      "skill": 4,
+      "assault": 6,
+      "counterattack": 6,
+      "is_hit_on": 3,
+      "armour_front": 1,
+      "armour_side": 0,
+      "armour_top": 0,
+      "options": [
+        {
+          "label": "2x Spandrel",
+          "models": 2,
+          "transport_models": 0,
+          "points": 1,
+          "points_dynamic": 1,
+          "composition": [
+            {
+              "count": 2,
+              "name": "Spandrel"
+            }
+          ]
+        },
+        {
+          "label": "3x Spandrel",
+          "models": 3,
+          "transport_models": 0,
+          "points": 2,
+          "points_dynamic": 2,
+          "composition": [
+            {
+              "count": 3,
+              "name": "Spandrel"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": "AT-5 Spandrel missile",
+          "range_cm_min": 20,
+          "range_cm": 120,
+          "rof_static": 1,
+          "rof_moving": 0,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 21,
+          "firepower": 3,
+          "rules": [
+            "Guided",
+            "HEAT"
+          ]
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TCU123",
+      "name": "MI-24 Hind Escuadrón De Helicópteros De Combate",
+      "nation": "Cuban",
+      "category": "air",
+      "unit_type": "Helicopter Aircraft Unit",
+      "aircraft_type": "helicopter",
+      "special_rules": [
+        "Passengers 2"
+      ],
+      "passengers": 2,
+      "tactical": -1,
+      "terrain_dash": -1,
+      "cross_dash": -1,
+      "road_dash": -1,
+      "cross_skill": -1,
+      "courage": 4,
+      "morale": 3,
+      "skill": 4,
+      "is_hit_on": 3,
+      "save": 4,
+      "options": [
+        {
+          "label": "4x Mi-24 Hind",
+          "models": 4,
+          "transport_models": 0,
+          "points": 10,
+          "points_dynamic": 12,
+          "composition": [
+            {
+              "count": 4,
+              "name": "Mi-24 Hind"
+            }
+          ]
+        },
+        {
+          "label": "2x Mi-24 Hind",
+          "models": 2,
+          "transport_models": 0,
+          "points": 5,
+          "points_dynamic": 6,
+          "composition": [
+            {
+              "count": 2,
+              "name": "Mi-24 Hind"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": "12.7mm Yak-B Gatling gun",
+          "range_cm_min": 0,
+          "range_cm": 20,
+          "rof_static": 0,
+          "rof_moving": 3,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 5,
+          "firepower": 5,
+          "rules": [
+            "Anti-helicopter"
+          ]
+        },
+        {
+          "name": "57mm UB-32 rocket launcher",
+          "range_cm_min": 0,
+          "range_cm": 50,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": true,
+          "artillery": false,
+          "anti_tank": 3,
+          "firepower": 6,
+          "rules": [
+            "One Shot"
+          ]
+        },
+        {
+          "name": "AT-6 Spiral missile",
+          "range_cm_min": 20,
+          "range_cm": 50,
+          "rof_static": 0,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 23,
+          "firepower": 3,
+          "rules": [
+            "Guided",
+            "HEAT"
+          ]
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TCU124",
+      "name": "Mi-24 Hind Compañía de Aterrizaje de Asalto",
+      "nation": "Cuban",
+      "category": "ground",
+      "unit_type": "Infantry Attachment",
+      "special_rules": [
+        "Landing Company"
+      ],
+      "is_attachment": true,
+      "tactical": 20,
+      "terrain_dash": 20,
+      "cross_dash": 30,
+      "road_dash": 30,
+      "cross_skill": -1,
+      "courage": 4,
+      "morale": 3,
+      "rally": 4,
+      "skill": 4,
+      "assault": 5,
+      "counterattack": 4,
+      "is_hit_on": 3,
+      "save": 3,
+      "options": [
+        {
+          "label": "2x AKM team with RPG-18 anti-tank + 2x RPG-7 anti-tank team",
+          "models": 4,
+          "transport_models": 0,
+          "points": 1,
+          "points_dynamic": 1,
+          "composition": [
+            {
+              "count": 2,
+              "name": "AKM team with RPG-18 anti-tank"
+            },
+            {
+              "count": 2,
+              "name": "RPG-7 anti-tank team"
+            }
+          ]
+        },
+        {
+          "label": "4x AKM team with RPG-18 anti-tank + 4x RPG-7 anti-tank team",
+          "models": 8,
+          "transport_models": 0,
+          "points": 3,
+          "points_dynamic": 3,
+          "composition": [
+            {
+              "count": 4,
+              "name": "AKM team with RPG-18 anti-tank"
+            },
+            {
+              "count": 4,
+              "name": "RPG-7 anti-tank team"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": "AKM assault rifle team",
+          "range_cm_min": 0,
+          "range_cm": 20,
+          "rof_static": 3,
+          "rof_moving": 3,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 1,
+          "firepower": 6,
+          "rules": [
+            "Pinned ROF 1"
+          ]
+        },
+        {
+          "name": "RPG-18 anti-tank",
+          "range_cm_min": 0,
+          "range_cm": 20,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 14,
+          "firepower": 5,
+          "rules": [
+            "HEAT",
+            "Slow Firing"
+          ]
+        },
+        {
+          "name": "RPG-7 anti-tank team",
+          "range_cm_min": 0,
+          "range_cm": 30,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 17,
+          "firepower": 4,
+          "rules": [
+            "Assault +1",
+            "HEAT",
+            "Slow Firing"
+          ]
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TCU101",
+      "name": "T-62 Batallón De Tanques HQ",
+      "nation": "Cuban",
+      "category": "armored",
+      "unit_type": "Tank Formation",
+      "special_rules": [
+        "Infra-Red (IR)"
+      ],
+      "tactical": 25,
+      "terrain_dash": 35,
+      "cross_dash": 50,
+      "road_dash": 60,
+      "cross_skill": 4,
+      "courage": 3,
+      "morale": 2,
+      "remount": 4,
+      "skill": 3,
+      "assault": 5,
+      "counterattack": 3,
+      "is_hit_on": 3,
+      "armour_front": 13,
+      "armour_side": 9,
+      "armour_top": 2,
+      "options": [
+        {
+          "label": "1x T-62",
+          "models": 1,
+          "transport_models": 0,
+          "points": 1,
+          "points_dynamic": 1,
+          "composition": [
+            {
+              "count": 1,
+              "name": "T-62"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": "115mm 2A20 gun",
+          "range_cm_min": 0,
+          "range_cm": 80,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 21,
+          "firepower": 2,
+          "rules": [
+            "Brutal",
+            "Laser Rangefinder"
+          ]
+        },
+        {
+          "name": "12.7mm AA MG",
+          "range_cm_min": 0,
+          "range_cm": 50,
+          "rof_static": 3,
+          "rof_moving": 2,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 4,
+          "firepower": 5,
+          "rules": []
+        },
+        {
+          "name": "7.62mm MG",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 3,
+          "rof_moving": 3,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TCU102",
+      "name": "T-62 Compañía De Tanques",
+      "nation": "Cuban",
+      "category": "armored",
+      "unit_type": "Tank Unit",
+      "special_rules": [
+        "Infra-Red (IR)"
+      ],
+      "tactical": 25,
+      "terrain_dash": 35,
+      "cross_dash": 50,
+      "road_dash": 60,
+      "cross_skill": 4,
+      "courage": 4,
+      "morale": 3,
+      "remount": 4,
+      "skill": 4,
+      "assault": 5,
+      "counterattack": 4,
+      "is_hit_on": 3,
+      "armour_front": 13,
+      "armour_side": 9,
+      "armour_top": 2,
+      "options": [
+        {
+          "label": "7x T-62",
+          "models": 7,
+          "transport_models": 0,
+          "points": 11,
+          "points_dynamic": 11,
+          "composition": [
+            {
+              "count": 7,
+              "name": "T-62"
+            }
+          ]
+        },
+        {
+          "label": "8x T-62",
+          "models": 8,
+          "transport_models": 0,
+          "points": 13,
+          "points_dynamic": 13,
+          "composition": [
+            {
+              "count": 8,
+              "name": "T-62"
+            }
+          ]
+        },
+        {
+          "label": "9x T-62",
+          "models": 9,
+          "transport_models": 0,
+          "points": 15,
+          "points_dynamic": 15,
+          "composition": [
+            {
+              "count": 9,
+              "name": "T-62"
+            }
+          ]
+        },
+        {
+          "label": "10x T-62",
+          "models": 10,
+          "transport_models": 0,
+          "points": 17,
+          "points_dynamic": 17,
+          "composition": [
+            {
+              "count": 10,
+              "name": "T-62"
+            }
+          ]
+        },
+        {
+          "label": "5x T-62",
+          "models": 5,
+          "transport_models": 0,
+          "points": 7,
+          "points_dynamic": 7,
+          "composition": [
+            {
+              "count": 5,
+              "name": "T-62"
+            }
+          ]
+        },
+        {
+          "label": "6x T-62",
+          "models": 6,
+          "transport_models": 0,
+          "points": 9,
+          "points_dynamic": 9,
+          "composition": [
+            {
+              "count": 6,
+              "name": "T-62"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": "115mm 2A20 gun",
+          "range_cm_min": 0,
+          "range_cm": 80,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 21,
+          "firepower": 2,
+          "rules": [
+            "Brutal",
+            "Laser Rangefinder"
+          ]
+        },
+        {
+          "name": "12.7mm AA MG",
+          "range_cm_min": 0,
+          "range_cm": 50,
+          "rof_static": 3,
+          "rof_moving": 2,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 4,
+          "firepower": 5,
+          "rules": []
+        },
+        {
+          "name": "7.62mm MG",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 3,
+          "rof_moving": 3,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TCU103",
+      "name": "SU-100 Compañía De Tanques",
+      "nation": "Cuban",
+      "category": "armored",
+      "unit_type": "Tank Unit",
+      "special_rules": [],
+      "tactical": 25,
+      "terrain_dash": 35,
+      "cross_dash": 50,
+      "road_dash": 60,
+      "cross_skill": 5,
+      "courage": 4,
+      "morale": 3,
+      "remount": 4,
+      "skill": 4,
+      "assault": 6,
+      "counterattack": 5,
+      "is_hit_on": 3,
+      "armour_front": 7,
+      "armour_side": 5,
+      "armour_top": 1,
+      "options": [
+        {
+          "label": "5x SU-100",
+          "models": 5,
+          "transport_models": 0,
+          "points": 4,
+          "points_dynamic": 4,
+          "composition": [
+            {
+              "count": 5,
+              "name": "SU-100"
+            }
+          ]
+        },
+        {
+          "label": "6x SU-100",
+          "models": 6,
+          "transport_models": 0,
+          "points": 5,
+          "points_dynamic": 5,
+          "composition": [
+            {
+              "count": 6,
+              "name": "SU-100"
+            }
+          ]
+        },
+        {
+          "label": "7x SU-100",
+          "models": 7,
+          "transport_models": 0,
+          "points": 6,
+          "points_dynamic": 6,
+          "composition": [
+            {
+              "count": 7,
+              "name": "SU-100"
+            }
+          ]
+        },
+        {
+          "label": "8x SU-100",
+          "models": 8,
+          "transport_models": 0,
+          "points": 7,
+          "points_dynamic": 7,
+          "composition": [
+            {
+              "count": 8,
+              "name": "SU-100"
+            }
+          ]
+        },
+        {
+          "label": "9x SU-100",
+          "models": 9,
+          "transport_models": 0,
+          "points": 8,
+          "points_dynamic": 8,
+          "composition": [
+            {
+              "count": 9,
+              "name": "SU-100"
+            }
+          ]
+        },
+        {
+          "label": "10x SU-100",
+          "models": 10,
+          "transport_models": 0,
+          "points": 9,
+          "points_dynamic": 9,
+          "composition": [
+            {
+              "count": 10,
+              "name": "SU-100"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": "100mm D-10S gun",
+          "range_cm_min": 0,
+          "range_cm": 80,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 17,
+          "firepower": 2,
+          "rules": [
+            "Forward Firing",
+            "Slow Firing"
+          ]
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TCU105",
+      "name": "T-55 Compañía De Tanques",
+      "nation": "Cuban",
+      "category": "armored",
+      "unit_type": "Tank Unit",
+      "special_rules": [
+        "Infra-Red (IR)"
+      ],
+      "tactical": 25,
+      "terrain_dash": 35,
+      "cross_dash": 50,
+      "road_dash": 60,
+      "cross_skill": 4,
+      "courage": 4,
+      "morale": 3,
+      "remount": 4,
+      "skill": 4,
+      "assault": 5,
+      "counterattack": 4,
+      "is_hit_on": 3,
+      "armour_front": 13,
+      "armour_side": 9,
+      "armour_top": 2,
+      "options": [
+        {
+          "label": "8x T-55",
+          "models": 8,
+          "transport_models": 0,
+          "points": 10,
+          "points_dynamic": 10,
+          "composition": [
+            {
+              "count": 8,
+              "name": "T-55"
+            }
+          ]
+        },
+        {
+          "label": "9x T-55",
+          "models": 9,
+          "transport_models": 0,
+          "points": 12,
+          "points_dynamic": 12,
+          "composition": [
+            {
+              "count": 9,
+              "name": "T-55"
+            }
+          ]
+        },
+        {
+          "label": "10x T-55",
+          "models": 10,
+          "transport_models": 0,
+          "points": 13,
+          "points_dynamic": 13,
+          "composition": [
+            {
+              "count": 10,
+              "name": "T-55"
+            }
+          ]
+        },
+        {
+          "label": "5x T-55",
+          "models": 5,
+          "transport_models": 0,
+          "points": 5,
+          "points_dynamic": 5,
+          "composition": [
+            {
+              "count": 5,
+              "name": "T-55"
+            }
+          ]
+        },
+        {
+          "label": "6x T-55",
+          "models": 6,
+          "transport_models": 0,
+          "points": 7,
+          "points_dynamic": 7,
+          "composition": [
+            {
+              "count": 6,
+              "name": "T-55"
+            }
+          ]
+        },
+        {
+          "label": "7x T-55",
+          "models": 7,
+          "transport_models": 0,
+          "points": 8,
+          "points_dynamic": 8,
+          "composition": [
+            {
+              "count": 7,
+              "name": "T-55"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": "100mm D10-T gun (T-55)",
+          "range_cm_min": 0,
+          "range_cm": 80,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 17,
+          "firepower": 2,
+          "rules": [
+            "Slow Firing"
+          ]
+        },
+        {
+          "name": "12.7mm AA MG",
+          "range_cm_min": 0,
+          "range_cm": 50,
+          "rof_static": 3,
+          "rof_moving": 2,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 4,
+          "firepower": 5,
+          "rules": []
+        },
+        {
+          "name": "7.62mm MG",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 3,
+          "rof_moving": 3,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TCU107",
+      "name": "BMP-1 Compañía De Infantería",
+      "nation": "Cuban",
+      "category": "ground",
+      "unit_type": "Infantry Unit",
+      "special_rules": [],
+      "tactical": 20,
+      "terrain_dash": 20,
+      "cross_dash": 30,
+      "road_dash": 30,
+      "cross_skill": -1,
+      "courage": 4,
+      "morale": 3,
+      "rally": 4,
+      "skill": 4,
+      "assault": 5,
+      "counterattack": 4,
+      "is_hit_on": 3,
+      "save": 3,
+      "options": [
+        {
+          "label": "7x AKM team with RPG-18 anti-tank + 6x RPG-7 anti-tank team + 2x PKM LMG team + 9x BMP-1",
+          "models": 15,
+          "transport_models": 9,
+          "points": 14,
+          "points_dynamic": 14,
+          "composition": [
+            {
+              "count": 7,
+              "name": "AKM team with RPG-18 anti-tank"
+            },
+            {
+              "count": 6,
+              "name": "RPG-7 anti-tank team"
+            },
+            {
+              "count": 2,
+              "name": "PKM LMG team"
+            },
+            {
+              "count": 9,
+              "name": "BMP-1",
+              "unit_id": "TCU108"
+            }
+          ]
+        },
+        {
+          "label": "10x AKM team with RPG-18 anti-tank + 9x RPG-7 anti-tank team + 2x PKM LMG team + 12x BMP-1",
+          "models": 21,
+          "transport_models": 12,
+          "points": 19,
+          "points_dynamic": 19,
+          "composition": [
+            {
+              "count": 10,
+              "name": "AKM team with RPG-18 anti-tank"
+            },
+            {
+              "count": 9,
+              "name": "RPG-7 anti-tank team"
+            },
+            {
+              "count": 2,
+              "name": "PKM LMG team"
+            },
+            {
+              "count": 12,
+              "name": "BMP-1",
+              "unit_id": "TCU108"
+            }
+          ]
+        },
+        {
+          "label": "4x AKM team with RPG-18 anti-tank + 3x RPG-7 anti-tank team + 4x BMP-1",
+          "models": 7,
+          "transport_models": 4,
+          "points": 6,
+          "points_dynamic": 6,
+          "composition": [
+            {
+              "count": 4,
+              "name": "AKM team with RPG-18 anti-tank"
+            },
+            {
+              "count": 3,
+              "name": "RPG-7 anti-tank team"
+            },
+            {
+              "count": 4,
+              "name": "BMP-1",
+              "unit_id": "TCU108"
+            }
+          ]
+        }
+      ],
+      "upgrades": [
+        {
+          "text": "Add a AGS-17 grenade launcher team & BMP-1 for +1 point.",
+          "cost": 1,
+          "per_model": false
+        },
+        {
+          "text": "Add a SA-7 Grail AA missile team & BMP-1 for +1 point.",
+          "cost": 1,
+          "per_model": false
+        }
+      ],
+      "transport_id": "TCU108",
+      "transport_name": "BMP-1",
+      "transport_ids": [
+        "TCU108"
+      ],
+      "weapons": [
+        {
+          "name": "AKM assault rifle team",
+          "range_cm_min": 0,
+          "range_cm": 20,
+          "rof_static": 3,
+          "rof_moving": 3,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 1,
+          "firepower": 6,
+          "rules": [
+            "Pinned ROF 1"
+          ]
+        },
+        {
+          "name": "RPG-18 anti-tank",
+          "range_cm_min": 0,
+          "range_cm": 20,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 14,
+          "firepower": 5,
+          "rules": [
+            "HEAT",
+            "Slow Firing"
+          ]
+        },
+        {
+          "name": "RPG-7 anti-tank team",
+          "range_cm_min": 0,
+          "range_cm": 30,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 17,
+          "firepower": 4,
+          "rules": [
+            "Assault +1",
+            "HEAT",
+            "Slow Firing"
+          ]
+        },
+        {
+          "name": "PKM LMG team",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 7,
+          "rof_moving": 4,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": [
+            "Assault +1",
+            "Heavy Weapon"
+          ]
+        },
+        {
+          "name": "7.62mm MG",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 3,
+          "rof_moving": 3,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        },
+        {
+          "name": "73mm 2A28 gun",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 12,
+          "firepower": 3,
+          "rules": [
+            "HEAT"
+          ]
+        },
+        {
+          "name": "AT-3 Sagger missile",
+          "range_cm_min": 40,
+          "range_cm": 110,
+          "rof_static": 1,
+          "rof_moving": 0,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 19,
+          "firepower": 3,
+          "rules": [
+            "Guided",
+            "HEAT"
+          ]
+        },
+        {
+          "name": "AGS-17 grenade launcher team",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 9,
+          "rof_moving": 3,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 3,
+          "firepower": 6,
+          "rules": [
+            "Heavy Weapon"
+          ]
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TCU111",
+      "name": "BTR-60 Compañía De Infantería",
+      "nation": "Cuban",
+      "category": "ground",
+      "unit_type": "Infantry Unit",
+      "special_rules": [],
+      "tactical": 20,
+      "terrain_dash": 20,
+      "cross_dash": 30,
+      "road_dash": 30,
+      "cross_skill": -1,
+      "courage": 4,
+      "morale": 3,
+      "rally": 4,
+      "skill": 4,
+      "assault": 5,
+      "counterattack": 4,
+      "is_hit_on": 3,
+      "save": 3,
+      "options": [
+        {
+          "label": "7x AKM team with RPG-18 anti-tank + 6x RPG-7 anti-tank team + 1x PKM LMG team + 8x BTR-60",
+          "models": 14,
+          "transport_models": 8,
+          "points": 10,
+          "points_dynamic": 10,
+          "composition": [
+            {
+              "count": 7,
+              "name": "AKM team with RPG-18 anti-tank"
+            },
+            {
+              "count": 6,
+              "name": "RPG-7 anti-tank team"
+            },
+            {
+              "count": 1,
+              "name": "PKM LMG team"
+            },
+            {
+              "count": 8,
+              "name": "BTR-60",
+              "unit_id": "TCU112"
+            }
+          ]
+        },
+        {
+          "label": "10x AKM team with RPG-18 anti-tank + 9x RPG-7 anti-tank team + 1x PKM LMG team + 11x BTR-60",
+          "models": 20,
+          "transport_models": 11,
+          "points": 15,
+          "points_dynamic": 15,
+          "composition": [
+            {
+              "count": 10,
+              "name": "AKM team with RPG-18 anti-tank"
+            },
+            {
+              "count": 9,
+              "name": "RPG-7 anti-tank team"
+            },
+            {
+              "count": 1,
+              "name": "PKM LMG team"
+            },
+            {
+              "count": 11,
+              "name": "BTR-60",
+              "unit_id": "TCU112"
+            }
+          ]
+        },
+        {
+          "label": "4x AKM team with RPG-18 anti-tank + 3x RPG-7 anti-tank team + 4x BTR-60",
+          "models": 7,
+          "transport_models": 4,
+          "points": 5,
+          "points_dynamic": 5,
+          "composition": [
+            {
+              "count": 4,
+              "name": "AKM team with RPG-18 anti-tank"
+            },
+            {
+              "count": 3,
+              "name": "RPG-7 anti-tank team"
+            },
+            {
+              "count": 4,
+              "name": "BTR-60",
+              "unit_id": "TCU112"
+            }
+          ]
+        }
+      ],
+      "upgrades": [
+        {
+          "text": "Add a AGS-17 grenade launcher team & BTR-60 for +1 point.",
+          "cost": 1,
+          "per_model": false
+        },
+        {
+          "text": "Add a SA-7 Grail AA missile team & BTR-60 for +1 point.",
+          "cost": 1,
+          "per_model": false
+        },
+        {
+          "text": "Add up to 2 AT-3 Sagger missile teams, each with a BTR-60, for +2 points each.",
+          "cost": 2,
+          "per_model": true
+        }
+      ],
+      "transport_id": "TCU112",
+      "transport_name": "BTR-60",
+      "transport_ids": [
+        "TCU112"
+      ],
+      "weapons": [
+        {
+          "name": "AKM assault rifle team",
+          "range_cm_min": 0,
+          "range_cm": 20,
+          "rof_static": 3,
+          "rof_moving": 3,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 1,
+          "firepower": 6,
+          "rules": [
+            "Pinned ROF 1"
+          ]
+        },
+        {
+          "name": "RPG-18 anti-tank",
+          "range_cm_min": 0,
+          "range_cm": 20,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 14,
+          "firepower": 5,
+          "rules": [
+            "HEAT",
+            "Slow Firing"
+          ]
+        },
+        {
+          "name": "RPG-7 anti-tank team",
+          "range_cm_min": 0,
+          "range_cm": 30,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 17,
+          "firepower": 4,
+          "rules": [
+            "Assault +1",
+            "HEAT",
+            "Slow Firing"
+          ]
+        },
+        {
+          "name": "PKM LMG team",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 7,
+          "rof_moving": 4,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": [
+            "Assault +1",
+            "Heavy Weapon"
+          ]
+        },
+        {
+          "name": "14.5mm MG",
+          "range_cm_min": 0,
+          "range_cm": 50,
+          "rof_static": 3,
+          "rof_moving": 2,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 5,
+          "firepower": 5,
+          "rules": []
+        },
+        {
+          "name": "Additional 7.62mm MG",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        },
+        {
+          "name": "AGS-17 grenade launcher team",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 9,
+          "rof_moving": 3,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 3,
+          "firepower": 6,
+          "rules": [
+            "Heavy Weapon"
+          ]
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TCU109",
+      "name": "ZSU-23-4 Shilka Pelotón Antiaéreo",
+      "nation": "Cuban",
+      "category": "armored",
+      "unit_type": "Tank Unit",
+      "special_rules": [],
+      "tactical": 25,
+      "terrain_dash": 35,
+      "cross_dash": 50,
+      "road_dash": 60,
+      "cross_skill": 3,
+      "courage": 4,
+      "morale": 3,
+      "remount": 4,
+      "skill": 4,
+      "assault": 6,
+      "counterattack": 5,
+      "is_hit_on": 3,
+      "armour_front": 1,
+      "armour_side": 1,
+      "armour_top": 1,
+      "options": [
+        {
+          "label": "2x ZSU-23-4 Shilka",
+          "models": 2,
+          "transport_models": 0,
+          "points": 2,
+          "points_dynamic": 3,
+          "composition": [
+            {
+              "count": 2,
+              "name": "ZSU-23-4 Shilka"
+            }
+          ]
+        },
+        {
+          "label": "4x ZSU-23-4 Shilka",
+          "models": 4,
+          "transport_models": 0,
+          "points": 4,
+          "points_dynamic": 5,
+          "composition": [
+            {
+              "count": 4,
+              "name": "ZSU-23-4 Shilka"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": "23mm 2A7 AA gun",
+          "range_cm_min": 0,
+          "range_cm": 50,
+          "rof_static": 6,
+          "rof_moving": 4,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 6,
+          "firepower": 5,
+          "rules": [
+            "Dedicated AA",
+            "Radar"
+          ]
+        }
+      ],
+      "max_copies": 2,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TCU126",
+      "name": "ZSU-57-2 Pelotón Antiaéreo",
+      "nation": "Cuban",
+      "category": "armored",
+      "unit_type": "Tank Unit",
+      "special_rules": [],
+      "tactical": 25,
+      "terrain_dash": 35,
+      "cross_dash": 50,
+      "road_dash": 60,
+      "cross_skill": 3,
+      "courage": 4,
+      "morale": 3,
+      "remount": 4,
+      "skill": 4,
+      "assault": 6,
+      "counterattack": 5,
+      "is_hit_on": 3,
+      "armour_front": 2,
+      "armour_side": 1,
+      "armour_top": 0,
+      "options": [
+        {
+          "label": "2x ZSU-57-2",
+          "models": 2,
+          "transport_models": 0,
+          "points": 1,
+          "points_dynamic": 1,
+          "composition": [
+            {
+              "count": 2,
+              "name": "ZSU-57-2"
+            }
+          ]
+        },
+        {
+          "label": "4x ZSU-57-2",
+          "models": 4,
+          "transport_models": 0,
+          "points": 2,
+          "points_dynamic": 2,
+          "composition": [
+            {
+              "count": 4,
+              "name": "ZSU-57-2"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": "57mm Twin S-60 AA gun",
+          "range_cm_min": 0,
+          "range_cm": 60,
+          "rof_static": 3,
+          "rof_moving": 2,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 9,
+          "firepower": 4,
+          "rules": [
+            "Dedicated AA",
+            "Manual Tracking"
+          ]
+        }
+      ],
+      "max_copies": 2,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TCU127",
+      "name": "M53/59 Praga Pelotón Antiaéreo",
+      "nation": "Cuban",
+      "category": "armored",
+      "unit_type": "Tank Unit",
+      "special_rules": [],
+      "tactical": 25,
+      "terrain_dash": 25,
+      "cross_dash": 30,
+      "road_dash": 70,
+      "cross_skill": 5,
+      "courage": 4,
+      "morale": 3,
+      "remount": 4,
+      "skill": 4,
+      "assault": 6,
+      "counterattack": 5,
+      "is_hit_on": 3,
+      "armour_front": 1,
+      "armour_side": 1,
+      "armour_top": 0,
+      "options": [
+        {
+          "label": "2x M53/59 Praga",
+          "models": 2,
+          "transport_models": 0,
+          "points": 1,
+          "points_dynamic": 1,
+          "composition": [
+            {
+              "count": 2,
+              "name": "M53/59 Praga"
+            }
+          ]
+        },
+        {
+          "label": "4x M53/59 Praga",
+          "models": 4,
+          "transport_models": 0,
+          "points": 2,
+          "points_dynamic": 2,
+          "composition": [
+            {
+              "count": 4,
+              "name": "M53/59 Praga"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": "Twin 30mm vz. 53/59 AA gun",
+          "range_cm_min": 0,
+          "range_cm": 60,
+          "rof_static": 4,
+          "rof_moving": 2,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 7,
+          "firepower": 5,
+          "rules": [
+            "Dedicated AA",
+            "Manual Tracking"
+          ]
+        }
+      ],
+      "max_copies": 2,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TCU104",
+      "name": "T-55 Batallón De Tanques HQ",
+      "nation": "Cuban",
+      "category": "armored",
+      "unit_type": "Tank Formation",
+      "special_rules": [
+        "Infra-Red (IR)"
+      ],
+      "tactical": 25,
+      "terrain_dash": 35,
+      "cross_dash": 50,
+      "road_dash": 60,
+      "cross_skill": 4,
+      "courage": 3,
+      "morale": 2,
+      "remount": 4,
+      "skill": 3,
+      "assault": 5,
+      "counterattack": 3,
+      "is_hit_on": 3,
+      "armour_front": 13,
+      "armour_side": 9,
+      "armour_top": 2,
+      "options": [
+        {
+          "label": "1x T-55",
+          "models": 1,
+          "transport_models": 0,
+          "points": 1,
+          "points_dynamic": 1,
+          "composition": [
+            {
+              "count": 1,
+              "name": "T-55"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": "100mm D10-T gun (T-55)",
+          "range_cm_min": 0,
+          "range_cm": 80,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 17,
+          "firepower": 2,
+          "rules": [
+            "Slow Firing"
+          ]
+        },
+        {
+          "name": "12.7mm AA MG",
+          "range_cm_min": 0,
+          "range_cm": 50,
+          "rof_static": 3,
+          "rof_moving": 2,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 4,
+          "firepower": 5,
+          "rules": []
+        },
+        {
+          "name": "7.62mm MG",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 3,
+          "rof_moving": 3,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TCU106",
+      "name": "BMP-1 Batallón De Infantería HQ",
+      "nation": "Cuban",
+      "category": "ground",
+      "unit_type": "Infantry Formation",
+      "special_rules": [
+        "HQ Transport"
+      ],
+      "tactical": 20,
+      "terrain_dash": 20,
+      "cross_dash": 30,
+      "road_dash": 30,
+      "cross_skill": -1,
+      "courage": 3,
+      "morale": 2,
+      "rally": 3,
+      "skill": 3,
+      "assault": 5,
+      "counterattack": 3,
+      "is_hit_on": 3,
+      "save": 3,
+      "options": [
+        {
+          "label": "1x AKM assault rifle team + 1x BMP-1",
+          "models": 1,
+          "transport_models": 1,
+          "points": 1,
+          "points_dynamic": 1,
+          "composition": [
+            {
+              "count": 1,
+              "name": "AKM assault rifle team"
+            },
+            {
+              "count": 1,
+              "name": "BMP-1",
+              "unit_id": "TCU108"
+            }
+          ]
+        }
+      ],
+      "transport_id": "TCU108",
+      "transport_name": "BMP-1",
+      "transport_ids": [
+        "TCU108"
+      ],
+      "weapons": [
+        {
+          "name": "AKM assault rifle team",
+          "range_cm_min": 0,
+          "range_cm": 20,
+          "rof_static": 3,
+          "rof_moving": 3,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 1,
+          "firepower": 6,
+          "rules": [
+            "Pinned ROF 1"
+          ]
+        },
+        {
+          "name": "7.62mm MG",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 3,
+          "rof_moving": 3,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        },
+        {
+          "name": "73mm 2A28 gun",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 12,
+          "firepower": 3,
+          "rules": [
+            "HEAT"
+          ]
+        },
+        {
+          "name": "AT-3 Sagger missile",
+          "range_cm_min": 40,
+          "range_cm": 110,
+          "rof_static": 1,
+          "rof_moving": 0,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 19,
+          "firepower": 3,
+          "rules": [
+            "Guided",
+            "HEAT"
+          ]
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TCU110",
+      "name": "BTR-60 Batallón De Infantería HQ",
+      "nation": "Cuban",
+      "category": "ground",
+      "unit_type": "Infantry Formation",
+      "special_rules": [
+        "HQ Transport"
+      ],
+      "tactical": 20,
+      "terrain_dash": 20,
+      "cross_dash": 30,
+      "road_dash": 30,
+      "cross_skill": -1,
+      "courage": 3,
+      "morale": 2,
+      "rally": 3,
+      "skill": 3,
+      "assault": 5,
+      "counterattack": 3,
+      "is_hit_on": 3,
+      "save": 3,
+      "options": [
+        {
+          "label": "1x AKM team + 1x BTR-60",
+          "models": 1,
+          "transport_models": 1,
+          "points": 1,
+          "points_dynamic": 1,
+          "composition": [
+            {
+              "count": 1,
+              "name": "AKM team"
+            },
+            {
+              "count": 1,
+              "name": "BTR-60",
+              "unit_id": "TCU112"
+            }
+          ]
+        }
+      ],
+      "transport_id": "TCU112",
+      "transport_name": "BTR-60",
+      "transport_ids": [
+        "TCU112"
+      ],
+      "weapons": [
+        {
+          "name": "AKM assault rifle team",
+          "range_cm_min": 0,
+          "range_cm": 20,
+          "rof_static": 3,
+          "rof_moving": 3,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 1,
+          "firepower": 6,
+          "rules": [
+            "Pinned ROF 1"
+          ]
+        },
+        {
+          "name": "14.5mm MG",
+          "range_cm_min": 0,
+          "range_cm": 50,
+          "rof_static": 3,
+          "rof_moving": 2,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 5,
+          "firepower": 5,
+          "rules": []
+        },
+        {
+          "name": "Additional 7.62mm MG",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TCU108",
+      "name": "Cuban Revolutionary Armed Forces BMP-1 Transport",
+      "nation": "Cuban",
+      "category": "armored",
+      "unit_type": "Tank Attachment",
+      "special_rules": [
+        "Amphibious",
+        "Infra-Red (IR)",
+        "Passengers 2"
+      ],
+      "is_attachment": true,
+      "passengers": 2,
+      "tactical": 25,
+      "terrain_dash": 40,
+      "cross_dash": 70,
+      "road_dash": 80,
+      "cross_skill": 3,
+      "courage": 4,
+      "morale": 3,
+      "remount": 4,
+      "skill": 4,
+      "assault": 5,
+      "counterattack": 4,
+      "is_hit_on": 3,
+      "armour_front": 2,
+      "armour_side": 2,
+      "armour_top": 1,
+      "options": [],
+      "weapons": [
+        {
+          "name": "7.62mm MG",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 3,
+          "rof_moving": 3,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        },
+        {
+          "name": "73mm 2A28 gun",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 12,
+          "firepower": 3,
+          "rules": [
+            "HEAT"
+          ]
+        },
+        {
+          "name": "AT-3 Sagger missile",
+          "range_cm_min": 40,
+          "range_cm": 110,
+          "rof_static": 1,
+          "rof_moving": 0,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 19,
+          "firepower": 3,
+          "rules": [
+            "Guided",
+            "HEAT"
+          ]
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TCU112",
+      "name": "Cuban Revolutionary Armed Forces BTR-60 Transport",
+      "nation": "Cuban",
+      "category": "armored",
+      "unit_type": "Tank Attachment",
+      "special_rules": [
+        "Amphibious",
+        "Passengers 2"
+      ],
+      "is_attachment": true,
+      "passengers": 2,
+      "tactical": 25,
+      "terrain_dash": 25,
+      "cross_dash": 40,
+      "road_dash": 90,
+      "cross_skill": 4,
+      "courage": 4,
+      "morale": 3,
+      "remount": 4,
+      "skill": 4,
+      "assault": 6,
+      "counterattack": 5,
+      "is_hit_on": 3,
+      "armour_front": 1,
+      "armour_side": 0,
+      "armour_top": 0,
+      "options": [],
+      "weapons": [
+        {
+          "name": "14.5mm MG",
+          "range_cm_min": 0,
+          "range_cm": 50,
+          "rof_static": 3,
+          "rof_moving": 2,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 5,
+          "firepower": 5,
+          "rules": []
+        },
+        {
+          "name": "Additional 7.62mm MG",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    }
+  ]
+}

@@ -40,6 +40,25 @@ CONSTANT_TEXTS = [
     "Build the armies of 2 to 8 players", "Run the battle step by step", "Try any rule with two test units",
     "Game options (dice input ...), language and title picture", "Delete card", "Delete", "Restore original",
     "Every card of every nation", "Edit armies", "Test settings",
+    # MainMenu._big_button / ExportDialog._row button texts (passed as later arguments)
+    "Import, export and print", "Print cards and 3D tokens, model lists, .zip backups, imports and new nations", "Close the program",
+    "Print cards...", "3D print tokens...", "Model list...", "Export unit data...", "Export card pictures...",
+    "Export saved armies...", "Armoured", "Exit",
+    "Export unit data", "Export card pictures", "Export saved armies",   # ExportDialog.ZIP_*_TITLES
+    "Import unit data", "Import card pictures", "Import saved armies", "Import saved armies...", "Import army file...", "Export army file...",
+    "Import unit data...", "Import card pictures...", "Import cards...", "New nation...",
+    # AppSettings.DISPLAY_MODES and ProgramFolders.list (texts in constants / dictionaries)
+    "Windowed", "Windowed, maximised", "Fullscreen windowed (borderless)", "Fullscreen (exclusive)",
+    "Program", "Where the program itself is.", "Unit data", "Cards, your own cards, formations and added nations, one folder per nation.",
+    "Saved armies", "One file per saved army.", "Card pictures", "Pictures named after the card id, like TU102.png.",
+    "Model icons", "Icons of the models in battle.", "Flags and emblems", "Used on printed cards and in the program.",
+    "Settings and logs", "settings.cfg, the title picture and the run logs (logs/godot.log).",
+    # BattleScreen admin mode (_admin_check / _admin_button texts, model states in the log)
+    "Moved", "Shot", "Pinned", "Kill all", "Revive all", "Destroyed", "OK", "Bailed out",
+    # RuleLibrary menus: special rule categories (Lang.t(category) in build_model)
+    "Weapon", "Equipment", "Ability", "Other",
+    # CoreRulesDB.table_bbcode column headings (data/rules/core_rules.json "columns")
+    "Terrain", "Going", "Dash speed", "Height", "Bulletproof Cover", "Notes",
     # nation labels (RulesDB.nation_label; the nation filter shows the raw names, hence EastGerman / WestGerman)
     "American", "ANZAC", "Belgian", "British", "Canadian", "Cuban", "Czechoslovak", "Danish", "Dutch", "East German", "EastGerman", "Finnish", "France", "Iranian", "Iraqi", "Israeli", "Norwegian", "Polish", "Soviet", "Swedish", "Syrian", "West German", "WestGerman",
 ]
@@ -70,7 +89,7 @@ def scan():
                 continue
             found.setdefault(s, f.name)
         # lists of shown names kept in constants (step names, move kinds, orders, headings, menu sections and hints)
-        for m in re.finditer(r'const (?:SECTIONS|PHASE_NAMES|MOVE_NAMES|STEPS|HEADERS|ORDERS|HINTS)\s*:?=\s*([\[{])', text):
+        for m in re.finditer(r'const (?:SECTIONS|PHASE_NAMES|MOVE_NAMES|STEPS|STEP_NAMES|HEADERS|ORDERS|HINTS)\s*:?=\s*([\[{])', text):
             close = "]" if m.group(1) == "[" else "}"
             depth, j = 0, m.start(1)
             while j < len(text):

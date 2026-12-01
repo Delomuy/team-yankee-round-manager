@@ -95,6 +95,19 @@ static func build() -> Theme:
 	t.set_color("font_hovered_color", "ItemList", INK)
 	t.set_color("font_hovered_selected_color", "ItemList", INK)
 	t.set_color("guide_color", "ItemList", Color(0, 0, 0, 0.08))
+	# Tree (the Rules section's menu): same look as ItemList
+	t.set_stylebox("panel", "Tree", box(FIELD, EDGE, 1, 4, 4, 4))
+	t.set_stylebox("focus", "Tree", box(CLEAR, RED, 1, 4, 0, 0))
+	t.set_stylebox("selected", "Tree", box(Color(0.88, 0.66, 0.05, 0.45), CLEAR, 0, 3, 4, 2))
+	t.set_stylebox("selected_focus", "Tree", box(Color(0.88, 0.66, 0.05, 0.6), CLEAR, 0, 3, 4, 2))
+	t.set_stylebox("hovered", "Tree", box(Color(0, 0, 0, 0.06), CLEAR, 0, 3, 4, 2))
+	t.set_color("font_color", "Tree", INK)
+	t.set_color("font_selected_color", "Tree", INK)
+	t.set_color("font_hovered_color", "Tree", INK)
+	t.set_color("font_hovered_selected_color", "Tree", INK)
+	t.set_color("children_hl_line_color", "Tree", Color(0, 0, 0, 0.25))
+	t.set_color("relationship_line_color", "Tree", Color(0, 0, 0, 0.25))
+	t.set_color("guide_color", "Tree", Color(0, 0, 0, 0.08))
 
 	# ---- tabs
 	t.set_stylebox("panel", "TabContainer", box(CLEAR, CLEAR, 0, 0, 8, 8))

@@ -1,0 +1,375 @@
+{
+  "_help": [
+    "One file per nation: data/<prefix>/<prefix>_formation_data.json, in the nation's folder next to its unit file (us, ussr, wgermany ...).",
+    "nation: exactly the nation name used in the unit file (American, Soviet, WestGerman, British ...).",
+    "formations: one entry per formation.",
+    "Formations can be made and changed in the program (main menu > Formations), which rewrites this file.",
+    "  id: any unique text (used inside saved armies). name: shown in the army editor. hq: card id of the HQ unit.",
+    "  division: the division the formation belongs to (e.g. 228th Guards); optional.",
+    "  slots: the boxes of the formation diagram, in order. Each slot holds ONE unit.",
+    "    id: unique inside the formation (used by 'exclusive'). group: the small heading of the box (Infantry, Armour, Red Banner ...).",
+    "    compulsory: true = black box (must be filled to field the formation), false = grey box (optional).",
+    "    units: the card ids that may fill the slot. Several ids = the OR choices of the diagram (pick one).",
+    "    A unit that can be taken three times is three slots (see company_1 .. company_3).",
+    "  exclusive: lists of slot ids of which only ONE may be filled, e.g. [[\"recon\", \"anti_tank\"]] = recon OR anti-tank.",
+    "Units inside a formation do not count towards the unit limits of the army; the slots are the limit.",
+    "Fields starting with _ are ignored."
+  ],
+  "nation": "Cuban",
+  "formations": [
+    {
+      "id": "cuba_tcu101",
+      "name": "T-62 Batallón De Tanques",
+      "division": "",
+      "hq": "TCU101",
+      "slots": [
+        {
+          "id": "armour_2",
+          "group": "Armour",
+          "compulsory": true,
+          "units": [
+            "TCU102"
+          ]
+        },
+        {
+          "id": "armour_3",
+          "group": "Armour",
+          "compulsory": true,
+          "units": [
+            "TCU102"
+          ]
+        },
+        {
+          "id": "armour_4",
+          "group": "Armour",
+          "compulsory": false,
+          "units": [
+            "TCU102",
+            "TCU103",
+            "TCU105"
+          ]
+        },
+        {
+          "id": "infantry_5",
+          "group": "Infantry",
+          "compulsory": false,
+          "units": [
+            "TCU107",
+            "TCU111"
+          ]
+        },
+        {
+          "id": "recon_6",
+          "group": "Recon",
+          "compulsory": false,
+          "units": [
+            "TCU114",
+            "TCU115"
+          ]
+        },
+        {
+          "id": "artillery_7",
+          "group": "Artillery",
+          "compulsory": false,
+          "units": [
+            "TCU119"
+          ]
+        },
+        {
+          "id": "anti_aircraft_8",
+          "group": "Anti-Aircraft",
+          "compulsory": false,
+          "units": [
+            "TCU116",
+            "TCU117"
+          ]
+        },
+        {
+          "id": "anti_aircraft_9",
+          "group": "Anti-Aircraft",
+          "compulsory": false,
+          "units": [
+            "TCU109",
+            "TCU126",
+            "TCU127"
+          ]
+        }
+      ],
+      "exclusive": [],
+      "_source": "fowlist.com (tools/fetch_fowlist.py)",
+      "_fowlist": {
+        "code": "TCU101",
+        "book": "Red Dawn: Cuban Forces"
+      }
+    },
+    {
+      "id": "cuba_tcu104",
+      "name": "T-55 Batallón De Tanques",
+      "division": "",
+      "hq": "TCU104",
+      "slots": [
+        {
+          "id": "armour_2",
+          "group": "Armour",
+          "compulsory": true,
+          "units": [
+            "TCU105"
+          ]
+        },
+        {
+          "id": "armour_3",
+          "group": "Armour",
+          "compulsory": true,
+          "units": [
+            "TCU105"
+          ]
+        },
+        {
+          "id": "armour_4",
+          "group": "Armour",
+          "compulsory": false,
+          "units": [
+            "TCU102",
+            "TCU103",
+            "TCU105"
+          ]
+        },
+        {
+          "id": "infantry_5",
+          "group": "Infantry",
+          "compulsory": false,
+          "units": [
+            "TCU107",
+            "TCU111"
+          ]
+        },
+        {
+          "id": "recon_6",
+          "group": "Recon",
+          "compulsory": false,
+          "units": [
+            "TCU114",
+            "TCU115"
+          ]
+        },
+        {
+          "id": "artillery_7",
+          "group": "Artillery",
+          "compulsory": false,
+          "units": [
+            "TCU119"
+          ]
+        },
+        {
+          "id": "anti_aircraft_8",
+          "group": "Anti-Aircraft",
+          "compulsory": false,
+          "units": [
+            "TCU116",
+            "TCU117"
+          ]
+        },
+        {
+          "id": "anti_aircraft_9",
+          "group": "Anti-Aircraft",
+          "compulsory": false,
+          "units": [
+            "TCU109",
+            "TCU126",
+            "TCU127"
+          ]
+        }
+      ],
+      "exclusive": [],
+      "_source": "fowlist.com (tools/fetch_fowlist.py)",
+      "_fowlist": {
+        "code": "TCU104",
+        "book": "Red Dawn: Cuban Forces"
+      }
+    },
+    {
+      "id": "cuba_tcu106",
+      "name": "BMP Batallón De Infantería",
+      "division": "",
+      "hq": "TCU106",
+      "slots": [
+        {
+          "id": "infantry_2",
+          "group": "Infantry",
+          "compulsory": true,
+          "units": [
+            "TCU107"
+          ]
+        },
+        {
+          "id": "infantry_3",
+          "group": "Infantry",
+          "compulsory": true,
+          "units": [
+            "TCU107"
+          ]
+        },
+        {
+          "id": "infantry_4",
+          "group": "Infantry",
+          "compulsory": false,
+          "units": [
+            "TCU107"
+          ]
+        },
+        {
+          "id": "recon_5",
+          "group": "Recon",
+          "compulsory": false,
+          "units": [
+            "TCU114",
+            "TCU115"
+          ]
+        },
+        {
+          "id": "anti_aircraft_6",
+          "group": "Anti-Aircraft",
+          "compulsory": false,
+          "units": [
+            "TCU116",
+            "TCU117"
+          ]
+        },
+        {
+          "id": "armour_7",
+          "group": "Armour",
+          "compulsory": false,
+          "units": [
+            "TCU102",
+            "TCU103",
+            "TCU105"
+          ]
+        },
+        {
+          "id": "anti_aircraft_8",
+          "group": "Anti-Aircraft",
+          "compulsory": false,
+          "units": [
+            "TCU109",
+            "TCU126",
+            "TCU127"
+          ]
+        },
+        {
+          "id": "anti_tank_9",
+          "group": "Anti-Tank",
+          "compulsory": false,
+          "units": [
+            "TCU118"
+          ]
+        },
+        {
+          "id": "artillery_10",
+          "group": "Artillery",
+          "compulsory": false,
+          "units": [
+            "TCU119"
+          ]
+        }
+      ],
+      "exclusive": [],
+      "_source": "fowlist.com (tools/fetch_fowlist.py)",
+      "_fowlist": {
+        "code": "TCU106",
+        "book": "Red Dawn: Cuban Forces"
+      }
+    },
+    {
+      "id": "cuba_tcu110",
+      "name": "BTR-60 Batallón De Infantería",
+      "division": "",
+      "hq": "TCU110",
+      "slots": [
+        {
+          "id": "infantry_2",
+          "group": "Infantry",
+          "compulsory": true,
+          "units": [
+            "TCU111"
+          ]
+        },
+        {
+          "id": "infantry_3",
+          "group": "Infantry",
+          "compulsory": true,
+          "units": [
+            "TCU111"
+          ]
+        },
+        {
+          "id": "infantry_4",
+          "group": "Infantry",
+          "compulsory": false,
+          "units": [
+            "TCU111"
+          ]
+        },
+        {
+          "id": "recon_5",
+          "group": "Recon",
+          "compulsory": false,
+          "units": [
+            "TCU114",
+            "TCU115"
+          ]
+        },
+        {
+          "id": "anti_aircraft_6",
+          "group": "Anti-Aircraft",
+          "compulsory": false,
+          "units": [
+            "TCU116",
+            "TCU117"
+          ]
+        },
+        {
+          "id": "armour_7",
+          "group": "Armour",
+          "compulsory": false,
+          "units": [
+            "TCU102",
+            "TCU103",
+            "TCU105"
+          ]
+        },
+        {
+          "id": "anti_aircraft_8",
+          "group": "Anti-Aircraft",
+          "compulsory": false,
+          "units": [
+            "TCU109",
+            "TCU126",
+            "TCU127"
+          ]
+        },
+        {
+          "id": "anti_tank_9",
+          "group": "Anti-Tank",
+          "compulsory": false,
+          "units": [
+            "TCU118"
+          ]
+        },
+        {
+          "id": "artillery_10",
+          "group": "Artillery",
+          "compulsory": false,
+          "units": [
+            "TCU119"
+          ]
+        }
+      ],
+      "exclusive": [],
+      "_source": "fowlist.com (tools/fetch_fowlist.py)",
+      "_fowlist": {
+        "code": "TCU110",
+        "book": "Red Dawn: Cuban Forces"
+      }
+    }
+  ]
+}

@@ -20,7 +20,7 @@
     {
       "id": "swedish_pbv_302_armoured_rifle_company",
       "name": "Pbv 302 Armoured Rifle Company",
-      "division": "",
+      "division": "7. PANSARBRIGADEN",
       "hq": "TSV103",
       "slots": [
         {
@@ -100,7 +100,7 @@
     {
       "id": "swedish_strv_103_s_tank_tank_company",
       "name": "Strv 103 S-Tank Tank Company",
-      "division": "",
+      "division": "7. PANSARBRIGADEN",
       "hq": "TSV101",
       "slots": [
         {
@@ -162,7 +162,7 @@
     {
       "id": "swedish_strv_104_centurion_tank_company",
       "name": "Strv 104 Centurion Tank Company",
-      "division": "",
+      "division": "26. PANSARBRIGADEN",
       "hq": "TSV107",
       "slots": [
         {

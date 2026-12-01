@@ -124,7 +124,7 @@ func open_preview(formation_id: String) -> void:
 func open_army(army: Army, preview: bool) -> void:
 	_army = army
 	_preview = preview
-	_back_btn.text = "< Back" if preview else "< Back to armies"
+	_back_btn.text = "< Back to the formations" if preview else "< Back to armies"
 	_edit_btn.visible = preview
 	_clear_btn.visible = preview
 	_army.use_formations = true
@@ -132,7 +132,7 @@ func open_army(army: Army, preview: bool) -> void:
 	_form_opt.clear()
 	_form_ids.clear()
 	for f: FormationData in FormationDB.for_nation(_army.nation):
-		_form_opt.add_item(f.full_name())
+		UIUtil.add_formation_item(_form_opt, f)
 		_form_ids.append(f.id)
 	var current: FormationData = _army.main_formation()
 	if current == null and not _form_ids.is_empty():
@@ -156,7 +156,7 @@ func refresh() -> void:
 	_title.text = (Lang.t("%s  -  formation preview") % RulesDB.nation_label(_army.nation)) if _preview else Lang.t("%s  -  formation") % _army.army_name
 	if f == null:
 		_points.text = ""
-		_problems.text = Lang.t("There are no formations for %s yet (Formations section).") % RulesDB.nation_label(_army.nation)
+		_problems.text = Lang.t("There are no formations for %s yet (Unit library > Formations).") % RulesDB.nation_label(_army.nation)
 		return
 	_points.text = (Lang.t("Chosen: %d pts") % _army.formation_points(key)) if _preview else \
 			Lang.t("Formation %d pts   Army %d pts") % [_army.formation_points(key), _army.total_points()]
@@ -178,7 +178,7 @@ func refresh() -> void:
 func _slot_column(key: String, slot_id: String, group: String, choices: PackedStringArray, compulsory: bool, tag: String) -> Control:
 	var v: VBoxContainer = UIUtil.vbox(4)
 	v.add_child(UIUtil.bold_label(group.to_upper(), 12, UIUtil.INK))
-	v.add_child(UIUtil.label(tag, Color(0.35, 0.35, 0.35)))
+	v.add_child(UIUtil.label(tag, UIUtil.MUTED))
 	var e: ArmyEntry = _army.slot_entry(key, slot_id)
 	var featured: String = _featured(key, slot_id, choices, e)
 	for i in choices.size():
@@ -303,7 +303,7 @@ func _missing_card(uid: String) -> Control:
 	var p: PanelContainer = PanelContainer.new()
 	p.add_theme_stylebox_override("panel", AppTheme.box(Color(0.85, 0.84, 0.80), Color(0.6, 0.6, 0.6), 2, 9, 8, 8))
 	p.custom_minimum_size = CARD
-	var l: Label = UIUtil.label(Lang.t("%s\n\nno card in the unit data yet") % uid, Color(0.4, 0.4, 0.4))
+	var l: Label = UIUtil.label(Lang.t("%s\n\nno card in the unit data yet") % uid, UIUtil.MUTED)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

@@ -234,13 +234,17 @@ func _heading() -> Control:
 	v.add_child(_label(unit.display_name.to_upper(), 26, Color.WHITE, true))
 	v.add_child(_label("%s  -  %s" % [String(unit.id), RulesDB.nation_label(unit.nation)], 12, Color(1, 1, 1, 0.7)))
 	var icon: Texture2D = PrintAssets.emblem_icon(unit.nation, 128)     # the nation's emblem on both sides, as printed
-	if icon == null:
+	var right: Texture2D = PrintAssets.hq_icon(128) if unit.is_hq() else null   # HQ cards: the HQ emblem on the right
+	if right == null:
+		right = icon
+	if icon == null and right == null:
 		return _panel(_style(_color, CLEAR, 0, 10, 8, 6), v)
 	var h: HBoxContainer = UIUtil.hbox(10)
-	h.add_child(UIUtil.emblem_rect(icon, 60))
+	if icon != null:
+		h.add_child(UIUtil.emblem_rect(icon, 60))
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	h.add_child(v)
-	h.add_child(UIUtil.emblem_rect(icon, 60))
+	h.add_child(UIUtil.emblem_rect(right, 60))
 	return _panel(_style(_color, CLEAR, 0, 10, 8, 6), h)
 
 
@@ -389,7 +393,170 @@ func _rule_links() -> PackedStringArray:
 	return out
 
 
+## The card's 3D model when it has one (CardModels; turned with the mouse), else its picture.
 func _picture() -> Control:
+	if ModelView.available() and CardModels.has_model(String(unit.id)):
+		return _model_picture()
+	return _flat_picture()
+
+
+## The card picture (the default), and the live 3D model in its place once "3D model" is pressed (made then:
+## nothing is loaded before). The buttons - "3D model" / "Picture", "Render picture", "Export 3D print..."
+## (PrintExport), "3D view..." (ModelViewerDialog: bigger, with the camera / light settings) - go beside the
+## window's Close button (_dock_buttons); without such a window (not shown in a dialog) they stay under the picture.
+func _model_picture() -> Control:
+	var id: String = String(unit.id)
+	var stack: Control = Control.new()
+	stack.custom_minimum_size = Vector2(260, 200)
+	stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	stack.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	var pic: TextureRect = TextureRect.new()                    # the card picture (shown first)
+	pic.texture = CardImages.get_texture(id)
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	pic.set_anchors_preset(Control.PRESET_FULL_RECT)
+	UIUtil.round_texture(pic, 6.0)
+	stack.add_child(pic)
+	var none: Label = _label("No picture yet", 12, Color(0.45, 0.45, 0.45))
+	none.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	none.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	none.set_anchors_preset(Control.PRESET_FULL_RECT)
+	none.visible = pic.texture == null
+	stack.add_child(none)
+	var column: VBoxContainer = UIUtil.vbox(4)
+	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	column.add_child(stack)
+	var bar: HFlowContainer = HFlowContainer.new()              # used only when there is no Close button to join
+	bar.add_theme_constant_override("h_separation", 4)
+	bar.add_theme_constant_override("v_separation", 4)
+	bar.alignment = FlowContainer.ALIGNMENT_END
+	var state: Dictionary = {"view": null, "picker": null}     # the 3D view and its team picker, made on demand
+	var swap: Button = Button.new()
+	swap.text = "3D model"
+	swap.tooltip_text = "Show the card's 3D model instead of its picture (and back)"
+	swap.focus_mode = Control.FOCUS_NONE
+	swap.pressed.connect(func() -> void:
+		var view: ModelView = state["view"]
+		if view == null:                                       # first time: the live view (loads the model now)
+			view = ModelView.new().setup(id)
+			view.set_anchors_preset(Control.PRESET_FULL_RECT)   # anchored, not in a container: see ModelView.framed
+			stack.add_child(view)
+			state["view"] = view
+			var picker: OptionButton = ModelView.team_picker(view)   # infantry: which team option is on the base
+			if picker != null:
+				UIUtil.narrow(picker, 0.0)
+				picker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+				column.add_child(picker)
+				column.move_child(picker, 1)
+				state["picker"] = picker
+			view.visible = false
+		var show_3d: bool = not view.visible
+		view.visible = show_3d
+		pic.visible = not show_3d
+		none.visible = not show_3d and pic.texture == null
+		if state["picker"] != null:
+			(state["picker"] as Control).visible = show_3d
+		swap.text = "Picture" if show_3d else "3D model")
+	bar.add_child(swap)
+	var render: Button = Button.new()
+	render.text = "Render picture"
+	render.tooltip_text = "Make the card's picture from its 3D model: the card's own camera angle, sky and ground, " \
+			+ "with the turret, gun, team and soldiers as set now (replaces the card's current picture)"
+	render.focus_mode = Control.FOCUS_NONE
+	render.pressed.connect(func() -> void:
+		var go: Callable = func() -> void: _render_picture(render, pic, none)
+		if pic.texture != null:
+			UIUtil.confirm(self, "Render picture", Lang.t("Replace the picture of %s with a new render of its 3D model?")
+					% unit.display_name, "Replace", go)
+		else:
+			go.call())
+	bar.add_child(render)
+	var printing: Button = Button.new()
+	printing.text = "Export 3D print..."
+	printing.tooltip_text = "Save the 3D models (no paint) in a .zip named after the unit: the vehicle and the " \
+			+ "infantry bases in a .3mf for filament printing, every different infantryman as an .obj for resin printing"
+	printing.focus_mode = Control.FOCUS_NONE
+	printing.pressed.connect(func() -> void: PrintExport.ask_and_export(self, unit, printing))
+	bar.add_child(printing)
+	var big: Button = Button.new()
+	big.text = "3D view..."
+	big.tooltip_text = "Bigger 3D view with the camera angle, light and other settings"
+	big.focus_mode = Control.FOCUS_NONE
+	big.pressed.connect(func() -> void: ModelViewerDialog.open(self, unit))
+	bar.add_child(big)
+	column.add_child(bar)
+	_picture_bar = bar
+	var holder: PanelContainer = _framed(column, 8, 2, 2)
+	holder.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	return holder
+
+
+var _picture_bar: HFlowContainer = null       # the picture buttons (moved beside the window's Close button)
+var _docked: Array = []                       # those buttons while they are in the window's button row
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_ENTER_TREE:
+		_dock_buttons.call_deferred()
+	elif what == NOTIFICATION_PREDELETE:
+		_undock_buttons()
+
+
+## Moves the picture buttons into the button row of the window the sheet is shown in, before its Close button.
+func _dock_buttons() -> void:
+	if _picture_bar == null or not is_instance_valid(_picture_bar) or not is_inside_tree() or not _docked.is_empty():
+		return
+	var dlg: AcceptDialog = null
+	var n: Node = get_parent()
+	while n != null:
+		if n is AcceptDialog:
+			dlg = n
+			break
+		n = n.get_parent()
+	if dlg == null:
+		return
+	var ok: Button = dlg.get_ok_button()
+	var row: Node = ok.get_parent()
+	var at: int = ok.get_index()
+	for b: Node in _picture_bar.get_children():
+		_picture_bar.remove_child(b)
+		row.add_child(b)
+		row.move_child(b, at)
+		at += 1
+		_docked.append(b)
+	_picture_bar.visible = false
+
+
+## The buttons go with the sheet (the card window draws a new sheet for another card in the same window).
+func _undock_buttons() -> void:
+	for b: Variant in _docked:
+		if is_instance_valid(b):
+			(b as Node).queue_free()
+	_docked.clear()
+
+
+## "Render picture": renders the card picture from the 3D model (ModelView.render_picture), saves it as the card's
+## picture (CardImages.set_image_data) and shows it in `pic`.
+func _render_picture(button: Button, pic: TextureRect, none: Control) -> void:
+	button.disabled = true
+	button.text = "Rendering..."
+	var id: String = String(unit.id)
+	ModelView.render_picture(id, self, func(img: Image) -> void:
+		if not is_instance_valid(button):
+			if img != null:                          # the window was closed meanwhile: still keep the picture
+				CardImages.set_image_data(id, img)
+			return
+		button.disabled = false
+		button.text = "Render picture"
+		var err: Error = CardImages.set_image_data(id, img) if img != null else ERR_CANT_CREATE
+		if err != OK:
+			UIUtil.message(self, "Render picture", Lang.t("Could not make the picture (error %d).") % err)
+			return
+		pic.texture = CardImages.get_texture(id)
+		none.visible = pic.visible and pic.texture == null)
+
+
+func _flat_picture() -> Control:
 	var content: Control
 	var tex: Texture2D = CardImages.get_texture(String(unit.id))
 	if tex != null:
@@ -467,9 +634,19 @@ func _armour_box() -> Control:
 	grid.add_theme_constant_override("v_separation", 2)
 	for h in ["Front", "Side", "Top"]:
 		grid.add_child(_cell(_label(String(h).to_upper(), 11, Color.WHITE, true), _color, true))
-	for a in [unit.get("armour_front"), unit.get("armour_side"), unit.get("armour_top")]:
-		grid.add_child(_cell(_label(str(a), 16, INK, true), PAPER, true))
+	# like the official force builder: one line per armour type inside each cell, the short name before the Front
+	# value ("M1 18" / "IPM1 19", then "8" / "10")
+	var cols: Array = ArmoredUnitData.armour_columns(unit)
+	var lines: int = (cols[0] as PackedStringArray).size()
+	for c: PackedStringArray in cols:
+		grid.add_child(_cell(_label("\n".join(c), 16 if lines < 2 else 14, INK, true), PAPER, true))
 	v.add_child(grid)
+	var notes: String = ArmoredUnitData.armour_rules_note(unit)
+	if notes != "":
+		var note: Label = _label(notes, 10, Color.WHITE, true)
+		note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		note.custom_minimum_size = Vector2(120, 0)
+		v.add_child(note)
 	return _panel(_style(_color, _color, 2, 10, 4, 4), v)
 
 

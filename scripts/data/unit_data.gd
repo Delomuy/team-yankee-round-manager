@@ -26,6 +26,9 @@ const AUTO := -1
 @export var exclusive_with: PackedStringArray = []
 ## true = the unit can only be taken inside a formation (an army that does not use formations cannot take it).
 @export var formation_only: bool = false
+## true = an HQ (commander) card: leads a formation, HQ emblem, acts last. Chosen in the card editor ("hq" in the
+## unit JSON); a card without the field gets guess_hq() when it is loaded.
+@export var hq: bool = false
 
 ## Ways this unit can be bought (size or composition), each with its own points cost.
 @export var options: Array[UnitOption] = []
@@ -63,11 +66,16 @@ const AUTO := -1
 @export var special_rules: PackedStringArray = []
 
 
-## An HQ (commander) card: the card type is "Tank Formation" / "Infantry Formation" (also the extra stat cards of
-## an HQ), or the name ends in "HQ".
+## An HQ (commander) card: the card's "HQ card" choice (`hq`).
 func is_hq() -> bool:
-	var t: String = unit_type.strip_edges().to_lower()
-	return t.ends_with("formation") or display_name.strip_edges().ends_with(" HQ") or display_name.contains(" HQ:")
+	return hq
+
+
+## The guess for cards whose file has no "hq" field: the card type is "Tank Formation" / "Infantry Formation" (also
+## the extra stat cards of an HQ), or the name ends in "HQ".
+static func guess_hq(card_type: String, card_name: String) -> bool:
+	var t: String = card_type.strip_edges().to_lower()
+	return t.ends_with("formation") or card_name.strip_edges().ends_with(" HQ") or card_name.contains(" HQ:")
 
 
 func get_option(index: int) -> UnitOption:

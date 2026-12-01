@@ -10,6 +10,12 @@ const RIDERS_ON_TOP := 3                 # infantry models that can ride on top 
 var team_name: String = ""               # "IA3 FAL rifle team" (code + kind), used in the log
 var code: String = ""                    # "IA3"
 var kind: String = ""                    # what the model is: "FAL rifle team", "BMP-1" ...
+## The version of the model when a "Replace ... with ..." upgrade changed it ("IPM1 Abrams" for an "M1 Abrams"
+## model), "" = it is its kind. Only the name and the armour change: weapons stay those of `kind`.
+var variant: String = ""
+## Armour of this model when it differs from its card (ArmoredUnitData.armour_variants):
+## {"name", "front", "side", "top", "rules"}; empty = the card's own ratings.
+var armour: Dictionary = {}
 var status: int = Status.OK
 var weapons: Array = []                  # indexes into the unit's weapons this model can fire (see ModelWeapons)
 var is_vehicle: bool = false             # can carry infantry
@@ -31,6 +37,11 @@ var cross_failed: bool = false           # Bogged Down: failed a Cross Check, ca
 func _init(p_name: String = "") -> void:
 	team_name = p_name
 	kind = p_name
+
+
+## What the model is called on the table: its variant if an upgrade changed it, else its kind.
+func shown_kind() -> String:
+	return variant if variant != "" else kind
 
 
 ## An OK team can move, shoot and assault. Bailed-out teams can do none of these.

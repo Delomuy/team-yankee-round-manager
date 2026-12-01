@@ -379,6 +379,8 @@ func unit_to_dict(u: UnitData) -> Dictionary:
 		d["armour_front"] = a.armour_front
 		d["armour_side"] = a.armour_side
 		d["armour_top"] = a.armour_top
+		if not a.armour_variants.is_empty():
+			d["armour_variants"] = clean_armour_variants(a.armour_variants)
 	if u is GroundUnitData:
 		var g: GroundUnitData = u
 		if not g.transport_ids.is_empty():
@@ -419,6 +421,7 @@ func unit_to_dict(u: UnitData) -> Dictionary:
 	d["max_copies"] = u.max_copies
 	d["exclusive_with"] = Array(u.exclusive_with)
 	d["formation_only"] = u.formation_only
+	d["hq"] = u.hq
 	return d
 
 
@@ -493,12 +496,37 @@ func _build(d: Dictionary) -> UnitData:
 
 	u.display_name = str(d.get("name", ""))
 	_assign(u, d)
+	if u is ArmoredUnitData:
+		(u as ArmoredUnitData).armour_variants = clean_armour_variants(d.get("armour_variants", []))
+	if not d.has("hq"):
+		u.hq = UnitData.guess_hq(u.unit_type, u.display_name)
 
 	for o in d.get("options", []):
 		u.options.append(UnitOption.from_dict(o))
 	for w in d.get("weapons", []):
 		u.weapons.append(WeaponData.from_dict(w))
 	return u
+
+
+## Second armour types of a card (ArmoredUnitData.armour_variants) as written to the unit files: whole numbers,
+## `rules` only when there are some, entries without a name dropped.
+static func clean_armour_variants(list) -> Array:
+	var out: Array = []
+	if not (list is Array):
+		return out
+	for v in list:
+		if not (v is Dictionary) or str((v as Dictionary).get("name", "")).strip_edges() == "":
+			continue
+		var e: Dictionary = {"name": str(v["name"]).strip_edges(), "front": int(v.get("front", 0)),
+				"side": int(v.get("side", 0)), "top": int(v.get("top", 0))}
+		var rules: Array = []
+		for r in v.get("rules", []):
+			if str(r).strip_edges() != "":
+				rules.append(str(r).strip_edges())
+		if not rules.is_empty():
+			e["rules"] = rules
+		out.append(e)
+	return out
 
 
 ## Copies matching JSON keys onto the resource, fixing JSON's float/array types.

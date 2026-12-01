@@ -1,0 +1,1887 @@
+{
+  "units": [
+    {
+      "id": "TAU108",
+      "name": "Anti-Tank Land Rover Section",
+      "nation": "ANZAC",
+      "category": "armored",
+      "unit_type": "Unarmoured Tank Unit",
+      "special_rules": [
+        "Scout"
+      ],
+      "tactical": 15,
+      "terrain_dash": 30,
+      "cross_dash": 50,
+      "road_dash": 120,
+      "cross_skill": 4,
+      "courage": 3,
+      "morale": 4,
+      "remount": 4,
+      "skill": 3,
+      "is_hit_on": 4,
+      "save": 4,
+      "options": [
+        {
+          "label": "2x Anti-Tank Land Rover",
+          "models": 2,
+          "transport_models": 0,
+          "points": 2,
+          "points_dynamic": 2,
+          "composition": [
+            {
+              "count": 2,
+              "name": "Anti-Tank Land Rover"
+            }
+          ]
+        },
+        {
+          "label": "4x Anti-Tank Land Rover",
+          "models": 4,
+          "transport_models": 0,
+          "points": 4,
+          "points_dynamic": 4,
+          "composition": [
+            {
+              "count": 4,
+              "name": "Anti-Tank Land Rover"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": "106mm recoilless rifle",
+          "range_cm_min": 0,
+          "range_cm": 60,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 17,
+          "firepower": 2,
+          "rules": [
+            "Accurate",
+            "Brutal",
+            "HEAT",
+            "Recoilless",
+            "Slow Firing"
+          ]
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TAU113a",
+      "name": "M113 SAM Section",
+      "nation": "ANZAC",
+      "category": "armored",
+      "unit_type": "Tank Unit",
+      "special_rules": [
+        "Amphibious"
+      ],
+      "tactical": 25,
+      "terrain_dash": 40,
+      "cross_dash": 60,
+      "road_dash": 80,
+      "cross_skill": 3,
+      "courage": 3,
+      "morale": 4,
+      "remount": 4,
+      "skill": 3,
+      "assault": 5,
+      "counterattack": 5,
+      "is_hit_on": 4,
+      "armour_front": 3,
+      "armour_side": 2,
+      "armour_top": 0,
+      "options": [
+        {
+          "label": "2x M113 (Redeye)",
+          "models": 2,
+          "transport_models": 0,
+          "points": 2,
+          "points_dynamic": 2,
+          "composition": [
+            {
+              "count": 2,
+              "name": "M113 (Redeye)"
+            }
+          ]
+        },
+        {
+          "label": "2x M113 (RBS-70)",
+          "models": 2,
+          "transport_models": 0,
+          "points": 3,
+          "points_dynamic": 4,
+          "composition": [
+            {
+              "count": 2,
+              "name": "M113 (RBS-70)"
+            }
+          ]
+        },
+        {
+          "label": "4x M113 (RBS-70)",
+          "models": 4,
+          "transport_models": 0,
+          "points": 6,
+          "points_dynamic": 8,
+          "composition": [
+            {
+              "count": 4,
+              "name": "M113 (RBS-70)"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": ".50 cal MG",
+          "range_cm_min": 0,
+          "range_cm": 50,
+          "rof_static": 3,
+          "rof_moving": 2,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 4,
+          "firepower": 5,
+          "rules": [
+            "Anti-helicopter"
+          ]
+        },
+        {
+          "name": "7.62mm MG (ROF1)",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        },
+        {
+          "name": "RBS-70 AA missile",
+          "range_cm_min": 0,
+          "range_cm": 140,
+          "rof_static": 2,
+          "rof_moving": 0,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 0,
+          "firepower": 4,
+          "rules": [
+            "Guided AA",
+            "Thermal Imaging"
+          ]
+        },
+        {
+          "name": "Redeye AA missile",
+          "range_cm_min": 0,
+          "range_cm": 120,
+          "rof_static": 2,
+          "rof_moving": 0,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 0,
+          "firepower": 5,
+          "rules": [
+            "Guided AA"
+          ]
+        }
+      ],
+      "max_copies": 2,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TNZ103",
+      "name": "A-4 Skyhawk Attack Flight",
+      "nation": "ANZAC",
+      "category": "air",
+      "unit_type": "Strike Aircraft Unit",
+      "aircraft_type": "jet",
+      "special_rules": [],
+      "tactical": -1,
+      "terrain_dash": -1,
+      "cross_dash": -1,
+      "road_dash": -1,
+      "cross_skill": -1,
+      "courage": 4,
+      "morale": 4,
+      "skill": 3,
+      "is_hit_on": 4,
+      "save": 5,
+      "options": [
+        {
+          "label": "2x A-4 Skyhawk",
+          "models": 2,
+          "transport_models": 0,
+          "points": 3,
+          "points_dynamic": 3,
+          "composition": [
+            {
+              "count": 2,
+              "name": "A-4 Skyhawk"
+            }
+          ]
+        },
+        {
+          "label": "4x A-4 Skyhawk",
+          "models": 4,
+          "transport_models": 0,
+          "points": 6,
+          "points_dynamic": 6,
+          "composition": [
+            {
+              "count": 4,
+              "name": "A-4 Skyhawk"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": "20mm Mk 12 gun",
+          "range_cm_min": 0,
+          "range_cm": 20,
+          "rof_static": 0,
+          "rof_moving": 2,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 6,
+          "firepower": 5,
+          "rules": [
+            "Anti-helicopter"
+          ]
+        },
+        {
+          "name": "500lb Mk82 bombs",
+          "range_cm_min": 0,
+          "range_cm": 15,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": true,
+          "anti_tank": 4,
+          "firepower": 2,
+          "rules": []
+        },
+        {
+          "name": "CRV7 rocket pod",
+          "range_cm_min": 0,
+          "range_cm": 50,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": true,
+          "artillery": false,
+          "anti_tank": 3,
+          "firepower": 4,
+          "rules": []
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TAU101a",
+      "name": "Leopard AS1 Armoured Squadron HQ",
+      "nation": "ANZAC",
+      "category": "armored",
+      "unit_type": "Tank Formation",
+      "special_rules": [
+        "Bazooka Skirts",
+        "Infra-Red (IR)"
+      ],
+      "tactical": 25,
+      "terrain_dash": 40,
+      "cross_dash": 70,
+      "road_dash": 80,
+      "cross_skill": 2,
+      "courage": 2,
+      "morale": 3,
+      "remount": 3,
+      "skill": 2,
+      "assault": 3,
+      "counterattack": 3,
+      "is_hit_on": 4,
+      "armour_front": 9,
+      "armour_side": 5,
+      "armour_top": 1,
+      "options": [
+        {
+          "label": "1x Leopard AS1",
+          "models": 1,
+          "transport_models": 0,
+          "points": 4,
+          "points_dynamic": 4,
+          "composition": [
+            {
+              "count": 1,
+              "name": "Leopard AS1"
+            }
+          ]
+        },
+        {
+          "label": "2x Leopard AS1",
+          "models": 2,
+          "transport_models": 0,
+          "points": 7,
+          "points_dynamic": 7,
+          "composition": [
+            {
+              "count": 2,
+              "name": "Leopard AS1"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": "105mm gun",
+          "range_cm_min": 0,
+          "range_cm": 100,
+          "rof_static": 2,
+          "rof_moving": 2,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 19,
+          "firepower": 2,
+          "rules": [
+            "Brutal",
+            "Laser Rangefinder",
+            "Smoke",
+            "Stabiliser"
+          ]
+        },
+        {
+          "name": "7.62mm AA MG",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 3,
+          "rof_moving": 3,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        },
+        {
+          "name": "7.62mm MG (ROF1)",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TAU102",
+      "name": "Leopard AS1 Armoured Troop",
+      "nation": "ANZAC",
+      "category": "armored",
+      "unit_type": "Tank Unit",
+      "special_rules": [
+        "Bazooka Skirts",
+        "Infra-Red (IR)"
+      ],
+      "tactical": 25,
+      "terrain_dash": 40,
+      "cross_dash": 70,
+      "road_dash": 80,
+      "cross_skill": 2,
+      "courage": 3,
+      "morale": 4,
+      "remount": 3,
+      "skill": 3,
+      "assault": 4,
+      "counterattack": 4,
+      "is_hit_on": 4,
+      "armour_front": 9,
+      "armour_side": 5,
+      "armour_top": 1,
+      "options": [
+        {
+          "label": "3x Leopard AS1",
+          "models": 3,
+          "transport_models": 0,
+          "points": 10,
+          "points_dynamic": 10,
+          "composition": [
+            {
+              "count": 3,
+              "name": "Leopard AS1"
+            }
+          ]
+        },
+        {
+          "label": "4x Leopard AS1",
+          "models": 4,
+          "transport_models": 0,
+          "points": 13,
+          "points_dynamic": 13,
+          "composition": [
+            {
+              "count": 4,
+              "name": "Leopard AS1"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": "105mm gun",
+          "range_cm_min": 0,
+          "range_cm": 100,
+          "rof_static": 2,
+          "rof_moving": 2,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 19,
+          "firepower": 2,
+          "rules": [
+            "Brutal",
+            "Laser Rangefinder",
+            "Smoke",
+            "Stabiliser"
+          ]
+        },
+        {
+          "name": "7.62mm AA MG",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 3,
+          "rof_moving": 3,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        },
+        {
+          "name": "7.62mm MG (ROF1)",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TAU116",
+      "name": "M1A1 Abrams Armoured Troop",
+      "nation": "ANZAC",
+      "category": "armored",
+      "unit_type": "Tank Unit",
+      "special_rules": [
+        "Chobham Armour",
+        "Thermal Imaging"
+      ],
+      "tactical": 35,
+      "terrain_dash": 45,
+      "cross_dash": 70,
+      "road_dash": 80,
+      "cross_skill": 2,
+      "courage": 3,
+      "morale": 4,
+      "remount": 2,
+      "skill": 3,
+      "assault": 4,
+      "counterattack": 4,
+      "is_hit_on": 4,
+      "armour_front": 19,
+      "armour_side": 10,
+      "armour_top": 2,
+      "options": [
+        {
+          "label": "2x M1A1 Abrams",
+          "models": 2,
+          "transport_models": 0,
+          "points": 23,
+          "points_dynamic": 17,
+          "composition": [
+            {
+              "count": 2,
+              "name": "M1A1 Abrams"
+            }
+          ]
+        },
+        {
+          "label": "3x M1A1 Abrams",
+          "models": 3,
+          "transport_models": 0,
+          "points": 37,
+          "points_dynamic": 26,
+          "composition": [
+            {
+              "count": 3,
+              "name": "M1A1 Abrams"
+            }
+          ]
+        },
+        {
+          "label": "4x M1A1 Abrams",
+          "models": 4,
+          "transport_models": 0,
+          "points": 51,
+          "points_dynamic": 34,
+          "composition": [
+            {
+              "count": 4,
+              "name": "M1A1 Abrams"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": ".50 cal AA MG",
+          "range_cm_min": 0,
+          "range_cm": 50,
+          "rof_static": 3,
+          "rof_moving": 2,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 4,
+          "firepower": 5,
+          "rules": []
+        },
+        {
+          "name": "Additional 7.62mm AA MG",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        },
+        {
+          "name": "Additional 7.62mm MG",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        },
+        {
+          "name": "M256 120mm gun",
+          "range_cm_min": 0,
+          "range_cm": 100,
+          "rof_static": 2,
+          "rof_moving": 2,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 23,
+          "firepower": 2,
+          "rules": [
+            "Advanced Stabiliser",
+            "Laser Rangefinder"
+          ]
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TAU104",
+      "name": "M113 Mechanised Platoon",
+      "nation": "ANZAC",
+      "category": "ground",
+      "unit_type": "Infantry Unit",
+      "special_rules": [
+        "Infra-Red (IR)"
+      ],
+      "tactical": 20,
+      "terrain_dash": 20,
+      "cross_dash": 30,
+      "road_dash": 30,
+      "cross_skill": -1,
+      "courage": 3,
+      "morale": 4,
+      "rally": 4,
+      "skill": 3,
+      "assault": 4,
+      "counterattack": 3,
+      "is_hit_on": 4,
+      "save": 3,
+      "options": [
+        {
+          "label": "3x M60 Team with LAW anti-tank + 2x Carl Gustav Anti-Tank team + 3x M113 (T50 Turret)",
+          "models": 8,
+          "transport_models": 0,
+          "points": 5,
+          "points_dynamic": 5,
+          "composition": [
+            {
+              "count": 3,
+              "name": "M60 Team with LAW anti-tank"
+            },
+            {
+              "count": 2,
+              "name": "Carl Gustav Anti-Tank team"
+            },
+            {
+              "count": 3,
+              "name": "M113 (T50 Turret)"
+            }
+          ]
+        },
+        {
+          "label": "4x M60 Team with LAW anti-tank + 3x Carl Gustav Anti-Tank team + 4x M113 (T50 Turret)",
+          "models": 11,
+          "transport_models": 0,
+          "points": 7,
+          "points_dynamic": 7,
+          "composition": [
+            {
+              "count": 4,
+              "name": "M60 Team with LAW anti-tank"
+            },
+            {
+              "count": 3,
+              "name": "Carl Gustav Anti-Tank team"
+            },
+            {
+              "count": 4,
+              "name": "M113 (T50 Turret)"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": "M60 team",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 3,
+          "rof_moving": 2,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 5,
+          "rules": []
+        },
+        {
+          "name": "M72 LAW anti-tank",
+          "range_cm_min": 0,
+          "range_cm": 30,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 12,
+          "firepower": 5,
+          "rules": [
+            "HEAT",
+            "Slow Firing"
+          ]
+        },
+        {
+          "name": "Carl Gustav anti-tank team",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 17,
+          "firepower": 3,
+          "rules": [
+            "HEAT",
+            "Slow Firing"
+          ]
+        },
+        {
+          "name": ".50 cal MG",
+          "range_cm_min": 0,
+          "range_cm": 50,
+          "rof_static": 3,
+          "rof_moving": 2,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 4,
+          "firepower": 5,
+          "rules": [
+            "Anti-helicopter"
+          ]
+        },
+        {
+          "name": "7.62mm MG (ROF1)",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TAU111a",
+      "name": "M113 Cavalry Troop",
+      "nation": "ANZAC",
+      "category": "armored",
+      "unit_type": "Tank Unit",
+      "special_rules": [
+        "Amphibious",
+        "Scout",
+        "Spearhead",
+        "Infra-Red (IR)"
+      ],
+      "tactical": 25,
+      "terrain_dash": 40,
+      "cross_dash": 60,
+      "road_dash": 80,
+      "cross_skill": 3,
+      "courage": 3,
+      "morale": 4,
+      "remount": 4,
+      "skill": 3,
+      "assault": 4,
+      "counterattack": 5,
+      "is_hit_on": 4,
+      "armour_front": 3,
+      "armour_side": 2,
+      "armour_top": 1,
+      "options": [
+        {
+          "label": "3x M113 LRV",
+          "models": 3,
+          "transport_models": 0,
+          "points": 3,
+          "points_dynamic": 3,
+          "composition": [
+            {
+              "count": 3,
+              "name": "M113 LRV"
+            }
+          ]
+        },
+        {
+          "label": "4x M113 LRV",
+          "models": 4,
+          "transport_models": 0,
+          "points": 4,
+          "points_dynamic": 4,
+          "composition": [
+            {
+              "count": 4,
+              "name": "M113 LRV"
+            }
+          ]
+        },
+        {
+          "label": "3x M113 LRV + 1x M113 MRV",
+          "models": 4,
+          "transport_models": 0,
+          "points": 4,
+          "points_dynamic": 4,
+          "composition": [
+            {
+              "count": 3,
+              "name": "M113 LRV"
+            },
+            {
+              "count": 1,
+              "name": "M113 MRV"
+            }
+          ]
+        },
+        {
+          "label": "2x M113 LRV + 2x M113 MRV",
+          "models": 4,
+          "transport_models": 0,
+          "points": 5,
+          "points_dynamic": 5,
+          "composition": [
+            {
+              "count": 2,
+              "name": "M113 LRV"
+            },
+            {
+              "count": 2,
+              "name": "M113 MRV"
+            }
+          ]
+        },
+        {
+          "label": "4x M113 LRV + 1x M113 MRV",
+          "models": 5,
+          "transport_models": 0,
+          "points": 5,
+          "points_dynamic": 5,
+          "composition": [
+            {
+              "count": 4,
+              "name": "M113 LRV"
+            },
+            {
+              "count": 1,
+              "name": "M113 MRV"
+            }
+          ]
+        },
+        {
+          "label": "3x M113 LRV + 2x M113 MRV",
+          "models": 5,
+          "transport_models": 0,
+          "points": 6,
+          "points_dynamic": 6,
+          "composition": [
+            {
+              "count": 3,
+              "name": "M113 LRV"
+            },
+            {
+              "count": 2,
+              "name": "M113 MRV"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": ".50 cal MG",
+          "range_cm_min": 0,
+          "range_cm": 50,
+          "rof_static": 3,
+          "rof_moving": 2,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 4,
+          "firepower": 5,
+          "rules": [
+            "Anti-helicopter"
+          ]
+        },
+        {
+          "name": "7.62mm MG (ROF1)",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        },
+        {
+          "name": "7.62mm MG",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 3,
+          "rof_moving": 3,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        },
+        {
+          "name": "76mm L23 gun",
+          "range_cm_min": 0,
+          "range_cm": 60,
+          "rof_static": 2,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 14,
+          "firepower": 2,
+          "rules": [
+            "HEAT",
+            "Smoke",
+            "Sneak and Peek"
+          ]
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TAU115",
+      "name": "LAV Cavalry Troop",
+      "nation": "ANZAC",
+      "category": "armored",
+      "unit_type": "Tank Unit",
+      "special_rules": [
+        "Amphibious",
+        "Scout",
+        "Spearhead",
+        "Thermal Imaging"
+      ],
+      "tactical": 25,
+      "terrain_dash": 35,
+      "cross_dash": 50,
+      "road_dash": 120,
+      "cross_skill": 4,
+      "courage": 3,
+      "morale": 4,
+      "remount": 4,
+      "skill": 3,
+      "assault": 4,
+      "counterattack": 5,
+      "is_hit_on": 4,
+      "armour_front": 1,
+      "armour_side": 1,
+      "armour_top": 0,
+      "options": [
+        {
+          "label": "3x LAV-25",
+          "models": 3,
+          "transport_models": 0,
+          "points": 3,
+          "points_dynamic": 3,
+          "composition": [
+            {
+              "count": 3,
+              "name": "LAV-25"
+            }
+          ]
+        },
+        {
+          "label": "4x LAV-25",
+          "models": 4,
+          "transport_models": 0,
+          "points": 4,
+          "points_dynamic": 4,
+          "composition": [
+            {
+              "count": 4,
+              "name": "LAV-25"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": "7.62mm MG",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 3,
+          "rof_moving": 3,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        },
+        {
+          "name": "Additional 7.62mm AA MG",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        },
+        {
+          "name": "M242 25mm gun",
+          "range_cm_min": 0,
+          "range_cm": 60,
+          "rof_static": 3,
+          "rof_moving": 3,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 8,
+          "firepower": 5,
+          "rules": [
+            "Anti-helicopter"
+          ]
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TAU103a",
+      "name": "M113 Mechanised Company HQ",
+      "nation": "ANZAC",
+      "category": "ground",
+      "unit_type": "Infantry Formation",
+      "special_rules": [
+        "Infra-Red (IR)",
+        "HQ Transport"
+      ],
+      "tactical": 20,
+      "terrain_dash": 20,
+      "cross_dash": 30,
+      "road_dash": 30,
+      "cross_skill": -1,
+      "courage": 2,
+      "morale": 3,
+      "rally": 3,
+      "skill": 2,
+      "assault": 4,
+      "counterattack": 2,
+      "is_hit_on": 4,
+      "save": 3,
+      "options": [
+        {
+          "label": "1x SLR rifle team + 1x M113 (T50 Turret)",
+          "models": 2,
+          "transport_models": 0,
+          "points": 1,
+          "points_dynamic": 1,
+          "composition": [
+            {
+              "count": 1,
+              "name": "SLR rifle team"
+            },
+            {
+              "count": 1,
+              "name": "M113 (T50 Turret)"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": "SLR rifle team",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        },
+        {
+          "name": ".50 cal MG",
+          "range_cm_min": 0,
+          "range_cm": 50,
+          "rof_static": 3,
+          "rof_moving": 2,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 4,
+          "firepower": 5,
+          "rules": [
+            "Anti-helicopter"
+          ]
+        },
+        {
+          "name": "7.62mm MG (ROF1)",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TAU109a",
+      "name": "MILAN Anti-Tank Section",
+      "nation": "ANZAC",
+      "category": "ground",
+      "unit_type": "Infantry Unit",
+      "special_rules": [],
+      "tactical": 20,
+      "terrain_dash": 20,
+      "cross_dash": 30,
+      "road_dash": 30,
+      "cross_skill": -1,
+      "courage": 3,
+      "morale": 4,
+      "rally": 4,
+      "skill": 3,
+      "assault": 5,
+      "is_hit_on": 4,
+      "save": 3,
+      "options": [
+        {
+          "label": "4x Milan 2 Missile Team + 4x M113 (T50 Turret)",
+          "models": 8,
+          "transport_models": 0,
+          "points": 10,
+          "points_dynamic": 10,
+          "composition": [
+            {
+              "count": 4,
+              "name": "Milan 2 Missile Team"
+            },
+            {
+              "count": 4,
+              "name": "M113 (T50 Turret)"
+            }
+          ]
+        },
+        {
+          "label": "2x Milan Missile Team + 2x M113 (T50 Turret)",
+          "models": 4,
+          "transport_models": 0,
+          "points": 3,
+          "points_dynamic": 3,
+          "composition": [
+            {
+              "count": 2,
+              "name": "Milan Missile Team"
+            },
+            {
+              "count": 2,
+              "name": "M113 (T50 Turret)"
+            }
+          ]
+        },
+        {
+          "label": "2x Milan 2 Missile Team + 2x M113 (T50 Turret)",
+          "models": 4,
+          "transport_models": 0,
+          "points": 5,
+          "points_dynamic": 5,
+          "composition": [
+            {
+              "count": 2,
+              "name": "Milan 2 Missile Team"
+            },
+            {
+              "count": 2,
+              "name": "M113 (T50 Turret)"
+            }
+          ]
+        },
+        {
+          "label": "4x Milan Missile Team + 4x M113 (T50 Turret)",
+          "models": 8,
+          "transport_models": 0,
+          "points": 6,
+          "points_dynamic": 6,
+          "composition": [
+            {
+              "count": 4,
+              "name": "Milan Missile Team"
+            },
+            {
+              "count": 4,
+              "name": "M113 (T50 Turret)"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": "Milan Missile team",
+          "range_cm_min": 20,
+          "range_cm": 90,
+          "rof_static": 1,
+          "rof_moving": 0,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 21,
+          "firepower": 3,
+          "rules": [
+            "Guided",
+            "HEAT"
+          ]
+        },
+        {
+          "name": ".50 cal MG",
+          "range_cm_min": 0,
+          "range_cm": 50,
+          "rof_static": 3,
+          "rof_moving": 2,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 4,
+          "firepower": 5,
+          "rules": [
+            "Anti-helicopter"
+          ]
+        },
+        {
+          "name": "7.62mm MG (ROF1)",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        },
+        {
+          "name": "Milan 2 missile team",
+          "range_cm_min": 20,
+          "range_cm": 90,
+          "rof_static": 1,
+          "rof_moving": 0,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 24,
+          "firepower": 3,
+          "rules": [
+            "Guided",
+            "HEAT",
+            "Thermal Imaging",
+            "Assault 5+"
+          ]
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TAU106",
+      "name": "M125 Mortar Platoon",
+      "nation": "ANZAC",
+      "category": "armored",
+      "unit_type": "Tank Unit",
+      "special_rules": [
+        "Amphibious"
+      ],
+      "tactical": 25,
+      "terrain_dash": 40,
+      "cross_dash": 60,
+      "road_dash": 80,
+      "cross_skill": 3,
+      "courage": 3,
+      "morale": 4,
+      "remount": 4,
+      "skill": 3,
+      "is_hit_on": 4,
+      "armour_front": 3,
+      "armour_side": 2,
+      "armour_top": 0,
+      "options": [
+        {
+          "label": "2x M125",
+          "models": 2,
+          "transport_models": 0,
+          "points": 1,
+          "points_dynamic": 1,
+          "composition": [
+            {
+              "count": 2,
+              "name": "M125"
+            }
+          ]
+        },
+        {
+          "label": "4x M125",
+          "models": 4,
+          "transport_models": 0,
+          "points": 3,
+          "points_dynamic": 3,
+          "composition": [
+            {
+              "count": 4,
+              "name": "M125"
+            }
+          ]
+        },
+        {
+          "label": "6x M125",
+          "models": 6,
+          "transport_models": 0,
+          "points": 5,
+          "points_dynamic": 5,
+          "composition": [
+            {
+              "count": 6,
+              "name": "M125"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": ".50 cal AA MG",
+          "range_cm_min": 0,
+          "range_cm": 50,
+          "rof_static": 3,
+          "rof_moving": 2,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 4,
+          "firepower": 5,
+          "rules": []
+        },
+        {
+          "name": "C3 81mm mortar",
+          "range_cm_min": 0,
+          "range_cm": 140,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": true,
+          "anti_tank": 1,
+          "firepower": 4,
+          "rules": [
+            "Smoke Bombardment"
+          ]
+        }
+      ],
+      "max_copies": 2,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TAU110",
+      "name": "M113 Cavalry Squadron HQ",
+      "nation": "ANZAC",
+      "category": "armored",
+      "unit_type": "Tank Formation",
+      "special_rules": [
+        "Amphibious",
+        "Scout",
+        "Infra-Red (IR)"
+      ],
+      "tactical": 25,
+      "terrain_dash": 40,
+      "cross_dash": 60,
+      "road_dash": 80,
+      "cross_skill": 3,
+      "courage": 2,
+      "morale": 3,
+      "remount": 4,
+      "skill": 3,
+      "assault": 4,
+      "counterattack": 4,
+      "is_hit_on": 4,
+      "armour_front": 3,
+      "armour_side": 2,
+      "armour_top": 1,
+      "options": [
+        {
+          "label": "1x M113 (T50 turret)",
+          "models": 1,
+          "transport_models": 0,
+          "points": 1,
+          "points_dynamic": 1,
+          "composition": [
+            {
+              "count": 1,
+              "name": "M113 (T50 turret)"
+            }
+          ]
+        },
+        {
+          "label": "2x M113 (T50 turret)",
+          "models": 2,
+          "transport_models": 0,
+          "points": 2,
+          "points_dynamic": 2,
+          "composition": [
+            {
+              "count": 2,
+              "name": "M113 (T50 turret)"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": ".50 cal MG",
+          "range_cm_min": 0,
+          "range_cm": 50,
+          "rof_static": 3,
+          "rof_moving": 2,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 4,
+          "firepower": 5,
+          "rules": [
+            "Anti-helicopter"
+          ]
+        },
+        {
+          "name": "7.62mm MG (ROF1)",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TAU117",
+      "name": "M113 Cavalry Assault Troop",
+      "nation": "ANZAC",
+      "category": "ground",
+      "unit_type": "Infantry Unit",
+      "special_rules": [
+        "Infra-Red (IR)"
+      ],
+      "tactical": 20,
+      "terrain_dash": 20,
+      "cross_dash": 30,
+      "road_dash": 30,
+      "cross_skill": -1,
+      "courage": 3,
+      "morale": 4,
+      "rally": 4,
+      "skill": 3,
+      "assault": 4,
+      "counterattack": 3,
+      "is_hit_on": 4,
+      "save": 3,
+      "options": [
+        {
+          "label": "2x M60 Team with LAW anti-tank + 3x Carl Gustav Anti-Tank team + 3x M113 (T50 Turret)",
+          "models": 8,
+          "transport_models": 0,
+          "points": 5,
+          "points_dynamic": 5,
+          "composition": [
+            {
+              "count": 2,
+              "name": "M60 Team with LAW anti-tank"
+            },
+            {
+              "count": 3,
+              "name": "Carl Gustav Anti-Tank team"
+            },
+            {
+              "count": 3,
+              "name": "M113 (T50 Turret)"
+            }
+          ]
+        },
+        {
+          "label": "3x M60 Team with LAW anti-tank + 4x Carl Gustav Anti-Tank team + 4x M113 (T50 Turret)",
+          "models": 11,
+          "transport_models": 0,
+          "points": 7,
+          "points_dynamic": 7,
+          "composition": [
+            {
+              "count": 3,
+              "name": "M60 Team with LAW anti-tank"
+            },
+            {
+              "count": 4,
+              "name": "Carl Gustav Anti-Tank team"
+            },
+            {
+              "count": 4,
+              "name": "M113 (T50 Turret)"
+            }
+          ]
+        },
+        {
+          "label": "4x M60 Team with LAW anti-tank + 5x Carl Gustav Anti-Tank team + 5x M113 (T50 Turret)",
+          "models": 14,
+          "transport_models": 0,
+          "points": 9,
+          "points_dynamic": 9,
+          "composition": [
+            {
+              "count": 4,
+              "name": "M60 Team with LAW anti-tank"
+            },
+            {
+              "count": 5,
+              "name": "Carl Gustav Anti-Tank team"
+            },
+            {
+              "count": 5,
+              "name": "M113 (T50 Turret)"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": "M60 team",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 3,
+          "rof_moving": 2,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 5,
+          "rules": []
+        },
+        {
+          "name": "M72 LAW anti-tank",
+          "range_cm_min": 0,
+          "range_cm": 30,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 12,
+          "firepower": 5,
+          "rules": [
+            "HEAT",
+            "Slow Firing"
+          ]
+        },
+        {
+          "name": "Carl Gustav anti-tank team",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 17,
+          "firepower": 3,
+          "rules": [
+            "HEAT",
+            "Slow Firing"
+          ]
+        },
+        {
+          "name": ".50 cal MG",
+          "range_cm_min": 0,
+          "range_cm": 50,
+          "rof_static": 3,
+          "rof_moving": 2,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 4,
+          "firepower": 5,
+          "rules": [
+            "Anti-helicopter"
+          ]
+        },
+        {
+          "name": "7.62mm MG (ROF1)",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TAU114",
+      "name": "LAV Trials Cavalry Squadron HQ",
+      "nation": "ANZAC",
+      "category": "armored",
+      "unit_type": "Tank Formation",
+      "special_rules": [
+        "Amphibious",
+        "Scout",
+        "Thermal Imaging"
+      ],
+      "tactical": 25,
+      "terrain_dash": 35,
+      "cross_dash": 50,
+      "road_dash": 120,
+      "cross_skill": 4,
+      "courage": 2,
+      "morale": 3,
+      "remount": 4,
+      "skill": 2,
+      "assault": 4,
+      "counterattack": 4,
+      "is_hit_on": 4,
+      "armour_front": 1,
+      "armour_side": 1,
+      "armour_top": 0,
+      "options": [
+        {
+          "label": "1x LAV-25",
+          "models": 1,
+          "transport_models": 0,
+          "points": 1,
+          "points_dynamic": 1,
+          "composition": [
+            {
+              "count": 1,
+              "name": "LAV-25"
+            }
+          ]
+        },
+        {
+          "label": "2x LAV-25",
+          "models": 2,
+          "transport_models": 0,
+          "points": 2,
+          "points_dynamic": 2,
+          "composition": [
+            {
+              "count": 2,
+              "name": "LAV-25"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": "7.62mm MG",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 3,
+          "rof_moving": 3,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        },
+        {
+          "name": "Additional 7.62mm AA MG",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        },
+        {
+          "name": "M242 25mm gun",
+          "range_cm_min": 0,
+          "range_cm": 60,
+          "rof_static": 3,
+          "rof_moving": 3,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 8,
+          "firepower": 5,
+          "rules": [
+            "Anti-helicopter"
+          ]
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TNZ101",
+      "name": "Scorpion Armoured Squadron HQ",
+      "nation": "ANZAC",
+      "category": "armored",
+      "unit_type": "Tank Formation",
+      "special_rules": [
+        "Amphibious",
+        "Scout"
+      ],
+      "tactical": 25,
+      "terrain_dash": 40,
+      "cross_dash": 60,
+      "road_dash": 80,
+      "cross_skill": 3,
+      "courage": 2,
+      "morale": 3,
+      "remount": 4,
+      "skill": 2,
+      "assault": 3,
+      "counterattack": 3,
+      "is_hit_on": 4,
+      "armour_front": 3,
+      "armour_side": 2,
+      "armour_top": 1,
+      "options": [
+        {
+          "label": "2x M113 (T50 turret)",
+          "models": 2,
+          "transport_models": 0,
+          "points": 2,
+          "points_dynamic": 2,
+          "composition": [
+            {
+              "count": 2,
+              "name": "M113 (T50 turret)"
+            }
+          ]
+        },
+        {
+          "label": "3x M113 (T50 turret)",
+          "models": 3,
+          "transport_models": 0,
+          "points": 3,
+          "points_dynamic": 3,
+          "composition": [
+            {
+              "count": 3,
+              "name": "M113 (T50 turret)"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": ".50 cal MG",
+          "range_cm_min": 0,
+          "range_cm": 50,
+          "rof_static": 3,
+          "rof_moving": 2,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 4,
+          "firepower": 5,
+          "rules": [
+            "Anti-helicopter"
+          ]
+        },
+        {
+          "name": "7.62mm MG (ROF1)",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 1,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    },
+    {
+      "id": "TNZ102",
+      "name": "Scorpion Armoured Troop",
+      "nation": "ANZAC",
+      "category": "armored",
+      "unit_type": "Tank Unit",
+      "special_rules": [
+        "Spearhead"
+      ],
+      "tactical": 15,
+      "terrain_dash": 50,
+      "cross_dash": 70,
+      "road_dash": 90,
+      "cross_skill": 3,
+      "courage": 3,
+      "morale": 4,
+      "remount": 4,
+      "skill": 3,
+      "assault": 3,
+      "counterattack": 4,
+      "is_hit_on": 4,
+      "armour_front": 2,
+      "armour_side": 1,
+      "armour_top": 1,
+      "options": [
+        {
+          "label": "2x Scorpion",
+          "models": 2,
+          "transport_models": 0,
+          "points": 2,
+          "points_dynamic": 2,
+          "composition": [
+            {
+              "count": 2,
+              "name": "Scorpion"
+            }
+          ]
+        },
+        {
+          "label": "4x Scorpion",
+          "models": 4,
+          "transport_models": 0,
+          "points": 4,
+          "points_dynamic": 4,
+          "composition": [
+            {
+              "count": 4,
+              "name": "Scorpion"
+            }
+          ]
+        }
+      ],
+      "weapons": [
+        {
+          "name": "7.62mm MG",
+          "range_cm_min": 0,
+          "range_cm": 40,
+          "rof_static": 3,
+          "rof_moving": 3,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 2,
+          "firepower": 6,
+          "rules": []
+        },
+        {
+          "name": "76mm L23 gun",
+          "range_cm_min": 0,
+          "range_cm": 60,
+          "rof_static": 2,
+          "rof_moving": 1,
+          "salvo": false,
+          "artillery": false,
+          "anti_tank": 14,
+          "firepower": 2,
+          "rules": [
+            "HEAT",
+            "Smoke",
+            "Sneak and Peek"
+          ]
+        }
+      ],
+      "max_copies": 1,
+      "exclusive_with": [],
+      "formation_only": false
+    }
+  ]
+}

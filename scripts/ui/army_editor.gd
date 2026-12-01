@@ -371,6 +371,12 @@ func _on_name_changed(text: String) -> void:
 	if _army != null:
 		_army.army_name = text if text.strip_edges() != "" else "Player"
 		_update_header()
+		var used: String = ArmyFiles.name_use(_army.army_name, _army, _army.saved_path)
+		_status.text = Lang.t("This name is already used by %s.") % used if used != "" else ""
+		if used != "":
+			_name_edit.add_theme_color_override("font_color", UIUtil.BAD)
+		else:
+			_name_edit.remove_theme_color_override("font_color")
 
 
 func _on_limit_changed(v: float) -> void:

@@ -37,24 +37,75 @@ Zip the `.exe` and attach it to a new release on GitHub (*Releases > Draft a new
 ## Using the program
 
 Open `project.godot` in Godot 4.7 and press F5. The program opens on its **start menu**: the name **TY helper** (or a
-picture of your own, see Settings) and one button per section: **Cards**, **Formations**, **Armies**, **Battle**,
-**Test range** and **Settings**. Inside a section, the bar at the top leads back to the menu (**< Menu**) or straight
-to another section.
+picture of your own, see Settings) and one button per section: **Unit library** (cards and formations), **Rule library**, **Armies**,
+**Battle**, **Test range** and **Settings**, then **Import, export and print**. Inside a section, the bar at the top leads back to the menu (**< Menu**) or straight
+to another section; its **Import, export and print...** button on the right opens the same window as the start menu.
 
-* **Cards** - opens on one card per nation (how many cards of each kind, your own and deleted ones) and an
-  **All nations** card, like the Formations section; **+ New nation** adds one. Click a nation to see its cards (or
-  All nations for every card); **< All nations** goes back. The cards are drawn as real cards in a wrapping grid
+**Import, export and print** is the one place for everything the program prints, saves as a file or reads from one,
+and for adding nations. It has four tabs:
+
+* *Print*: **Print cards...** (unit cards as an A4 PDF, see "Printing cards") and **3D print tokens...** (see
+  "3D printing the tokens").
+* *Armies*: an **Army** drop-down and **Model list...** (see "Model list"); the army is also the one *Print cards*
+  starts on. **Export saved armies... / Import saved armies...** (every saved army as one `.zip`), **Export army
+  file...** (the army in the drop-down as one file; you first type the name and description the file gets, filled in
+  with the army's own - the army itself keeps its name and description) and **Import army file...** (one saved army
+  file from anywhere). Opened from the Armies section (or an army's *Print / export...*
+  button on the overview) it starts on this tab and that army.
+* *Cards and nations*: **Export / Import unit data...** and **Export / Import card pictures...** (`.zip` files, see
+  the Unit library section below), **Import cards...** (cards from FowList text, see "Importing cards and adding nations")
+  and **New nation...**.
+* *Folders*: every folder where the program keeps its files (the program, unit data, saved armies, card pictures,
+  model icons, flags and emblems, settings and logs), each with its full path and **Open folder**, which shows it in
+  the file explorer. The same list is in Settings > Program folders.
+
+Saving asks where and under which name; importing says what the file holds and asks before replacing anything.
+The pages that show cards, nations, formations and saved armies are redrawn after an import or a new nation.
+
+* **Unit library** - every nation's cards and formations, in two tabs (like the battle screen's): **Cards** and
+  **Formations** (see "Formations" below). Each tab is its own menu and keeps its page while you look at the other.
+  **Cards** opens on one card per nation (how many cards of each kind, your own and deleted ones) and an
+  **All nations** card. Click a nation to see its cards (or All nations for every card); **< Back to all nations**
+  goes back. The cards are drawn as real cards in a wrapping grid
   (nation-coloured title strip, picture, key stats). Filter by nation, type or name. **Double-click** a card to open its full unit card in a window (click a special rule
   there to read it). That window is also where a card gets its **picture**: *Attach picture...* / *Remove picture*, or
   drag an image file onto the game window while it is open. A single click only highlights a card.
   Pictures are stored as `card_images/<card id>.png` (see below) and also appear in every card pop-up during battle.
-  The nations page also has **Export unit data... / Import unit data...** and **Export card pictures... / Import card
-  pictures...**: each pair writes or reads one `.zip` file chosen in a file explorer. The unit data zip holds every
+  **3D models:** when a card has a 3D model (`card_models/`, made by the Asset Explorer's card renderer: *Make 3D
+  models*), the card window shows the model in the picture's place, painted and lit like the card picture (its
+  camouflage, camera angle, turret turn, lights, the picture's own sky, the moss and the blurred background).
+  Infantry cards show a team on its base (earth and static grass) with the card's transport behind it; the *Team*
+  drop-down (under the picture, and at the top of *3D view...*) switches between all the card's team options. The
+  model files are at 1:100 in millimetres (1 unit = 1 mm on the printed miniature). Drag to turn it, right-drag to move it, mouse
+  wheel to zoom, double-click to centre it; *Picture* swaps to the card picture. *3D view...* opens a big view with
+  the settings: quick angles (Card = the picture's angle, Front, Right, Back, Left, Top), camera angle, height,
+  distance and lens, light direction and strength, ambient light, exposure, *Open every card at its picture's
+  angle*, *Turret turned as on the card picture*, shadows, ground, *The card picture's sky*, *Moss like the card
+  pictures*, *Depth of field*, sky / ground colours (used when those are off), slow turning, wireframe,
+  and *Save picture...*. The settings are kept for every card (`user://model_viewer.cfg`).
+  The program looks for models in `card_models/` next to the program, in the project (from the editor) and in
+  `user://card_models`; *Reload pictures* also finds new ones.
+  **Import, export and print > Cards and nations** saves and reads the unit data and the card pictures as two `.zip`
+  files. The unit data zip holds every
   nation's files (`data/<prefix>/`: cards, your own cards, formations) plus `nations.json` and `model_weapons.json`;
   the pictures zip holds `card_images/<card id>.png` (or .jpg / .webp). Importing says what the zip holds and asks
   first; its files replace the files of the same name and every other file stays. After a unit data import the cards
   and formations are read again at once.
-* **Formations** - every nation's formations: look at them, try them out, edit them (see "Formations" below).
+* **Rule library** - every rule of the game in nested menus on the left, the chosen rule filling the
+  rest of the screen. Opening it shows what the page is for (*What is this page?* shows that again).
+  * **Core rules**: the rulebook pages the program has and the Quick Reference, written out in plain words
+    (`data/rules/core_rules.json`), by chapter (Turn sequence, Commanders and leaders, Terrain, Movement, Movement
+    Orders, Transports and passengers, Shooting, Artillery, Assault, Morale, Reserves / ambushes / minefields), topic
+    and sub-topic. *Terrain > Terrain features* is a table of every kind of terrain (going, Dash speed, height, Bulletproof Cover, notes). Each topic shows the page it comes from and whether the program plays it (*Played by the program*) or
+    the players apply it. Assaults, morale, reserves, ambushes and minefields come from the Quick Reference only.
+  * **Special rules**: *General rules* by kind (Ability, Equipment, Weapon), *National rules* by nation, *Your own
+    rules* (`extra_rules.json`) and *All special rules A-Z*. A rule printed in several national versions shows every
+    version with its source and page, and under it where the program's code applies it.
+  * Click the arrows (or double-click a name) to open a menu; click a menu to list what is inside it as links.
+    **Expand all** / **Collapse all**.
+  * Type in the **search bar** and the menus shrink to the matching rules, opened, with the menus around them (a
+    matching chapter shows everything in it). *Search the rule texts too* (ticked) also searches inside the texts;
+    *Only rules the program applies* keeps the rules the program plays.
 * **Armies** - build the armies in three steps (see "Building armies" below).
 * **Battle** - the round manager. Each player turn runs through
   Starting -> Movement -> Shooting -> Artillery -> Assault, with every dice roll logged.
@@ -63,7 +114,9 @@ to another section.
 
 ## Settings
 
-Settings are saved at once (in `user://settings.cfg`) and kept for the next start. The page has two boxes.
+Settings are saved at once (in `user://settings.cfg`) and kept for the next start. The page has four boxes: Game
+options, Program settings, Battle statistics (**Past battles...** / **Global statistics...**, see "End of the battle
+and battle statistics" below) and Program folders.
 
 ### Game options
 
@@ -74,9 +127,10 @@ Settings are saved at once (in `user://settings.cfg`) and kept for the next star
   (`6 5 3 1` or `6531`), then **Use these results** (or Enter). A single die is taken as soon as you click its number.
   **Roll for me** lets the program roll the dice still missing; closing the window does the same. Dice for one shot are
   asked together; saves, armour saves and Firepower tests are asked one hit at a time, in the order they are resolved.
-* **Hide HQ units** has moved to the **Cards** section (a tick box above the cards). The HQ cards of every formation
-  (card type "Tank Formation" / "Infantry Formation") are left out of the Cards list and of the army editor's card
-  selector; the Formations section always shows them. HQ cards already in an army stay.
+* **Alternating unit activations.** Battles alternate single units instead of whole turns (see "Teams" below).
+* **Hide HQ units** has moved to **Unit library > Cards** (a tick box above the cards). The HQ cards of every formation
+  (card type "Tank Formation" / "Infantry Formation") are left out of the card list and of the army editor's card
+  selector; the formation editor always shows them. HQ cards already in an army stay.
 * **Don't use Morale.** Remembered for when Unit and Formation Morale are added; nothing changes yet.
 * **Limit unit quantities** (on by default). Outside formations an army may take each artillery and AA unit at most
   twice and every other unit once, and never two units that are exclusive with each other. Units inside formations do
@@ -95,8 +149,23 @@ Settings are saved at once (in `user://settings.cfg`) and kept for the next star
   **Español** translates the whole program: every screen and window, the battle panels, the explanations of each
   roll, the event log, the army-list checks and the nation names. Card names, keywords, weapon names and the special
   rule texts are card data and stay as they are.
+* **Window.** How the program is shown, changed at once and kept for the next start:
+  *Windowed* (a normal window you can move and resize, 1600 x 900 when it comes out of fullscreen), *Windowed,
+  maximised*, *Fullscreen windowed (borderless)* (the default: the whole screen without borders, quick to switch to
+  other programs) and *Fullscreen (exclusive)* (the program takes the screen over).
+* **Hide the Battle and Test range sections.** For using the program only for cards, rules and army building: the
+  two sections leave the start menu and the bar on top, and Armies has no *Start battle* button. Untick it to bring
+  them back; a battle already started is kept.
 * **Start menu title.** *Choose picture...* shows a picture (PNG, JPG or WEBP) on the start menu instead of the name
   "TY helper"; *Remove picture* brings the name back. The picture is stored as `user://title_image.png`.
+
+### Program folders
+
+Every folder where the program keeps its files, with its full path and **Open folder** (shows it in the file
+explorer; a folder that does not exist yet is made first): the program itself, unit data (one folder per nation),
+saved armies, battle statistics, card pictures, model icons, flags and emblems, and settings and logs (`settings.cfg`, the title
+picture, `logs/godot.log`). Run from the Godot editor most of these are inside the project; an exported program keeps
+them in its user folder. The same list is in Import, export and print > Folders.
 
 ### Language files
 
@@ -128,46 +197,67 @@ army has one) and every unit with its size, upgrades and formation slot; it also
 points so it can be read.
 
 * On the armies overview, **Save army** under each army saves it; the text beside it says *Saved as ...*,
-  *Changed since it was saved* or *Not saved yet*. Saving a renamed army replaces its old file. Saving over a file of
-  another army with the same name and nation asks first.
+  *Changed since it was saved* or *Not saved yet*. Saving first asks for the army's name and description (filled in
+  with the current ones; what you type becomes the army's). Saving a renamed army replaces its old file.
+* **No two armies share a name** (any case, any nation; "Red/Guard" and "red-guard" count as the same): a name used by
+  a saved army or another player's army is refused when saving or exporting, with a **Use "Name (2)"** button that
+  fills in a free one. The Players page refuses two players with one name, and the army editor shows a used name in
+  red. Importing a file whose name is used asks for another name (or offers to replace the saved army when it is the
+  same file, same name and nation); importing a zip offers new names for all of them or replacing the same-named
+  saved armies (the rest are still renamed). Two armies with one name inside a zip get "(2)" ... *Save all* leaves out
+  armies whose name is used elsewhere.
 * **Saved armies...** (overview and the Players page) opens the list of saved armies: name, nation, formation,
   points, units and when it was saved. **Load** puts one into a player (or *as a new player*); loading over an army
   with unsaved changes asks first. **Delete** removes the file. **Save all** saves every player's army.
-  **Import file...** copies a saved army file from anywhere into the folder; **Open folder** shows the folder.
+  **Open folder** shows the folder (*Import, export and print > Armies > Import army file...* copies a saved army
+  file from anywhere into it).
 * Every saved army has a **description** box under it. What you type is written into its file (`"description"`)
   a moment after you stop typing; it does not count as a change to the army, and a player's army loaded from that
   file keeps it when saved again.
-* **Export all as .zip...** saves every saved army in one `.zip` file chosen in a file explorer;
-  **Import .zip...** reads such a file, says how many armies it holds and which saved armies with the same name and
+* **Import, export and print > Armies > Export saved armies...** saves every saved army in one `.zip` file chosen in a
+  file explorer; **Import saved armies...** next to it reads such a file, says how many armies it holds and which saved armies with the same name and
   nation it would replace, and copies them into the folder after you agree.
 * Cards or formations that are no longer in the data are left out when loading, and the page says which.
 
+## Model list
+
+**Import, export and print > Armies > Model list...** (for the army chosen in its drop-down) opens a window with every model of the army and how many of each
+(for example `6x M1A1 Abrams`, transports included), the total, and below it each unit with its models and ticked
+upgrades. Models that "Add ..." upgrades bring (an extra Dragon team, a team with its BTR-D) are counted; upgrades
+that only change weapons are not. **Copy to clipboard** copies the text, **Save as .txt...** saves it as a text file.
+
 ## Printing cards
 
-On the armies overview every army has **Print cards...**; the Cards section has **Print cards of a nation...**. Both
-open the same window: **Cards of** picks one of the players' armies or every card of a nation, and every card has a
+**Import, export and print > Print > Print cards...** opens the print window: **Cards of** picks one of the players' armies or every card of a nation, and every card has a
 tick box (*Tick all* / *Untick all*) so cards can be left out. *Save PDF...* saves the ticked cards as an A4 PDF,
-chosen in a file explorer. Each card is 11 x 8 cm and has a **front** (the name between two emblems, a big picture
-with the unit type, Courage / Skill, Is Hit On and the save or armour over its right side, movement and weapons)
-and a **back** (picture, sizes with their points, upgrades and the special rules with their text), both on the
-nation's flag. The lettering is Helvetica / Arial like the Team Yankee force builder page.
+chosen in a file explorer. Each card is 11 x 8 cm and looks like the card window (double-click a card): a
+**front** (the name between two emblems, the unit type, the picture in its box, Courage / Skill, Is Hit On and the
+save or armour, movement and weapons) and a **back** (sizes with their points, upgrades and the special rules with
+their text), both on the nation's flag.
 
 * **Double-sided printing** (on by default): pages are A4 landscape with 4 cards; a page of fronts is followed by a
   page of their backs. Set the printer to double-sided and pick in **The printer turns the sheet over its** the edge
   the printer uses (*short edge* is usual for landscape pages); if the backs come out swapped, use the other one.
   Off: front and back are side by side (2 cards a page) to cut out and fold.
+* **Check front / back alignment...** (double-sided) shows the first page of fronts with its backs laid over it at
+  half strength, as seen when holding the sheet against the light, plus an enlarged card corner. If your printer
+  prints the backs a little off, move them with the **left / right** and **up / down** sliders (0.1 mm steps) the
+  same amount the other way. The shift is saved and used for every double-sided print; it starts at 1 mm to the
+  right (a printer that put the backs 1 mm to the left). If the backs come out worse, move the slider the other way.
 * **One card for every unit** (armies): a card taken twice is printed twice (off: once). Transports with their own
   card are listed too.
 * **Review cards one by one...** shows every ticked card as it will be printed, with *< Previous* / *Next >*. For
-  each card, sliders set the **picture size** and move it **left / right** and **up / down**; the picture is cut
-  where it leaves its area and drawn behind the stat boxes. The settings are kept for that card (in
+  each card, sliders set the **picture size** and move it **left / right** and **up / down** inside its box (it
+  is cut where it leaves the box). The settings are kept for that card (in
   `assets/emblems/emblem_choices.json`) and used every time it is printed; *Reset the picture* goes back to the
   default. *Show the back* shows the other side, and *Print this card* leaves a card out.
 * **Also save every page as an A4 PNG picture**: next to the PDF, `<name> page 1.png` ... (254 dpi), in case the PDF
   does not print well. Print the pictures at actual size too.
-* Print at actual size (100%), not "fit to page". Every card has a thin grey line to cut along.
+* Print at actual size (100%), not "fit to page". Every card has a thin grey line to cut along. The cards are 5 mm
+  apart and each card's flag runs 2.5 mm past its cut line, so the flags meet between the cards and a cut a little
+  off the line shows flag instead of white paper.
 
-**Flags and emblems...** (Cards section, and in the print window) gives each nation a flag for the card background
+**Flags and emblems...** (Unit library, and in the print window) gives each nation a flag for the card background
 and any number of emblems (for example the US army star and the navy emblem). The default emblem is printed beside
 every card name; the card window's *Emblem when printed* picks another one for that card. They are kept in
 `assets/flags/<nation>.png` and `assets/emblems/<nation>/<name>.png` (`user://assets` in an exported program).
@@ -175,10 +265,66 @@ Pictures may be PNG, JPG, WEBP or **SVG** (drawn sharp at 1200 pixels). Files ca
 `assets/emblems/` or `assets/flags/` by hand, named after the nation, its shown name or its file prefix (for
 example `Soviet.svg`, `Israel.svg`, `us.png`; capitals, spaces, `-` and `_` do not matter); they are found
 without using the window. The default emblem of a nation also appears in the program: on the nation cards of the
-Cards and Formations sections, the army blocks of the Armies overview, the player bars in battle, the card window,
+Unit library (nation cards), the army blocks of the Armies overview, the player bars in battle, the card window,
 the card tiles and the nation drop-downs.
 A nation without a flag gets a plain background in its colour. The rule texts come from the Special Rules PDF; a
 `"short"` text for a rule in `data/rules/extra_rules.json` is printed instead.
+
+## 3D printing the tokens
+
+**Import, export and print > Print > 3D print tokens...** makes the game's tokens as files for a two-colour 3D print: Ranged In,
+Foxholes, Bailed Out, Pinned Down, Bogged Down, Gone to Ground, Minefield, Anti-aircraft, an HQ token, a
+triangular Leader token and an arrow-shaped Move token (30 x 16 mm, 6 copies by default). Their shapes and texts follow the Team Yankee token sheet (round tokens 24 mm across).
+
+The pictures in the window show the tokens **as they will be printed**. They are made from the same shapes as the
+files, with the window's *Size* and the Leader's emblem. All tokens are drawn at the same scale, so their sizes
+compare as on the table, and each one's size in mm is written under it. They use the colours set in *Filament
+colours* (also listed in the how-to text). By default the tokens are **white text on a red background**; *Background*
+switches to blue, or pick any colour for filament 1 (or the text's filament 2) with the colour boxes. The detail is drawn the way Bambu Studio's default walls print it with a
+0.4 mm nozzle: parts narrower than 0.1 mm are left out, and parts narrower than 0.34 mm come out 0.34 mm wide. Click
+a picture to see it large. *Mark what the nozzle changes* then shows those places in light blue; on most tokens
+they are only sharp tips and corners.
+
+The **Leader** token shows a star, or a nation's emblem (the *Emblem* drop-down on its card lists every nation that
+has one, see *Flags and emblems...*). The emblem is reduced to at most 4 colours, and each colour goes on a
+filament, at most 4 filaments in all. By default white parts are left in the background colour (filament 1), a red
+close to the text colour shares filament 2, and the other colours get filaments 3 and 4. The drop-down beside each
+colour changes that, and the picture shows the result. Parts of the emblem thinner than 0.4 mm are given to the
+colour around them. The how-to text lists the colours of filaments 3 and 4. The window shows each token as it
+will be printed; tick the ones you want and set the copies (the sheet's numbers are filled in). *Save files...* asks
+where to save and for a file name (default `TY tokens`; below, `NAME` = the name you typed) and writes:
+
+- `NAME.3mf`: every copy on one 256 x 256 mm plate. Each copy is one object of two parts, the **background on
+  filament 1** and the **text and pictures on filament 2**. Open it in Bambu Studio, pick the two filament colours
+  and slice. If the project shows only one filament, add a second one: the marks are already set to filament 2.
+- `NAME STL/`: one STL file per filament and token (`... - background.stl`, `... - marks.stl`, and for a Leader
+  with an emblem `... - filament 3.stl` / `... - filament 4.stl`) for other slicers. Load a token's files at once
+  and answer Yes to "a single object with multiple parts".
+- `NAME - how to print.txt`.
+
+The second colour is set into the face, so the face is flat. Defaults: 0.6 mm thick, second colour in the top 0.4 mm
+(two 0.2 mm layers over one background layer). *Size*, *Thickness* and *Second colour depth* can be changed.
+*Coloured face on the plate (mirrored)* prints the face against the build plate, which gives a smooth face and
+sharp letters; the drawing is then mirrored so it reads right when the token is turned over.
+
+Everything is sized for a **0.4 mm nozzle**: letters, gaps and holes are at least about 0.4 mm wide, apart from
+sharp tips and corners. The letters use DejaVu Sans Condensed Bold (`assets/fonts/`, licence next to it), because
+heavier fonts such as Impact close up the inside of the O and the slit of the H at this size. To fit readable
+letters, Bogged Down has its text on two lines and Gone to Ground is a little wider than on the sheet. The files
+were checked with Bambu Studio's command line: every part is read with no repairs, and the marks are on filament 2.
+
+## 3D printing the models
+
+The card window's **Export 3D print...** saves a `.zip` named after the unit with a `.3mf` (every part its own object,
+side by side on the plate, in mm at 1:100) and, for infantry, an `.obj` per soldier.
+
+- **Your STL files come first.** Put them in `STL for Team Yankee` next to the program's folder (one folder per
+  nation) and describe them in `tools/build_stl_library.py`, then run `python tools/build_stl_library.py`: it writes
+  `stl_library.json` into that folder. When a card's vehicles have STL files, a window asks which **model** to use
+  (when there are several) and which **parts**: hull, turret, gun and any extras (cupolas, machine guns ...). Untick
+  a vehicle to leave it out. The choice is remembered for next time.
+- Without STL files the card's own **WARNO** model is used, as two objects: the hull and the turret with its gun.
+- Models taken from **War Thunder** are never exported; the window says so.
 
 ## Formations
 
@@ -216,10 +362,11 @@ With a formation, HQ cards and *formation-only* cards can only be taken inside t
 are ordinary units (unless Settings hides them) and formation-only cards cannot be taken. *Start battle* refuses an
 army whose list breaks these rules and says what to fix.
 
-### Looking at, trying and changing formations (the Formations section)
+### Looking at, trying and changing formations (Unit library > Formations)
 
-**Formations** on the start menu (and in the bar on top) opens on **one card per nation**: its colour, how many
-formations it has (and how many are still blank), its divisions and how many cards it has. **+ New nation** adds one.
+The **Formations** tab of the **Unit library** opens on **one card per nation**: its colour, how many formations it has
+(and how many are still blank), its divisions and how many cards it has. New nations are added in
+**Import, export and print**.
 
 Click a nation to see **one card per formation**: division, name, HQ card, compulsory and optional slots, and whether
 it is *Ready* or something is *To check*. **+ New formation** makes one and opens the editor.
@@ -235,9 +382,9 @@ full**, also before anything is chosen; the others are **folded to one line**:
 Click a folded card to take it instead, double-click it to read the card. The army's own formation screen
 (Armies > Edit formation) folds cards the same way.
 
-**Edit formation** opens the formation editor (described below); its *Back* button returns to the preview. The editor
-is also in the **Cards** section: **Formation editing** puts it in place of the card list (*Back to the cards*
-returns).
+**Edit formation** opens the formation editor (described below); its *Back* button returns to the preview. Switching
+to the *Cards* tab and back keeps the preview or editor open.
+
 
 In the editor, on the left is the card selector with every card of every nation (the nation filter starts on the
 nation picked in the top bar). HQ cards are always shown here, even with *Hide HQ units* on. On the right is the
@@ -285,7 +432,7 @@ example (the BTR-60 Motor Rifle Battalion of the 228th Guards) and a `_help` lis
 the optional `division`, the HQ card, the slots (group,
 compulsory or optional, the card ids that may fill it) and `exclusive` groups of slots of which only one may be filled.
 A unit that can be taken three times is three slots. Card ids that are not in the unit data yet are shown as
-"no card" and cannot be chosen (TS128 BRDM-2 Recon in the example). The Formations section writes these files for
+"no card" and cannot be chosen (TS128 BRDM-2 Recon in the example). Unit library > Formations writes these files for
 you; editing them by hand still works.
 
 ## Folder layout
@@ -293,8 +440,8 @@ you; editing them by hand still works.
     data/<nation>/   one folder per nation, named by its prefix (us, ussr, britain, wgermany, french ...):
                        <nation>_units.txt             the FowList copy
                        <nation>_units.json            the cards made from it (tools/convert_units.py)
-                       <nation>_custom_units.json     the cards you made, copied or changed in the Cards tab
-                       <nation>_formation_data.json   the formations (made in the Formations section)
+                       <nation>_custom_units.json     the cards you made, copied or changed in Unit library > Cards
+                       <nation>_formation_data.json   the formations (made in Unit library > Formations)
                      A nation made in the program has only the files it needs (France: custom cards and formations).
     data/nations.json  the nations added in the program
     lang/            one file per language: en.json (every text, the template) and es.json (Spanish)
@@ -325,16 +472,33 @@ python tools/fetch_fowlist.py
   its options name. The army-list fields you edited (max copies, exclusive with, formation only) are kept.
 * `data/<nation>/<nation>_formation_data.json` - the formations: compulsory (black) and optional boxes, their heading
   and their OR choices. A formation you made or filled in yourself is **kept**; blank ones are filled in; new ones are
-  added. "Only one of" groups are not shown on the site, so add those yourself in the Formations section.
+  added. "Only one of" groups are not shown on the site, so add those yourself in Unit library > Formations.
 * Your own cards (`_custom_units.json`) are never touched and still win over the fetched ones.
 
 `--nations Canadian Dutch` fetches only those (names as on the site), `--dry-run` only reports, `--refresh` asks the site
 again. Pages are cached in `fowlist_cache/` (with `report.txt` of the last run, and a copy of every file it replaced in
 `fowlist_cache/backup/`), so running it again is quick and does not load the site.
 
+### Model icons from fowlist.com
+
+```bash
+python tools/fetch_icons.py
+```
+
+downloads the silhouette fowlist.com shows next to each card into `model_icons/fowlist/` (one SVG per picture) and
+writes `model_icons/fowlist/card_icons.json` (card id -> picture). Cards the site shows without a picture of their
+own (transports, second stat cards) borrow the picture of a card of the same nation with a matching name; the few left
+over keep the drawn symbol (listed in `fowlist_cache/icons_report.txt`). A picture of your own (`model_icons/TU102.png`
+or **Set icon...** in the Battle tab) always wins. It reads the same pages as `fetch_fowlist.py`, so after that tool
+has run only the pictures are downloaded. `--nations` and `--refresh` work as above.
+
+The same pictures tell **formations** apart: formation cards (Unit library > Formations), every formation drop-down and the
+FORMATION box of the Armies overview show the silhouettes of the formation's HQ and compulsory units, with the
+infantry's transport (so a BMP battalion and a BTR-60 battalion look different).
+
 ## Importing cards and adding nations
 
-In the **Cards** section, under the filters:
+In **Import, export and print > Cards and nations**:
 
 * **Import cards...** makes cards from text copied from FowList's list view, for any nation (also a new one). Pick the
   nation, paste the text (or **Load text file...**), press **Read the cards**: every card found is listed with what
@@ -346,12 +510,11 @@ In the **Cards** section, under the filters:
   capital letters, so a new nation can have its own (e.g. FR101).
 * **New nation...** adds a nation: the name the cards use, the name shown, the file prefix of its files and the colour
   of its cards. It is kept in `data/nations.json`, its files go in the folder `data/<prefix>/`, and it appears in every nation list (cards, card editor, import,
-  Formations, Armies). The card editor and the import window have the same button.
-* **Formation editing** opens the formation editor (see the Formations section above).
+  Unit library, Armies). The card editor and the import window have the same button.
 
 ## Making, changing and copying cards
 
-In the **Cards** tab:
+In **Unit library > Cards**:
 
 * **New card...** (top right) starts an empty card of the nation picked in the filter.
 * Double-click a card, then **Edit card...** changes it, or **Copy card...** makes a new card from it. A copy gets a
@@ -373,6 +536,11 @@ The card editor has these parts:
   has no sizes or points of its own. **Passengers** is how many teams fit inside; it becomes the *Passengers N* rule.
 * **Ratings** (Is hit on, Skill, Courage, Morale, Rally or Remount, Assault, Counterattack, Save, Armour) are the
   "n+" numbers of the card; 0 = the card does not have it. **Movement** in cm, -1 = Auto.
+* **Other armour types** (armoured cards) - for a card whose models do not all have the same armour (M1 and IPM1
+  Abrams, M3 and M3A2 Bradley): one row per other model, with its name, Front / Side / Top and any extra armour rules
+  (ERA ...). The name is the one in a size row ("2x M3A2 Bradley") or the model a *Replace ... with ...* upgrade
+  brings ("IPM1 Abrams"). The card window, the tiles and the printed cards show every armour type; in a battle the
+  bought models are called by their new name ("TA1 IPM1 Abrams") and use their own armour.
 * **Special rules** and the **army list** limits (copies allowed, exclusive with, formation only), comma separated.
 * **Weapons** - one row each: range, ROF halted / moving (0 = cannot fire), Salvo, Artillery, AT, FP, rules.
 * **Sizes and points** - one box per size: points, dynamic points and its rows of models. A row can be linked to a
@@ -395,10 +563,11 @@ never loses them.
 
 Every card can have one picture (a photo of the model, artwork, anything). Three ways to give a card its picture:
 
-1. Double-click the card in the Cards tab -> **Attach picture...** (a normal file dialog opens).
+1. Double-click the card in Unit library > Cards -> **Attach picture...** (a normal file dialog opens).
 2. Double-click the card, then **drag an image file onto the game window**.
 3. Copy a file named after the card id into `card_images/`, for example `TU102.png`, `TS114a.jpg` or `TU105.webp`.
-   The id is printed on every card.
+   The id is printed on every card. Then press **Reload pictures** (Unit library > Cards, under the filters) so the program
+   reads the folder again; that button also picks up pictures you changed or removed there.
 
 Where pictures are stored:
 
@@ -418,7 +587,7 @@ in every other large card pop-up (also the ones opened from the Battle tab).
 2. **Overview**: one block per player with the main army, number of units, points (and what is left of the limit),
    models and the split between Armored / Ground / Air. Click a block to build that army. *Start battle* is here too
    (with more than two players it asks who fights and in which team, see "Teams" below).
-3. **Army editor**: the card selector (same grid and filters as the Cards tab, starting on the main army's nation)
+3. **Army editor**: the card selector (same grid and filters as Unit library > Cards, starting on the main army's nation)
    on the left and the army as small cards on the right.
    * Drag a card from the selector onto the army list to add one copy (the whole card follows the mouse; it is added
      with its first size and no upgrades).
@@ -433,7 +602,7 @@ in every other large card pop-up (also the ones opened from the Battle tab).
        "+3 points per two aircraft"; "one Mi-8 for every eight infantry teams": 15 teams = 2).
      The price line adds it all up. The price line adds it all up. From the selector the button is *Add to army*; from the
      army list it is *Apply changes* (it replaces that card). There are no picture buttons here (they are only in the
-     Cards tab). The army total, the player block, the card footer and the points lost in battle all include the upgrades.
+     Unit library > Cards). The army total, the player block, the card footer and the points lost in battle all include the upgrades.
      The same unit with different upgrades is a different card.
    * Drag a card from the army list back onto the card selector to take one copy out.
    * A unit bought several times is one card with **xN** in a black circle at its top right.
@@ -459,6 +628,26 @@ A turn belongs to a **team**: all its players play each step together (their uni
 panels, prefixed with the player's name), and every other team is the enemy that can be targeted. Teams play in the
 order A, B, C, D; a round ends when every team has had its turn. The Battle tab shows the turn order with the team
 playing now highlighted, and one block per team with each player's points, points lost and the state of every unit.
+Under the turn order the Battle tab has three tabs: **Armies** (the team blocks and every unit), **Current step** (the
+panel of the step being played, shown first) and **Event log** (every roll and every special rule applied, with
+*Clear log*). Turning Admin mode on opens the Armies tab, where its changes are made.
+
+**Steps with nothing to do are skipped.** The button at the top goes past a step the team playing has no unit for, and
+says so on the button ("skips Artillery Step: nothing to do") and in the event log: the Starting Step when nothing is
+Pinned Down, Bailed Out or a Strike Aircraft; the Shooting Step when no model that is OK and not carried has a weapon
+that shoots; the Artillery Step when none has an Artillery or Salvo weapon; the Assault Step when only aircraft and
+Unarmoured tanks are left; and every step but Movement when no enemy is left. Only what the army has counts, not what
+it did this turn: a battery that moved still gets its Artillery Step, which says why it cannot bombard. The Movement
+Step is never skipped, and the Test range still starts at the step you chose.
+
+**Alternating unit activations** (Settings > Game options, used by battles started afterwards). Instead of whole turns,
+the players take turns choosing one unit (card): the panel on the right lists the units of the player choosing, and
+the unit chosen plays all its steps - Starting, Movement, Shooting, Artillery, Assault - together with the transports
+that came with it. Then **End activation** passes to the next player, who chooses one of theirs. HQ units act after
+every other unit of their army (greyed until then, with the reason). A player whose units have all acted is passed
+over; the round ends, and the next one is counted, when every unit on the table has acted. The strip at the top shows
+how many units of each player have acted, and units that have acted say "acted" on the left. With teams, the first
+player of each team chooses, then the second of each team, and so on.
 
 ## Models, their codes, icons and weapons
 
@@ -477,11 +666,12 @@ and names use the colour of the player's army card.
 
 **Icons** are configurable. Click a unit's name in the Battle tab -> **Set icon...** to choose a picture for the models
 of that card (**Remove icon** undoes it), or put pictures in the `model_icons` folder named after a card id
-(`TU102.png`) or a type letter (`I.png`, `T.png`, `A.png`, `C.png`, `H.png`, `P.png`). Models without a picture show a
-drawn symbol for their type.
+(`TU102.png`, `.svg` works too) or a type letter (`I.png`, `T.png`, `A.png`, `C.png`, `H.png`, `P.png`). Cards without
+a picture of their own use the fowlist.com silhouette from `model_icons/fowlist/` (see *Model icons from fowlist.com*).
+Models without any picture show a drawn symbol for their type.
 
 **Which weapons a model fires.** A card lists every weapon of the unit, but each model only fires its own. The program
-guesses this from the names; to specify it yourself use **Weapons per model...** (Cards tab -> double-click a card, or
+guesses this from the names; to specify it yourself use **Weapons per model...** (Unit library > Cards -> double-click a card, or
 Battle tab -> click a unit's name). Tick, for every kind of model, the weapons it can fire. It is saved in
 `data/model_weapons.json` (`user://model_weapons.json` in an exported game) as
 `{ "card id": { "kind of model": ["weapon name", ...] } }` and can also be edited by hand.
@@ -495,10 +685,15 @@ to the infantry box to leave it on foot. Then press *Start round 1*.
 
 ## Movement, model by model
 
-The Movement step lists every model of every unit. For each model choose the kind of move and drag the **distance
-slider**: it stops at the distance the card gives for that kind of move. Cross tests are rolled per model. *All
-models* sets the same kind of move for the whole unit; Movement Orders stay per unit. The unit as a whole counts as
-having moved as much as its fastest model; a shot uses the movement of the models that fire.
+The Movement step lists every model of every unit. For each model press **how it moved**: *Stationary*, *Tactical*,
+*Terrain Dash*, *Cross-Country Dash* or *Road Dash* (the chosen one is filled in its colour; kinds the card cannot do
+are grey). There are no distances: Tactical counts as a move of up to 25cm, so every weapon may still shoot (Moving
+ROF). Only models that move more than 25cm at Tactical and carry a Stabiliser or Advanced Stabiliser weapon
+themselves get one more button, **Tactical over 25cm** (teal; their Tactical button then reads *Tactical up to
+25cm*; not on aircraft; on the *All models* row only when every model of the unit has it): the model moved its
+full Tactical distance, so only its stabilised weapons can shoot (Stabiliser +1 to hit) and it cannot Assault. Cross tests are rolled per model. *All models* sets the same kind of move for the whole unit; Movement Orders
+stay per unit. The unit as a whole counts as having moved as much as its fastest model; a shot uses the movement of
+the models that fire.
 
 The **Where** column of an infantry model: *On foot*, *In a building*, *Inside <vehicle>* or *On top of <vehicle>*.
 A unit can move and mount, or ride with its carrier, dismount and then move on its own. As in the rulebook, a model
@@ -510,16 +705,43 @@ building or in Foxholes is in Bulletproof Cover automatically.
 
 ## Shooting, model against model
 
-1. Press **1. Shoot** and click the models that fire (gold frame). The models must be of the same kind (for example
-   all M1A1 Abrams) but may come from any of your units.
-2. Press **2. Choose targets** and click the enemy models that are shot at (red frame), from any enemy units. Every
-   click aims one shot; a chosen model shows **- xN +** on top to aim more or fewer shots at it. The shots can never be
-   more than the combined ROF of the shooters (models x ROF), and each model takes the hits of the shots aimed at it.
-3. Pick the weapon (only the weapons all those models have), set the range with the **slider** (it goes up to the
-   weapon's range) and the situation. Range, armour facing, Concealed, Gone to Ground and Bulletproof Cover are set
-   **per target unit**: when the targets belong to more than one unit, pick the unit in **Target unit** first.
-4. Read the explanation: how many dice and why, what each die needs and why (one line per shooting unit and target
-   unit), what the target rolls for every hit and who takes the hits.
+The step fits on one screen: your models and the weapon on the left; on the right the targets, the ticks for the whole
+volley, the explanation and FIRE. Enemy models are not shown all the time: **Choose targets...** opens a window with
+them (with several enemy players you first pick the army, then its models). *How it works* shows the step's help;
+every unit name has a **Card** button that shows the unit's card (also in the Armies tab and the other steps).
+
+There are no modes to choose first: a click on one of your models chooses it to shoot, a click on an enemy model (in the
+target window) aims a shot at it, and a second click drops it. A click on a **unit's name** takes all of its models (your unit: every
+model of one kind that can shoot; an enemy unit: one shot at each model while shots are left); clicking the name again
+drops them. A model that cannot be chosen is refused at once and the reason is shown **in red** under the buttons
+(already fired, Dashed, Bogged Down, Pinned Down and moved, another kind than the chosen ones, a target the weapon cannot
+shoot at, no shots left, ...). When the volley as set up cannot be fired (out of range, moved too far for an
+unstabilised weapon, ...) the red line says why and FIRE stays grey. *Start again* forgets everything, *Clear targets*
+only the targets.
+
+1. Click the models that fire (gold frame). The models must be of the same kind (for example all M1A1 Abrams) but may
+   come from any of your units.
+2. Press **Choose targets...** and click the enemy models that are shot at (red frame), from any enemy units; press
+   *Done* when finished. Every click aims one shot; a chosen model shows **- xN +** (in the window and on its target row)
+   to aim more or fewer shots at it. The shots can never be more than the combined ROF of the
+   shooters (models x ROF), and each model takes the hits of the shots aimed at it.
+3. Pick the weapon (only the weapons all those models have) and tick what counts for the whole volley (Out of Command,
+   Smoke, Night, Fire Smoke instead).
+4. **Range and situation of each target**: every chosen enemy model gets a row with two tick boxes, **In range**
+   (ticked at first; unticked = it cannot be shot at) and **Over 40cm** (+1 to hit, +1 armour unless HEAT;
+   next to them the weapon's reach, in red when the ticks cannot be right, e.g. more than 40cm for a 40cm weapon), the
+   armour it is hit on (armoured targets), Concealed, Gone to Ground and Bulletproof Cover (infantry; ticked and greyed in
+   a building or Foxholes). A new target starts with the situation of a model of its unit already chosen, else the last
+   Over 40cm tick. *Copy to all* copies one
+   row to every other target. Models of one unit in different situations are rolled as separate parts of the volley.
+5. Read the explanation: how many dice and why, what each die needs and why (one line per shooting unit and group of
+   target models at one distance and situation), what the target rolls for every hit and who takes the hits.
+   Under it, **6. Chances** estimates before any die is rolled, per target unit: the chance to destroy every chosen
+   model (or *the whole unit* when all its models are targeted), for tanks also the chance to destroy or Bail Out every
+   one, how many are destroyed on average, the chance it is Pinned Down, and the chance for each model, each coloured:
+   **green** above 66%, **yellow** from 33% to 66%, **red** below 33%. It is an
+   estimate: each model's own dice are worked out exactly, but passengers on top and the "best dice to the hardest
+   numbers" rule are left out.
    When the volley has different to-hit numbers (for example 3+ against one unit and 5+ against another), all dice are
    rolled together and the **highest results go to the hardest numbers first**. A roll passes when it is equal to or
    higher than the number: a 3+ is passed by a 3, 4, 5 or 6. Then **FIRE!**: the to-hit dice tumble and turn green (hit) or red (miss), followed by rows for the saves or armour saves and the Firepower tests; saves and
@@ -545,6 +767,8 @@ What is applied:
   MGs or one other weapon; a Bombardment is fired instead of the other weapons.
 * **To hit**: Is Hit On, +1 over 40cm, +1 Concealed (+2 Concealed and Gone to Ground), +1 Out of Command, +1 Smoke,
   +1 Night, 7+ and 8+ needing a 6 and a second roll, ROF 1 against Aircraft for weapons that are not Dedicated AA.
+* **Two armour types on one card**: each model saves with its own armour (IPM1 Abrams bought with the upgrade, a
+  Challenger 2 (CAM) in a Challenger 2 troop); the shooting explanation lists both when the targets differ.
 * **Saves**: Armour Save (die + armour, +1 over 40cm) against Anti-tank, then Firepower; Bailed Out and the Remount
   roll when Bailed Out again; Infantry Save with Firepower against Bulletproof Cover; Unarmoured and Aircraft Saves.
 * **Pinned Down**: 5 hits in one Shooting Step (8 for units of 12 or more); Pinned Down Infantry and Unarmoured units
@@ -567,10 +791,32 @@ document, so the Assault step still follows the Quick Reference.
 ## The Test range
 
 The **Test range** tab lets you try any situation without building armies. It has two test units, A (yours) and B
-(the enemy):
+(the enemy). It opens on **Test range: choose what to test**, with two tabs:
 
-1. Fill in each unit: choose a **preset** (infantry platoon, main battle tank, IFV with Passengers, artillery battery,
-   AA gun, truck, attack helicopter, strike aircraft) or type a **card id** and press *Copy card*, then change anything:
+* **Combat scenarios**: tanks against tanks, infantry against infantry, tanks against infantry, infantry against tanks,
+  ground to air (against helicopters / against strike aircraft), air to ground (helicopters / strike aircraft), air to
+  air (helicopters), artillery against infantry / tanks, assaults (infantry against infantry, tanks against
+  infantry), movement and Cross Checks. Click one, then choose before anything is shown: which unit each side uses (the
+  presets that fit the scenario, or *Real card (type its id)*), how many models, how each moved and how far, Pinned
+  Down / Foxholes / building, the step to start at and who plays. **Show the units >** opens both units in full (step
+  1-3 below) where everything can still be changed; **Start the test** goes straight to the round manager.
+* **Special rules**: every special rule, with a filter. The rules the program applies (HEAT, Brutal, Guided, Guided AA,
+  Dedicated AA, Anti-helicopter, Radar, Laser Rangefinder, NLOS, Accurate, Stabiliser, Advanced Stabiliser, Slow
+  Firing, Overworked, Pinned ROF 1, Heavy Weapon, Overhead Fire, One Shot, Tandem Warhead, Thermal Imaging, Scout,
+  Hunter-Killer, Observer, MLRS, Chobham / ERA / BDD / Bazooka Skirts / Appliqué / Slat armour, Smoke, Smoke
+  Bombardment, Jump Jet, Passengers) each have a ready-made test: two units set up so the rule matters, shown with
+  the rule's description and what to look at. **Roll it 300 times with and without the rule** fires the same shot (or
+  bombardment, or Range In) 300 times each way with random dice and shows the to-hit number, ROF, special rules
+  applied, and the average hits, models destroyed and Bailed Out - or why the shot is not allowed at all. **Open the
+  test with / without the rule >** puts the same units in the form so you can play it by hand. Rules in grey only have
+  a description: the program does not apply them yet; opening one puts it on unit A for a test by hand.
+* **Free test: fill in both units yourself >** (top right) goes straight to the form.
+
+The form with the two units:
+
+1. Fill in each unit: choose a **preset** (infantry platoon, anti-tank / anti-aircraft missile team, main battle tank,
+   IFV with Passengers, artillery battery, rocket launcher battery, AA gun, truck, attack helicopter, strike aircraft)
+   or type a **card id** and press *Copy card*, then change anything:
    type, number of models, Is Hit On, Save, armour, Skill, Courage, Rally / Remount, Assault, Counterattack, Cross,
    the four movement distances, the unit's special rules, and up to three weapons (range, minimum range, ROF halted /
    moving, Anti-tank, Firepower, direct fire / Artillery / Salvo, weapon rules). Special rules are typed as on the
@@ -582,17 +828,23 @@ The **Test range** tab lets you try any situation without building armies. It ha
 
 The normal round manager opens on the two units. Each panel explains its numbers before you roll and the event log
 shows every roll and every special rule applied. *Test settings* returns to the form so you can change one thing and
-start again. Things to try: move a tank more than 25cm and shoot with and without Stabiliser; shoot through Smoke
+start again; *< Choose another test* goes back to the scenarios and rules. Things to try: move a tank more than 25cm and shoot with and without Stabiliser; shoot through Smoke
 with and without Thermal Imaging; Pin Down the infantry and let it shoot; put B in Foxholes or a building and compare
 the saves; bombard with 2, 4 and 6 guns; fire HEAT at a tank with Chobham Armour or ERA.
 
 ## Artillery and assaults, model against model
 
-**Artillery** works like shooting. Press **1. Bombard** and click the models that fire (same kind, same unit, with an
-Artillery or Salvo weapon), pick the weapon and **Range In**, then press **3. Choose targets** and click every enemy
-model under the Template (they may belong to several units). The explanation shows the number of weapons firing and its
-to-hit modifier, the score to hit each unit and what every hit does. **FIRE** rolls one die per model under the Template.
-Smoke Bombardments need no targets.
+**Artillery** works like shooting, also without buttons to press first. Click the models that fire (same kind, same
+unit, with an Artillery or Salvo weapon; the unit's name takes all of them), pick the weapon, set the **Distance to the
+Aiming Point** (checked against the weapon's range and minimum range: out of range is shown in red and FIRE stays grey)
+and **Range In**, then press **Choose models under the Template...** and click every enemy model under it in that window
+(army first when there are several enemy players; they may belong to several units; an enemy unit's name takes all of
+its models). Each unit under the Template gets a row with **Gone to Ground** (+1 to hit) and
+**Bulletproof Cover**. Wrong clicks are refused with the reason in red. The explanation shows the number of weapons
+firing and its to-hit modifier, the score to hit each unit and what every hit does, then **4. Chances** (as in the
+Shooting step; before Ranging In it includes the chance of Ranging In on each attempt with its penalty, and every
+hit Infantry or Unarmoured unit counts as Pinned Down). **FIRE** rolls one die per model
+under the Template. Smoke Bombardments need no targets.
 
 **Assaults.** Press **1. Assaulting models** and click the models that charge (one unit), then **2. Defending models**
 and click the enemy models in contact or within 20cm (one unit). Then: **3. Charge**, **4. Defensive Fire** (tick the
@@ -600,9 +852,50 @@ weapons; every chosen defender that has the weapon fires it at the assaulting mo
 assaulting model that is still OK, hits go on the defending models), **6. Is it over?** If the defenders pass their
 Counterattack test the roles swap (the frames swap colour) and you repeat 5 and 6.
 
+## Admin mode (fixing the battle by hand)
+
+The **Admin** button in the battle's top bar turns admin mode on (the button reads *Admin: ON* and the heading says
+ADMIN MODE); press it again to turn it off. While it is on:
+
+- under every unit's name: tick boxes **Moved**, **Shot** and **Pinned** (units that can be Pinned Down), and the
+  buttons **Kill all** and **Revive all**;
+- click a model tile for its own menu: **Kill** (Destroyed), **Bail out**, **Revive** (OK), and the ticks **Moved this
+  turn** / **Shot this turn**.
+
+Moved = a Tactical move at the card's full Tactical distance; un-ticking makes the models Halted. Shot = the models have
+fired every weapon they carry this turn; un-ticking lets them fire again. Killing a transport lets its passengers out
+on foot (alive); a revived passenger whose transport is gone stands on foot. Every change is written to the event log
+marked **ADMIN**, and the step panel is redrawn so it no longer offers killed models.
+
+## End of the battle and battle statistics
+
+While a battle is played the program counts, for every unit, the to-hit dice it rolled and the hits it scored, the
+enemy models it destroyed or bailed out (passengers that die with their transport count too), the enemy units it
+finished off, the weapon that did it and the hits it took. Kills made by hand in Admin mode count as losses but give
+no unit the credit.
+
+**How a battle ends.** When only one side has units left the battle ends by itself. Otherwise press **End battle** in
+the top bar and say who won: *Decide on points lost* (the side that lost the smallest share of its points wins; equal
+shares are a draw), one of the sides, or *Draw*. The Test range never ends a battle or saves statistics.
+
+**The end page** replaces the battle: the result, a table of the sides (units, models and points lost, enemy models
+and units destroyed, dice, hits, hit rate), the **awards** - *Best unit* (points of enemy models destroyed, plus a
+quarter of the points of those bailed out), *Deadliest unit* (most models destroyed), *Unit hunter* (most units
+finished off), *Sharpest shooting* (best hit rate with at least 6 dice), *Toughest unit* (most hits taken and still
+fighting) and *Weapon of the battle* - every unit with its numbers, and the units destroyed in order. **< Back to the
+battle** shows the battle again (you can play on; the button then reads *End battle again* and ending it again
+replaces that battle's saved statistics).
+
+**Saved battles.** Every ended battle is saved as `battle_<date>_<time>.json` in the user folder's `battle_stats`
+(Settings > Program folders > Battle statistics). **Settings > Battle statistics** has **Past battles...** (the list
+of saved battles, newest first, with the end page of the one you pick, *Delete this battle...* and *Open folder*) and
+**Global statistics...** (every saved battle together: battles, draws, rounds, dice and hit rate; per player battles
+won / lost / drawn, models and points destroyed and lost; per nation the times played and won; the cards that
+destroyed most and were Best unit most often). The end page's **Battle statistics...** opens the same window.
+
 ## The card sheet
 
-The selected card (right side of the Cards tab) and the large card pop-up use the same layout as the Team Yankee
+The selected card (right side of Unit library > Cards) and the large card pop-up use the same layout as the Team Yankee
 force-builder page: a nation-coloured title bar; on the left the purchase options with their points badges, then the
 upgrades and notes; on the right the unit-type line, the picture, the red Courage / Skill pills with Morale, Rally or
 Remount, Assault and Counterattack (not shown for aircraft and helicopters; ground units always show them, as "-" when
@@ -618,7 +911,7 @@ The two pictures that came with the web page (TU104, TU105) are already in `card
 ## Special rules: click one to read it
 
 Every special rule on a card is a blue link: the unit's rules under its name, and the weapon rules in the *Notes*
-column. Click one (in the Cards tab, in a large card pop-up, or in the *Weapon rules / Unit rules* box of the Shooting
+column. Click one (in Unit library > Cards, in a large card pop-up, or in the *Weapon rules / Unit rules* box of the Shooting
 and Artillery steps) and a window shows the rule text from the **Special Rules PDF**: the italic flavour text, the rule,
 and where it comes from (general rule, or the nation's own rule, with the PDF page).
 
@@ -640,7 +933,7 @@ and where it comes from (general rule, or the nation's own rule, with the PDF pa
 A nation on fowlist.com: add it to `NATIONS` in `tools/fetch_fowlist.py` and run that tool. Otherwise:
 
 1. Make the folder `data/<name>/` and copy the FowList text into `data/<name>/<name>_units.txt`.
-   (Or use **Import cards...** and **New nation...** in the Cards tab, no Python needed.)
+   (Or use **Import cards...** and **New nation...** in Import, export and print, no Python needed.)
 2. Add the prefix to `NATION_BY_PREFIX` in `tools/convert_units.py` (or pass `--nation`).
 3. `python tools/convert_units.py --all` and read the warnings.
 

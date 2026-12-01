@@ -1,86 +1,56 @@
 class_name TestLab
 extends VBoxContainer
 ## The Test range: two test units (A = yours, B = the enemy) whose every number can be changed, to try out every
-## situation of the rules (moving, mounting, shooting, saves, pinning, smoke, bombardments, assaults) without
-## building armies. Fill in the two units (or start from a preset or from a real card), choose the step to start at
-## and the situation each unit is in, and press "Start the test": the normal round manager opens on these two
-## units, with its explanations and the event log showing every roll and every special rule that was applied.
+## situation of the rules without building armies. It has three pages:
+##   1. Choose a test: a combat scenario (tanks against tanks, ground to air, air to air, artillery, assaults ...)
+##      with its units, sizes, situation and starting step chosen first, or a special rule (RuleTests) - every rule
+##      the program applies has a ready-made test that can be rolled many times with and without the rule.
+##   2. The two units in full (any number, weapon or special rule can still be changed) and "Start the test".
+##   3. The normal round manager on the two units, with its explanations and the event log.
 
-enum Kind { INFANTRY, TANK, UNARMOURED, HELICOPTER, STRIKE }
-const KIND_NAMES := ["Infantry / gun teams", "Armoured tank", "Unarmoured vehicle", "Helicopter", "Strike aircraft"]
-const STEPS := ["Round 0 (transport set-up)", "Starting Step", "Movement Step", "Shooting Step", "Artillery Step", "Assault Step"]
-const WEAPON_ROWS := 3
+const KIND_NAMES := TestUnits.KIND_NAMES
+const STEPS := TestUnits.STEP_NAMES
+const WEAPON_ROWS := TestUnits.WEAPON_ROWS
 const WEAPON_KINDS := ["Direct fire", "Artillery bombardment", "Salvo bombardment"]
-
-## Number fields of a unit: [key, label, min, max].
-## [field, label, min, max]. Labels are short (three pairs per row); 0 = none / cannot is said once under the grid.
-const NUMBERS := [
-	["models", "Models", 1, 12], ["is_hit_on", "Is Hit On", 2, 6], ["save", "Save", 0, 6],
-	["armour_front", "Front", 0, 25], ["armour_side", "Side", 0, 25], ["armour_top", "Top", 0, 5],
-	["skill", "Skill", 2, 6], ["courage", "Courage", 2, 6], ["rally", "Rally/Remount", 2, 6],
-	["assault", "Assault", 0, 6], ["counterattack", "Counterattack", 0, 6],
-	["cross_skill", "Cross", 0, 6],
-	["tactical", "Tactical", 0, 100], ["terrain_dash", "Terrain", 0, 200],
-	["cross_dash", "Cross-country", 0, 200], ["road_dash", "Road", 0, 200],
-]
-
-const PRESETS := {
-	"Infantry platoon": {"name": "Rifle platoon", "kind": Kind.INFANTRY, "models": 5, "is_hit_on": 4, "save": 3, "skill": 4, "courage": 4,
-		"rally": 4, "assault": 4, "counterattack": 4, "cross_skill": 0, "tactical": 20, "terrain_dash": 20, "cross_dash": 30, "road_dash": 30,
-		"rules": "", "weapons": [
-			["Rifle team", 20, 0, 2, 1, 1, 6, 0, "Pinned ROF 1"],
-			["Dragon missile", 80, 20, 1, 0, 18, 3, 0, "Guided, HEAT"],
-			["LAW anti-tank", 10, 0, 1, 1, 12, 5, 0, "HEAT, Slow Firing"]]},
-	"Main battle tank": {"name": "Tank platoon", "kind": Kind.TANK, "models": 3, "is_hit_on": 4, "save": 0, "armour_front": 18, "armour_side": 8,
-		"armour_top": 2, "skill": 4, "courage": 4, "rally": 3, "assault": 4, "counterattack": 4, "cross_skill": 2, "tactical": 35,
-		"terrain_dash": 40, "cross_dash": 60, "road_dash": 70, "rules": "Thermal Imaging, Chobham Armour", "weapons": [
-			["120mm gun", 100, 0, 2, 2, 22, 2, 0, "Advanced Stabiliser, Laser Rangefinder, Smoke"],
-			["7.62mm MG", 40, 0, 3, 3, 2, 6, 0, ""],
-			[".50 cal AA MG", 50, 0, 3, 2, 4, 5, 0, ""]]},
-	"Infantry fighting vehicle (transport)": {"name": "IFV platoon", "kind": Kind.TANK, "models": 3, "is_hit_on": 4, "save": 0, "armour_front": 5,
-		"armour_side": 3, "armour_top": 1, "skill": 4, "courage": 4, "rally": 3, "assault": 0, "counterattack": 0, "cross_skill": 3,
-		"tactical": 25, "terrain_dash": 35, "cross_dash": 50, "road_dash": 60, "rules": "Passengers 2, Thermal Imaging", "weapons": [
-			["25mm gun", 60, 0, 3, 2, 8, 5, 0, "Stabiliser, Anti-helicopter"],
-			["Missile", 120, 20, 1, 0, 21, 3, 0, "Guided, HEAT, Tandem Warhead"],
-			["7.62mm MG", 40, 0, 3, 3, 2, 6, 0, ""]]},
-	"Artillery battery": {"name": "SP howitzer battery", "kind": Kind.TANK, "models": 3, "is_hit_on": 4, "save": 0, "armour_front": 2,
-		"armour_side": 1, "armour_top": 1, "skill": 4, "courage": 4, "rally": 3, "assault": 0, "counterattack": 0, "cross_skill": 3,
-		"tactical": 25, "terrain_dash": 35, "cross_dash": 45, "road_dash": 55, "rules": "", "weapons": [
-			["155mm howitzer (bombardment)", 240, 0, 1, 1, 4, 2, 1, "Smoke Bombardment"],
-			["155mm howitzer (direct)", 60, 0, 1, 1, 14, 1, 0, "Brutal, Slow Firing"],
-			[".50 cal AA MG", 50, 0, 3, 2, 4, 5, 0, ""]]},
-	"Anti-aircraft gun": {"name": "AA platoon", "kind": Kind.TANK, "models": 2, "is_hit_on": 4, "save": 0, "armour_front": 1, "armour_side": 1,
-		"armour_top": 0, "skill": 4, "courage": 4, "rally": 3, "assault": 0, "counterattack": 0, "cross_skill": 3, "tactical": 25,
-		"terrain_dash": 35, "cross_dash": 50, "road_dash": 60, "rules": "", "weapons": [
-			["Quad 23mm AA gun", 60, 0, 4, 3, 7, 5, 0, "Dedicated AA, Radar"]]},
-	"Truck (unarmoured)": {"name": "Truck section", "kind": Kind.UNARMOURED, "models": 2, "is_hit_on": 3, "save": 4, "skill": 5, "courage": 5,
-		"rally": 5, "assault": 0, "counterattack": 0, "cross_skill": 4, "tactical": 20, "terrain_dash": 20, "cross_dash": 40, "road_dash": 80,
-		"rules": "Passengers 2", "weapons": [[".50 cal AA MG", 50, 0, 3, 2, 4, 5, 0, ""]]},
-	"Attack helicopter": {"name": "Attack helicopter flight", "kind": Kind.HELICOPTER, "models": 2, "is_hit_on": 4, "save": 4, "skill": 4,
-		"courage": 4, "rally": 3, "assault": 0, "counterattack": 0, "cross_skill": 0, "tactical": 0, "terrain_dash": 0, "cross_dash": 0,
-		"road_dash": 0, "rules": "Hunter-Killer", "weapons": [
-			["Guided missile", 120, 20, 1, 1, 21, 3, 0, "Guided, HEAT"],
-			["20mm gun", 20, 0, 3, 3, 5, 5, 0, "Anti-helicopter"]]},
-	"Strike aircraft": {"name": "Strike aircraft flight", "kind": Kind.STRIKE, "models": 2, "is_hit_on": 4, "save": 5, "skill": 4, "courage": 4,
-		"rally": 3, "assault": 0, "counterattack": 0, "cross_skill": 0, "tactical": 0, "terrain_dash": 0, "cross_dash": 0, "road_dash": 0,
-		"rules": "", "weapons": [
-			["30mm gun", 20, 0, 0, 3, 11, 5, 0, ""],
-			["Bombs", 20, 0, 1, 1, 5, 2, 2, ""]]},
-}
+const NUMBERS := TestUnits.NUMBERS
+const PRESETS := TestUnits.PRESETS
+const CARD_CHOICE := "Real card (type its id)"
 
 var state: BattleState
+var _home: Control
 var _settings: Control
 var _battle_holder: VBoxContainer
 var _sides: Array = [{}, {}]                 # per side: field key -> control
 var _step_opt: OptionButton
 var _player_opt: OptionButton
 var _status: Label
+var _form_title: Label
+
+# scenario page
+var _scen_list: ItemList
+var _scen_box: VBoxContainer
+var _scen: Dictionary = {}                   # controls of the scenario settings
+var _scen_status: Label
+
+# special rules page
+var _rule_list: ItemList
+var _rule_filter: LineEdit
+var _rule_only_tested: CheckBox
+var _rules_shown: Array = []                 # [{"name", "tested"}] in list order
+var _rule_desc: RichTextLabel
+var _rule_test_text: Label
+var _rule_result: RichTextLabel
+var _rule_buttons: Array = []
+var _rule_test: Dictionary = {}
 
 
 func _init() -> void:
 	size_flags_vertical = Control.SIZE_EXPAND_FILL
 	add_theme_constant_override("separation", 6)
+	_home = _build_home()
+	add_child(_home)
 	_settings = _build_settings()
+	_settings.visible = false
 	add_child(_settings)
 	_battle_holder = UIUtil.vbox(4)
 	_battle_holder.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -88,9 +58,308 @@ func _init() -> void:
 	add_child(_battle_holder)
 	apply_preset(0, "Main battle tank")
 	apply_preset(1, "Infantry platoon")
+	_scen_list.select(0)
+	_on_scenario_selected(0)
+	_fill_rule_list()
 
 
-# ------------------------------------------------------------------ the settings page
+func _show_page(page: Control) -> void:
+	for p: Control in [_home, _settings, _battle_holder]:
+		p.visible = p == page
+
+
+# ------------------------------------------------------------------ page 1: choose a test
+
+func _build_home() -> Control:
+	var v: VBoxContainer = UIUtil.vbox(6)
+	v.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	var top: HBoxContainer = UIUtil.hbox(10)
+	top.add_child(UIUtil.heading("Test range: choose what to test"))
+	var spacer: Control = Control.new()
+	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top.add_child(spacer)
+	top.add_child(UIUtil.button("Free test: fill in both units yourself >", _on_free_test))
+	v.add_child(top)
+	var tabs: TabContainer = TabContainer.new()
+	tabs.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	var scen: Control = _build_scenarios()
+	scen.name = "Combat scenarios"
+	tabs.add_child(scen)
+	var rules: Control = _build_rules_page()
+	rules.name = "Special rules"
+	tabs.add_child(rules)
+	v.add_child(tabs)
+	return v
+
+
+func _build_scenarios() -> Control:
+	var h: HBoxContainer = UIUtil.hbox(10)
+	h.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_scen_list = ItemList.new()
+	_scen_list.custom_minimum_size = Vector2(330, 0)
+	_scen_list.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	for s: Dictionary in TestUnits.SCENARIOS:
+		_scen_list.add_item(str(s["name"]))
+	_scen_list.item_selected.connect(_on_scenario_selected)
+	h.add_child(_scen_list)
+	var scroll: ScrollContainer = ScrollContainer.new()
+	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_scen_box = UIUtil.vbox(8)
+	_scen_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(_scen_box)
+	h.add_child(scroll)
+	return h
+
+
+func _on_scenario_selected(index: int) -> void:
+	var s: Dictionary = TestUnits.SCENARIOS[index]
+	UIUtil.clear_children(_scen_box)
+	_scen = {"scenario": s}
+	_scen_box.add_child(UIUtil.heading(Lang.t(str(s["name"]))))
+	_scen_box.add_child(UIUtil.note(str(s["text"])))
+	_scen_box.add_child(UIUtil.note("Choose the units and how they start. 'Show the units' opens both units in full, where every number, "
+			+ "weapon and special rule can still be changed; 'Start the test' goes straight to the round manager."))
+	for side in 2:
+		_scen_box.add_child(_scenario_side(side, s))
+	var bar: HBoxContainer = UIUtil.hbox(8)
+	bar.add_child(UIUtil.label("Start at:"))
+	var step: OptionButton = UIUtil.option(STEPS)
+	step.select(int(s.get("step", 3)))
+	bar.add_child(step)
+	_scen["step"] = step
+	bar.add_child(UIUtil.label("Who plays:"))
+	var player: OptionButton = UIUtil.option(["Unit A plays, B is the enemy", "Unit B plays, A is the enemy"])
+	bar.add_child(player)
+	_scen["player"] = player
+	_scen_box.add_child(bar)
+	var go: HBoxContainer = UIUtil.hbox(8)
+	go.add_child(UIUtil.button("Show the units >", _on_scenario_units))
+	var start: Button = UIUtil.button("Start the test", _on_scenario_start)
+	start.custom_minimum_size = Vector2(180, 40)
+	go.add_child(start)
+	_scen_status = UIUtil.bold_label("", 13, UIUtil.BAD, HORIZONTAL_ALIGNMENT_LEFT)
+	go.add_child(_scen_status)
+	_scen_box.add_child(go)
+
+
+func _scenario_side(side: int, s: Dictionary) -> Control:
+	var key: String = "a" if side == 0 else "b"
+	var f: Dictionary = {}
+	_scen[key] = f
+	var v: VBoxContainer = UIUtil.vbox(6)
+	var color: Color = Color.html("#1f4f9a") if side == 0 else Color.html("#a82a1a")
+	v.add_child(UIUtil.title_bar("UNIT A  (yours)" if side == 0 else "UNIT B  (the enemy)", "", color, 16))
+	var row: HBoxContainer = UIUtil.hbox(6)
+	row.add_child(UIUtil.label("Unit:"))
+	var choices: Array = (s.get(key + "_choices", [s[key]]) as Array).duplicate()
+	choices.append(CARD_CHOICE)
+	var opt: OptionButton = UIUtil.narrow(UIUtil.option(choices), 280)
+	opt.select(maxi(choices.find(s[key]), 0))
+	row.add_child(opt)
+	f["unit"] = opt
+	var card: LineEdit = LineEdit.new()
+	card.placeholder_text = "card id, e.g. TU102"
+	card.custom_minimum_size = Vector2(150, 0)
+	card.visible = false
+	row.add_child(card)
+	f["card"] = card
+	row.add_child(UIUtil.label("Models:"))
+	var models: SpinBox = UIUtil.small_spin(1, 12, float(TestUnits.preset(str(s[key])).get("models", 1)))
+	row.add_child(models)
+	f["models"] = models
+	opt.item_selected.connect(func(i: int) -> void:
+		card.visible = opt.get_item_text(i) == CARD_CHOICE
+		if PRESETS.has(opt.get_item_text(i)):
+			models.value = float(TestUnits.preset(opt.get_item_text(i)).get("models", 1)))
+	v.add_child(row)
+	var sit: Dictionary = TestUnits.SITUATION.duplicate()
+	sit.merge(s.get(key + "_sit", {}) as Dictionary, true)
+	var row2: HFlowContainer = HFlowContainer.new()
+	row2.add_theme_constant_override("h_separation", 12)
+	row2.add_child(UIUtil.label("It moved:"))
+	var mv: OptionButton = UIUtil.option(UnitInstance.MOVE_NAMES)
+	mv.select(int(sit["move"]))
+	row2.add_child(mv)
+	f["move"] = mv
+	row2.add_child(UIUtil.label("Distance cm:"))
+	var dist: SpinBox = UIUtil.small_spin(0, 200, float(sit["dist"]))
+	row2.add_child(dist)
+	f["dist"] = dist
+	for spec in [["pinned", "Pinned Down"], ["foxholes", "In Foxholes"], ["building", "In a building"]]:
+		var cb: CheckBox = UIUtil.check(str(spec[1]), bool(sit[str(spec[0])]))
+		row2.add_child(cb)
+		f[str(spec[0])] = cb
+	v.add_child(row2)
+	return UIUtil.paper_frame(v, color, 10, 8, 6, 2)
+
+
+## The two configurations the scenario page describes ([] with a message in the status line when a card id is wrong).
+func scenario_configs() -> Array:
+	var out: Array = []
+	for side in 2:
+		var f: Dictionary = _scen["a" if side == 0 else "b"]
+		var opt: OptionButton = f["unit"]
+		var choice: String = opt.get_item_text(opt.selected)
+		var cfg: Dictionary
+		if choice == CARD_CHOICE:
+			var id: String = (f["card"] as LineEdit).text.strip_edges()
+			var u: UnitData = UnitDatabase.get_unit(StringName(id))
+			if u == null:
+				_scen_status.text = Lang.t("There is no card with the id '%s' (the id is shown on every card, e.g. TU102).") % id
+				return []
+			cfg = TestUnits.config_from_card(u)
+		else:
+			cfg = TestUnits.preset(choice)
+		cfg["models"] = int((f["models"] as SpinBox).value)
+		cfg["situation"] = {"move": (f["move"] as OptionButton).selected, "dist": int((f["dist"] as SpinBox).value),
+			"pinned": (f["pinned"] as CheckBox).button_pressed, "foxholes": (f["foxholes"] as CheckBox).button_pressed,
+			"building": (f["building"] as CheckBox).button_pressed}
+		out.append(cfg)
+	_scen_status.text = ""
+	return out
+
+
+## Fills the unit form from the scenario page. Returns false when a card id is wrong.
+func use_scenario() -> bool:
+	var cfgs: Array = scenario_configs()
+	if cfgs.is_empty():
+		return false
+	for side in 2:
+		set_config(side, cfgs[side])
+	_step_opt.select((_scen["step"] as OptionButton).selected)
+	_player_opt.select((_scen["player"] as OptionButton).selected)
+	_form_title.text = Lang.t("Scenario: %s") % Lang.t(str((_scen["scenario"] as Dictionary)["name"]))
+	return true
+
+
+func _on_scenario_units() -> void:
+	if use_scenario():
+		_show_page(_settings)
+
+
+func _on_scenario_start() -> void:
+	if use_scenario():
+		_on_start()
+
+
+func _on_free_test() -> void:
+	_form_title.text = "Free test"
+	_show_page(_settings)
+
+
+# ------------------------------------------------------------------ page 1, tab 2: special rules
+
+func _build_rules_page() -> Control:
+	var h: HBoxContainer = UIUtil.hbox(10)
+	h.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	var left: VBoxContainer = UIUtil.vbox(4)
+	left.custom_minimum_size = Vector2(330, 0)
+	_rule_filter = LineEdit.new()
+	_rule_filter.placeholder_text = "Find a rule..."
+	_rule_filter.text_changed.connect(func(_t: String) -> void: _fill_rule_list())
+	left.add_child(_rule_filter)
+	_rule_only_tested = UIUtil.check("Only rules the program applies", false)
+	_rule_only_tested.toggled.connect(func(_on: bool) -> void: _fill_rule_list())
+	left.add_child(_rule_only_tested)
+	_rule_list = ItemList.new()
+	_rule_list.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_rule_list.item_selected.connect(_on_rule_selected)
+	left.add_child(_rule_list)
+	left.add_child(UIUtil.note("Rules in grey only have a description: the program does not apply them yet."))
+	h.add_child(left)
+
+	var right: VBoxContainer = UIUtil.vbox(8)
+	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	right.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_rule_desc = UIUtil.rich(160)
+	_rule_desc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_rule_desc.size_flags_stretch_ratio = 1.0
+	RulePopup.connect_label(_rule_desc)
+	right.add_child(_rule_desc)
+	right.add_child(UIUtil.bold_label("The test", 14, UIUtil.INK, HORIZONTAL_ALIGNMENT_LEFT))
+	_rule_test_text = UIUtil.note("Pick a rule on the left.")
+	right.add_child(_rule_test_text)
+	var bar: HFlowContainer = HFlowContainer.new()
+	bar.add_theme_constant_override("h_separation", 8)
+	var cmp: Button = UIUtil.button(Lang.t("Roll it %d times with and without the rule") % RuleTests.TRIALS, _on_rule_compare)
+	bar.add_child(cmp)
+	var with_btn: Button = UIUtil.button("Open the test with the rule >", _on_rule_open.bind(true))
+	bar.add_child(with_btn)
+	var without_btn: Button = UIUtil.button("Open the test without the rule >", _on_rule_open.bind(false))
+	bar.add_child(without_btn)
+	_rule_buttons = [cmp, with_btn, without_btn]
+	for b: Button in _rule_buttons:
+		b.disabled = true
+	right.add_child(bar)
+	_rule_result = UIUtil.rich(180)
+	_rule_result.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_rule_result.size_flags_stretch_ratio = 1.0
+	right.add_child(_rule_result)
+	h.add_child(right)
+	return h
+
+
+func _fill_rule_list() -> void:
+	_rule_list.clear()
+	_rules_shown = []
+	var find: String = _rule_filter.text.strip_edges().to_lower()
+	for r: Dictionary in RuleTests.all_rules():
+		if _rule_only_tested.button_pressed and not bool(r["tested"]):
+			continue
+		if find != "" and not str(r["name"]).to_lower().contains(find):
+			continue
+		_rules_shown.append(r)
+		var i: int = _rule_list.add_item(str(r["name"]))
+		if not bool(r["tested"]):
+			_rule_list.set_item_custom_fg_color(i, Color(0.45, 0.42, 0.38))
+			_rule_list.set_item_tooltip(i, Lang.t("Only described: the program does not apply this rule yet."))
+
+
+func _on_rule_selected(index: int) -> void:
+	var r: Dictionary = _rules_shown[index]
+	var rule_name: String = str(r["name"])
+	_rule_test = RuleTests.find_test(rule_name) if bool(r["tested"]) else RuleTests.free_test(rule_name)
+	_rule_desc.text = RulesDB.describe_bbcode(rule_name)
+	var cfgs: Array = RuleTests.configs(_rule_test, true)
+	var where: String = Lang.t("on the first weapon of unit A") if str(_rule_test["on"]) == "a_weapon" \
+			else (Lang.t("on unit B") if str(_rule_test["on"]) == "b_unit" else Lang.t("on unit A"))
+	_rule_test_text.text = Lang.t("Unit A: %s. Unit B: %s. The rule is put %s. Starts at: %s.") % [
+			str((cfgs[0] as Dictionary)["name"]), str((cfgs[1] as Dictionary)["name"]), where, Lang.t(STEPS[int(_rule_test["step"])])] \
+			+ "\n" + Lang.t(str(_rule_test["text"]))
+	_rule_result.text = ""
+	(_rule_buttons[0] as Button).disabled = str(_rule_test.get("sim", "")) == ""
+	(_rule_buttons[1] as Button).disabled = false
+	(_rule_buttons[2] as Button).disabled = false
+
+
+func _on_rule_compare() -> void:
+	if _rule_test.is_empty():
+		return
+	var res: Dictionary = await RuleTests.compare(_rule_test)
+	_rule_result.text = RuleTests.result_bbcode(_rule_test, res)
+
+
+## Opens the unit form on the test of the selected rule, with or without the rule.
+func use_rule_test(test: Dictionary, with_rule: bool) -> void:
+	var cfgs: Array = RuleTests.configs(test, with_rule)
+	for side in 2:
+		set_config(side, cfgs[side])
+	_step_opt.select(int(test["step"]))
+	_player_opt.select(0)
+	_form_title.text = (Lang.t("Special rule test: %s (with the rule)") if with_rule else Lang.t("Special rule test: %s (without the rule)")) % str(test["rule"]) \
+			+ "  -  " + Lang.t(str(test["text"]))
+
+
+func _on_rule_open(with_rule: bool) -> void:
+	if _rule_test.is_empty():
+		return
+	use_rule_test(_rule_test, with_rule)
+	_show_page(_settings)
+
+
+# ------------------------------------------------------------------ page 2: the two units
 
 func _build_settings() -> Control:
 	var scroll: ScrollContainer = ScrollContainer.new()
@@ -98,13 +367,17 @@ func _build_settings() -> Control:
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	var v: VBoxContainer = UIUtil.vbox(8)
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	v.add_child(UIUtil.heading("Test range: try any situation with two test units"))
-	var how: Label = UIUtil.note("1) Fill in unit A (yours) and unit B (the enemy): pick a preset or copy a real card, then change any number, "
-			+ "weapon or special rule (special rules are typed as on the cards, separated by commas, e.g. 'Thermal Imaging, Passengers 2'). "
-			+ "2) Set the situation each unit is in (how it moved, Pinned Down, Foxholes, in a building, Bailed Out models). "
-			+ "3) Choose the step to start at and who plays, and press 'Start the test'. The normal round manager opens on the two units: "
-			+ "every panel explains its numbers before you roll, and the event log shows each roll and each special rule that was applied. "
-			+ "'Test settings' brings you back here to change something and start again.")
+	var top: HBoxContainer = UIUtil.hbox(10)
+	top.add_child(UIUtil.button("< Back to the tests", func() -> void: _show_page(_home)))
+	top.add_child(UIUtil.heading("Test range: the two test units"))
+	v.add_child(top)
+	_form_title = UIUtil.bold_label("", 14, UIUtil.INK, HORIZONTAL_ALIGNMENT_LEFT)
+	_form_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	v.add_child(_form_title)
+	var how: Label = UIUtil.note("Change anything you like: pick a preset or copy a real card, then change any number, weapon or special rule "
+			+ "(special rules are typed as on the cards, separated by commas, e.g. 'Thermal Imaging, Passengers 2'), and the situation each "
+			+ "unit is in. Press 'Start the test': the normal round manager opens on the two units; every panel explains its numbers before "
+			+ "you roll, and the event log shows each roll and each special rule that was applied. 'Test settings' brings you back here.")
 	how.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(how)
 
@@ -260,7 +533,7 @@ func _on_preset_chosen(index: int, side: int, opt: OptionButton) -> void:
 ## Puts a preset into the form of a side (0 = A, 1 = B).
 func apply_preset(side: int, preset_name: String) -> void:
 	if PRESETS.has(preset_name):
-		set_config(side, PRESETS[preset_name])
+		set_config(side, TestUnits.preset(preset_name))
 
 
 func _on_copy_card(side: int, edit: LineEdit) -> void:
@@ -269,35 +542,15 @@ func _on_copy_card(side: int, edit: LineEdit) -> void:
 		_status.text = Lang.t("There is no card with the id '%s' (the id is shown on every card, e.g. TU102).") % edit.text.strip_edges()
 		return
 	_status.text = ""
-	set_config(side, config_from_card(u))
+	set_config(side, TestUnits.config_from_card(u))
 
 
 ## A real card as a test configuration.
 static func config_from_card(u: UnitData) -> Dictionary:
-	var kind: int = Kind.INFANTRY
-	if u.category == UnitData.Category.ARMORED:
-		kind = Kind.UNARMOURED if u.unit_type.to_lower().contains("unarmoured") else Kind.TANK
-	elif u.category == UnitData.Category.AIR:
-		kind = Kind.HELICOPTER if str(u.get("aircraft_type")) == "helicopter" else Kind.STRIKE
-	var cfg: Dictionary = {"name": u.display_name, "kind": kind, "models": u.options[0].models if not u.options.is_empty() else 1,
-		"is_hit_on": u.is_hit_on, "save": u.save, "skill": u.skill, "courage": u.courage,
-		"rally": u.remount if u.remount > 0 else u.rally, "assault": u.assault, "counterattack": u.counterattack,
-		"cross_skill": maxi(u.cross_skill, 0), "tactical": maxi(u.tactical, 0), "terrain_dash": maxi(u.terrain_dash, 0),
-		"cross_dash": maxi(u.cross_dash, 0), "road_dash": maxi(u.road_dash, 0), "rules": ", ".join(u.special_rules),
-		"armour_front": int(u.get("armour_front")) if u.get("armour_front") != null else 0,
-		"armour_side": int(u.get("armour_side")) if u.get("armour_side") != null else 0,
-		"armour_top": int(u.get("armour_top")) if u.get("armour_top") != null else 0}
-	var ws: Array = []
-	for w in u.weapons:
-		if ws.size() < WEAPON_ROWS:
-			ws.append([w.weapon_name, w.range_cm, w.range_cm_min, w.rof_static, w.rof_moving, w.anti_tank, maxi(w.firepower, 1),
-					1 if w.artillery else (2 if w.salvo else 0), ", ".join(w.rules)])
-	cfg["weapons"] = ws
-	return cfg
+	return TestUnits.config_from_card(u)
 
 
-## Writes a configuration ({"name", "kind", numbers ..., "rules", "weapons": [[name, range, min, rof halted,
-## rof moving, AT, FP, 0 direct / 1 artillery / 2 salvo, rules], ...]}) into the form.
+## Writes a configuration (see TestUnits) into the form. Its "situation", when it has one, replaces the situation.
 func set_config(side: int, cfg: Dictionary) -> void:
 	var f: Dictionary = _sides[side]
 	(f["name"] as LineEdit).text = str(cfg.get("name", "Test unit"))
@@ -319,82 +572,45 @@ func set_config(side: int, cfg: Dictionary) -> void:
 		(w["fp"] as SpinBox).value = float(src[6])
 		(w["kind"] as OptionButton).select(int(src[7]))
 		(w["rules"] as LineEdit).text = str(src[8])
+	if cfg.has("situation"):
+		var s: Dictionary = TestUnits.situation(cfg)
+		(f["s_move"] as OptionButton).select(int(s["move"]))
+		(f["s_dist"] as SpinBox).value = float(s["dist"])
+		(f["s_bailed"] as SpinBox).value = float(s["bailed"])
+		(f["s_bogged"] as SpinBox).value = float(s["bogged"])
+		(f["s_pinned"] as CheckBox).button_pressed = bool(s["pinned"])
+		(f["s_foxholes"] as CheckBox).button_pressed = bool(s["foxholes"])
+		(f["s_building"] as CheckBox).button_pressed = bool(s["building"])
+		(f["s_shot"] as CheckBox).button_pressed = bool(s["shot"])
 
 
-static func _split(text: String) -> PackedStringArray:
-	var out: PackedStringArray = []
-	for part in text.split(","):
-		if part.strip_edges() != "":
-			out.append(part.strip_edges())
-	return out
+## The configuration the form of a side shows, situation included.
+func get_config(side: int) -> Dictionary:
+	var f: Dictionary = _sides[side]
+	var cfg: Dictionary = {"name": (f["name"] as LineEdit).text, "kind": (f["kind"] as OptionButton).selected,
+		"rules": (f["rules"] as LineEdit).text}
+	for row in NUMBERS:
+		cfg[str(row[0])] = int((f[str(row[0])] as SpinBox).value)
+	var ws: Array = []
+	for item in (f["weapons"] as Array):
+		var w: Dictionary = item
+		ws.append([(w["name"] as LineEdit).text, int((w["range"] as SpinBox).value), int((w["min"] as SpinBox).value),
+				int((w["rof_h"] as SpinBox).value), int((w["rof_m"] as SpinBox).value), int((w["at"] as SpinBox).value),
+				int((w["fp"] as SpinBox).value), (w["kind"] as OptionButton).selected, (w["rules"] as LineEdit).text])
+	cfg["weapons"] = ws
+	cfg["situation"] = {"move": (f["s_move"] as OptionButton).selected, "dist": int((f["s_dist"] as SpinBox).value),
+		"bailed": int((f["s_bailed"] as SpinBox).value), "bogged": int((f["s_bogged"] as SpinBox).value),
+		"pinned": (f["s_pinned"] as CheckBox).button_pressed, "foxholes": (f["s_foxholes"] as CheckBox).button_pressed,
+		"building": (f["s_building"] as CheckBox).button_pressed, "shot": (f["s_shot"] as CheckBox).button_pressed}
+	return cfg
 
 
 ## Builds the UnitData the form of a side describes.
 func make_unit(side: int) -> UnitData:
-	var f: Dictionary = _sides[side]
-	var kind: int = (f["kind"] as OptionButton).selected
-	var u: UnitData
-	match kind:
-		Kind.TANK, Kind.UNARMOURED:
-			var a: ArmoredUnitData = ArmoredUnitData.new()
-			a.armour_front = int((f["armour_front"] as SpinBox).value)
-			a.armour_side = int((f["armour_side"] as SpinBox).value)
-			a.armour_top = int((f["armour_top"] as SpinBox).value)
-			a.unit_type = "Unarmoured Tank Unit" if kind == Kind.UNARMOURED else "Tank Unit"
-			u = a
-		Kind.HELICOPTER, Kind.STRIKE:
-			var air: AirUnitData = AirUnitData.new()
-			air.aircraft_type = "helicopter" if kind == Kind.HELICOPTER else "jet"
-			air.unit_type = "Helicopter Unit" if kind == Kind.HELICOPTER else "Strike Aircraft Unit"
-			u = air
-		_:
-			u = GroundUnitData.new()
-			u.unit_type = "Infantry Unit"
-	u.id = StringName("TEST_A" if side == 0 else "TEST_B")
-	u.display_name = (f["name"] as LineEdit).text.strip_edges() if (f["name"] as LineEdit).text.strip_edges() != "" else "Test unit"
-	u.nation = "Test"
-	for key in ["is_hit_on", "save", "skill", "courage", "assault", "counterattack", "cross_skill", "tactical", "terrain_dash", "cross_dash", "road_dash"]:
-		u.set(key, int((f[key] as SpinBox).value))
-	u.rally = int((f["rally"] as SpinBox).value)
-	u.remount = u.rally
-	u.morale = u.courage
-	if kind == Kind.HELICOPTER or kind == Kind.STRIKE:      # aircraft move anywhere
-		u.tactical = UnitData.AUTO
-		u.terrain_dash = UnitData.AUTO
-		u.cross_dash = UnitData.AUTO
-		u.road_dash = UnitData.AUTO
-	if u.cross_skill <= 0:
-		u.cross_skill = UnitData.AUTO
-	u.special_rules = _split((f["rules"] as LineEdit).text)
-	var weapons: Array[WeaponData] = []
-	for item in (f["weapons"] as Array):
-		var wd: Dictionary = item
-		var wname: String = (wd["name"] as LineEdit).text.strip_edges()
-		if wname == "":
-			continue
-		var w: WeaponData = WeaponData.new()
-		w.weapon_name = wname
-		w.range_cm = int((wd["range"] as SpinBox).value)
-		w.range_cm_min = int((wd["min"] as SpinBox).value)
-		w.rof_static = int((wd["rof_h"] as SpinBox).value)
-		w.rof_moving = int((wd["rof_m"] as SpinBox).value)
-		w.anti_tank = int((wd["at"] as SpinBox).value)
-		w.firepower = int((wd["fp"] as SpinBox).value)
-		w.artillery = (wd["kind"] as OptionButton).selected == 1
-		w.salvo = (wd["kind"] as OptionButton).selected == 2
-		w.rules = _split((wd["rules"] as LineEdit).text)
-		weapons.append(w)
-	u.weapons = weapons
-	var o: UnitOption = UnitOption.new()
-	o.models = int((f["models"] as SpinBox).value)
-	o.label = "%dx %s" % [o.models, u.display_name]
-	o.composition = [{"count": o.models, "name": u.display_name}]
-	var options: Array[UnitOption] = [o]
-	u.options = options
-	return u
+	return TestUnits.unit_from_config(get_config(side), side)
 
 
-# ------------------------------------------------------------------ starting the test
+# ------------------------------------------------------------------ page 3: the test itself
 
 func _on_start() -> void:
 	start_test(_step_opt.selected, _player_opt.selected)
@@ -405,14 +621,18 @@ func _on_start() -> void:
 func start_test(step: int, active: int) -> BattleState:
 	_status.text = ""
 	var units: Array = []
+	var cfgs: Array = []
 	for side in 2:
-		var data: UnitData = make_unit(side)
+		cfgs.append(get_config(side))
+		var data: UnitData = TestUnits.unit_from_config(cfgs[side], side)
 		ModelWeapons.clear_override(data)
 		units.append(UnitInstance.new(data, data.options[0], side))
 	state = BattleState.new()
 	state.setup_units(["A: " + units[0].data.display_name, "B: " + units[1].data.display_name], [0, 1], [[units[0]], [units[1]]], ["#1f4f9a", "#a82a1a"])
 	state.log_line(Lang.t("[color=#1b5fa8][b]Test range.[/b] Start: %s, %s plays. Every roll and every special rule that is applied is written here.[/color]") % [
 			Lang.t(STEPS[step]), "A" if active == 0 else "B"])
+	if _form_title.text != "":
+		state.log_line("[color=#1b5fa8]%s[/color]" % TYRules.esc(_form_title.text))
 	if step > 0:
 		state.next_phase()                           # round 0 -> round 1, A's Starting Step
 		if active == 1:
@@ -421,7 +641,7 @@ func start_test(step: int, active: int) -> BattleState:
 		for i in step - 1:
 			state.next_phase()
 	for side in 2:
-		_apply_situation(units[side], _sides[side])
+		TestUnits.apply_situation(units[side], cfgs[side])
 	state.touch()
 	UIUtil.clear_children(_battle_holder)
 	var screen: BattleScreen = BattleScreen.new()
@@ -429,30 +649,9 @@ func start_test(step: int, active: int) -> BattleState:
 	_battle_holder.add_child(screen)
 	screen.start(state)
 	screen.back_requested.connect(_show_settings)
-	_settings.visible = false
-	_battle_holder.visible = true
+	_show_page(_battle_holder)
 	return state
 
 
 func _show_settings() -> void:
-	_battle_holder.visible = false
-	_settings.visible = true
-
-
-func _apply_situation(u: UnitInstance, f: Dictionary) -> void:
-	var mode: int = (f["s_move"] as OptionButton).selected
-	var dist: int = int((f["s_dist"] as SpinBox).value)
-	for i in u.teams.size():
-		var m: TeamState = u.teams[i]
-		m.move_mode = mode
-		m.move_distance = 0 if mode == UnitInstance.MoveMode.HALTED else mini(dist, u.slider_limit(mode))
-		if i < int((f["s_bailed"] as SpinBox).value) and u.uses_armour():
-			m.status = TeamState.Status.BAILED_OUT
-		elif i < int((f["s_bailed"] as SpinBox).value) + int((f["s_bogged"] as SpinBox).value):
-			m.cross_failed = true
-		if (f["s_building"] as CheckBox).button_pressed and not m.is_vehicle:
-			m.in_building = true
-	u.sync_movement()
-	u.pinned = (f["s_pinned"] as CheckBox).button_pressed and u.can_be_pinned()
-	u.foxholes = (f["s_foxholes"] as CheckBox).button_pressed and u.is_ground()
-	u.shot_this_turn = (f["s_shot"] as CheckBox).button_pressed
+	_show_page(_settings)

@@ -157,7 +157,7 @@ func _fill_formations(select_id: String) -> void:
 	var list: Array = FormationDB.for_nation(nation())
 	list.sort_custom(func(a: FormationData, b: FormationData) -> bool: return a.full_name().naturalnocasecmp_to(b.full_name()) < 0)
 	for f: FormationData in list:
-		_form_opt.add_item(f.full_name())
+		UIUtil.add_formation_item(_form_opt, f)
 		_form_ids.append(f.id)
 	var at: int = _form_ids.find(select_id)
 	if at < 0 and not _form_ids.is_empty():
@@ -281,7 +281,7 @@ func _hq_box() -> Control:
 	var v: VBoxContainer = UIUtil.vbox(4)
 	v.mouse_filter = Control.MOUSE_FILTER_PASS
 	if _f.hq == "":
-		var l: Label = UIUtil.label("Drop the HQ card here", Color(0.35, 0.35, 0.35))
+		var l: Label = UIUtil.label("Drop the HQ card here", UIUtil.MUTED)
 		l.custom_minimum_size = Vector2(SLOT_CARD.x, 60)
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -356,7 +356,7 @@ func _slot_box(i: int) -> Control:
 		var rm: Button = UIUtil.button("Remove", _on_remove_card.bind(i, k))
 		rm.tooltip_text = Lang.t("Take %s out of this slot") % units[k]
 		v.add_child(rm)
-	var hint: Label = UIUtil.label("Drop a card here" if units.is_empty() else "Drop another card here for OR", Color(0.35, 0.35, 0.35))
+	var hint: Label = UIUtil.label("Drop a card here" if units.is_empty() else "Drop another card here for OR", UIUtil.MUTED)
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	hint.custom_minimum_size = Vector2(SLOT_CARD.x, 40)
@@ -375,7 +375,7 @@ func _card(uid: String) -> Control:
 		var p: PanelContainer = PanelContainer.new()
 		p.add_theme_stylebox_override("panel", AppTheme.box(Color(0.85, 0.84, 0.80), Color(0.6, 0.6, 0.6), 2, 9, 8, 8))
 		p.custom_minimum_size = SLOT_CARD
-		var l: Label = UIUtil.label(Lang.t("%s\n\nno card in the unit data") % uid, Color(0.4, 0.4, 0.4))
+		var l: Label = UIUtil.label(Lang.t("%s\n\nno card in the unit data") % uid, UIUtil.MUTED)
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -440,7 +440,10 @@ func _save() -> void:
 	FormationDB.put(_f)
 	var err: String = FormationDB.save_nation(_f.nation)
 	_status.text = err if err != "" else Lang.t("Saved to %s") % FormationDB.save_path(_f.nation)
-	UIUtil.set_color(_status, UIUtil.BAD if err != "" else Color(0.35, 0.35, 0.35))
+	UIUtil.set_color(_status, UIUtil.BAD if err != "" else UIUtil.MUTED)
+	var at: int = _form_ids.find(_f.id)          # the HQ or a compulsory slot may have changed: new pictures
+	if at >= 0:
+		_form_opt.set_item_icon(at, ModelIcons.formation_strip(_f, 18, true, UIUtil.FORMATION_ITEM_ICON_W))
 	formations_changed.emit()
 
 

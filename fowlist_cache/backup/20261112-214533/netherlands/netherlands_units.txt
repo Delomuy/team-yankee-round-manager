@@ -1,0 +1,549 @@
+PRTL Pantserluchtdoel Peloton TNL109
+Tank Unit, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	24"/60cm 	32"/80cm 	2+
+
+    2x PRTL (3/dynamic: 6 points)
+    3x PRTL (6/dynamic: 9 points)
+
+    If a force contains a PRTL Pantserluchtdoel Peloton, it may also take a Stinger Luchtdoel Peloton (TNL115).
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+Twin 35mm gun 	28"/70cm 	5 	4 	11 	4+ 	Dedicated AA, Radar
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 4+
+Assault 5+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 3
+SIDE 2
+TOP 1
+M109 Veldartillerie Batterij TNL108
+Tank Unit
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	24"/60cm 	28"/70cm 	3+
+
+    6x M109 (14 points)
+    3x M109 (7 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+M185 155mm howitzer 	96"/240cm 	ARTILLERY 	ARTILLERY 	4 	2+ 	Smoke Bombardment
+M185 155mm howitzer or Direct Fire 	36"/90cm 	1 	1 	15 	1+ 	Brutal, Slow Firing, Smoke
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 4+
+Assault 5+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 2
+SIDE 2
+TOP 1
+MLRS Raketwerper Batterij TNL126
+Tank Unit, Minelets, MLRS
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	24"/60cm 	32"/80cm 	2+
+
+    2x M270 MLRS (6 points)
+    3x M270 MLRS (9 points)
+
+    Arm all M270 MLRS with Minelets for +1 point for the Unit.
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+M269 MLRS 	120"/300cm 	SALVO 	SALVO 	3 	5+ 	
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 4+
+IS HIT ON 4+
+FRONT 0
+SIDE 0
+TOP 1
+YPR-765 OP Observation Post TNL114a
+Independent Tank Unit, Amphibious, Infra-Red (IR), Observer, Scout
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	24"/60cm 	28"/70cm 	3+
+
+    1x YPR-765 OP (1 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+.50 cal AA MG 	20”/50cm 	3 	2 	4 	5+ 	
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 4+
+Assault 5+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 3
+SIDE 2
+TOP 1
+AH-64 Apache Gevechtshelikopter Vlucht TNL127
+Helicopter Aircraft Unit, Hunter-Killer, Thermal Imaging
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+Unlimited 	Unlimited 	Unlimited 	Unlimited 	Auto
+
+    2x AH-64 Apache (12/dynamic: 10 points)
+    4x AH-64 Apache (24/dynamic: 20 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+AGM-117 Hellfire missile 	16”/40cm - 64"/160cm 	1 	- 	25 	3+ 	Guided, HEAT
+M159 rocket launcher 	16"/40cm 	SALVO 	SALVO 	4 	6 	One Shot
+M230 30mm chain gun 	6"/15cm 	6 	3 	8 	5+ 	Anti-helicopter, HEAT
+	
+COURAGE 4+
+Morale 4+
+SKILL 4+
+IS HIT ON 4+
+Aircraft 4+
+Leopard 2 Tank Eskadron HQ TNL101a
+Tank Formation, Chobham Armour, Thermal Imaging
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+14"/35cm 	20"/50cm 	32"/80cm 	32"/80cm 	2+
+
+    1x Leopard 2 (10/dynamic: 8 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+120mm L/44 gun 	40”/100CM 	2 	2 	22 	2+ 	Advanced Stabiliser, Laser Rangefinder
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 3+
+Morale 3+
+Remount 3+
+SKILL 3+
+Assault 4+
+Counterattack 4+
+IS HIT ON 4+
+FRONT 18
+SIDE 7
+TOP 2
+Leopard 2 Tank Peloton TNL102
+Tank Unit, Chobham Armour, Thermal Imaging
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+14"/35cm 	20"/50cm 	32"/80cm 	32"/80cm 	2+
+
+    2x Leopard 2 (20/dynamic: 15 points)
+    3x Leopard 2 (30/dynamic: 23 points)
+    4x Leopard 2 (40/dynamic: 30 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+120mm L/44 gun 	40”/100CM 	2 	2 	22 	2+ 	Advanced Stabiliser, Laser Rangefinder
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 4+
+Assault 4+
+Counterattack 4+
+IS HIT ON 4+
+FRONT 18
+SIDE 7
+TOP 2
+YPR-765 Pantserinfanterie Peloton TNL104a
+Infantry Unit, Thermal Imaging
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	12"/30cm 	12"/30cm 	Auto
+
+    3x GPMG team with M72 anti-tank
+    2x Carl Gustav anti-tank team
+    2x M47 Dragon missile team
+    3x YPR-765 (TNL105) (7 points)
+    4x GPMG team with M72 anti-tank
+    3x Carl Gustav anti-tank team
+    2x M47 Dragon missile team
+    4x YPR-765 (TNL105) (9 points)
+
+    Replace all M47 Dragon missile teams with M47 Dragon 2 missile teams for +1 point.
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+GPMG team 	16"/40cm 	3 	2 	2 	6 	
+M72 LAW anti-tank 	12”/30cm 	1 	1 	12 	5+ 	HEAT, Slow Firing
+Carl Gustav anti-tank team 	16”/40cm 	1 	1 	17 	3+ 	HEAT, Slow Firing
+M47 Dragon missile 	8"/20cm - 28"/70cm 	1 	- 	18 	3+ 	Assault +1, Guided, HEAT
+25mm gun 	28"/70cm 	3 	2 	8 	5+ 	Anti-helicopter
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+M47 Dragon 2 missile team 	8"/20cm - 28"/70cm 	1 	- 	21 	3+ 	Assault +1, Guided, HEAT
+	
+COURAGE 4+
+Morale 4+
+Rally 4+
+SKILL 4+
+Assault 4+
+Counterattack 4+
+IS HIT ON 4+
+Infantry 3+
+YPR-765 PRAT Antitank Peloton TNL106a
+Tank Unit, Amphibious, Hammerhead, Thermal Imaging
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	24"/60cm 	28"/70cm 	3+
+
+    2x YPR-765 PRAT (iTOW) (3 points)
+    2x YPR-765 PRAT (TOW-2) (4 points)
+    4x YPR-765 PRAT (iTOW) (6 points)
+    4x YPR-765 PRAT (TOW-2) (7 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+Improved TOW missile 	8"/20cm - 48"/120cm 	1 	- 	21 	3+ 	Guided, HEAT
+TOW-2 missile 	8"/20cm - 48"/120cm 	1 	- 	23 	3+ 	Guided, HEAT
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 4+
+Assault 5+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 3
+SIDE 2
+TOP 1
+M113 C&V Verkennings Ploeg TNL113
+Tank Unit, Amphibious, Infra-Red (IR), Scout, Spearhead
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	24"/60cm 	32"/80cm 	AUTO
+
+    2x M113 C&V (2 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+25mm gun 	28"/70cm 	3 	2 	8 	5+ 	Anti-helicopter
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 4+
+Assault 5+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 3
+SIDE 2
+TOP 1
+Stinger Luchtdoel Peloton TNL115
+Infantry Attachment, Heavy Weapon
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	12"/30cm 	12"/30cm 	Auto
+
+    2x Stinger team (3 points)
+    3x Stinger team (5 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+Stinger team 	48"/120cm 	3 	- 	- 	4+ 	Guided AA
+	
+COURAGE 4+
+Morale 4+
+Rally 4+
+SKILL 4+
+Assault 4+
+Counterattack 4+
+IS HIT ON 4+
+Infantry 3+
+YPR-765 Pantserinfanterie Compagnie HQ TNL103a
+Infantry Formation, HQ Transport
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	12"/30cm 	12"/30cm 	Auto
+
+    1x FAL rifle team
+    1x YPR-765 (TNL105) (1 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+FAL rifle team 	16"/40cm 	1 	1 	2 	6 	
+25mm gun 	28"/70cm 	3 	2 	8 	5+ 	Anti-helicopter
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 3+
+Morale 3+
+Rally 3+
+SKILL 3+
+Assault 4+
+Counterattack 4+
+IS HIT ON 4+
+Infantry 3+
+Leopard 1 Tank Peloton TNL111
+Tank Unit, Bazooka Skirts, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	28"/70cm 	32"/80cm 	2+
+
+    4x Leopard 1 (12 points)
+    3x Leopard 1 (9 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+105mm L7 gun 	40”/100cm 	2 	2 	19 	2+ 	Laser Rangefinder, Smoke, Stabiliser
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 4+
+Assault 4+
+Counterattack 4+
+IS HIT ON 4+
+FRONT 9
+SIDE 5
+TOP 1
+M106 120mm Mortier Peloton TNL107
+Tank Unit, Amphibious
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	24"/60cm 	32"/80cm 	3+
+
+    2x M106 120mm (2/dynamic: 3 points)
+    3x M106 120mm (3/dynamic: 4 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+.50 cal AA MG 	20”/50cm 	3 	2 	4 	5+ 	
+120mm mortar 	64"/160cm 	ARTILLERY 	ARTILLERY 	3 	3+ 	Smoke Bombardment
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 4+
+Assault 6+
+Counterattack 6+
+IS HIT ON 4+
+FRONT 3
+SIDE 2
+TOP 0
+120mm Mortier Peloton TNL123
+Infantry Unit, Heavy Weapon
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+4"/10cm 	4"/10cm 	6"/15cm 	8"/20cm 	3+
+
+    3x 120mm mortar
+    3x YPR-765 PRMR (TNL124) (3/dynamic: 4 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+120mm mortar 	64"/160cm 	ARTILLERY 	ARTILLERY 	3 	3+ 	Smoke Bombardment
+.50 cal AA MG 	20”/50cm 	3 	2 	4 	5+ 	
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 4+
+Morale 4+
+Rally 4+
+SKILL 4+
+Assault 5+
+Counterattack 5+
+IS HIT ON 4+
+Infantry 4+
+Leopard 1 Tank Eskadron HQ TNL110a
+Tank Formation, Bazooka Skirts, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	28"/70cm 	32"/80cm 	2+
+
+    1x Leopard 1 (3 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+105mm L7 gun 	40”/100cm 	2 	2 	19 	2+ 	Laser Rangefinder, Smoke, Stabiliser
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 3+
+Morale 3+
+Remount 3+
+SKILL 3+
+Assault 4+
+Counterattack 4+
+IS HIT ON 4+
+FRONT 9
+SIDE 5
+TOP 1
+Verkennings Eskadron HQ TNL112
+Tank Formation, Amphibious, Infra-Red (IR), Scout, Spearhead
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	24"/60cm 	32"/80cm 	AUTO
+
+    1x M113 C&V (1 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+25mm gun 	28"/70cm 	3 	2 	8 	5+ 	Anti-helicopter
+	
+COURAGE 3+
+Morale 3+
+Remount 3+
+SKILL 3+
+Assault 5+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 3
+SIDE 2
+TOP 1
+M113 Tirailleur Peloton TNL119
+Infantry Unit
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	12"/30cm 	12"/30cm 	Auto
+
+    3x GPMG team with M72 anti-tank
+    2x Carl Gustav anti-tank team
+    2x M113 (TNL120) (4 points)
+    4x GPMG team with M72 anti-tank
+    3x Carl Gustav anti-tank team
+    3x M113 (TNL120) (6 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+GPMG team 	16"/40cm 	3 	2 	2 	6 	
+M72 LAW anti-tank 	12”/30cm 	1 	1 	12 	5+ 	HEAT, Slow Firing
+Carl Gustav anti-tank team 	16”/40cm 	1 	1 	17 	3+ 	HEAT, Slow Firing
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 4+
+Morale 4+
+Rally 4+
+SKILL 4+
+Assault 4+
+Counterattack 4+
+IS HIT ON 4+
+Infantry 3+
+Leopard 2 Verkennings Tank Peloton TNL116
+Tank Unit, Chobham Armour, Thermal Imaging
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+14"/35cm 	20"/50cm 	32"/80cm 	32"/80cm 	2+
+
+    2x Leopard 2 (20/dynamic: 15 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+120mm L/44 gun 	40”/100CM 	2 	2 	22 	2+ 	Advanced Stabiliser, Laser Rangefinder
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 4+
+Assault 4+
+Counterattack 4+
+IS HIT ON 4+
+FRONT 18
+SIDE 7
+TOP 2
+Leopard 1 Verkennings Tank Peloton TNL117
+Tank Unit, Bazooka Skirts, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	28"/70cm 	32"/80cm 	2+
+
+    2x Leopard 1 (6 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+105mm L7 gun 	40”/100cm 	2 	2 	19 	2+ 	Laser Rangefinder, Smoke, Stabiliser
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 4+
+Assault 4+
+Counterattack 4+
+IS HIT ON 4+
+FRONT 9
+SIDE 5
+TOP 1
+Leopard 2A5 Tank Eskadron HQ TNL121
+Tank Formation, Chobham Armour, Thermal Imaging
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+14"/35cm 	20"/50cm 	32"/80cm 	32"/80cm 	2+
+
+    1x Leopard 2A5 (16/dynamic: 11 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+120mm L/44 gun 	40”/100CM 	2 	2 	22 	2+ 	Advanced Stabiliser, Laser Rangefinder
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 3+
+Morale 3+
+Remount 3+
+SKILL 3+
+Assault 4+
+Counterattack 4+
+IS HIT ON 4+
+FRONT 22
+SIDE 13
+TOP 2
+Leopard 2A5 Tank Peloton TNL122
+Tank Unit, Chobham Armour, Thermal Imaging
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+14"/35cm 	20"/50cm 	32"/80cm 	32"/80cm 	2+
+
+    2x Leopard 2A5 (32/dynamic: 21 points)
+    3x Leopard 2A5 (48/dynamic: 31 points)
+    4x Leopard 2A5 (64/dynamic: 42 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+120mm L/44 gun 	40”/100CM 	2 	2 	22 	2+ 	Advanced Stabiliser, Laser Rangefinder
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 4+
+Assault 4+
+Counterattack 4+
+IS HIT ON 4+
+FRONT 22
+SIDE 13
+TOP 2
+YPR-765 Transport TNL105
+Tank Attachment, Amphibious, Infra-Red (IR), Passengers 3
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	24"/60cm 	28"/70cm 	3+
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+25mm gun 	28"/70cm 	3 	2 	8 	5+ 	Anti-helicopter
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 4+
+Assault 5+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 3
+SIDE 2
+TOP 1
+M113 Transport TNL120
+Tank Attachment, Amphibious, Passengers 3
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	24"/60cm 	32"/80cm 	3+
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 4+
+Assault 5+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 3
+SIDE 2
+TOP 1
+YPR-765 PRMR Transport TNL124
+Tank Attachment, Amphibious, Infra-Red (IR), Passengers 1
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	24"/60cm 	28"/70cm 	3+
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+25mm gun 	28"/70cm 	3 	2 	8 	5+ 	Anti-helicopter
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 4+
+Assault 5+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 3
+SIDE 2
+TOP 1

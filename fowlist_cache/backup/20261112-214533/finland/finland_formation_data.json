@@ -1,0 +1,378 @@
+{
+  "_help": [
+    "One file per nation: data/<prefix>/<prefix>_formation_data.json, in the nation's folder next to its unit file (us, ussr, wgermany ...).",
+    "nation: exactly the nation name used in the unit file (American, Soviet, WestGerman, British ...).",
+    "formations: one entry per formation.",
+    "Formations can be made and changed in the program (main menu > Formations), which rewrites this file.",
+    "  id: any unique text (used inside saved armies). name: shown in the army editor. hq: card id of the HQ unit.",
+    "  division: the division the formation belongs to (e.g. 228th Guards); optional.",
+    "  slots: the boxes of the formation diagram, in order. Each slot holds ONE unit.",
+    "    id: unique inside the formation (used by 'exclusive'). group: the small heading of the box (Infantry, Armour, Red Banner ...).",
+    "    compulsory: true = black box (must be filled to field the formation), false = grey box (optional).",
+    "    units: the card ids that may fill the slot. Several ids = the OR choices of the diagram (pick one).",
+    "    A unit that can be taken three times is three slots (see company_1 .. company_3).",
+    "  exclusive: lists of slot ids of which only ONE may be filled, e.g. [[\"recon\", \"anti_tank\"]] = recon OR anti-tank.",
+    "Units inside a formation do not count towards the unit limits of the army; the slots are the limit.",
+    "Fields starting with _ are ignored."
+  ],
+  "nation": "Finnish",
+  "formations": [
+    {
+      "id": "finland_tfi101",
+      "name": "T-72FM1 Armoured Company",
+      "division": "",
+      "hq": "TFI101",
+      "slots": [
+        {
+          "id": "armour_2",
+          "group": "Armour",
+          "compulsory": true,
+          "units": [
+            "TFI102"
+          ]
+        },
+        {
+          "id": "armour_3",
+          "group": "Armour",
+          "compulsory": true,
+          "units": [
+            "TFI102"
+          ]
+        },
+        {
+          "id": "armour_4",
+          "group": "Armour",
+          "compulsory": false,
+          "units": [
+            "TFI102",
+            "TFI104",
+            "TFI106"
+          ]
+        },
+        {
+          "id": "infantry_5",
+          "group": "Infantry",
+          "compulsory": false,
+          "units": [
+            "TFI108",
+            "TFI111"
+          ]
+        },
+        {
+          "id": "artillery_6",
+          "group": "Artillery",
+          "compulsory": false,
+          "units": [
+            "TFI113"
+          ]
+        },
+        {
+          "id": "anti_aircraft_7",
+          "group": "Anti-Aircraft",
+          "compulsory": false,
+          "units": [
+            "TFI114"
+          ]
+        }
+      ],
+      "exclusive": [],
+      "_source": "fowlist.com (tools/fetch_fowlist.py)",
+      "_fowlist": {
+        "code": "TFI101",
+        "book": "Nordic: Finnish Forces"
+      }
+    },
+    {
+      "id": "finland_tfi103",
+      "name": "T-72FM2 Armoured Company",
+      "division": "",
+      "hq": "TFI103",
+      "slots": [
+        {
+          "id": "armour_2",
+          "group": "Armour",
+          "compulsory": true,
+          "units": [
+            "TFI104"
+          ]
+        },
+        {
+          "id": "armour_3",
+          "group": "Armour",
+          "compulsory": true,
+          "units": [
+            "TFI104"
+          ]
+        },
+        {
+          "id": "armour_4",
+          "group": "Armour",
+          "compulsory": false,
+          "units": [
+            "TFI102",
+            "TFI104",
+            "TFI106"
+          ]
+        },
+        {
+          "id": "infantry_5",
+          "group": "Infantry",
+          "compulsory": false,
+          "units": [
+            "TFI108",
+            "TFI111",
+            "TFI126"
+          ]
+        },
+        {
+          "id": "artillery_6",
+          "group": "Artillery",
+          "compulsory": false,
+          "units": [
+            "TFI113"
+          ]
+        },
+        {
+          "id": "anti_aircraft_7",
+          "group": "Anti-Aircraft",
+          "compulsory": false,
+          "units": [
+            "TFI114"
+          ]
+        }
+      ],
+      "exclusive": [],
+      "_source": "fowlist.com (tools/fetch_fowlist.py)",
+      "_fowlist": {
+        "code": "TFI103",
+        "book": "Nordic: Finnish Forces"
+      }
+    },
+    {
+      "id": "finland_tfi105",
+      "name": "T-55M Armoured Company",
+      "division": "",
+      "hq": "TFI105",
+      "slots": [
+        {
+          "id": "armour_2",
+          "group": "Armour",
+          "compulsory": true,
+          "units": [
+            "TFI106"
+          ]
+        },
+        {
+          "id": "armour_3",
+          "group": "Armour",
+          "compulsory": true,
+          "units": [
+            "TFI106"
+          ]
+        },
+        {
+          "id": "armour_4",
+          "group": "Armour",
+          "compulsory": false,
+          "units": [
+            "TFI102",
+            "TFI104",
+            "TFI106"
+          ]
+        },
+        {
+          "id": "infantry_5",
+          "group": "Infantry",
+          "compulsory": false,
+          "units": [
+            "TFI108",
+            "TFI111"
+          ]
+        },
+        {
+          "id": "artillery_6",
+          "group": "Artillery",
+          "compulsory": false,
+          "units": [
+            "TFI113"
+          ]
+        },
+        {
+          "id": "anti_aircraft_7",
+          "group": "Anti-Aircraft",
+          "compulsory": false,
+          "units": [
+            "TFI114"
+          ]
+        }
+      ],
+      "exclusive": [],
+      "_source": "fowlist.com (tools/fetch_fowlist.py)",
+      "_fowlist": {
+        "code": "TFI105",
+        "book": "Nordic: Finnish Forces"
+      }
+    },
+    {
+      "id": "finland_tfi107",
+      "name": "BMP-1 Jääkäri Company",
+      "division": "",
+      "hq": "TFI107",
+      "slots": [
+        {
+          "id": "infantry_2",
+          "group": "Infantry",
+          "compulsory": true,
+          "units": [
+            "TFI108"
+          ]
+        },
+        {
+          "id": "infantry_3",
+          "group": "Infantry",
+          "compulsory": true,
+          "units": [
+            "TFI108",
+            "TFI126"
+          ]
+        },
+        {
+          "id": "infantry_4",
+          "group": "Infantry",
+          "compulsory": false,
+          "units": [
+            "TFI108"
+          ]
+        },
+        {
+          "id": "armour_5",
+          "group": "Armour",
+          "compulsory": false,
+          "units": [
+            "TFI102",
+            "TFI104",
+            "TFI106"
+          ]
+        },
+        {
+          "id": "anti_tank_6",
+          "group": "Anti-Tank",
+          "compulsory": false,
+          "units": [
+            "TFI119"
+          ]
+        },
+        {
+          "id": "artillery_7",
+          "group": "Artillery",
+          "compulsory": false,
+          "units": [
+            "TFI116"
+          ]
+        },
+        {
+          "id": "anti_aircraft_8",
+          "group": "Anti-Aircraft",
+          "compulsory": false,
+          "units": [
+            "TFI130"
+          ]
+        },
+        {
+          "id": "artillery_9",
+          "group": "Artillery",
+          "compulsory": false,
+          "units": [
+            "TFI117"
+          ]
+        }
+      ],
+      "exclusive": [],
+      "_source": "fowlist.com (tools/fetch_fowlist.py)",
+      "_fowlist": {
+        "code": "TFI107",
+        "book": "Nordic: Finnish Forces"
+      }
+    },
+    {
+      "id": "finland_tfi110",
+      "name": "BTR-60 Jääkäri Company",
+      "division": "",
+      "hq": "TFI110",
+      "slots": [
+        {
+          "id": "infantry_2",
+          "group": "Infantry",
+          "compulsory": true,
+          "units": [
+            "TFI111"
+          ]
+        },
+        {
+          "id": "infantry_3",
+          "group": "Infantry",
+          "compulsory": true,
+          "units": [
+            "TFI111"
+          ]
+        },
+        {
+          "id": "infantry_4",
+          "group": "Infantry",
+          "compulsory": false,
+          "units": [
+            "TFI111"
+          ]
+        },
+        {
+          "id": "armour_5",
+          "group": "Armour",
+          "compulsory": false,
+          "units": [
+            "TFI102",
+            "TFI104",
+            "TFI106"
+          ]
+        },
+        {
+          "id": "anti_tank_6",
+          "group": "Anti-Tank",
+          "compulsory": false,
+          "units": [
+            "TFI119"
+          ]
+        },
+        {
+          "id": "artillery_7",
+          "group": "Artillery",
+          "compulsory": false,
+          "units": [
+            "TFI116"
+          ]
+        },
+        {
+          "id": "anti_aircraft_8",
+          "group": "Anti-Aircraft",
+          "compulsory": false,
+          "units": [
+            "TFI130"
+          ]
+        },
+        {
+          "id": "artillery_9",
+          "group": "Artillery",
+          "compulsory": false,
+          "units": [
+            "TFI117"
+          ]
+        }
+      ],
+      "exclusive": [],
+      "_source": "fowlist.com (tools/fetch_fowlist.py)",
+      "_fowlist": {
+        "code": "TFI110",
+        "book": "Nordic: Finnish Forces"
+      }
+    }
+  ]
+}

@@ -1,0 +1,702 @@
+{
+  "_help": [
+    "One file per nation: data/<prefix>/<prefix>_formation_data.json, in the nation's folder next to its unit file (us, ussr, wgermany ...).",
+    "nation: exactly the nation name used in the unit file (American, Soviet, WestGerman, British ...).",
+    "formations: one entry per formation.",
+    "Formations can be made and changed in the program (main menu > Formations), which rewrites this file.",
+    "  id: any unique text (used inside saved armies). name: shown in the army editor. hq: card id of the HQ unit.",
+    "  division: the division the formation belongs to (e.g. 228th Guards); optional.",
+    "  slots: the boxes of the formation diagram, in order. Each slot holds ONE unit.",
+    "    id: unique inside the formation (used by 'exclusive'). group: the small heading of the box (Infantry, Armour, Red Banner ...).",
+    "    compulsory: true = black box (must be filled to field the formation), false = grey box (optional).",
+    "    units: the card ids that may fill the slot. Several ids = the OR choices of the diagram (pick one).",
+    "    A unit that can be taken three times is three slots (see company_1 .. company_3).",
+    "  exclusive: lists of slot ids of which only ONE may be filled, e.g. [[\"recon\", \"anti_tank\"]] = recon OR anti-tank.",
+    "Units inside a formation do not count towards the unit limits of the army; the slots are the limit.",
+    "Fields starting with _ are ignored."
+  ],
+  "nation": "Canadian",
+  "formations": [
+    {
+      "id": "canada_tca101a",
+      "name": "Leopard C1 Armoured Squadron",
+      "division": "4 Canadian Mechanized Brigade",
+      "hq": "TCA101a",
+      "slots": [
+        {
+          "id": "armour_2",
+          "group": "Armour",
+          "compulsory": true,
+          "units": [
+            "TCA102"
+          ]
+        },
+        {
+          "id": "armour_3",
+          "group": "Armour",
+          "compulsory": true,
+          "units": [
+            "TCA102"
+          ]
+        },
+        {
+          "id": "armour_4",
+          "group": "Armour",
+          "compulsory": false,
+          "units": [
+            "TCA102"
+          ]
+        },
+        {
+          "id": "armour_5",
+          "group": "Armour",
+          "compulsory": false,
+          "units": [
+            "TCA102"
+          ]
+        },
+        {
+          "id": "infantry_6",
+          "group": "Infantry",
+          "compulsory": false,
+          "units": [
+            "TCA104a"
+          ]
+        },
+        {
+          "id": "anti_tank_7",
+          "group": "Anti-Tank",
+          "compulsory": false,
+          "units": [
+            "TCA107",
+            "TCA124"
+          ]
+        },
+        {
+          "id": "recon_8",
+          "group": "Recon",
+          "compulsory": false,
+          "units": [
+            "TCA111",
+            "TCA130"
+          ]
+        },
+        {
+          "id": "recon_9",
+          "group": "Recon",
+          "compulsory": false,
+          "units": [
+            "TCA111",
+            "TCA130"
+          ]
+        },
+        {
+          "id": "recon_10",
+          "group": "Recon",
+          "compulsory": false,
+          "units": [
+            "TCA111",
+            "TCA130"
+          ]
+        }
+      ],
+      "exclusive": [],
+      "_source": "fowlist.com (tools/fetch_fowlist.py)",
+      "_fowlist": {
+        "code": "TCA101a",
+        "book": "NATO: Canadian Forces"
+      }
+    },
+    {
+      "id": "canada_tca103a",
+      "name": "M113 Mechanized Company",
+      "division": "4 Canadian Mechanized Brigade",
+      "hq": "TCA103a",
+      "slots": [
+        {
+          "id": "infantry_2",
+          "group": "Infantry",
+          "compulsory": true,
+          "units": [
+            "TCA104a"
+          ]
+        },
+        {
+          "id": "infantry_3",
+          "group": "Infantry",
+          "compulsory": true,
+          "units": [
+            "TCA104a"
+          ]
+        },
+        {
+          "id": "infantry_4",
+          "group": "Infantry",
+          "compulsory": false,
+          "units": [
+            "TCA104a"
+          ]
+        },
+        {
+          "id": "artillery_6",
+          "group": "Artillery",
+          "compulsory": false,
+          "units": [
+            "TCA106"
+          ]
+        },
+        {
+          "id": "armour_7",
+          "group": "Armour",
+          "compulsory": false,
+          "units": [
+            "TCA102",
+            "TCA127"
+          ]
+        },
+        {
+          "id": "anti_tank_8",
+          "group": "Anti-Tank",
+          "compulsory": false,
+          "units": [
+            "TCA107",
+            "TCA124"
+          ]
+        },
+        {
+          "id": "anti_tank_9",
+          "group": "Anti-Tank",
+          "compulsory": false,
+          "units": [
+            "TCA107",
+            "TCA124"
+          ]
+        },
+        {
+          "id": "anti_tank_10",
+          "group": "Anti-Tank",
+          "compulsory": false,
+          "units": [
+            "TCA107",
+            "TCA124"
+          ]
+        },
+        {
+          "id": "recon_11",
+          "group": "Recon",
+          "compulsory": false,
+          "units": [
+            "TCA111",
+            "TCA130"
+          ]
+        },
+        {
+          "id": "recon_12",
+          "group": "Recon",
+          "compulsory": false,
+          "units": [
+            "TCA111",
+            "TCA130"
+          ]
+        },
+        {
+          "id": "recon_13",
+          "group": "Recon",
+          "compulsory": false,
+          "units": [
+            "TCA111",
+            "TCA130"
+          ]
+        }
+      ],
+      "exclusive": [],
+      "_source": "fowlist.com (tools/fetch_fowlist.py)",
+      "_fowlist": {
+        "code": "TCA103a",
+        "book": "NATO: Canadian Forces"
+      }
+    },
+    {
+      "id": "canada_tca113",
+      "name": "Cougar Armoured Squadron",
+      "division": "Canadian Force Mobile Command",
+      "hq": "TCA113",
+      "slots": [
+        {
+          "id": "armour_2",
+          "group": "Armour",
+          "compulsory": true,
+          "units": [
+            "TCA114"
+          ]
+        },
+        {
+          "id": "armour_3",
+          "group": "Armour",
+          "compulsory": true,
+          "units": [
+            "TCA114"
+          ]
+        },
+        {
+          "id": "armour_4",
+          "group": "Armour",
+          "compulsory": false,
+          "units": [
+            "TCA114"
+          ]
+        },
+        {
+          "id": "armour_5",
+          "group": "Armour",
+          "compulsory": false,
+          "units": [
+            "TCA114"
+          ]
+        },
+        {
+          "id": "infantry_6",
+          "group": "Infantry",
+          "compulsory": false,
+          "units": [
+            "TCA104a",
+            "TCA116"
+          ]
+        },
+        {
+          "id": "anti_tank_7",
+          "group": "Anti-Tank",
+          "compulsory": false,
+          "units": [
+            "TCA107",
+            "TCA124"
+          ]
+        },
+        {
+          "id": "recon_8",
+          "group": "Recon",
+          "compulsory": false,
+          "units": [
+            "TCA111",
+            "TCA130"
+          ]
+        },
+        {
+          "id": "recon_9",
+          "group": "Recon",
+          "compulsory": false,
+          "units": [
+            "TCA111",
+            "TCA130"
+          ]
+        },
+        {
+          "id": "recon_10",
+          "group": "Recon",
+          "compulsory": false,
+          "units": [
+            "TCA111",
+            "TCA130"
+          ]
+        }
+      ],
+      "exclusive": [],
+      "_source": "fowlist.com (tools/fetch_fowlist.py)",
+      "_fowlist": {
+        "code": "TCA113",
+        "book": "NATO: Canadian Forces"
+      }
+    },
+    {
+      "id": "canada_tca115",
+      "name": "Grizzly Mechanized Company",
+      "division": "Canadian Force Mobile Command",
+      "hq": "TCA115",
+      "slots": [
+        {
+          "id": "infantry_2",
+          "group": "Infantry",
+          "compulsory": true,
+          "units": [
+            "TCA116"
+          ]
+        },
+        {
+          "id": "infantry_3",
+          "group": "Infantry",
+          "compulsory": true,
+          "units": [
+            "TCA116"
+          ]
+        },
+        {
+          "id": "infantry_4",
+          "group": "Infantry",
+          "compulsory": false,
+          "units": [
+            "TCA116"
+          ]
+        },
+        {
+          "id": "armour_5",
+          "group": "Armour",
+          "compulsory": false,
+          "units": [
+            "TCA114"
+          ]
+        },
+        {
+          "id": "artillery_6",
+          "group": "Artillery",
+          "compulsory": false,
+          "units": [
+            "TCA106"
+          ]
+        },
+        {
+          "id": "anti_tank_8",
+          "group": "Anti-Tank",
+          "compulsory": false,
+          "units": [
+            "TCA107",
+            "TCA124"
+          ]
+        },
+        {
+          "id": "anti_tank_9",
+          "group": "Anti-Tank",
+          "compulsory": false,
+          "units": [
+            "TCA124",
+            "TCA107"
+          ]
+        },
+        {
+          "id": "anti_tank_10",
+          "group": "Anti-Tank",
+          "compulsory": false,
+          "units": [
+            "TCA107",
+            "TCA124"
+          ]
+        },
+        {
+          "id": "recon_11",
+          "group": "Recon",
+          "compulsory": false,
+          "units": [
+            "TCA111",
+            "TCA130"
+          ]
+        },
+        {
+          "id": "recon_12",
+          "group": "Recon",
+          "compulsory": false,
+          "units": [
+            "TCA111",
+            "TCA130"
+          ]
+        },
+        {
+          "id": "recon_13",
+          "group": "Recon",
+          "compulsory": false,
+          "units": [
+            "TCA111",
+            "TCA130"
+          ]
+        }
+      ],
+      "exclusive": [],
+      "_source": "fowlist.com (tools/fetch_fowlist.py)",
+      "_fowlist": {
+        "code": "TCA115",
+        "book": "NATO: Canadian Forces"
+      }
+    },
+    {
+      "id": "canada_tca120",
+      "name": "Airborne Company",
+      "division": "Canadian Force Mobile Command",
+      "hq": "TCA120",
+      "slots": [
+        {
+          "id": "infantry_2",
+          "group": "Infantry",
+          "compulsory": true,
+          "units": [
+            "TCA121"
+          ]
+        },
+        {
+          "id": "infantry_3",
+          "group": "Infantry",
+          "compulsory": true,
+          "units": [
+            "TCA121"
+          ]
+        },
+        {
+          "id": "infantry_4",
+          "group": "Infantry",
+          "compulsory": false,
+          "units": [
+            "TCA121"
+          ]
+        },
+        {
+          "id": "infantry_5",
+          "group": "Infantry",
+          "compulsory": false,
+          "units": [
+            "TCA122"
+          ]
+        },
+        {
+          "id": "recon_6",
+          "group": "Recon",
+          "compulsory": false,
+          "units": [
+            "TCA125"
+          ]
+        },
+        {
+          "id": "recon_7",
+          "group": "Recon",
+          "compulsory": false,
+          "units": [
+            "TCA119"
+          ]
+        },
+        {
+          "id": "recon_8",
+          "group": "Recon",
+          "compulsory": false,
+          "units": [
+            "TCA125"
+          ]
+        },
+        {
+          "id": "recon_9",
+          "group": "Recon",
+          "compulsory": false,
+          "units": [
+            "TCA119"
+          ]
+        },
+        {
+          "id": "recon_10",
+          "group": "Recon",
+          "compulsory": false,
+          "units": [
+            "TCA125"
+          ]
+        },
+        {
+          "id": "recon_11",
+          "group": "Recon",
+          "compulsory": false,
+          "units": [
+            "TCA119"
+          ]
+        },
+        {
+          "id": "artillery_12",
+          "group": "Artillery",
+          "compulsory": false,
+          "units": [
+            "TCA118"
+          ]
+        }
+      ],
+      "exclusive": [],
+      "_source": "fowlist.com (tools/fetch_fowlist.py)",
+      "_fowlist": {
+        "code": "TCA120",
+        "book": "NATO: Canadian Forces"
+      }
+    },
+    {
+      "id": "canada_tca126",
+      "name": "Leopard 2 Armoured Squadron",
+      "division": "4 Canadian Mechanized Brigade",
+      "hq": "TCA126",
+      "slots": [
+        {
+          "id": "armour_2",
+          "group": "Armour",
+          "compulsory": true,
+          "units": [
+            "TCA127"
+          ]
+        },
+        {
+          "id": "armour_3",
+          "group": "Armour",
+          "compulsory": true,
+          "units": [
+            "TCA127"
+          ]
+        },
+        {
+          "id": "armour_4",
+          "group": "Armour",
+          "compulsory": false,
+          "units": [
+            "TCA127"
+          ]
+        },
+        {
+          "id": "armour_5",
+          "group": "Armour",
+          "compulsory": false,
+          "units": [
+            "TCA127"
+          ]
+        },
+        {
+          "id": "infantry_6",
+          "group": "Infantry",
+          "compulsory": false,
+          "units": [
+            "TCA104a"
+          ]
+        },
+        {
+          "id": "anti_tank_7",
+          "group": "Anti-Tank",
+          "compulsory": false,
+          "units": [
+            "TCA107",
+            "TCA124"
+          ]
+        },
+        {
+          "id": "recon_8",
+          "group": "Recon",
+          "compulsory": false,
+          "units": [
+            "TCA111",
+            "TCA130"
+          ]
+        },
+        {
+          "id": "recon_9",
+          "group": "Recon",
+          "compulsory": false,
+          "units": [
+            "TCA111",
+            "TCA130"
+          ]
+        },
+        {
+          "id": "recon_10",
+          "group": "Recon",
+          "compulsory": false,
+          "units": [
+            "TCA111",
+            "TCA130"
+          ]
+        }
+      ],
+      "exclusive": [],
+      "_source": "fowlist.com (tools/fetch_fowlist.py)",
+      "_fowlist": {
+        "code": "TCA126",
+        "book": "NATO: Canadian Forces"
+      }
+    },
+    {
+      "id": "canada_tca131",
+      "name": "Coyote Armoured Squadron",
+      "division": "Canadian Force Mobile Command",
+      "hq": "TCA131",
+      "slots": [
+        {
+          "id": "armour_2",
+          "group": "Armour",
+          "compulsory": true,
+          "units": [
+            "TCA132"
+          ]
+        },
+        {
+          "id": "armour_3",
+          "group": "Armour",
+          "compulsory": true,
+          "units": [
+            "TCA132"
+          ]
+        },
+        {
+          "id": "armour_4",
+          "group": "Armour",
+          "compulsory": false,
+          "units": [
+            "TCA132"
+          ]
+        },
+        {
+          "id": "armour_5",
+          "group": "Armour",
+          "compulsory": false,
+          "units": [
+            "TCA132"
+          ]
+        },
+        {
+          "id": "infantry_6",
+          "group": "Infantry",
+          "compulsory": false,
+          "units": [
+            "TCA104a",
+            "TCA116"
+          ]
+        },
+        {
+          "id": "anti_tank_7",
+          "group": "Anti-Tank",
+          "compulsory": false,
+          "units": [
+            "TCA107",
+            "TCA124"
+          ]
+        },
+        {
+          "id": "recon_8",
+          "group": "Recon",
+          "compulsory": false,
+          "units": [
+            "TCA111",
+            "TCA130"
+          ]
+        },
+        {
+          "id": "recon_9",
+          "group": "Recon",
+          "compulsory": false,
+          "units": [
+            "TCA111",
+            "TCA130"
+          ]
+        },
+        {
+          "id": "recon_10",
+          "group": "Recon",
+          "compulsory": false,
+          "units": [
+            "TCA111",
+            "TCA130"
+          ]
+        }
+      ],
+      "exclusive": [],
+      "_source": "fowlist.com (tools/fetch_fowlist.py)",
+      "_fowlist": {
+        "code": "TCA131",
+        "book": "NATO: Canadian Forces"
+      }
+    }
+  ]
+}

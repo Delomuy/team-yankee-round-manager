@@ -1,0 +1,562 @@
+2S1 Carnation Howitzer Battery TFI113
+Tank Unit, Amphibious, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	24"/60cm 	28"/70cm 	3+
+
+    3x 2S1 Carnation (7 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+122mm 2A31 howitzer 	88”/220cm 	ARTILLERY 	ARTILLERY 	4 	3+ 	Smoke Bombardment
+122mm 2A31 howitzer Direct fire 	24"/60cm 	1 	1 	21 	2+ 	Brutal, HEAT, Slow Firing, Smoke
+	
+COURAGE 3+
+Morale 3+
+Remount 3+
+SKILL 3+
+Assault 6+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 2
+SIDE 1
+TOP 1
+120mm Mortar Platoon TFI117
+Infantry Unit, Heavy Weapon
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+4"/10cm 	4"/10cm 	6"/15cm 	8"/20cm 	3+
+
+    2x 120 KRH 73 mortar
+    2x BTR-60 (TFI112) (3/dynamic: 4 points)
+    3x 120 KRH 73 mortar
+    3x BTR-60 (TFI112) (4/dynamic: 5 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+120 KRH 73 mortar 	56”/140cm 	ARTILLERY 	ARTILLERY 	3 	3+ 	Smoke Bombardment
+14.5mm MG 	20”/50cm 	3 	2 	5 	5+ 	
+Additional 7.62mm MG 	16”/40cm 	1 	1 	2 	6 	
+	
+COURAGE 3+
+Morale 3+
+Rally 3+
+SKILL 3+
+Assault 6+
+Counterattack 4+
+IS HIT ON 4+
+Infantry 4+
+BM-21 Hail Rocket Launcher Battery TFI121
+Unarmoured Tank Unit
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	14"/35cm 	36"/90cm 	4+
+
+    6x BM-21 Hail (13 points)
+    2x BM-21 Hail (4 points)
+    4x BM-21 Hail (8 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+BM-21 rocket launcher 	96”/240cm 	SALVO 	SALVO 	3 	4+ 	Smoke Bombardment
+	
+COURAGE 3+
+Morale 3+
+Remount 3+
+SKILL 3+
+IS HIT ON 4+
+Tank 5+
+BMP-1 OP Forward Observer TFI122
+Independent Tank Unit, Amphibious, Infra-Red (IR), Observer, Scout
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	28"/70cm 	32"/80cm 	3+
+
+    1x BMP-1 OP (1 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 3+
+Morale 3+
+Remount 3+
+SKILL 3+
+Assault 5+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 2
+SIDE 2
+TOP 1
+ZSU-57-2 Anti-Aircraft Platoon TFI114
+Tank Unit
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	14"/35cm 	20"/50cm 	24"/60cm 	3+
+
+    3x ZSU-57-2 (3 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+57mm Twin S-60 AA gun 	24"/60cm 	3 	2 	9 	4+ 	Dedicated AA, Manual Tracking
+	
+COURAGE 3+
+Morale 3+
+Remount 3+
+SKILL 3+
+Assault 5+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 2
+SIDE 1
+TOP 0
+Marksman Anti-Aircraft Platoon TFI115
+Tank Unit, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	14"/35cm 	20"/50cm 	24"/60cm 	4+
+
+    3x T-55 Marksman (8 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+Twin 35mm L/90 gun 	28”/70cm 	5 	4 	11 	4+ 	Dedicated AA, Radar
+	
+COURAGE 3+
+Morale 3+
+Remount 3+
+SKILL 3+
+Assault 5+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 5
+SIDE 3
+TOP 1
+ITO 78 Anti-Aircraft Missile Platoon TFI130
+Infantry Unit, Heavy Weapon
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	12"/30cm 	12"/30cm 	AUTO
+
+    2x ITO 78 (SA-7 Grail) AA missile team
+    1x BTR-60 (TFI112) (3 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+ITO 78 (SA-7 Grail) AA missile team 	48"/120cm 	3 	- 	- 	5+ 	Guided AA
+14.5mm MG 	20”/50cm 	3 	2 	5 	5+ 	
+Additional 7.62mm MG 	16”/40cm 	1 	1 	2 	6 	
+	
+COURAGE 3+
+Morale 3+
+Rally 3+
+SKILL 3+
+Assault 6+
+Counterattack 4+
+IS HIT ON 4+
+Infantry 3+
+BMP-2 Recon Platoon TFI129
+Tank Unit, Amphibious, Infra-Red (IR), Scout, Spearhead
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	28"/70cm 	32"/80cm 	3+
+
+    3x BMP-2 Scout (5 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+30mm 2A42 gun 	20”/50cm 	3 	2 	10 	5+ 	Anti-helicopter, Stabiliser
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+PstOhj 82M (AT-5) missile 	8"/20cm - 48"/120cm 	1 	- 	21 	3+ 	Guided, HEAT
+	
+COURAGE 3+
+Morale 3+
+Remount 3+
+SKILL 3+
+Assault 4+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 2
+SIDE 2
+TOP 1
+PSTOHJ Anti-Tank Missile Platoon TFI128
+Infantry Unit, Heavy Weapon, Thermal Imaging
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	12"/30cm 	12"/30cm 	AUTO
+
+    2x PstOhj 83 (iTOW) missile team
+    1x BMP-2 (TFI127) (3 points)
+    4x PstOhj 83 (iTOW) missile team
+    2x BMP-2 (TFI127) (6 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+PstOhj 83 (iTOW) missile team 	8"/20cm - 48"/120cm 	1 	- 	21 	3+ 	Guided, HEAT
+30mm 2A42 gun 	20”/50cm 	3 	2 	10 	5+ 	Anti-helicopter, Stabiliser
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+AT-5 Spandrel missile 	8”/20cm - 48”/120cm 	1 	- 	21 	3+ 	Guided, HEAT
+	
+COURAGE 3+
+Morale 3+
+Rally 3+
+SKILL 3+
+IS HIT ON 4+
+Infantry 3+
+T-72FM1 Armoured Company HQ TFI101
+Tank Formation, Bazooka Skirts, Thermal Imaging
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	24"/60cm 	28"/70cm 	3+
+
+    1x T-72FM1 (5 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+12.7mm AA MG 	20”/50cm 	3 	2 	4 	5+ 	
+125mm 2A46 gun (T-72) 	32”/80cm 	1 	1 	22 	2+ 	Brutal, Laser Rangefinder, Stabiliser
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 2+
+Morale 2+
+Remount 3+
+SKILL 2+
+Assault 4+
+Counterattack 3+
+IS HIT ON 4+
+FRONT 15
+SIDE 8
+TOP 2
+T-72FM1 Armoured Platoon TFI102
+Tank Unit, Bazooka Skirts, Thermal Imaging
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	24"/60cm 	28"/70cm 	3+
+
+    3x T-72FM1 (15 points)
+
+    Fit up to one T-72FM1 tank with a Mine Clearing Device for +1 point.
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+12.7mm AA MG 	20”/50cm 	3 	2 	4 	5+ 	
+125mm 2A46 gun (T-72) 	32”/80cm 	1 	1 	22 	2+ 	Brutal, Laser Rangefinder, Stabiliser
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 3+
+Morale 3+
+Remount 3+
+SKILL 3+
+Assault 4+
+Counterattack 4+
+IS HIT ON 4+
+FRONT 15
+SIDE 8
+TOP 2
+T-72FM2 Armoured Platoon TFI104
+Tank Unit, ERA, Thermal Imaging
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	24"/60cm 	28"/70cm 	3+
+
+    3x T-72FM2 (19 points)
+
+    Fit up to one T-72FM2 tank with a Mine Clearing Device for +1 point.
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+12.7mm AA MG 	20”/50cm 	3 	2 	4 	5+ 	
+125mm 2A46 gun (T-72) 	32”/80cm 	1 	1 	22 	2+ 	Brutal, Laser Rangefinder, Stabiliser
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 3+
+Morale 3+
+Remount 3+
+SKILL 3+
+Assault 4+
+Counterattack 4+
+IS HIT ON 4+
+FRONT 17
+SIDE 8
+TOP 2
+T-55M Armoured Platoon TFI106
+Tank Unit, Bazooka Skirts, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	14"/35cm 	20"/50cm 	24"/60cm 	4+
+
+    3x T-55M (7 points)
+
+    Fit up to one T-55M tank with a Mine Clearing Device for +1 point.
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+100mm D10-T gun 	32”/80cm 	1 	1 	18 	2+ 	Laser Rangefinder
+12.7mm AA MG 	20”/50cm 	3 	2 	4 	5+ 	
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 3+
+Morale 3+
+Remount 3+
+SKILL 3+
+Assault 4+
+Counterattack 4+
+IS HIT ON 4+
+FRONT 13
+SIDE 9
+TOP 2
+BMP-1 Jääkäri Platoon TFI108
+Infantry Unit
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	12"/30cm 	12"/30cm 	AUTO
+
+    4x KK PKM MG team with 66 KES 75 anti-tank
+    2x BMP-1 (TFI109) (4 points)
+    6x KK PKM MG team with 66 KES 75 anti-tank
+    3x BMP-1 (TFI109) (6 points)
+
+    Arm all BMP-1 transports with PstOhj 82 (AT-4) missiles for +1 point for the Unit.
+    Replace one KK PKM MG team with an APILAS anti-tank team for +1 point.
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+66 KES 75 anti-tank 	12”/30cm 	1 	1 	12 	5+ 	HEAT, Slow Firing
+KK PKM MG team 	16"/40cm 	3 	2 	2 	6 	
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+73mm 2A28 gun 	16”/40cm 	1 	1 	12 	3+ 	HEAT
+AT-3 Sagger missile 	16”/40cm - 44”/110cm 	1 	- 	19 	3+ 	Guided, HEAT
+APILAS anti-tank 	16"/40cm 	1 	1 	21 	3+ 	HEAT, Slow Firing
+	
+COURAGE 3+
+Morale 3+
+Rally 3+
+SKILL 3+
+Assault 4+
+Counterattack 4+
+IS HIT ON 4+
+Infantry 3+
+BTR-60 Jääkäri Platoon TFI111
+Infantry Unit
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	12"/30cm 	12"/30cm 	AUTO
+
+    5x KK 62 MG team with 66 KES 75 anti-tank
+    1x 55 S 55 anti-tank team
+    3x BTR-60 (TFI112) (5 points)
+    7x KK 62 MG team with 66 KES 75 anti-tank
+    2x 55 S 55 anti-tank team
+    4x BTR-60 (TFI112) (8 points)
+
+    Replace all 55 S 55 anti-tank teams with APILAS anti-tank teams for +1 point each.
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+66 KES 75 anti-tank 	12”/30cm 	1 	1 	12 	5+ 	HEAT, Slow Firing
+KK 62 MG team 	16"/40cm 	3 	2 	2 	6 	
+55 S 55 anti-tank team 	16"/40cm 	1 	1 	14 	5+ 	Assault +1, HEAT, Slow Firing
+14.5mm MG 	20”/50cm 	3 	2 	5 	5+ 	
+Additional 7.62mm MG 	16”/40cm 	1 	1 	2 	6 	
+APILAS anti-tank 	16"/40cm 	1 	1 	21 	3+ 	HEAT, Slow Firing
+	
+COURAGE 3+
+Morale 3+
+Rally 3+
+SKILL 3+
+Assault 4+
+Counterattack 4+
+IS HIT ON 4+
+Infantry 3+
+T-72FM2 Armoured Company HQ TFI103
+Tank Formation, ERA, Thermal Imaging
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	24"/60cm 	28"/70cm 	3+
+
+    1x T-72FM2 (6 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+12.7mm AA MG 	20”/50cm 	3 	2 	4 	5+ 	
+125mm 2A46 gun (T-72) 	32”/80cm 	1 	1 	22 	2+ 	Brutal, Laser Rangefinder, Stabiliser
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 2+
+Morale 2+
+Remount 3+
+SKILL 2+
+Assault 4+
+Counterattack 3+
+IS HIT ON 4+
+FRONT 17
+SIDE 8
+TOP 2
+BMP-2 Jääkäri Platoon TFI126
+Infantry Unit
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	12"/30cm 	12"/30cm 	AUTO
+
+    4x KK PKM MG team with 66 KES 75 anti-tank
+    2x BMP-2 (TFI127) (5 points)
+    6x KK PKM MG team with 66 KES 75 anti-tank
+    3x BMP-2 (TFI127) (8 points)
+
+    Replace one KK PKM MG team with an APILAS anti-tank team for +1 point.
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+66 KES 75 anti-tank 	12”/30cm 	1 	1 	12 	5+ 	HEAT, Slow Firing
+KK PKM MG team 	16"/40cm 	3 	2 	2 	6 	
+30mm 2A42 gun 	20”/50cm 	3 	2 	10 	5+ 	Anti-helicopter, Stabiliser
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+AT-5 Spandrel missile 	8”/20cm - 48”/120cm 	1 	- 	21 	3+ 	Guided, HEAT
+APILAS anti-tank 	16"/40cm 	1 	1 	21 	3+ 	HEAT, Slow Firing
+	
+COURAGE 3+
+Morale 3+
+Rally 3+
+SKILL 3+
+Assault 4+
+Counterattack 4+
+IS HIT ON 4+
+Infantry 3+
+T-55M Armoured Company HQ TFI105
+Tank Formation, Bazooka Skirts, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	14"/35cm 	20"/50cm 	24"/60cm 	4+
+
+    1x T-55M (2 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+100mm D10-T gun 	32”/80cm 	1 	1 	18 	2+ 	Laser Rangefinder
+12.7mm AA MG 	20”/50cm 	3 	2 	4 	5+ 	
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 2+
+Morale 2+
+Remount 3+
+SKILL 2+
+Assault 4+
+Counterattack 3+
+IS HIT ON 4+
+FRONT 13
+SIDE 9
+TOP 2
+BMP-1 Jääkäri Company HQ TFI107
+Infantry Formation, HQ Transport
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	12"/30cm 	12"/30cm 	AUTO
+
+    1x RK 62 team
+    1x BMP-1 (TFI109) (1 points)
+
+    Arm BMP-1 transport with PstOhj 82 (AT-4) missile for +1 point.
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+RK 62 assault rifle team 	8"/20cm 	3 	3 	1 	6 	Pinned ROF 1
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+73mm 2A28 gun 	16”/40cm 	1 	1 	12 	3+ 	HEAT
+AT-3 Sagger missile 	16”/40cm - 44”/110cm 	1 	- 	19 	3+ 	Guided, HEAT
+PstOhj 82 (AT-4) missile 	8"/20cm - 40"/100cm 	1 	- 	19 	3+ 	Guided, HEAT
+	
+COURAGE 2+
+Morale 2+
+Rally 2+
+SKILL 2+
+Assault 4+
+Counterattack 3+
+IS HIT ON 4+
+Infantry 3+
+95 S 58-61 Anti-Tank Platoon TFI119
+Infantry Unit
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+4"/10cm 	4"/10cm 	6"/15cm 	8"/20cm 	3+
+
+    3x 95 S 58-61 recoilless rifle
+    3x BTR-60 (TFI112) (4 points)
+
+    Add up to 2x APILAS anti-tank team for +1 point each.
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+95 S 58-61 recoilless rifle 	24"/60cm 	2 	1 	18 	2+ 	Brutal, Forward Firing, HEAT, Heavy Weapon, Recoilless
+14.5mm MG 	20”/50cm 	3 	2 	5 	5+ 	
+Additional 7.62mm MG 	16”/40cm 	1 	1 	2 	6 	
+APILAS anti-tank 	16"/40cm 	1 	1 	21 	3+ 	HEAT, Slow Firing
+	
+COURAGE 3+
+Morale 3+
+Rally 3+
+SKILL 3+
+Assault 5+
+Counterattack 4+
+IS HIT ON 4+
+Infantry 3+
+81mm Mortar Platoon TFI116
+Infantry Unit, Heavy Weapon
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	12"/30cm 	12"/30cm 	AUTO
+
+    2x 81 KRH 71 mortar
+    2x BTR-60 (TFI112) (2 points)
+    3x 81 KRH 71 mortar
+    3x BTR-60 (TFI112) (3 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+81 KRH 71 mortar 	56”/140cm 	ARTILLERY 	ARTILLERY 	1 	4+ 	Smoke Bombardment
+14.5mm MG 	20”/50cm 	3 	2 	5 	5+ 	
+Additional 7.62mm MG 	16”/40cm 	1 	1 	2 	6 	
+	
+COURAGE 3+
+Morale 3+
+Rally 3+
+SKILL 3+
+Assault 6+
+Counterattack 4+
+IS HIT ON 4+
+Infantry 3+
+BTR-60 Jääkäri Company HQ TFI110
+Infantry Formation, HQ Transport
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	12"/30cm 	12"/30cm 	AUTO
+
+    1x RK 62 team
+    1x BTR-60 (TFI112) (1 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+RK 62 assault rifle team 	8"/20cm 	3 	3 	1 	6 	Pinned ROF 1
+14.5mm MG 	20”/50cm 	3 	2 	5 	5+ 	
+Additional 7.62mm MG 	16”/40cm 	1 	1 	2 	6 	
+	
+COURAGE 2+
+Morale 2+
+Rally 2+
+SKILL 2+
+Assault 4+
+Counterattack 3+
+IS HIT ON 4+
+Infantry 3+
+BMP-1 Transport TFI109
+Tank Attachment, Amphibious, Infra-Red (IR), Passengers 2
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	28"/70cm 	32"/80cm 	3+
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+73mm 2A28 gun 	16”/40cm 	1 	1 	12 	3+ 	HEAT
+AT-3 Sagger missile 	16”/40cm - 44”/110cm 	1 	- 	19 	3+ 	Guided, HEAT
+	
+COURAGE 3+
+Morale 3+
+Remount 3+
+SKILL 3+
+Assault 5+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 2
+SIDE 2
+TOP 1
+BTR-60 Transport TFI112
+Tank Attachment, Amphibious, Passengers 3
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	10"/25cm 	18"/45cm 	36"/90cm 	4+
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+	
+COURAGE 3+
+Morale 3+
+Remount 3+
+SKILL 3+
+Assault 6+
+Counterattack 6+
+IS HIT ON 4+
+FRONT 1
+SIDE 0
+TOP 0
+BMP-2 Transport TFI127
+Tank Attachment, Amphibious, Infra-Red (IR), Passengers 2
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	24"/60cm 	32"/80cm 	3+
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+30mm 2A42 gun 	20”/50cm 	3 	2 	10 	5+ 	Anti-helicopter, Stabiliser
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+AT-5 Spandrel missile 	8”/20cm - 48”/120cm 	1 	- 	21 	3+ 	Guided, HEAT
+	
+COURAGE 3+
+Morale 3+
+Remount 3+
+SKILL 3+
+Assault 5+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 2
+SIDE 2
+TOP 1

@@ -16,7 +16,7 @@ signal saved(id: String)
 
 enum Mode { NEW, EDIT, COPY }
 
-const KINDS := ["Armored", "Ground", "Air"]
+const KINDS := ["Armoured", "Ground", "Air"]
 const KIND_KEYS := ["armored", "ground", "air"]
 const TYPES := {
 	"armored": ["Tank Unit", "Unarmoured Tank Unit", "Tank Formation", "Tank Attachment", "Independent Tank Unit"],
@@ -80,7 +80,7 @@ func _blank(nation: String) -> Dictionary:
 		"is_hit_on": 4, "save": 0, "armour_front": 0, "armour_side": 0, "armour_top": 0,
 		"options": [{"label": "", "models": 1, "transport_models": 0, "points": 1, "points_dynamic": 1,
 				"composition": [{"count": 1, "name": ""}]}],
-		"weapons": [], "max_copies": 1, "exclusive_with": [], "formation_only": false,
+		"weapons": [], "max_copies": 1, "exclusive_with": [], "formation_only": false, "hq": false,
 	}
 
 
@@ -98,6 +98,9 @@ func rebuild() -> void:
 	_body.add_child(_card_grid())
 	_body.add_child(_section("RATINGS"))
 	_body.add_child(_ratings(cat))
+	if cat == "armored":
+		_body.add_child(_section("OTHER ARMOUR TYPES", "+ Add armour type", _on_add_armour))
+		_body.add_child(_armour_variants_box())
 	_body.add_child(_section("MOVEMENT"))
 	_body.add_child(_movement())
 	_body.add_child(_section("SPECIAL RULES AND ARMY LIST"))
@@ -170,7 +173,7 @@ func _card_grid() -> Control:
 	var kind: OptionButton = UIUtil.option(KINDS)
 	kind.select(KIND_KEYS.find(str(_d["category"])))
 	kind.item_selected.connect(_on_kind_chosen)
-	kind.tooltip_text = "Armored: has armour (tanks, APCs, SP guns). Ground: infantry and guns (save, rally). Air: helicopters and planes."
+	kind.tooltip_text = "Armoured: has armour (tanks, APCs, SP guns). Ground: infantry and guns (save, rally). Air: helicopters and planes."
 	g.add_child(kind)
 	# card type
 	g.add_child(UIUtil.label("Card type:"))
@@ -231,6 +234,53 @@ func _ratings(cat: String) -> Control:
 	return box
 
 
+## Second armour types of one card (M1 and IPM1 Abrams, M3 and M3A2 Bradley): one row each, named after the model
+## (a size row, or the model a "Replace ... with ..." upgrade brings).
+func _armour_variants_box() -> Control:
+	var box: VBoxContainer = UIUtil.vbox(4)
+	if not _d.has("armour_variants") or not (_d["armour_variants"] is Array):
+		_d["armour_variants"] = []
+	var list: Array = _d["armour_variants"]
+	if not list.is_empty():
+		var g: GridContainer = GridContainer.new()
+		g.columns = 6
+		g.add_theme_constant_override("h_separation", 6)
+		for h in ["Model", "Front", "Side", "Top", "Extra armour rules (comma separated)", ""]:
+			g.add_child(UIUtil.bold_label(str(h), 13, UIUtil.INK, HORIZONTAL_ALIGNMENT_LEFT))
+		for i in list.size():
+			var v: Dictionary = list[i]
+			var n: LineEdit = LineEdit.new()
+			n.text = str(v.get("name", ""))
+			n.placeholder_text = "IPM1 Abrams"
+			n.custom_minimum_size = Vector2(200, 0)
+			n.text_changed.connect(func(t: String) -> void: v["name"] = t.strip_edges(); _check())
+			g.add_child(n)
+			for key in ["front", "side", "top"]:
+				var s: SpinBox = UIUtil.small_spin(0, 30, float(v.get(key, 0)))
+				s.value_changed.connect(func(x: float) -> void: v[key] = int(x))
+				g.add_child(s)
+			var r: LineEdit = LineEdit.new()
+			r.text = ", ".join(PackedStringArray(v.get("rules", [])))
+			r.placeholder_text = "ERA"
+			r.custom_minimum_size = Vector2(200, 0)
+			r.text_changed.connect(func(t: String) -> void: v["rules"] = Array(_split(t)))
+			g.add_child(r)
+			g.add_child(UIUtil.button("X", func() -> void: list.remove_at(i); rebuild()))
+		box.add_child(g)
+	box.add_child(UIUtil.note("Only for a card whose models do not all have the same armour. The ratings above are for the "
+			+ "other models. Model = the name in a size row, or the model a 'Replace ... with ...' upgrade brings "
+			+ "(IPM1 Abrams): in a battle those models use these ratings."))
+	return box
+
+
+func _on_add_armour() -> void:
+	if not (_d.get("armour_variants") is Array):
+		_d["armour_variants"] = []
+	(_d["armour_variants"] as Array).append({"name": "", "front": int(_d.get("armour_front", 0)),
+			"side": int(_d.get("armour_side", 0)), "top": int(_d.get("armour_top", 0))})
+	rebuild()
+
+
 func _movement() -> Control:
 	var box: VBoxContainer = UIUtil.vbox(4)
 	box.add_child(_spin_flow([["tactical", "Tactical cm", -1, 300], ["terrain_dash", "Terrain dash cm", -1, 300],
@@ -265,6 +315,12 @@ func _rules_box() -> Control:
 	var fo: CheckBox = UIUtil.check("Formation only", bool(_d.get("formation_only", false)))
 	fo.toggled.connect(func(on: bool) -> void: _d["formation_only"] = on)
 	row.add_child(fo)
+	var hq: CheckBox = UIUtil.check("HQ card", bool(_d.get("hq", UnitData.guess_hq(str(_d.get("unit_type", "")),
+			str(_d.get("name", ""))))))
+	hq.tooltip_text = "An HQ (commander) card: it leads a formation, shows the HQ emblem and acts after the army's other units."
+	hq.toggled.connect(func(on: bool) -> void: _d["hq"] = on)
+	_d["hq"] = hq.button_pressed
+	row.add_child(hq)
 	g.add_child(row)
 	return g
 
@@ -729,6 +785,10 @@ func problem() -> String:
 	for w in _d["weapons"]:
 		if str((w as Dictionary).get("name", "")) == "":
 			return "Every weapon needs a name."
+	if str(_d["category"]) == "armored":
+		for v in _d.get("armour_variants", []):
+			if str((v as Dictionary).get("name", "")).strip_edges() == "":
+				return "Every other armour type needs the name of its model."
 	return ""
 
 
@@ -777,6 +837,11 @@ func finish() -> void:
 	_d["special_rules"] = rules
 	if not bool(_d.get("is_attachment", false)):
 		_d.erase("is_attachment")
+	var variants: Array = UnitDatabase.clean_armour_variants(_d.get("armour_variants", []))
+	if variants.is_empty() or str(_d["category"]) != "armored":
+		_d.erase("armour_variants")
+	else:
+		_d["armour_variants"] = variants
 
 
 ## Saves the card (and the units linked to a transport card). Returns "" or the error text.

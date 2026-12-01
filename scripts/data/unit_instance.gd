@@ -77,8 +77,63 @@ func _build_teams(p_models: int = 0) -> void:
 		t.is_vehicle = ModelWeapons.is_vehicle(data, t.kind)
 		t.is_aircraft = ModelWeapons.is_aircraft(data, t.kind)
 		t.capacity = ModelWeapons.capacity(data, t.kind)
+		set_variant(t, "")
 	apply_model_weapons()
 	set_code(code)
+
+
+## Makes `t` the version `variant` of its kind ("" = back to its kind) and gives it that version's armour
+## (ArmoredUnitData.armour_variants; none listed = the card's armour).
+func set_variant(t: TeamState, variant: String) -> void:
+	t.variant = "" if ArmoredUnitData.norm_name(variant) == ArmoredUnitData.norm_name(t.kind) else variant
+	t.armour = {}
+	if data is ArmoredUnitData:
+		t.armour = (data as ArmoredUnitData).armour_variant(t.shown_kind())
+	if t.code != "":
+		t.team_name = ("%s %s" % [t.code, t.shown_kind()]).strip_edges()
+
+
+## Applies the "Replace ... with ..." upgrades that were bought: `bought` = [{"text", "qty"}] (qty = how many
+## models, 0 = every one the text names). The models keep their weapons; their name and armour change.
+## Returns how many models changed.
+func apply_replacements(bought: Array) -> int:
+	var changed: int = 0
+	for b: Dictionary in bought:
+		var rep: Dictionary = UnitInstance.replacement(str(b.get("text", "")))
+		if rep.is_empty():
+			continue
+		var left: int = int(b.get("qty", 0))
+		if left <= 0 or bool(rep["all"]):
+			left = teams.size()
+		var from: String = ArmoredUnitData.norm_name(str(rep["from"]))
+		for t in teams:
+			if left <= 0:
+				break
+			if t.variant != "":
+				continue
+			var k: String = ArmoredUnitData.norm_name(t.kind)
+			# a transport with its own card is named after the card ("M2 Bradley Transport")
+			if k == from or k + "s" == from or k == from + "s" or (transport_of != null and k.begins_with(from + " ")):
+				set_variant(t, str(rep["to"]))
+				left -= 1
+				changed += 1
+	return changed
+
+
+## Reads a "Replace any or all M1 Abrams with IPM1 Abrams for +1 point per tank." upgrade text:
+## {"from": "M1 Abrams", "to": "IPM1 Abrams", "all": bool} or {} when it does not swap one model for another
+## (weapon swaps such as "Replace all APILAS anti-tank weapons with Eryx missiles" name no model of the unit,
+## so apply_replacements finds nothing to change).
+static func replacement(text: String) -> Dictionary:
+	var re := RegEx.new()
+	re.compile("(?i)^\\s*replace\\s+(any or all|all|any|up to \\w+|the|one|two|three|\\d+x?)?\\s*(.+?)\\s+(?:tanks\\s+)?with\\s+(?:an?\\s+)?(.+?)\\s*(?:\\[[^\\]]*\\]|\\([A-Z]{1,3}\\d+\\w*\\))?\\s*(?:for|at)\\b")
+	var m: RegExMatch = re.search(text)
+	if m == null:
+		return {}
+	var from: String = m.get_string(2).strip_edges()
+	if from.to_lower().ends_with(" tanks"):
+		from = from.substr(0, from.length() - 6)
+	return {"from": from, "to": m.get_string(3).strip_edges(), "all": m.get_string(1).to_lower() in ["all", "the"]}
 
 
 ## Gives the unit its code ("IA") and numbers its models ("IA1", "IA2" ...).
@@ -86,7 +141,7 @@ func set_code(p_code: String) -> void:
 	code = p_code
 	for i in teams.size():
 		teams[i].code = "%s%d" % [code, i + 1]
-		teams[i].team_name = ("%s %s" % [teams[i].code, teams[i].kind]).strip_edges()
+		teams[i].team_name = ("%s %s" % [teams[i].code, teams[i].shown_kind()]).strip_edges()
 
 
 ## (Re)reads which weapons each model can fire (after "Weapons per model..." was changed).
@@ -192,9 +247,22 @@ func uses_armour() -> bool:
 	return is_armored() and not is_unarmoured() and data.get("armour_front") != null
 
 
-func armour(facing: String) -> int:
+## Armour rating of a facing; `model` = that model's own armour when its version has other ratings.
+func armour(facing: String, model: TeamState = null) -> int:
+	if model != null and model.armour.has(facing):
+		return int(model.armour[facing])
 	var v = data.get("armour_" + facing)
 	return int(v) if v != null else 0
+
+
+## Special rules that count for a model's armour: the card's, plus its armour version's own `rules`.
+func armour_rules(model: TeamState = null) -> Array:
+	var out: Array = Array(data.special_rules)
+	if model != null:
+		for r in model.armour.get("rules", []):
+			if not out.has(r):
+				out.append(r)
+	return out
 
 
 func save_value() -> int:
@@ -291,6 +359,40 @@ func sync_movement() -> void:
 func slider_limit(mode: int, unlimited: int = 200) -> int:
 	var limit: int = movement_limit(mode)
 	return unlimited if limit < 0 else limit
+
+
+## Slider maximum over every kind of move (the movement slider spans them all).
+func slider_max(unlimited: int = 200) -> int:
+	var top: int = 0
+	for mode: int in range(MoveMode.TACTICAL, MoveMode.ROAD_DASH + 1):
+		top = maxi(top, slider_limit(mode, unlimited))
+	return top
+
+
+## The kind of move a distance needs: 0 cm = Halted, else the slowest kind whose limit reaches it. `current` is
+## kept when it also reaches the distance and is the same sort of move (Tactical or a Dash), so a Road Dash the
+## player chose stays a Road Dash while the slider moves within it.
+func mode_for_distance(dist: int, current: int = MoveMode.HALTED) -> int:
+	if dist <= 0:
+		return MoveMode.HALTED
+	var needed: int = -1
+	for mode: int in range(MoveMode.TACTICAL, MoveMode.ROAD_DASH + 1):
+		var limit: int = movement_limit(mode)
+		if limit < 0 or (limit > 0 and limit >= dist):
+			needed = mode
+			break
+	if needed < 0:                          # beyond every limit: the fastest kind the card has
+		for mode: int in range(MoveMode.ROAD_DASH, MoveMode.HALTED, -1):
+			if movement_limit(mode) != 0:
+				needed = mode
+				break
+	if needed < 0:
+		return MoveMode.HALTED
+	var limit_cur: int = movement_limit(current)
+	var fits: bool = current > MoveMode.HALTED and (limit_cur < 0 or limit_cur >= dist)
+	if fits and current >= needed and (current >= MoveMode.TERRAIN_DASH) == (needed >= MoveMode.TERRAIN_DASH):
+		return current
+	return needed
 
 
 ## Counts hits towards Pinned Down (5 hits, or 8 for units of 12+ teams). Returns true if newly pinned.

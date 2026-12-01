@@ -20,7 +20,6 @@
     {
       "id": "american_combined_arms_heavy_company",
       "name": "Combined Arms (Heavy) Company",
-      "division": "",
       "hq": "TU161",
       "slots": [
         {
@@ -74,7 +73,6 @@
     {
       "id": "american_combined_arms_light_company",
       "name": "Combined Arms (Light) Company",
-      "division": "",
       "hq": "TU163",
       "slots": [
         {
@@ -190,7 +188,6 @@
     {
       "id": "american_light_attack_company",
       "name": "Light Attack Company",
-      "division": "",
       "hq": "TU166",
       "slots": [
         {
@@ -385,7 +382,6 @@
     {
       "id": "american_m1_abrams_armored_combat_team",
       "name": "M1 Abrams Armored Combat Team",
-      "division": "",
       "hq": "TU101b",
       "slots": [
         {
@@ -464,16 +460,8 @@
       }
     },
     {
-      "id": "american_m1_ipm1_abrams_armored_cavalry_troop",
-      "name": "M1 IPM1 Abrams Armored Cavalry Troop",
-      "hq": "TU180z",
-      "slots": [],
-      "exclusive": []
-    },
-    {
       "id": "american_m1a1_abrams_armored_combat_team",
       "name": "M1A1 Abrams Armored Combat Team",
-      "division": "",
       "hq": "TU201",
       "slots": [
         {
@@ -559,23 +547,8 @@
       ]
     },
     {
-      "id": "american_m1a1hc_abrams_armored_cavalry_troop",
-      "name": "M1A1HC Abrams Armored Cavalry Troop",
-      "hq": "TU181z",
-      "slots": [],
-      "exclusive": []
-    },
-    {
-      "id": "american_m1a1hc_abrams_armored_combat_team",
-      "name": "M1A1HC Abrams Armored Combat Team",
-      "hq": "TU201z",
-      "slots": [],
-      "exclusive": []
-    },
-    {
       "id": "american_m2_bradley_mech_combat_team",
       "name": "M2 Bradley Mech Combat Team",
-      "division": "",
       "hq": "TU203",
       "slots": [
         {
@@ -646,7 +619,6 @@
     {
       "id": "american_m3_bradley_armored_cavalry_troop",
       "name": "M3 Bradley Armored Cavalry Troop",
-      "division": "",
       "hq": "TU170",
       "slots": [
         {
@@ -773,7 +745,6 @@
     {
       "id": "american_m48_patton_armored_combat_team",
       "name": "M48 Patton Armored Combat Team",
-      "division": "",
       "hq": "TU191",
       "slots": [
         {
@@ -851,7 +822,6 @@
     {
       "id": "american_m60_patton_armored_combat_team",
       "name": "M60 Patton Armored Combat Team",
-      "division": "",
       "hq": "TU131a",
       "slots": [
         {
@@ -929,7 +899,6 @@
     {
       "id": "american_m113_armored_cavalry_troop",
       "name": "M113 Armored Cavalry Troop",
-      "division": "",
       "hq": "TU117a",
       "slots": [
         {
@@ -1051,7 +1020,6 @@
     {
       "id": "american_m113_mech_combat_team",
       "name": "M113 Mech Combat Team",
-      "division": "",
       "hq": "TU103b",
       "slots": [
         {
@@ -1306,13 +1274,6 @@
       }
     },
     {
-      "id": "american_team_yankee_militia_group",
-      "name": "Team Yankee: Militia Group",
-      "hq": "TU182",
-      "slots": [],
-      "exclusive": []
-    },
-    {
       "id": "american_m1_abrams_armored_cavalry_troop_copy",
       "name": "M1A1 Abrams Armored Cavalry Troop",
       "division": "1st squadron, 11th armored calvary",
@@ -1549,7 +1510,6 @@
     {
       "id": "us_tu121a",
       "name": "UH-1 Huey Infantry Combat Team",
-      "division": "",
       "hq": "TU121a",
       "slots": [
         {
@@ -1619,7 +1579,6 @@
     {
       "id": "us_tu128a",
       "name": "HMMWV Cavalry Troop",
-      "division": "",
       "hq": "TU128a",
       "slots": [
         {
@@ -1677,6 +1636,34 @@
         "code": "TU128a",
         "book": "WWIII American Forces"
       }
+    },
+    {
+      "id": "american_m1_ipm1_abrams_armored_cavalry_troop",
+      "name": "M1 IPM1 Abrams Armored Cavalry Troop",
+      "hq": "TU180z",
+      "slots": [],
+      "exclusive": []
+    },
+    {
+      "id": "american_m1a1hc_abrams_armored_cavalry_troop",
+      "name": "M1A1HC Abrams Armored Cavalry Troop",
+      "hq": "TU181z",
+      "slots": [],
+      "exclusive": []
+    },
+    {
+      "id": "american_m1a1hc_abrams_armored_combat_team",
+      "name": "M1A1HC Abrams Armored Combat Team",
+      "hq": "TU201z",
+      "slots": [],
+      "exclusive": []
+    },
+    {
+      "id": "american_team_yankee_militia_group",
+      "name": "Team Yankee: Militia Group",
+      "hq": "TU182",
+      "slots": [],
+      "exclusive": []
     }
   ]
 }

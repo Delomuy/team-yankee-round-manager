@@ -1,14 +1,16 @@
 class_name MainMenu
 extends CenterContainer
 ## The start menu: the program name "TY helper" (or the title picture chosen in Settings) and one big button per
-## section. A press emits open_requested with the section name ("Cards", "Formations", "Armies", "Battle", "Test range", "Settings").
+## section. A press emits open_requested with the section name ("Unit library", "Rule library", "Armies", "Battle", "Test range", "Settings").
+## *Import, export and print* opens ExportDialog instead (a window, not a section: every print, export, import and new nation).
 
 signal open_requested(section: String)
 
-const SECTIONS := ["Cards", "Formations", "Armies", "Battle", "Test range", "Settings"]
+const BUTTON_H := 46          # 8 buttons + Exit must fit under a title picture in 900 px
+const SECTIONS := ["Unit library", "Rule library", "Armies", "Battle", "Test range", "Settings"]
 const HINTS := {
-	"Cards": "Browse every unit card",
-	"Formations": "Every nation's formations: look at them, try them out, edit them",
+	"Unit library": "Every nation's unit cards and formations: browse, try out and edit them",
+	"Rule library": "Look up the core rules and every special rule",
 	"Armies": "Build the armies of 2 to 8 players",
 	"Battle": "Run the battle step by step",
 	"Test range": "Try any rule with two test units",
@@ -16,6 +18,7 @@ const HINTS := {
 }
 
 var _title_box: VBoxContainer
+var _buttons: Dictionary = {}                   # section name -> Button
 
 
 func _init() -> void:
@@ -29,13 +32,37 @@ func _init() -> void:
 	gap.custom_minimum_size = Vector2(0, 10)
 	col.add_child(gap)
 	for s: String in SECTIONS:
-		var b: Button = UIUtil.button(s, _on_pressed.bind(s))
-		b.custom_minimum_size = Vector2(460, 54)
-		b.add_theme_font_size_override("font_size", 22)
-		b.tooltip_text = str(HINTS[s])
+		var b: Button = _big_button(s, _on_pressed.bind(s), str(HINTS[s]))
+		_buttons[s] = b
 		col.add_child(b)
+	col.add_child(_big_button("Import, export and print", func() -> void: ExportDialog.open(self),
+			"Print cards and 3D tokens, model lists, .zip backups, imports and new nations"))
+	var exit_gap: Control = Control.new()
+	exit_gap.custom_minimum_size = Vector2(0, 10)
+	col.add_child(exit_gap)
+	col.add_child(_big_button("Exit", _on_exit, "Close the program"))
 	add_child(col)
 	refresh_title()
+	refresh_sections()
+
+
+## Hides the sections the user chose to hide (Settings > Hide the Battle and Test range sections).
+func refresh_sections() -> void:
+	for s: String in _buttons:
+		(_buttons[s] as Button).visible = not is_hidden(s)
+
+
+## true = this section is hidden by AppSettings.hide_battle().
+static func is_hidden(section: String) -> bool:
+	return AppSettings.hide_battle() and section in ["Battle", "Test range"]
+
+
+func _big_button(text: String, action: Callable, tip: String) -> Button:
+	var b: Button = UIUtil.button(text, action)
+	b.custom_minimum_size = Vector2(460, BUTTON_H)
+	b.add_theme_font_size_override("font_size", 22)
+	b.tooltip_text = tip
+	return b
 
 
 ## Shows the title picture if there is one, else the program name.
@@ -57,3 +84,8 @@ func refresh_title() -> void:
 
 func _on_pressed(section: String) -> void:
 	open_requested.emit(section)
+
+
+## Closes the program.
+func _on_exit() -> void:
+	get_tree().quit()

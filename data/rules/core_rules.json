@@ -1,0 +1,1111 @@
+{
+ "source": "Team Yankee rulebook pages 24-56 (relevant docs/Rules.txt, an OCR copy, written out again in plain words) and the Team Yankee Quick Reference (2019, relevant docs/TY-QuickReference-A4.pdf) for assaults, morale, reserves, ambushes and minefields",
+ "note": "The core rules shown in the Rules section. Each chapter has \"name\" and \"children\"; a topic has \"name\", \"text\" and optionally \"page\" (page of the book it came from), \"source\" (\"rulebook\" (default) or \"quick reference\"), \"applied\" (true = the program plays this rule itself) \"children\" (sub-topics) and \"table\" ({\"columns\": [...], \"rows\": [[...]]}, shown under the text). Texts use • for list points and \\n for new lines. The rulebook wins where the two disagree.",
+ "chapters": [
+  {
+   "name": "Turn sequence",
+   "children": [
+    {
+     "name": "The four steps of a turn",
+     "page": 24,
+     "applied": true,
+     "text": "Each player's turn has four steps, always in this order:\n• Starting Step: check and update the state of your units, rally them and organise fire support and reinforcements.\n• Movement Step: move your units into position to shoot or assault (or to keep away from the enemy).\n• Shooting Step: shoot or fire artillery bombardments with any or all of your units, one unit at a time.\n• Assault Step: charge the enemy and fight it out at close range."
+    },
+    {
+     "name": "Starting Step",
+     "page": 24,
+     "applied": true,
+     "text": "In the Starting Step you, in this order:\n1. Check Formation Morale.\n2. Check Victory Conditions.\n3. Reveal Ambushes.\n4. Roll for Strike Aircraft.\n5. Roll for Reserves.\n6. Rally Pinned Down units.\n7. Free Bogged Down tanks (automatic).\n8. Remount Bailed Out tanks.\n9. Remove your own Smoke markers.\n\nThe 2019 Quick Reference gives a different order: Remount Bailed Out tanks, Rally Pinned Down units, Check Unit Morale, Check Formation Morale, Reveal Ambushes, Roll for Reserves, Roll for Strike Aircraft, Remove friendly Smoke.\n\nThe program plays Remount, Rally, freeing Bogged Down tanks and Strike Aircraft. Morale, ambushes, reserves and victory conditions are up to the players."
+    },
+    {
+     "name": "Strike Aircraft",
+     "page": 29,
+     "source": "quick reference",
+     "applied": true,
+     "text": "Roll a die for your Strike Aircraft in the Starting Step. On 4+ a unit of aircraft arrives and stays until the end of the turn."
+    },
+    {
+     "name": "Victory conditions",
+     "page": 24,
+     "text": "Checked in the Starting Step (rulebook page 99, not in the text the program has). Not played by the program: end the battle with End battle on the battle screen."
+    }
+   ]
+  },
+  {
+   "name": "Commanders and leaders",
+   "children": [
+    {
+     "name": "Formation Commander",
+     "page": 25,
+     "text": "In Team Yankee you command a Formation (a NATO company or a Warsaw Pact battalion) and you are represented on the table by its Commander.\n\nEvery Formation has an HQ Unit that holds the Commander and their staff. The Commander is the Leader of the HQ Unit: at the start of the game choose any non-Transport team of the HQ Unit as the Commander. Unlike in other units, Transport teams of the HQ Unit stay part of the Commander's unit.\n\nIf your force has several Formations, choose one of their Commanders as your own character."
+    },
+    {
+     "name": "Joining units",
+     "page": 25,
+     "text": "A Commander can act on their own or as part of another unit. When joined, they Move, Shoot and Assault as part of that unit, and the rest of the HQ Unit joins too.\n\nA Commander can join any unit of their Formation, or one supporting it, at any time (but not in the middle of something, such as the enemy shooting at them or the unit) if it is within 6”/15cm and in Line of Sight of the unit's Leader. The HQ Unit then stays with that unit for the whole step and leaves it at the end of the step."
+    },
+    {
+     "name": "Command leadership",
+     "page": 25,
+     "text": "A unit joined by a Commander may use the Commander's Skill, Courage, Morale, Counterattack and Rally ratings, but not their Remount rating."
+    },
+    {
+     "name": "Killing Commanders",
+     "page": 25,
+     "text": "When the Commander is Destroyed by Shooting, Artillery or Assault, the owner may name another team of the same type from the HQ Unit within 6”/15cm as the new Commander.\n\nIf that is not possible, roll a die:\n• 3+: the Commander survives and moves to another team, if there is one.\n• Otherwise the Commander is killed.\n\nIf the Commander is Destroyed several times by one unit's shooting, they still roll only once.",
+     "children": [
+      {
+       "name": "Moving to another team",
+       "page": 25,
+       "text": "An Infantry Commander who survives: remove another friendly Infantry team of their Formation within 6”/15cm and put the Commander's team in its place.\n\nA Tank Commander who survives: name another friendly Tank team of their Formation within 6”/15cm as the new Commander. It uses the new tank's card, but keeps the Commander's own Skill, Courage, Morale and Counterattack ratings.\n\nWith no team of the right type close enough, the Commander is killed."
+      },
+      {
+       "name": "Bogged Down Commanders",
+       "page": 25,
+       "text": "If a Tank Commander Bogs Down in Difficult Going, you may name another friendly Tank team of their Formation within 6”/15cm as the new Commander. It uses the new tank's card but keeps the Commander's Skill, Courage, Morale and Counterattack."
+      }
+     ]
+    },
+    {
+     "name": "Destroyed Unit Leaders",
+     "page": 49,
+     "text": "When a Unit Leader is Destroyed, the next in line takes over:\n• Infantry: remove another Infantry team of the unit within 6”/15cm and put the Unit Leader's team in its place.\n• Tanks: name another Tank team of the unit within 6”/15cm as the new Unit Leader.\n\nWith no suitable team close enough, the unit has no Leader until one is appointed. A Commander may appoint another team of the unit within 6”/15cm and in Line of Sight as the new Unit Leader at the start of any of their turns."
+    }
+   ]
+  },
+  {
+   "name": "Terrain",
+   "children": [
+    {
+     "name": "Types of ground",
+     "page": 26,
+     "text": "There are five kinds of ground:\n• Roads: concrete, brick, cobble or dirt. Teams moving on roads travel faster.\n• Cross Country: most of the table. Easy to cross but slower than a road. Any part of the table not covered by terrain is Cross Country.\n• Terrain: features that slow vehicles down, from churned mud to woods.\n• Difficult Going: terrain that is a real hindrance. Vehicles crossing it risk getting stuck (Bogged Down) if the driver is not careful.\n• Impassable: deep rivers, swamps, sheer cliffs. Nothing can cross them; find another way."
+    },
+    {
+     "name": "Height of terrain",
+     "page": 28,
+     "text": "Terrain also gives concealment and cover. It comes in three heights:\n• Flat (roads, rivers, ploughed fields): neither concealment nor cover.\n• Short (walls, hedges, crop fields, low rises): Conceals teams in or behind it, and may give Bulletproof Cover depending on what it is.\n• Tall (woods, buildings): blocks Line of Sight, hiding what is behind it. Troops on its edge can be seen but are Concealed."
+    },
+    {
+     "name": "Terrain features",
+     "page": 27,
+     "text": "How each kind of terrain affects movement, Line of Sight and cover. Click a feature in the menu for its full text.\n\nThe Dash column was put back together from the OCR copy of the book's terrain table, which lost its layout: check the printed table (page 33).",
+     "table": {
+      "columns": [
+       "Terrain",
+       "Going",
+       "Dash speed",
+       "Height",
+       "Bulletproof Cover",
+       "Notes"
+      ],
+      "widths": [4, 4, 2, 2, 3, 6],
+      "rows": [
+       [
+        "Open spaces (grass, steppe, firm sand)",
+        "Cross Country",
+        "Cross-country",
+        "Flat",
+        "No",
+        "Stationary infantry are Concealed; tanks and moving infantry are in full view"
+       ],
+       [
+        "Roads, airfields",
+        "Road",
+        "Road",
+        "Flat",
+        "No",
+        "Whole Dash on the road = Road Dash"
+       ],
+       [
+        "Tracks, low rises",
+        "Cross Country",
+        "Cross-country",
+        "Flat / Short",
+        "No",
+        ""
+       ],
+       [
+        "Soft sand, snow or mud",
+        "Terrain",
+        "Terrain",
+        "Flat",
+        "No",
+        ""
+       ],
+       [
+        "Ploughed fields",
+        "Terrain",
+        "Terrain",
+        "Flat",
+        "No",
+        "Hard to cross at speed"
+       ],
+       [
+        "Standing crops, open scrub",
+        "Terrain",
+        "Terrain",
+        "Short",
+        "No",
+        "Conceal teams in and behind them"
+       ],
+       [
+        "Fences",
+        "Terrain",
+        "Terrain",
+        "Short",
+        "No",
+        "Conceal teams behind them"
+       ],
+       [
+        "Hedges",
+        "Difficult Going",
+        "Terrain",
+        "Short",
+        "No (Bocage: yes)",
+        "Conceal teams behind them"
+       ],
+       [
+        "Stone and concrete walls",
+        "Difficult Going",
+        "Terrain",
+        "Short",
+        "Yes, right behind (not against artillery)",
+        "Conceal teams behind them"
+       ],
+       [
+        "Tree lines",
+        "Difficult Going",
+        "Terrain",
+        "Tall",
+        "No",
+        "Block Line of Sight; teams right behind are Concealed"
+       ],
+       [
+        "Woods",
+        "Difficult Going",
+        "Terrain",
+        "Tall",
+        "No",
+        "Teams at the edge are Concealed; more than 2”/5cm inside = not seen beyond 6”/15cm"
+       ],
+       [
+        "Vineyards and orchards",
+        "Difficult Going",
+        "Terrain",
+        "Tall",
+        "No",
+        "Like woods"
+       ],
+       [
+        "Gentle hills",
+        "Terrain (no Bogging Down)",
+        "Terrain",
+        "Tall",
+        "Yes, when half hidden",
+        "Block Line of Sight; teams half hidden are Concealed"
+       ],
+       [
+        "Steep, rough or rocky hills",
+        "Difficult Going",
+        "Terrain",
+        "Tall",
+        "Yes, when half hidden",
+        "Tanks are likely to Bog Down"
+       ],
+       [
+        "Craters, rubble",
+        "Difficult Going",
+        "Terrain",
+        "Short",
+        "Yes, for infantry in them",
+        ""
+       ],
+       [
+        "Railway lines",
+        "Terrain",
+        "Terrain",
+        "Flat",
+        "No",
+        "No concealment"
+       ],
+       [
+        "Brooks",
+        "Terrain",
+        "Terrain",
+        "Flat",
+        "No",
+        "Slow tanks down"
+       ],
+       [
+        "Shallow rivers, creeks",
+        "Difficult Going",
+        "Terrain",
+        "Flat",
+        "No",
+        "Teams cannot end their move in a river"
+       ],
+       [
+        "Fords",
+        "Difficult Going",
+        "Terrain",
+        "Flat",
+        "No",
+        ""
+       ],
+       [
+        "Deep rivers",
+        "Impassable to tanks; infantry 4+ Cross Check",
+        "Terrain (infantry)",
+        "Flat",
+        "No",
+        "Teams cannot end their move in a river"
+       ],
+       [
+        "Lakes, ponds, swamps",
+        "Impassable",
+        "-",
+        "Flat",
+        "No",
+        "Water gives no concealment"
+       ],
+       [
+        "Cliffs, high embankments",
+        "Impassable",
+        "-",
+        "-",
+        "-",
+        ""
+       ],
+       [
+        "Buildings",
+        "Impassable to tanks; infantry through doors and windows",
+        "Terrain (infantry inside)",
+        "Tall",
+        "Yes, inside",
+        "Teams inside or half hidden are Concealed; exterior walls are Impassable"
+       ],
+       [
+        "Wrecks",
+        "Terrain (not Difficult Going)",
+        "Terrain",
+        "Short",
+        "Armoured tank wrecks only",
+        "Conceal like Short terrain"
+       ]
+      ]
+     },
+     "children": [
+      {
+       "name": "Walls",
+       "page": 26,
+       "text": "Difficult Going: cross with care to avoid Bogging Down. Short terrain, Concealing teams behind them. Stone and concrete walls give Bulletproof Cover to teams right behind them (not against artillery)."
+      },
+      {
+       "name": "Craters",
+       "page": 27,
+       "text": "Difficult Going, risky for tanks. Short terrain that gives Bulletproof Cover to infantry sheltering in them."
+      },
+      {
+       "name": "Gentle hills",
+       "page": 27,
+       "text": "Terrain, but no risk of tanks getting stuck. Tall terrain: they block Line of Sight. Teams half hidden by a hill are Concealed and in Bulletproof Cover."
+      },
+      {
+       "name": "Rough and steep hills",
+       "page": 27,
+       "text": "Difficult Going: tanks are likely to Bog Down crossing them."
+      },
+      {
+       "name": "Tree lines",
+       "page": 27,
+       "text": "Difficult Going for tanks. Tall terrain that blocks Line of Sight; teams right behind a tree line are Concealed."
+      },
+      {
+       "name": "Railway lines",
+       "page": 27,
+       "text": "Terrain, slowing troops crossing them. Flat, so no concealment."
+      },
+      {
+       "name": "Buildings",
+       "page": 27,
+       "text": "Terrain that is Impassable to tanks. Infantry go in and out through doors and windows. Tall terrain: you cannot see past a building. Teams half hidden by or inside a building are Concealed, and troops inside have Bulletproof Cover.\n\nMulti-storey buildings have rooms on each level, in effect buildings stacked on each other. Buildings more than about 6”/15cm across are split into rooms 3”/7.5cm to 6”/15cm across; each room is a separate building with openings into the rooms next to it."
+      },
+      {
+       "name": "Open spaces",
+       "page": 27,
+       "text": "Cross Country. Stationary infantry are Concealed in the open (and other Flat terrain), but tanks and moving infantry are in full view."
+      },
+      {
+       "name": "Woods",
+       "page": 28,
+       "text": "Difficult Going: tanks moving through risk Bogging Down. Tall terrain; teams at the edge of a wood are Concealed.\n\nWoods are modelled as a base showing where they start and end, with trees on top. Move the trees aside to place models; the trees always count as spread evenly over the whole base."
+      },
+      {
+       "name": "Fences and hedges",
+       "page": 28,
+       "text": "Fences are Terrain. Hedges are Difficult Going. Both are Short terrain, Concealing teams behind them."
+      },
+      {
+       "name": "Ploughed fields",
+       "page": 28,
+       "text": "Terrain: hard to cross at speed."
+      },
+      {
+       "name": "Vineyards and orchards",
+       "page": 28,
+       "text": "Difficult Going; Tall terrain like woods."
+      },
+      {
+       "name": "Standing crops",
+       "page": 29,
+       "text": "Terrain: tanks slow down for hidden obstacles and ambushes. Short terrain, Concealing teams in and behind them."
+      },
+      {
+       "name": "Brooks",
+       "page": 28,
+       "text": "Terrain, slowing tanks as they cross."
+      },
+      {
+       "name": "Lakes and ponds",
+       "page": 28,
+       "text": "Impassable. Water is Flat terrain, so it gives no Concealment."
+      },
+      {
+       "name": "Rivers and fords",
+       "page": 29,
+       "text": "Shallow rivers are Difficult Going. Deep rivers are Impassable to tanks; infantry need a 4+ Cross Check to cross. Teams cannot end their move in a river or lake. Fords across deep rivers are Difficult Going.\n\nA good table has at least three fords or bridges unless infantry are meant to make an assault crossing."
+      },
+      {
+       "name": "Wrecks",
+       "page": 49,
+       "text": "Destroyed tanks and Landed Aircraft stay on the table as Wrecks (mark them with a smoke plume). Wrecks are Terrain, slowing tanks dashing across them, but not Difficult Going. They Conceal like Short terrain (ignore the plume). Wrecks of Armoured Tanks are Bulletproof Cover."
+      }
+     ]
+    },
+    {
+     "name": "What you see is what you get",
+     "page": 29,
+     "text": "Terrain on the table is taken literally: a wall is a wall exactly as modelled. Whether a tank can see or shoot over a wall depends on whether the wall is taller than the tank or its gun barrel.\n\nException: the thin bases most terrain is built on are ignored in play."
+    },
+    {
+     "name": "Discuss terrain with your opponent",
+     "page": 27,
+     "text": "Everybody sees terrain slightly differently. Before the game agree on anything unclear (is that hill gentle or steep, is that river shallow or deep) instead of finding out you disagree halfway through the battle."
+    }
+   ]
+  },
+  {
+   "name": "Movement",
+   "children": [
+    {
+     "name": "Tactical and Dash moves",
+     "page": 30,
+     "applied": true,
+     "text": "In the Movement Step you may move any or all of your units. Each team of a moving unit moves up to its Movement rating; it may move less. Teams that do not move often shoot better.\n• Tactical: movement while fighting. The team can still shoot.\n• Dash: a fast move to close the range or reach cover. The team cannot shoot this turn.\n\nA team that Dashes must end the step facing its direction of travel. After a Tactical move it may face any way."
+    },
+    {
+     "name": "Going to Ground",
+     "page": 30,
+     "applied": true,
+     "text": "Teams that do not Move, Shoot or Assault are Gone to Ground, which makes them harder to hit. All teams are Gone to Ground at the start of the game unless stated otherwise.\n\nScouts can Move and still be Gone to Ground, but not if they Shoot or Assault. Hunter-killer helicopters are Gone to Ground unless they shot in their previous turn."
+    },
+    {
+     "name": "Aircraft movement",
+     "page": 30,
+     "applied": true,
+     "text": "Aircraft are fast enough to go anywhere: place them where you want in each Movement Step.\n\nLoitering off table: instead of moving, an aircraft may leave the table to wait nearby. It can come back in a later Movement Step by moving onto the table again."
+    },
+    {
+     "name": "Staying in Command",
+     "page": 31,
+     "text": "A team is In Command if it ends its move either:\n• within 6”/15cm of its Unit Leader, or\n• within 16”/40cm and in Line of Sight of its Unit Leader while advancing in line abreast (moving alongside the Leader, roughly in a line, all moving and facing the same way).\nA team that does neither is Out of Command. In Command teams Move, Shoot and Assault normally.\n\nThe 2019 Quick Reference instead says: within 6”/15cm of the Unit Leader, or within 8”/20cm if the unit has eight or more teams.",
+     "children": [
+      {
+       "name": "Out of Command",
+       "page": 31,
+       "applied": true,
+       "text": "A team that will not end its move In Command must either:\n• stay where it is (no penalty),\n• move at Tactical speed and add +1 to the score it needs to hit when shooting, or\n• move at Dash speed straight towards its Unit Leader, going around obstacles in the way.\n\nThe program applies the +1 when you tick Out of Command; it does not check distances."
+      }
+     ]
+    },
+    {
+     "name": "Moving near the enemy",
+     "page": 31,
+     "text": "• No team may Dash within 8”/20cm of any enemy team.\n• Infantry may not move within 2”/5cm of a visible enemy team, and other teams may not move within 2”/5cm of a visible enemy Infantry team, in the Movement Step.\n• Teams can never move through enemy teams."
+    },
+    {
+     "name": "Moving through gaps",
+     "page": 32,
+     "text": "A team may move through any gap it fits through (ignoring its base, if it has one). If the gap is too small it must go through the terrain around it."
+    },
+    {
+     "name": "Moving through terrain",
+     "page": 32,
+     "applied": true,
+     "text": "Terrain does not change a team's Tactical speed: it is moving carefully anyway.\n\nDash speed depends on what the team crosses:\n• the whole Dash on a road: Road Dash,\n• any part of it in Terrain: Terrain Dash,\n• otherwise: Cross-country Dash.\n\nIn short: move at Tactical and still Shoot or Assault, or move at Terrain Dash."
+    },
+    {
+     "name": "Difficult Going and Bogged Down",
+     "page": 32,
+     "applied": true,
+     "text": "When a team enters or starts moving in Difficult Going, roll a die (a Cross Check):\n• equal to or above the team's Cross number: it gets across that piece of terrain;\n• otherwise it is Bogged Down: it stops at once and cannot give Orders, Move, Shoot or Assault until the start of its next turn, when it frees itself automatically. A Bogged Down Unit Leader may be replaced by another team of the unit within 6”/15cm.\n\nThe team still counts as having Moved."
+    },
+    {
+     "name": "Impassable terrain",
+     "page": 32,
+     "text": "Some terrain is Impassable to some or all kinds of teams. Those teams cannot enter or cross it."
+    }
+   ]
+  },
+  {
+   "name": "Movement Orders",
+   "children": [
+    {
+     "name": "Movement Orders",
+     "page": 34,
+     "applied": true,
+     "text": "A Unit Leader may give one Movement Order each turn, to the teams that are In Command. Orders let the unit use clever tactics, cross terrain, dash ahead or dig in. Bailed Out tanks cannot give Orders."
+    },
+    {
+     "name": "Blitz Move",
+     "page": 34,
+     "applied": true,
+     "text": "Given in the Movement Step before the unit moves. Roll a die:\n• equal to or above the Leader's Skill: the Leader and any teams of the unit within 6”/15cm may at once move up to 4”/10cm before making a normal Tactical move. A team that moves only with the Blitz Move does not count as having Moved and shoots at its Halted ROF.\n• otherwise the unit's teams cannot Dash this turn and suffer the +1 to hit as if they had moved Out of Command."
+    },
+    {
+     "name": "Follow Me!",
+     "page": 34,
+     "applied": true,
+     "text": "Given in the Movement Step after the unit has moved. The Leader moves straight forward up to another 4”/10cm and rolls a die:\n• equal to or above the Leader's Courage: teams of the unit may move straight forward up to another 4”/10cm. They must start and end this move within 6”/15cm and in Line of Sight of the Leader.\n• otherwise the rest of the unit stays put.\nPass or fail, teams of the unit within 6”/15cm and in Line of Sight of the Leader cannot Shoot this turn."
+    },
+    {
+     "name": "Cross Here",
+     "page": 35,
+     "applied": true,
+     "text": "Given in the Movement Step before the unit moves. Teams of the unit (the Leader too) crossing Difficult Going within 6”/15cm of where the Leader crossed reduce their Cross number by 1. Teams using this order cannot Shoot or Assault this turn."
+    },
+    {
+     "name": "Dig In",
+     "page": 35,
+     "applied": true,
+     "text": "Given instead of moving in the Movement Step. Any of the unit's Infantry teams may try to dig Foxholes. Roll a die:\n• equal to or above the unit's Skill: the chosen teams are in Foxholes;\n• otherwise they failed to dig in.\nEither way the chosen teams Shoot at their Moving ROF this turn and cannot fire an Artillery Bombardment. If they do not Shoot or Assault they are Gone to Ground.\n\nTeams in Foxholes have Bulletproof Cover until they move."
+    },
+    {
+     "name": "Shoot and Scoot",
+     "page": 35,
+     "applied": true,
+     "text": "Given in the Assault Step instead of assaulting. Roll a die:\n• equal to or above the Leader's Skill: the Leader and any teams of the unit within 6”/15cm that did not move in the Movement Step may at once move up to 4”/10cm;\n• otherwise the unit stays where it is."
+    },
+    {
+     "name": "Mine clearing",
+     "page": 94,
+     "source": "quick reference",
+     "text": "In the Movement Step, an Infantry team or a Mine-clearing tank that is not Pinned Down may remove a Minefield within 2”/5cm (after entering the Minefield last turn). It cannot move further, Shoot, Bombard or Assault."
+    }
+   ]
+  },
+  {
+   "name": "Transports and passengers",
+   "children": [
+    {
+     "name": "Passengers in transports",
+     "page": 36,
+     "applied": true,
+     "text": "Some Tank teams (Transport teams: infantry fighting vehicles, personnel carriers) can carry passengers. The number after their Passengers special rule is how many Infantry teams they carry. While carried, a team cannot Shoot or Assault."
+    },
+    {
+     "name": "Passengers on tanks",
+     "page": 36,
+     "applied": true,
+     "text": "Up to three Infantry teams may ride on top of any Armoured Tank team as passengers, but they are more exposed to enemy fire (see Passengers riding on a hit tank)."
+    },
+    {
+     "name": "Mounting",
+     "page": 36,
+     "applied": true,
+     "text": "An Infantry team Mounts a Transport team of its Transport unit by moving into its passenger compartment in the Movement Step.\n\nIf the Transport has not moved yet, it may then move at Dash speed (it cannot Shoot or Assault). Once mounted, a team cannot Shoot or Assault."
+    },
+    {
+     "name": "Dismounting",
+     "page": 36,
+     "applied": true,
+     "text": "An Infantry team Dismounts by moving out of the passenger compartment in the Movement Step before the Transport moves.\n\nA team cannot Mount and Dismount in the same turn.\n\nQuick Reference: dismount at the start of the Movement Step, mount at its end."
+    },
+    {
+     "name": "Sending transports to the rear",
+     "page": 35,
+     "source": "quick reference",
+     "text": "Empty unarmoured or unarmed Transports are sent to the rear; other empty Transports may be.\n\nBring Transports forward before moving: they must arrive within 4”/10cm of their unit, and not within 4”/10cm of the enemy, or 16”/40cm if in Line of Sight unless Concealed."
+    },
+    {
+     "name": "Transport aircraft must land",
+     "page": 37,
+     "text": "A Transport Aircraft must be Landed to Mount or Dismount passengers. It can only Land at the end of its move, so it lands the turn before it picks up or drops off passengers. It takes off again when it next moves.\n\nIt may not land within 4”/10cm of an enemy team, and may not Shoot while Landed. If an enemy Infantry team moves within 4”/10cm of a Landed aircraft, it takes off at once and stays where it is as a flying aircraft."
+    },
+    {
+     "name": "Shooting at passengers",
+     "page": 37,
+     "applied": true,
+     "text": "Passengers mounted in or on a Tank team cannot be shot at."
+    },
+    {
+     "name": "Passengers of a destroyed transport",
+     "page": 37,
+     "applied": true,
+     "text": "When a Transport Tank team or a Landed Aircraft is Destroyed, roll an Infantry Save for each passenger team. Place the survivors next to the wreck on the side away from the team that Destroyed it. They are automatically Pinned Down.\n\nIf the transport is Destroyed several times by one unit's shooting, each passenger still rolls only one save.\n\nPassengers of a flying (not Landed) Transport Aircraft are Destroyed with it."
+    },
+    {
+     "name": "Passengers riding on a hit tank",
+     "page": 37,
+     "applied": true,
+     "text": "Each time a Tank team is hit by Shooting, a Bombardment or in an Assault, any passengers riding on top are hit too. They are not in Bulletproof Cover (the tank draws fire from every side), take Infantry Saves and can be Pinned Down as normal."
+    }
+   ]
+  },
+  {
+   "name": "Shooting",
+   "children": [
+    {
+     "name": "Shooting sequence",
+     "page": 38,
+     "applied": true,
+     "text": "In the Shooting Step you shoot with any or all of your units, one at a time. Each team of the unit that wants to shoot picks an enemy team as its target and fires. When a unit is done, go on to the next.\n\n1. Check Range\n2. Check Line of Sight\n3. Declare Targets\n4. Rotate to Face\n5. Roll to Hit\n6. Assign Hits\n7. Roll Saves\n\n(The Quick Reference adds Check for Concealment after Line of Sight.)"
+    },
+    {
+     "name": "Weapon characteristics",
+     "page": 38,
+     "applied": true,
+     "text": "Every weapon has a line on its unit card:\n• Range: the furthest it can shoot.\n• ROF (Rate of Fire): the most shots it can take in a turn, Halted (did not move) and Moving.\n• Anti-tank: how well it penetrates armour.\n• Firepower: how likely it is to destroy a tank once through its armour, or to knock out a dug-in team.\n• Notes: the weapon's special rules."
+    },
+    {
+     "name": "Which weapons can fire",
+     "page": 38,
+     "applied": true,
+     "text": "A Tank or Aircraft team may fire either all of its machine-guns (MG) or one other weapon.\nAn Infantry team (or Gun) may fire only one of its weapons."
+    },
+    {
+     "name": "What can shoot at what",
+     "page": 39,
+     "applied": true,
+     "children": [
+      {
+       "name": "Shooting at tanks and infantry",
+       "page": 39,
+       "applied": true,
+       "text": "Any weapon can shoot at Tank and Infantry teams, and at Landed Aircraft, in the Shooting Step."
+      },
+      {
+       "name": "Shooting at aircraft",
+       "page": 39,
+       "applied": true,
+       "text": "Flying Strike Aircraft can only be shot at by anti-aircraft weapons (names with ‘AA’).\n\nFlying Helicopters can only be shot at by:\n• anti-aircraft (AA) weapons,\n• Anti-helicopter weapons,\n• Guided weapons, and\n• Infantry teams not using Heavy Weapons.\n\nLanded Aircraft can be shot at by any weapon."
+      },
+      {
+       "name": "Shooting at aircraft in the enemy turn",
+       "page": 39,
+       "text": "You may shoot at aircraft in your own Shooting Step, or in the enemy Shooting Step just before the aircraft shoots. Guided weapons (other than Guided AA) can only shoot at aircraft in their own turn.\n\nA weapon that shoots at aircraft in the enemy Shooting Step cannot:\n• fire Defensive Fire in that Assault Step,\n• shoot in its own next Shooting Step,\n• assault in its own next Assault Step.\nMark such teams with an anti-aircraft token."
+      },
+      {
+       "name": "Anti-aircraft ROF",
+       "page": 44,
+       "applied": true,
+       "text": "Dedicated AA, Guided AA and aircraft weapons use their full ROF against aircraft. Other weapons shooting at flying aircraft have ROF 1, and a weapon that already has ROF 1 also adds +1 to the score it needs to hit."
+      },
+      {
+       "name": "Aircraft safety distance",
+       "page": 43,
+       "text": "Aircraft cannot target, or assign hits to, a Tank or Infantry team within 2”/5cm of a friendly team."
+      }
+     ]
+    },
+    {
+     "name": "Check range",
+     "page": 40,
+     "applied": true,
+     "text": "A weapon can only shoot at a target within its Range, measured from any part of the shooter to the nearest part of the target. A weapon with a Minimum Range cannot hit a target any part of which is closer than that.\n\nMeasure Infantry from the nearest edge of the base, Tanks from the nearest part of the hull (ignoring guns), Aircraft from the fuselage (ignoring wings, tails, rotors and weapons).\n\nIn the program you tick In range / Over 40cm instead of measuring."
+    },
+    {
+     "name": "Line of Sight",
+     "page": 40,
+     "children": [
+      {
+       "name": "Seeing the target",
+       "page": 40,
+       "text": "A team can only shoot at a target in its Line of Sight: an imaginary line from the shooter to any point of the target. Get down to the level of the models and look.\n\nLine of Sight is traced from the weapon mount of a Tank, any part of an Infantry base, or the cockpit of an Aircraft; to any point of a Tank (not its weapons), anywhere on an Infantry base (count it as a block as tall as a standing figure), or the fuselage of an Aircraft (not wings, rotors or weapons). Seeing only a track, mudguard or barrel, or a bit of one soldier, is not enough."
+      },
+      {
+       "name": "No Line of Sight",
+       "page": 40,
+       "text": "Line of Sight is blocked by Tall terrain, Buildings, Hills and friendly teams (except stationary Infantry). A team cannot shoot at a target if all (or practically all) lines to it are blocked."
+      },
+      {
+       "name": "Gaps",
+       "page": 40,
+       "text": "Gaps narrower than 3/4”/20mm between two pieces of terrain or friendly teams (other than stationary Infantry) block Line of Sight like the terrain or teams themselves. Use a tape measure to check."
+      },
+      {
+       "name": "Line of Sight to and from aircraft",
+       "page": 42,
+       "text": "Terrain never blocks Line of Sight to or from flying aircraft. Landed aircraft are treated like any team on the ground."
+      },
+      {
+       "name": "Smoke Screens",
+       "page": 56,
+       "text": "Lines of Sight into, through or out of a Smoke Screen are blocked unless the range is 6”/15cm or less."
+      }
+     ]
+    },
+    {
+     "name": "Concealment",
+     "page": 41,
+     "applied": true,
+     "text": "A team is Concealed (harder to hit) if all, or almost all, lines of sight to it pass through Tall or Short terrain, or if at least half of them pass through Buildings or Hills.\n\nThe program applies Concealment when you tick it; it does not look at the table.",
+     "children": [
+      {
+       "name": "Through Short terrain",
+       "page": 41,
+       "text": "Short terrain Conceals teams seen through it, unless the shooter is within 2”/5cm of the edge nearest the target, or on higher ground (a hill, an upper floor)."
+      },
+      {
+       "name": "Through Tall terrain",
+       "page": 41,
+       "text": "Tall terrain Conceals teams seen through it, unless the shooter is within 2”/5cm of the edge nearest the target. If the target is more than 2”/5cm deep in Tall terrain, Line of Sight is blocked unless the range is 6”/15cm or less."
+      },
+      {
+       "name": "Across Flat terrain",
+       "page": 42,
+       "text": "Flat terrain neither blocks Line of Sight nor Conceals, except that Infantry teams that did not move (even if they Dug In) are Concealed from every enemy team except aircraft.\n\nQuick Reference: Gun teams in Foxholes are Concealed."
+      },
+      {
+       "name": "Buildings",
+       "page": 42,
+       "text": "Buildings Conceal teams inside them and teams at least half behind them. Teams completely behind a building cannot be seen."
+      },
+      {
+       "name": "Hills",
+       "page": 42,
+       "text": "Hills Conceal teams at least half behind them and hide teams completely behind them. A tank ‘hull down’ (hull hidden, turret showing) is Concealed to teams on the other side, but teams high enough up the hill see the far side clearly."
+      },
+      {
+       "name": "Aircraft",
+       "page": 42,
+       "text": "Only Tall terrain (including Buildings and Hills) Conceals to and from a flying aircraft, and only if that terrain is within 4”/10cm of the team on the ground looking at it. Exception: Hunter-killer helicopters are Concealed by Tall terrain within 4”/10cm of themselves."
+      }
+     ]
+    },
+    {
+     "name": "Declare targets",
+     "page": 43,
+     "applied": true,
+     "text": "After checking range and Line of Sight, declare an enemy team as the target of each shooting team. Several teams may target one enemy, or spread their fire.\n\nA team declares only one target and all its weapons engage it (extra hits may still go to nearby teams)."
+    },
+    {
+     "name": "Rotate to face",
+     "page": 43,
+     "text": "Turn the team to point its main weapon at the target. With the main weapon in a turret, you may turn the whole model up to 90 degrees and the turret the rest of the way; otherwise turn the whole model. This is free and is not Movement."
+    },
+    {
+     "name": "Roll to hit",
+     "page": 44,
+     "applied": true,
+     "children": [
+      {
+       "name": "How many dice",
+       "page": 44,
+       "applied": true,
+       "text": "Roll one die for each point of ROF: Halted ROF if the team did not move and is not Pinned Down, otherwise Moving ROF."
+      },
+      {
+       "name": "No shooting after Dash, Follow Me or Cross Here",
+       "page": 44,
+       "applied": true,
+       "text": "A team that moved at Dash speed cannot shoot. A team that used the Follow Me or Cross Here orders cannot shoot."
+      },
+      {
+       "name": "Score to hit",
+       "page": 44,
+       "applied": true,
+       "text": "The score to hit is the target's Is Hit On number, modified:\n\nAdd +1 for each of:\n• range to the target over 16”/40cm,\n• target Concealed (but not Gone to Ground),\n• shooter moved Out of Command,\n• shooting through Smoke,\n• shooting at Night.\n\nAdd +2 if the target is Concealed and Gone to Ground."
+      },
+      {
+       "name": "Targets needing 7 or more",
+       "page": 44,
+       "applied": true,
+       "text": "• Needing 7: a 6 followed by 5+ on a second roll hits.\n• Needing 8: a 6 followed by a 6 hits.\n• Needing 9 or more: the shot cannot hit."
+      },
+      {
+       "name": "Gone to Ground targets",
+       "page": 44,
+       "applied": true,
+       "text": "Teams that did not Move, Shoot or Assault in their own turn are Gone to Ground. A Gone to Ground team that is also Concealed from the shooter is harder to hit (+2 instead of +1)."
+      },
+      {
+       "name": "Speeding things up",
+       "page": 44,
+       "text": "With your opponent's agreement you may roll all the dice of a unit at once when they need the same score, and assign the hits as normal. In complicated situations resolving one team at a time is simpler. The program rolls a whole volley at once and gives the best dice to the hardest targets."
+      }
+     ]
+    },
+    {
+     "name": "Assign hits",
+     "page": 45,
+     "applied": true,
+     "text": "When all of the unit's teams have rolled, the shooter assigns the hits. Hits must go to teams that are:\n• a valid target for the team that scored the hit,\n• in the same unit as the target team,\n• of the same type (Tank, Infantry or Aircraft) as the target, and\n• within 6”/15cm of the target.\n\nA shooting team's first hit goes on its target unless other valid teams have fewer hits. Hits from one kind of weapon are spread evenly, so every team has as close as possible the same number; the unit's combined hits are spread evenly too.\n\nIn the program you pick the target models yourself.",
+     "children": [
+      {
+       "name": "HQ units and independent teams",
+       "page": 45,
+       "text": "Hits on teams of HQ Units and independent units (such as Observers) may be assigned to any valid target of the same type within 6”/15cm, whatever unit it belongs to."
+      }
+     ]
+    },
+    {
+     "name": "Mistaken Target",
+     "page": 45,
+     "text": "The target player may protect valuable teams by moving hits (the shooter mistook its target). Choose a team that was hit and another team that could have been assigned hits (whether it was or not) and roll a die:\n• 3+: swap all hits between the two teams. The hits must still follow the Assign Hits rules; hits that cannot be swapped stay.\nAfter a success you may try another pair. After a failure all remaining hits stay where they are. Hits by Smoke cannot be swapped.",
+     "children": [
+      {
+       "name": "Too close for error",
+       "page": 45,
+       "text": "No Mistaken Target if:\n• the two teams are Tank teams and either is within 8”/20cm of the shooter, or\n• either team is within 4”/10cm of the shooter.\nTip: different coloured dice for each shooting team show which hits can be swapped."
+      }
+     ]
+    },
+    {
+     "name": "Saves",
+     "page": 46,
+     "applied": true,
+     "text": "The target player rolls a save for each hit.",
+     "children": [
+      {
+       "name": "Hull or turret, front or side",
+       "page": 46,
+       "applied": true,
+       "text": "When a turreted Armoured Tank team is hit, the shooter first rolls: 4+ hits the turret (if it has one), otherwise the hull.\n\nIf the shooter is entirely in front of a line across the front of the part hit, the target uses its Front armour; otherwise its Side armour. If the shooter is in front of (or to the side of) both hull and turret, no roll is needed.\n\nIn the program you choose the facing."
+      },
+      {
+       "name": "Armour Save",
+       "page": 46,
+       "applied": true,
+       "text": "Roll a die and add:\n• the team's Armour rating, and\n• +1 if the shooter is more than 16”/40cm away.\n\nThen compare with the weapon's Anti-tank:\n• Greater: the shot bounces off, no effect.\n• Equal: the shooter rolls a Firepower test: equal to or above Firepower, the crew Bail Out; otherwise no effect.\n• Less: the shooter rolls a Firepower test: equal to or above Firepower, the tank is Destroyed; otherwise it Bails Out."
+      },
+      {
+       "name": "Bailed Out",
+       "page": 47,
+       "applied": true,
+       "text": "A Bailed Out Tank team may not move (including giving Blitz Move, Shoot and Scoot or Follow Me orders) or fight (Shooting, Artillery, Assaults) until its crew Remounts.\n\nBailed Out a second time (by any cause): roll a die instead of adding another marker. Equal to or above the team's Remount: no further effect. Otherwise the crew abandon the tank and it is Destroyed."
+      },
+      {
+       "name": "Remounting",
+       "page": 47,
+       "applied": true,
+       "text": "In the Starting Step roll a die for each Bailed Out Armoured Tank team. Equal to or above its Remount: the crew remount and the team acts normally this turn. Otherwise it stays Bailed Out; if it is a Commander or Unit Leader you may name another Tank team within 6”/15cm under their command instead.\n\nThe new command tank uses its own card but keeps the old one's Skill, Courage, Morale and Counterattack; the old command tank joins the unit the new one came from and uses that unit's ratings."
+      },
+      {
+       "name": "Infantry Save",
+       "page": 48,
+       "applied": true,
+       "text": "For each hit on an Infantry team, roll a die. At least the team's Infantry Save: it survives. Otherwise it is Destroyed, unless it is in Bulletproof Cover."
+      },
+      {
+       "name": "Bulletproof Cover",
+       "page": 48,
+       "applied": true,
+       "text": "An Infantry team in Foxholes, or Concealed by a Building, Crater, Trench Line, Stone Wall, Bocage Hedgerow, Hill or similar solid terrain, is in Bulletproof Cover.\n\nFor each failed save of a team in Bulletproof Cover the shooter rolls a die: equal to or above the weapon's Firepower, the team is Destroyed; otherwise the cover protects it."
+      },
+      {
+       "name": "Unarmoured Tank Save",
+       "page": 48,
+       "applied": true,
+       "text": "An Unarmoured Tank team (Top armour ‘-’) that is hit rolls a die. At least its Unarmoured Tank Save: unharmed apart from some holes. Otherwise it is Destroyed."
+      },
+      {
+       "name": "Aircraft Save",
+       "page": 48,
+       "applied": true,
+       "text": "An aircraft that is hit rolls a die. At least its Aircraft Save: unharmed. Otherwise the shooter rolls a die for each failed save: equal to or above Firepower, the aircraft is Destroyed; below, it survives and carries on.\n\nInfantry teams (other than Heavy Weapons) must re-roll successful Firepower tests against aircraft."
+      },
+      {
+       "name": "Destroyed teams",
+       "page": 49,
+       "applied": true,
+       "text": "Destroyed Tank teams and Landed Aircraft stay on the table as Wrecks. Destroyed Infantry and flying aircraft are removed. For teams carrying passengers see Transports and passengers."
+      }
+     ]
+    },
+    {
+     "name": "Pinned Down",
+     "page": 50,
+     "applied": true,
+     "text": "Heavy fire can pin a unit down even without killing anyone.\n• A unit that started the Shooting Step with at least 12 teams is Pinned Down if it takes at least 8 hits in that step.\n• A smaller unit is Pinned Down by at least 5 hits in one Shooting Step.\nThe hits may come from any mix of sources, as long as they are in the same Shooting Step.",
+     "children": [
+      {
+       "name": "Infantry and Unarmoured teams",
+       "page": 50,
+       "applied": true,
+       "text": "Infantry and Unarmoured Tank teams of a Pinned Down unit may not move closer to any enemy team in Line of Sight, nor into Line of Sight of another enemy team. If they do not move they can Shoot, at their Moving ROF. If they move they cannot shoot at all. They cannot fire Bombardments."
+      },
+      {
+       "name": "Armoured tanks and aircraft",
+       "page": 50,
+       "applied": true,
+       "text": "Armoured Tank teams, their passengers, and aircraft cannot be Pinned Down."
+      },
+      {
+       "name": "Rallying",
+       "page": 50,
+       "applied": true,
+       "text": "In the Starting Step, roll a die for each Pinned Down unit: equal to or above its Rally rating, it recovers at once. Otherwise it stays Pinned Down."
+      }
+     ]
+    },
+    {
+     "name": "Firing Smoke",
+     "page": 50,
+     "applied": true,
+     "text": "Before shooting normally, a unit may fire smoke instead of armour-piercing or explosive rounds with any or all of its weapons that can. Those weapons cannot shoot afterwards.\n\nEach smoke hit places a 2”/5cm ball of Smoke on the team hit instead of doing damage. Smoke hits cannot be moved with Mistaken Target. All Smoke a player fired is removed at the start of their next turn.",
+     "children": [
+      {
+       "name": "Effects of Smoke",
+       "page": 50,
+       "applied": true,
+       "text": "Teams shooting into, through or out of a Smoke ball add +1 to the score needed to hit, for Shooting and Bombardments, unless the shooter has Thermal Imaging.\n\nIf a team hit by Smoke moves, the Smoke stays where it was and the team shoots normally again."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Artillery",
+   "children": [
+    {
+     "name": "Artillery sequence",
+     "page": 51,
+     "applied": true,
+     "text": "Artillery bombards an area instead of firing at one target.\n\n1. Pick Spotting Team\n2. Check Range\n3. Select Template Size\n4. Select Aiming Point\n5. Rotate to Face\n6. Roll to Range In\n7. Roll to Hit\n8. Roll Saves\n9. Pin Down Target"
+    },
+    {
+     "name": "Who can bombard",
+     "page": 51,
+     "applied": true,
+     "text": "Any team with an Artillery weapon (ROF ARTILLERY or SALVO) may fire a Bombardment instead of its other weapons, at the time other weapons shoot. Most artillery has a normal shooting line and an artillery line on its card; use one or the other each turn. Some (such as rocket launchers) can only bombard.\n\nTeams cannot bombard if they Moved (unless they are aircraft) or are Pinned Down (unless they are Armoured Tank teams).\n\nIf a unit bombards, all its teams with artillery weapons either join the Bombardment or do not fire at all. Its other teams shoot as normal."
+    },
+    {
+     "name": "Spotting Team",
+     "page": 51,
+     "applied": true,
+     "text": "A Bombardment needs a team to spot the fall of shot: one of the firing teams, a Unit Leader, a Commander or a specialist Observer.\n\nA Spotting team can spot for only one Bombardment a turn, must not have Moved or tried to Dig In, and cannot Shoot or Assault.\n\nQuick Reference (Additional batteries): if it Ranges In, the Spotting team may use its remaining attempts to Range In another unit."
+    },
+    {
+     "name": "Range and template",
+     "page": 51,
+     "applied": true,
+     "text": "Weapons can only bombard an Aiming Point within their Range.\n\nThe Template shows the area hit: Artillery template 6”/15cm square, Salvo template 10”/25cm square, depending on the ROF of the weapons firing."
+    },
+    {
+     "name": "Aiming Point",
+     "page": 52,
+     "applied": true,
+     "text": "Pick a point on the table in Line of Sight of the Spotting team. Centre the template on it with its sides pointing towards the centre of the bombarding unit. The firing weapons then rotate to face it (free, not Movement).",
+     "children": [
+      {
+       "name": "Danger Close",
+       "page": 52,
+       "text": "You may not place an Artillery template within 4”/10cm of friendly teams (the firing teams included), nor a Salvo template within 6”/15cm. Quick Reference: 8”/20cm if aircraft."
+      }
+     ]
+    },
+    {
+     "name": "Ranging In",
+     "page": 53,
+     "applied": true,
+     "text": "The Spotting team has up to three attempts to Range In. Roll a die for each: equal to or above the artillery unit's Skill, it has Ranged In; otherwise the next attempt.\n• Spotter and artillery with different Skill: use the worse Skill.\n• Spotting team is an Observer: reduce the score needed by 1.\n\nQuick Reference adds: +1 to the score needed if the template would cover Short or Tall terrain or a Smoke Screen, or when Ranging In at Night."
+    },
+    {
+     "name": "Roll to hit",
+     "page": 53,
+     "applied": true,
+     "text": "Roll a die for each Tank, Infantry or Landed Aircraft team at least partly under the template. The score to hit is the team's Is Hit On, modified by the Number of Weapons Firing and:\n\nAdd +1 for each of:\n• Ranged In on the second attempt,\n• team is Gone to Ground,\n• team is not in Line of Sight of the Spotting team,\n• firing through Smoke,\n• at Night.\nAdd +2 if Ranged In on the third attempt.\n\n• Needing 1 or less: hit only on 2+.\n• Needing 7: a 6 then 5+. Needing 8: a 6 then a 6. Needing 9 or more: no hits.",
+     "children": [
+      {
+       "name": "Number of weapons firing",
+       "page": 53,
+       "applied": true,
+       "text": "The more guns fire, the easier the hits. The rows of the table are 1 or 2, 3 or 4, 5 or 6, and 7 or more weapons. The OCR lost the modifiers; the book's example gives -1 for six guns. The program uses +1 / 0 / -1 / -2 (scripts/rules/ty_rules.gd, WEAPONS_FIRING_TABLE): check against the printed book.\n\nThe 2019 Quick Reference uses re-rolls instead: 1 or 2 weapons re-roll hits, 5 or more re-roll misses."
+      }
+     ]
+    },
+    {
+     "name": "Saves against bombardments",
+     "page": 54,
+     "applied": true,
+     "text": "Roll saves as for Shooting, except that Armoured Tank teams use their Top armour.\n\nAn Infantry team in Foxholes, a Building, a Crater or similar is in Bulletproof Cover; teams behind Stone Walls, Bocage and similar linear terrain are not. For each failed save in Bulletproof Cover the firer rolls: equal to or above Firepower, Destroyed; otherwise protected.\n\nQuick Reference: a Repeat Bombardment re-rolls successful Infantry Saves."
+    },
+    {
+     "name": "Pinned Down by artillery",
+     "page": 54,
+     "applied": true,
+     "text": "Infantry and Unarmoured Tank units hit by an Artillery Bombardment are automatically Pinned Down (one hit is enough)."
+    },
+    {
+     "name": "Repeat Bombardments",
+     "page": 54,
+     "applied": true,
+     "text": "An artillery unit may repeat a Bombardment at its current Aiming Point. Being already Ranged In, it Ranges In automatically on the first attempt and suffers no second / third attempt penalties. It still needs a valid Spotting team, which may differ from the one that first Ranged In. Mark the Aiming Point with a Ranged In marker.\n\nQuick Reference: +1 to hit if the Spotting team cannot see the Aiming Point."
+    },
+    {
+     "name": "Pre-planned targets",
+     "page": 54,
+     "text": "An artillery unit may place its Ranged In marker anywhere on the table at the start of the game, after Objectives and before Deployment. That is its Aiming Point at the start."
+    },
+    {
+     "name": "Special ammunition",
+     "page": 55,
+     "children": [
+      {
+       "name": "Minelets",
+       "page": 55,
+       "text": "Shells full of small mines (such as FASCAM). Once per game an artillery unit may fire Minelets instead of a normal Bombardment: Range In as normal, then place one Minefield marker within 2”/5cm of the Aiming Point for every three weapons firing. No other effect."
+      },
+      {
+       "name": "Bomblets",
+       "page": 55,
+       "text": "Shells packed with small bomblets (DPICM). A Spotting team may ask a suitably equipped artillery unit to fire Bomblets. Its weapon then has: ROF Salvo, Anti-tank 3, Firepower 6 (the OCR copy is hard to read here: check the card or book). They use the larger Salvo template."
+      },
+      {
+       "name": "Laser-Guided Projectiles",
+       "page": 55,
+       "text": "Shells guided onto the target by a laser-equipped observer (such as Copperhead). Any Observer may ask a suitably equipped artillery unit to fire them instead of a Bombardment. Each weapon fires one projectile using the normal Shooting rules, but Line of Sight (and the facing hit) is taken from the Observer, not the guns. Range 16”/40cm; Brutal, Guided, HEAT."
+      }
+     ]
+    },
+    {
+     "name": "Smoke Bombardments",
+     "page": 56,
+     "applied": true,
+     "text": "Some artillery may fire a Smoke Bombardment instead of a normal one, once per game per battery. Range In as normal, but there is no Danger Close. If it Ranges In, place a Smoke Screen at the Aiming Point; nothing else happens. Smoke Bombardments must be fired at the start of the Shooting Step, before all other fire.\n\nThe screen is a line of 2”/5cm smoke balls, 4”/10cm long per weapon firing (two guns 8”/20cm, five guns 20”/50cm), starting at the Aiming Point at any angle. You may fire fewer weapons for a shorter screen. All Smoke a player fired is removed at the start of their next turn.",
+     "children": [
+      {
+       "name": "Effects of Smoke Screens",
+       "page": 56,
+       "applied": true,
+       "text": "Lines of Sight into, through or out of a Smoke Screen are blocked unless the range is 6”/15cm or less. Teams shooting into or through it add +1 to the score to hit, for Shooting and Bombardments, unless they have Thermal Imaging."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Assault",
+   "children": [
+    {
+     "name": "Assault sequence",
+     "page": 57,
+     "source": "quick reference",
+     "applied": true,
+     "text": "1. Charge into Contact\n2. Opponent's Defensive Fire\n3. Roll to Hit\n4. Roll Saves\n5. Check if Assault is Over\n6. Test to Counterattack\n7. Counterattack or Break Off\n\nThe rulebook pages on assaults are not in the program's copy; these come from the Quick Reference."
+    },
+    {
+     "name": "Charge into Contact",
+     "page": 57,
+     "source": "quick reference",
+     "applied": true,
+     "text": "Infantry and Armoured Tanks can Assault. Assaulting teams move up to 4”/10cm into contact with the enemy. Infantry teams can move into contact with an enemy Infantry team that is already in contact.",
+     "children": [
+      {
+       "name": "Assaulting across terrain",
+       "page": 58,
+       "source": "quick reference",
+       "text": "Score the Cross number to cross Difficult Going, otherwise fall back 2”/5cm."
+      }
+     ]
+    },
+    {
+     "name": "Defensive Fire",
+     "page": 59,
+     "source": "quick reference",
+     "applied": true,
+     "text": "Defending teams within 8”/20cm of the assaulting teams fire at their Halted ROF (Moving ROF if Pinned Down). Defensive Fire hits Side armour.\n\nTanks cannot fire Defensive Fire if contacted by infantry that were Concealed and did not Move or Shoot.",
+     "children": [
+      {
+       "name": "Fall back from Defensive Fire",
+       "page": 60,
+       "source": "quick reference",
+       "applied": true,
+       "text": "The assaulters Fall Back and are Pinned Down if they take 5 hits (8 hits if at least 12 teams are assaulting). Tanks with Top armour 1 or 2 only fall back if 2 or more are Bailed Out or Destroyed. Fall back 2”/5cm from the defenders."
+      }
+     ]
+    },
+    {
+     "name": "Roll to hit in an assault",
+     "page": 60,
+     "source": "quick reference",
+     "applied": true,
+     "text": "Every assaulting team in contact rolls to hit and must score its Assault rating."
+    },
+    {
+     "name": "Saves in an assault",
+     "page": 61,
+     "source": "quick reference",
+     "applied": true,
+     "text": "No saves for Infantry or Unarmoured teams. Tanks are hit on their Side armour with the weapon's Anti-tank, or on their Top armour with Anti-tank 2 and Firepower 1+."
+    },
+    {
+     "name": "Check if the assault is over",
+     "page": 61,
+     "source": "quick reference",
+     "applied": true,
+     "text": "The assaulter wins if every defender within 4”/10cm is Destroyed or Bailed Out. The defender must then Break Off."
+    },
+    {
+     "name": "Counterattack or Break Off",
+     "page": 62,
+     "source": "quick reference",
+     "applied": true,
+     "text": "Test to Counterattack: score the unit's Counterattack rating to counterattack, otherwise Break Off.\n• Counterattack: the defenders become the assaulters and Charge into Contact. There is no Defensive Fire.\n• Break Off: the defenders retire 6”/15cm or are Destroyed. The winning unit may move up to 4”/10cm."
+    }
+   ]
+  },
+  {
+   "name": "Morale",
+   "children": [
+    {
+     "name": "Unit Morale",
+     "page": 64,
+     "source": "quick reference",
+     "text": "Checked in the Starting Step. A unit is In Good Spirits if:\n• none of its teams are Bailed Out or Destroyed, or\n• 2 or more Tanks remain (not Bailed Out), or\n• 3 or more Infantry teams remain.\nIf not In Good Spirits, score its Morale rating or the unit is Destroyed.\n\nNot played by the program yet (Settings > No Morale is stored only)."
+    },
+    {
+     "name": "Formation Morale",
+     "page": 65,
+     "source": "quick reference",
+     "text": "If a Formation does not have at least two units on the table or in Reserve, it is Destroyed. Not played by the program yet."
+    }
+   ]
+  },
+  {
+   "name": "Reserves, ambushes and minefields",
+   "children": [
+    {
+     "name": "Reserves",
+     "page": 86,
+     "source": "quick reference",
+     "text": "Roll one die in the first turn of Reserves, two in the second, three in the third and so on. Each 5+ brings on a unit. Not played by the program."
+    },
+    {
+     "name": "Ambushes",
+     "page": 85,
+     "source": "quick reference",
+     "text": "When revealed, place the teams in your Deployment Area, not within 4”/10cm of the enemy, nor within 16”/40cm if in Line of Sight unless Concealed by terrain. Not played by the program."
+    },
+    {
+     "name": "Crossing minefields",
+     "page": 94,
+     "source": "quick reference",
+     "text": "A team moving within 2”/5cm of a Minefield marker must score its Skill to avoid the mines, otherwise it is hit. Mines are Anti-tank 5, Firepower 1+, and hit the Top armour of Armoured Tanks. Not played by the program."
+    }
+   ]
+  }
+ ]
+}

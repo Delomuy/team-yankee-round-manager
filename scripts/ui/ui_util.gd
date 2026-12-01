@@ -23,9 +23,61 @@ static func note(text: String) -> Label:
 	var l := Label.new()
 	l.text = text
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.add_theme_color_override("font_color", Color(0.33, 0.33, 0.33))
+	l.add_theme_color_override("font_color", MUTED)
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	return l
+
+
+## A native file explorer to save (`save` true) or open one file; `on_selected(path)` gets the chosen path. The
+## window frees itself when closed. `filters` like "*.zip ; Zip files". Every export and import uses it.
+static func file_dialog(host: Node, title: String, filters: Array, save: bool, current_file: String,
+		on_selected: Callable) -> FileDialog:
+	var fd: FileDialog = FileDialog.new()
+	fd.access = FileDialog.ACCESS_FILESYSTEM
+	fd.use_native_dialog = true
+	fd.file_mode = FileDialog.FILE_MODE_SAVE_FILE if save else FileDialog.FILE_MODE_OPEN_FILE
+	fd.title = title
+	fd.filters = PackedStringArray(filters)
+	if save and current_file != "":
+		fd.current_file = current_file
+	fd.file_selected.connect(func(path: String) -> void:
+		fd.queue_free()
+		on_selected.call(path))
+	fd.canceled.connect(fd.queue_free)
+	host.add_child(fd)
+	fd.popup_centered_ratio(0.7)
+	return fd
+
+
+## A question window: `ok` runs `action`, Cancel does nothing (frees itself). Added to the root window, so it also
+## works from a hidden page.
+static func confirm(host: Node, title: String, text: String, ok: String, action: Callable) -> ConfirmationDialog:
+	var dlg: ConfirmationDialog = ConfirmationDialog.new()
+	dlg.title = title
+	dlg.dialog_text = text
+	dlg.dialog_autowrap = true
+	dlg.min_size = Vector2i(520, 0)
+	dlg.ok_button_text = ok
+	dlg.confirmed.connect(action)
+	dlg.confirmed.connect(dlg.queue_free)
+	dlg.canceled.connect(dlg.queue_free)
+	(host.get_tree().root if host.is_inside_tree() else host).add_child(dlg)
+	dlg.popup_centered()
+	return dlg
+
+
+## A small message window with an OK button (frees itself), added to `host`'s window.
+static func message(host: Node, title: String, text: String) -> AcceptDialog:
+	var dlg: AcceptDialog = AcceptDialog.new()
+	dlg.title = title
+	dlg.dialog_text = text
+	dlg.dialog_autowrap = true
+	dlg.min_size = Vector2i(460, 0)
+	dlg.confirmed.connect(dlg.queue_free)
+	dlg.canceled.connect(dlg.queue_free)
+	(host.get_window() if host.is_inside_tree() else host).add_child(dlg)
+	dlg.popup_centered()
+	return dlg
 
 
 static func button(text: String, handler: Callable) -> Button:
@@ -168,6 +220,7 @@ const INK := Color(0.07, 0.07, 0.07)
 const GOOD := Color(0.10, 0.48, 0.15)
 const BAD := Color(0.74, 0.10, 0.10)
 const WARN := Color(0.70, 0.42, 0.0)
+const MUTED := Color(0.33, 0.33, 0.33)   # grey secondary text on the parchment (counts, hints, "not saved yet")
 
 
 ## Fill colours of the three card categories (ARMORED, GROUND, AIR) used on tiles and in army summaries.
@@ -327,6 +380,33 @@ static func add_nation_item(opt: OptionButton, nation: String, text: String = ""
 		opt.add_icon_item(icon, shown)
 	else:
 		opt.add_item(shown)
+
+
+const FORMATION_ITEM_ICON_W := 76
+
+
+## A formation drop-down entry: its full name with the pictures of its HQ and compulsory units in front (nothing in
+## front when none of them has a picture).
+static func add_formation_item(opt: OptionButton, f: FormationData) -> void:
+	# white: drop-downs are dark brown; two pictures wide so the names line up
+	var icon: Texture2D = ModelIcons.formation_strip(f, 18, true, FORMATION_ITEM_ICON_W)
+	if icon != null:
+		opt.add_icon_item(icon, f.full_name())
+	else:
+		opt.add_item(f.full_name())
+
+
+## The pictures of a formation's HQ and compulsory units as a control `height` px high, or null without pictures.
+static func formation_icons(f: FormationData, height: int) -> TextureRect:
+	var tex: Texture2D = ModelIcons.formation_strip(f, height)
+	if tex == null:
+		return null
+	var pic: TextureRect = TextureRect.new()
+	pic.texture = tex
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pic.tooltip_text = "HQ and compulsory units"
+	return pic
 
 
 ## A framed card that runs `action` when clicked (the nation and formation cards of the Cards and Formations sections).

@@ -1,0 +1,679 @@
+ADATS Air Defence Platoon TCA112
+Tank Unit, Amphibious, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	24"/60cm 	32"/80cm 	3+
+
+    4x ADATS missile launcher (10/dynamic: 13 points)
+    6x ADATS missile launcher (15/dynamic: 20 points)
+    2x ADATS missile launcher (5/dynamic: 7 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+ADATS missile launcher anti-aircraft 	72”/180cm 	3 	- 	- 	3+ 	Guided AA
+ADATS missile launcher Anti-tank 	16"/40cm - 64"/160cm 	1 	- 	24 	3+ 	Guided, HEAT
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 5+
+Assault 5+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 3
+SIDE 2
+TOP 1
+Blowpipe M113 Air Defence Section TCA110
+Tank Unit, Amphibious, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	24"/60cm 	32"/80cm 	3+
+
+    3x M113 Blowpipe (4/dynamic: 6 points)
+    6x M113 Blowpipe (8/dynamic: 12 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+Blowpipe AA missile 	48"/120cm 	2 	- 	- 	4+ 	Guided AA
+Blowpipe or Firing at Tanks and Infantry 	16"/40cm - 32"/80cm 	1 	- 	12 	4+ 	Guided, HEAT
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 5+
+Assault 5+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 3
+SIDE 2
+TOP 1
+M109 Field Battery TCA108a
+Tank Unit
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	24"/60cm 	28"/70cm 	3+
+
+    6x M109 (14 points)
+    6x M09A2 (15 points)
+    3x M109 (7 points)
+    3x M09A2 (8 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+M185 155mm howitzer 	96"/240cm 	ARTILLERY 	ARTILLERY 	4 	2+ 	Smoke Bombardment
+M185 155mm howitzer or Direct Fire 	36"/90cm 	1 	1 	15 	1+ 	Brutal, Slow Firing, Smoke
+.50 cal AA MG 	20”/50cm 	3 	2 	4 	5+ 	
+M109A2 155mm howitzer 	96"/240cm 	ARTILLERY 	ARTILLERY 	4 	2+ 	Smoke Bombardment
+M109A2 155mm howitzer or Direct fire 	36"/90cm 	1 	1 	15 	1+ 	Brutal, Slow Firing, Smoke
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 3+
+Assault 5+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 2
+SIDE 2
+TOP 1
+M113 OP TCA109a
+Independent Tank Unit, Amphibious, Infra-Red (IR), Observer, Scout
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	24"/60cm 	32"/80cm 	3+
+
+    1x M113 OP (1 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 3+
+Assault 5+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 3
+SIDE 2
+TOP 1
+Leopard C1 Armoured Squadron HQ TCA101a
+Tank Formation, Bazooka Skirts, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	28"/70cm 	32"/80cm 	2+
+
+    3x Leopard C1 (10 points)
+    1x Leopard C1 (4 points)
+    2x Leopard C1 (7 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+105mm L7 gun 	40”/100cm 	2 	2 	19 	2+ 	Laser Rangefinder, Smoke, Stabiliser
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+7.62mm MG (ROF1) 	16”/40cm 	1 	1 	2 	6 	
+	
+COURAGE 3+
+Morale 3+
+Remount 3+
+SKILL 2+
+Assault 4+
+Counterattack 3+
+IS HIT ON 4+
+FRONT 9
+SIDE 5
+TOP 1
+Leopard C1 Armoured Troop TCA102
+Tank Unit, Bazooka Skirts, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	28"/70cm 	32"/80cm 	2+
+
+    3x Leopard C1 (10 points)
+    4x Leopard C1 (13 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+105mm L7 gun 	40”/100cm 	2 	2 	19 	2+ 	Laser Rangefinder, Smoke, Stabiliser
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+7.62mm MG (ROF1) 	16”/40cm 	1 	1 	2 	6 	
+	
+COURAGE 4+
+Morale 4+
+Remount 3+
+SKILL 3+
+Assault 4+
+Counterattack 4+
+IS HIT ON 4+
+FRONT 9
+SIDE 5
+TOP 1
+M113 Mechanized Platoon TCA104a
+Infantry Unit, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	12"/30cm 	12"/30cm 	AUTO
+
+    2x C2 SAW team with M72 anti-tank
+    2x Carl Gustav anti-tank team
+    1x M19 60mm mortar team
+    1x C5 GPMG team
+    3x M113 (TCA105) (5 points)
+    3x C2 SAW team with M72 anti-tank
+    3x Carl Gustav anti-tank team
+    1x M19 60mm mortar team
+    1x C5 GPMG team
+    4x M113 (TCA105) (7 points)
+
+    Replace all Carl Gustav anti-tank teams with C1 rifle teams with Eryx missile (TCA129) for +1 point each.
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+C2 SAW team 	16"/40cm 	2 	2 	2 	6 	
+M72 LAW anti-tank 	12”/30cm 	1 	1 	12 	5+ 	HEAT, Slow Firing
+Carl Gustav anti-tank team 	16”/40cm 	1 	1 	17 	3+ 	HEAT, Slow Firing
+M19 60mm mortar team 	16"/40cm 	1 	1 	1 	4+ 	Assault +1, Overhead Fire, Slow Firing, Smoke
+C5 GPMG team 	16”/40cm 	5 	2 	2 	6 	Assault +1, Heavy Weapon, Slow Firing
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+C1 rifle team 	16"/40cm 	1 	1 	2 	6 	
+Eryx missile 	16"/40cm 	1 	- 	24 	4+ 	Guided, HEAT, No Assault, Tandem Warhead, Thermal Imaging
+	
+COURAGE 4+
+Morale 4+
+Rally 4+
+SKILL 3+
+Assault 4+
+Counterattack 4+
+IS HIT ON 4+
+Infantry 3+
+M150 Tow Anti-Tank Section TCA107
+Tank Unit, Amphibious, Thermal Imaging
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	24"/60cm 	32"/80cm 	3+
+
+    2x M150 TOW (3 points)
+    3x M150 TOW (4 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+.50 cal AA MG 	20”/50cm 	3 	2 	4 	5+ 	
+Improved TOW missile 	8"/20cm - 48"/120cm 	1 	- 	21 	3+ 	Guided, HEAT
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 3+
+Assault 5+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 3
+SIDE 2
+TOP 0
+M113 Tua Anti-Tank Section TCA124
+Tank Unit, Hammerhead, Thermal Imaging
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	24"/60cm 	32"/80cm 	3+
+
+    2x M113 TUA (iTOW) (4 points)
+    2x M113 TUA (TOW-2) (5 points)
+    3x M113 TUA (iTOW) (6 points)
+    3x M113 TUA (TOW-2) (7 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+Improved TOW missile 	8"/20cm - 48"/120cm 	1 	- 	21 	3+ 	Guided, HEAT
+TOW-2 missile 	8"/20cm - 48"/120cm 	1 	- 	23 	3+ 	Guided, HEAT
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 3+
+Assault 5+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 3
+SIDE 2
+TOP 1
+Lynx Recce Patrol TCA111
+Tank Unit, Amphibious, Infra-Red (IR), Scout, Spearhead
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	28"/70cm 	32"/80cm 	3+
+
+    2x Lynx (2 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+.50 cal AA MG 	20”/50cm 	3 	2 	4 	5+ 	
+7.62mm MG (ROF1) 	16”/40cm 	1 	1 	2 	6 	
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 3+
+Assault 5+
+Counterattack 6+
+IS HIT ON 4+
+FRONT 3
+SIDE 2
+TOP 1
+Coyote Recce Patrol TCA130
+Tank Unit, Scout, Spearhead, Thermal Imaging
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	10"/25cm 	20"/50cm 	48"/120cm 	5+
+
+    2x Coyote (2 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+7.62mm AA Mgs 	16”/40cm 	4 	4 	2 	6 	
+M242 25mm gun 	24"/60cm 	3 	3 	8 	5+ 	Anti-helicopter
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 3+
+Assault 5+
+IS HIT ON 4+
+FRONT 1
+SIDE 1
+TOP 0
+M113 Mechanised Company HQ TCA103a
+Infantry Formation, Infra-Red (IR), HQ Transport
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	12"/30cm 	12"/30cm 	AUTO
+
+    1x C1 rifle team
+    1x M113 (TCA105) (1 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+C1 rifle team 	16"/40cm 	1 	1 	2 	6 	
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 3+
+Morale 3+
+Rally 3+
+SKILL 2+
+Assault 4+
+Counterattack 3+
+IS HIT ON 4+
+Infantry 3+
+M125 Mortar Platoon TCA106
+Tank Unit, Amphibious
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	24"/60cm 	32"/80cm 	3+
+
+    2x M125 (1 points)
+    4x M125 (3 points)
+    8x M125 (7 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+.50 cal AA MG 	20”/50cm 	3 	2 	4 	5+ 	
+C3 81mm mortar 	56"/140cm 	ARTILLERY 	ARTILLERY 	1 	4+ 	Smoke Bombardment
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 3+
+IS HIT ON 4+
+FRONT 3
+SIDE 2
+TOP 0
+Leopard 2 Armoured Troop TCA127
+Tank Unit, Chobham Armour, Thermal Imaging
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+14"/35cm 	20"/50cm 	32"/80cm 	32"/80cm 	2+
+
+    2x Leopard 2 (21/dynamic: 16 points)
+    3x Leopard 2 (32/dynamic: 24 points)
+    4x Leopard 2 (43/dynamic: 32 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+120mm L/44 gun 	40”/100CM 	2 	2 	22 	2+ 	Advanced Stabiliser, Laser Rangefinder
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 4+
+Morale 4+
+Remount 3+
+SKILL 3+
+Assault 4+
+Counterattack 4+
+IS HIT ON 4+
+FRONT 18
+SIDE 7
+TOP 2
+Cougar Armoured Squadron HQ TCA113
+Tank Formation, Amphibious, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	10"/25cm 	18"/45cm 	48"/120cm 	5+
+
+    2x Cougar (2 points)
+    3x Cougar (3 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+76mm L23 gun 	24"/60cm 	2 	1 	14 	2+ 	HEAT, Smoke, Sneak and Peek
+	
+COURAGE 3+
+Morale 3+
+Remount 4+
+SKILL 2+
+Assault 5+
+Counterattack 4+
+IS HIT ON 4+
+FRONT 1
+SIDE 1
+TOP 0
+Cougar Armoured Troop TCA114
+Tank Unit, Amphibious, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	10"/25cm 	18"/45cm 	48"/120cm 	5+
+
+    3x Cougar (3 points)
+    4x Cougar (4 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+76mm L23 gun 	24"/60cm 	2 	1 	14 	2+ 	HEAT, Smoke, Sneak and Peek
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 3+
+Assault 5+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 1
+SIDE 1
+TOP 0
+Grizzly Mechanized Platoon TCA116
+Infantry Unit, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	12"/30cm 	12"/30cm 	AUTO
+
+    3x C2 SAW team with M72 anti-tank
+    1x Carl Gustav anti-tank team
+    1x M19 60mm mortar team
+    1x C5 GPMG team
+    3x Grizzly (TCA117) (4 points)
+    5x C2 SAW team with M72 anti-tank
+    1x Carl Gustav anti-tank team
+    1x M19 60mm mortar team
+    1x C5 GPMG team
+    4x Grizzly (TCA117) (6 points)
+
+    Replace Carl Gustav anti-tank team with a C1 rifle team with Eryx missile (TCA134) for +1 point.
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+C2 SAW team 	16"/40cm 	2 	2 	2 	6 	
+M72 LAW anti-tank 	12”/30cm 	1 	1 	12 	5+ 	HEAT, Slow Firing
+Carl Gustav anti-tank team 	16”/40cm 	1 	1 	17 	3+ 	HEAT, Slow Firing
+M19 60mm mortar team 	16"/40cm 	1 	1 	1 	4+ 	Assault +1, Overhead Fire, Slow Firing, Smoke
+C5 GPMG team 	16”/40cm 	5 	2 	2 	6 	Assault +1, Heavy Weapon, Slow Firing
+.50 cal MG 	20”/50cm 	3 	2 	4 	5+ 	Anti-helicopter
+7.62mm MG (ROF1) 	16”/40cm 	1 	1 	2 	6 	
+C1 rifle team 	16"/40cm 	1 	1 	2 	6 	
+Eryx missile 	16"/40cm 	1 	- 	24 	4+ 	Guided, HEAT, No Assault, Tandem Warhead, Thermal Imaging
+	
+COURAGE 4+
+Morale 4+
+Rally 4+
+SKILL 3+
+Assault 4+
+Counterattack 4+
+IS HIT ON 4+
+Infantry 3+
+Grizzly Mechanized Company HQ TCA115
+Infantry Formation, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	12"/30cm 	12"/30cm 	AUTO
+
+    1x C1 rifle team
+    1x Grizzly (TCA117) (1 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+C1 rifle team 	16"/40cm 	1 	1 	2 	6 	
+.50 cal MG 	20”/50cm 	3 	2 	4 	5+ 	Anti-helicopter
+7.62mm MG (ROF1) 	16”/40cm 	1 	1 	2 	6 	
+	
+COURAGE 3+
+Morale 3+
+Rally 3+
+SKILL 2+
+Assault 4+
+Counterattack 3+
+IS HIT ON 4+
+Infantry 3+
+Airborne Company HQ TCA120
+Infantry Formation, Airborne, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	12"/30cm 	12"/30cm 	AUTO
+
+    1x C1 rifle team (1 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+C1 rifle team 	16"/40cm 	1 	1 	2 	6 	
+	
+COURAGE 3+
+Morale 3+
+Rally 3+
+SKILL 2+
+Assault 4+
+Counterattack 3+
+IS HIT ON 4+
+Infantry 3+
+Airborne Platoon TCA121
+Infantry Unit, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	12"/30cm 	12"/30cm 	AUTO
+
+    4x C2 SAW & C1 rifle team with M72 anti-tank
+    1x Carl Gustav anti-tank team
+    3x UH-1 Huey (TCA123) (5 points)
+    6x C2 SAW & C1 rifle team with M72 anti-tank
+    1x Carl Gustav anti-tank team
+    4x UH-1 Huey (TCA123) (8 points)
+
+    Add a M19 60mm mortar team (TCA133) for +1 point.
+    Add up to two C5 GPMG team (TCA133) for +1 point each.
+    Replace Carl Gustav anti-tank team with C1 rifle team with Eryx missile (TCA133) for +1 point.
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+C2 SAW & C1 rifle team 	16"/40cm 	2 	1 	2 	6 	
+M72 LAW anti-tank 	12”/30cm 	1 	1 	12 	5+ 	HEAT, Slow Firing
+Carl Gustav anti-tank team 	16”/40cm 	1 	1 	17 	3+ 	HEAT, Slow Firing
+Door MG3 MGs 	16”/40cm 	4 	4 	2 	6 	Door Guns
+M19 60mm mortar team 	16"/40cm 	1 	1 	1 	4+ 	Assault +1, Overhead Fire, Slow Firing, Smoke
+C5 GPMG team 	16”/40cm 	5 	2 	2 	6 	Assault +1, Heavy Weapon, Slow Firing
+C1 rifle team 	16"/40cm 	1 	1 	2 	6 	
+Eryx missile 	16"/40cm 	1 	- 	24 	4+ 	Guided, HEAT, No Assault, Tandem Warhead, Thermal Imaging
+	
+COURAGE 4+
+Morale 4+
+Rally 4+
+SKILL 3+
+Assault 4+
+Counterattack 4+
+IS HIT ON 4+
+Infantry 3+
+.50 Cal Hmg Platoon TCA122
+Infantry Unit, Heavy Weapon, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+4"/10cm 	4"/10cm 	6"/15cm 	8"/20cm 	3+
+
+    4x .50 cal HMG (2 points)
+    6x .50 cal HMG (3 points)
+    8x .50 cal HMG (4 points)
+
+    Add 1x UH-1 Huey (TCA123) for every two .50 cal HMG for +1 point for the Unit.
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+.50 cal HMG 	20”/50cm 	3 	2 	4 	5+ 	Forward Firing
+Door MG3 MGs 	16”/40cm 	4 	4 	2 	6 	Door Guns
+	
+COURAGE 4+
+Morale 4+
+Rally 4+
+SKILL 3+
+Assault 6+
+Counterattack 5+
+IS HIT ON 4+
+Infantry 3+
+Iltis Recce Patrol TCA125
+Unarmoured Tank Unit, Thermal Imaging
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	12"/30cm 	20"/50cm 	48"/120cm 	4+
+
+    2x Iltis TOW (2 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+Improved TOW missile 	8"/20cm - 48"/120cm 	1 	- 	21 	3+ 	Guided, HEAT
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 3+
+IS HIT ON 4+
+Vehicle 4+
+Iltis Tow Anti-Tank Section TCA119
+Unarmoured Tank Unit, Scout, Spearhead
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	12"/30cm 	20"/50cm 	48"/120cm 	4+
+
+    2x Iltis jeep (1 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 3+
+IS HIT ON 4+
+Vehicle 4+
+C3 81mm Mortar Platoon TCA118
+Infantry Unit, Heavy Weapon, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+8"/20cm 	8"/20cm 	12"/30cm 	12"/30cm 	AUTO
+
+    2x C3 81mm mortar (1 points)
+    4x C3 81mm mortar (2 points)
+    8x C3 81mm mortar (4 points)
+
+    Add 1x UH-1 Huey (TCA123) for every two C3 81mm mortar for +1 point for the Unit.
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+C3 81mm mortar 	56"/140cm 	ARTILLERY 	ARTILLERY 	1 	4+ 	Smoke Bombardment
+Door MG3 MGs 	16”/40cm 	4 	4 	2 	6 	Door Guns
+	
+COURAGE 4+
+Morale 4+
+Rally 4+
+SKILL 3+
+Assault 6+
+Counterattack 5+
+IS HIT ON 4+
+Infantry 3+
+Leopard 2 Armoured Squadron HQ TCA126
+Tank Formation, Chobham Armour, Thermal Imaging
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+14"/35cm 	20"/50cm 	32"/80cm 	32"/80cm 	2+
+
+    1x Leopard 2 (10/dynamic: 8 points)
+    2x Leopard 2 (21/dynamic: 16 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+120mm L/44 gun 	40”/100CM 	2 	2 	22 	2+ 	Advanced Stabiliser, Laser Rangefinder
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+7.62mm MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 3+
+Morale 3+
+Remount 3+
+SKILL 2+
+Assault 4+
+Counterattack 3+
+IS HIT ON 4+
+FRONT 18
+SIDE 7
+TOP 2
+Coyote Armoured Squadron HQ TCA131
+Tank Formation, Thermal Imaging
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	10"/25cm 	20"/50cm 	48"/120cm 	5+
+
+    2x Coyote (2 points)
+    3x Coyote (3 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+7.62mm AA Mgs 	16”/40cm 	4 	4 	2 	6 	
+M242 25mm gun 	24"/60cm 	3 	3 	8 	5+ 	Anti-helicopter
+	
+COURAGE 3+
+Morale 3+
+Remount 4+
+SKILL 2+
+Assault 4+
+Counterattack 3+
+IS HIT ON 4+
+FRONT 1
+SIDE 1
+TOP 0
+Coyote Armoured Troop TCA132
+Tank Unit, Thermal Imaging
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	10"/25cm 	20"/50cm 	48"/120cm 	5+
+
+    3x Coyote (3 points)
+    4x Coyote (4 points)
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+7.62mm AA Mgs 	16”/40cm 	4 	4 	2 	6 	
+M242 25mm gun 	24"/60cm 	3 	3 	8 	5+ 	Anti-helicopter
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 3+
+Assault 4+
+Counterattack 4+
+IS HIT ON 4+
+FRONT 1
+SIDE 1
+TOP 0
+M113 Transport TCA105
+Tank Attachment, Passengers 3, Amphibious, Infra-Red (IR)
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	16"/40cm 	24"/60cm 	32"/80cm 	3+
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+7.62mm AA MG 	16”/40cm 	3 	3 	2 	6 	
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 3+
+Assault 5+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 3
+SIDE 2
+TOP 1
+Grizzly Transport TCA117
+Tank Attachment, Amphibious, Passengers 2
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+10"/25cm 	10"/25cm 	18"/45cm 	48"/120cm 	5+
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+.50 cal MG 	20”/50cm 	3 	2 	4 	5+ 	Anti-helicopter
+7.62mm MG (ROF1) 	16”/40cm 	1 	1 	2 	6 	
+	
+COURAGE 4+
+Morale 4+
+Remount 4+
+SKILL 3+
+Assault 5+
+Counterattack 5+
+IS HIT ON 4+
+FRONT 1
+SIDE 1
+TOP 0
+UH-1 Huey Transport TCA123
+Helicopter Aircraft Attachment, Passengers 3
+TACT. 	TERR. DASH 	CROSS C. DASH 	ROAD DASH 	CROSS
+Unlimited 	Unlimited 	Unlimited 	Unlimited 	AUTO
+
+weapon. 	Range 	h. ROF 	m. ROF 	AT 	FP 	Note
+Door MG3 MGs 	16”/40cm 	4 	4 	2 	6 	Door Guns
+	
+COURAGE 4+
+Morale 4+
+SKILL 3+
+IS HIT ON 4+
+Aircraft 5+

@@ -5,7 +5,7 @@ extends PanelContainer
 
 signal opened(index: int)
 
-const CATEGORY_NAMES := ["Armored", "Ground", "Air"]
+const CATEGORY_NAMES := ["Armoured", "Ground", "Air"]
 
 var index: int = 0
 var _army: Army
@@ -52,7 +52,7 @@ func _build() -> void:
 	body.add_child(UIUtil.bold_label("UNIT TYPES", 12, UIUtil.INK, HORIZONTAL_ALIGNMENT_LEFT))
 	body.add_child(_division_bar())
 	body.add_child(_legend())
-	var hint: Label = UIUtil.label("Click to build this army", Color(0.4, 0.4, 0.4))
+	var hint: Label = UIUtil.label("Click to build this army", UIUtil.MUTED)
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	body.add_child(hint)
 	_root.add_child(UIUtil.paper_frame(body, color, 10, 8, 6, 2))
@@ -60,7 +60,7 @@ func _build() -> void:
 
 func _row(title: String, value: String, value_color: Color = UIUtil.INK, size: int = 14) -> Control:
 	var h: HBoxContainer = UIUtil.hbox(6)
-	var t: Label = UIUtil.label(Lang.t(title), Color(0.3, 0.3, 0.3))
+	var t: Label = UIUtil.label(Lang.t(title), UIUtil.MUTED)
 	t.custom_minimum_size = Vector2(90, 0)
 	h.add_child(t)
 	var v: Label = UIUtil.bold_label(value, size, value_color, HORIZONTAL_ALIGNMENT_LEFT)
@@ -98,9 +98,9 @@ func _legend() -> Control:
 	for i in 3:
 		var col: VBoxContainer = UIUtil.vbox(0)
 		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		col.add_child(UIUtil.bold_label(String(CATEGORY_NAMES[i]).to_upper(), 11, UIUtil.CATEGORY_COLORS[i], HORIZONTAL_ALIGNMENT_LEFT))
+		col.add_child(UIUtil.bold_label(Lang.t(String(CATEGORY_NAMES[i])).to_upper(), 11, UIUtil.CATEGORY_COLORS[i], HORIZONTAL_ALIGNMENT_LEFT))
 		col.add_child(UIUtil.label(Lang.t("%d unit(s)") % int(counts[i])))
-		col.add_child(UIUtil.label(Lang.t("%d pts") % int(points[i]), Color(0.3, 0.3, 0.3)))
+		col.add_child(UIUtil.label(Lang.t("%d pts") % int(points[i]), UIUtil.MUTED))
 		h.add_child(col)
 	return h
 

@@ -970,7 +970,7 @@
     },
     {
       "id": "soviet_t_62m_tank_battalion_copy_3",
-      "name": "T-62M Tank Battalion",
+      "name": "T-64 Tank Battalion",
       "division": "74th Guards",
       "hq": "TS122a",
       "slots": [
@@ -979,7 +979,7 @@
           "group": "Armour",
           "compulsory": true,
           "units": [
-            "TS122a"
+            "TS123"
           ]
         },
         {
@@ -987,7 +987,7 @@
           "group": "Armour",
           "compulsory": true,
           "units": [
-            "TS122a"
+            "TS123"
           ]
         },
         {
@@ -995,7 +995,7 @@
           "group": "Armour",
           "compulsory": false,
           "units": [
-            "TS122a"
+            "TS123"
           ]
         },
         {

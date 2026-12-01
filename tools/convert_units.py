@@ -687,8 +687,19 @@ def write_json(path, payload):
 #                  quantities" is on: 2 for artillery and AA units, 1 for the rest (by default)
 #   exclusive_with ids of units that cannot be in the same army (outside formations) as this one
 #   formation_only true = the unit can only be taken inside a formation (never as a support unit)
+#   hq             true = an HQ card (chosen in the program's card editor; default guess_hq, like UnitData.guess_hq)
 # --------------------------------------------------------------------------
-LIST_FIELDS = ("max_copies", "exclusive_with", "formation_only")
+LIST_FIELDS = ("max_copies", "exclusive_with", "formation_only", "hq")
+# Hand-written card fields with no default, kept only when the old file has them:
+#   armour_variants  second armour types of one card ([{"name", "front", "side", "top", "rules"?}], e.g. the IPM1 of
+#                    an M1 Abrams platoon); FowList text has no place for them
+HAND_FIELDS = ("armour_variants",)
+
+
+def guess_hq(u):
+    """Same guess as UnitData.guess_hq: card type ends in 'Formation', or the name ends in ' HQ' / has ' HQ:'."""
+    name = str(u.get("name", "")).strip()
+    return str(u.get("unit_type", "")).strip().lower().endswith("formation") or name.endswith(" HQ") or " HQ:" in name
 AA_NAME_RE = re.compile(r"\b(AA|SAM|Anti-Aircraft|Flak|Air Defen[cs]e)\b", re.IGNORECASE)
 AA_RULES = {"dedicated aa", "guided aa"}
 
@@ -727,8 +738,12 @@ def apply_list_fields(units, previous):
             if key in old:
                 u[key] = old[key]
             else:
-                u[key] = {"max_copies": default_max_copies(u), "exclusive_with": [], "formation_only": False}[key]
+                u[key] = {"max_copies": default_max_copies(u), "exclusive_with": [], "formation_only": False,
+                          "hq": guess_hq(u)}[key]
                 added += 1
+        for key in HAND_FIELDS:
+            if key not in u and key in old:
+                u[key] = old[key]
     return added
 
 
@@ -806,7 +821,7 @@ def main():
     ap.add_argument("--append", action="store_true", help="keep units already in the output file")
     ap.add_argument("-v", "--verbose", action="store_true", help="list every converted unit")
     ap.add_argument("--update-fields", action="store_true",
-                    help="only add max_copies / exclusive_with / formation_only to every data/<nation>/<nation>_units.json")
+                    help="only add max_copies / exclusive_with / formation_only / hq to every data/<nation>/<nation>_units.json")
     args = ap.parse_args()
 
     if args.update_fields:

@@ -1,0 +1,2516 @@
+<!DOCTYPE html><html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=0.7">
+
+    <meta http-equiv="Content-Type" content="text/html" charset="utf-8" />
+    <script src="jquery-3.7.0.min.js"></script>
+    <script src="masonry.pkgd.min.js"></script>
+    <script src="index.js?v=1.51"></script>
+    <link rel='stylesheet' href="css/menu.css?v=1.51">
+    <link rel='stylesheet' href='css/nations.css?v=1.51'>
+    <link rel='stylesheet' href='css/index.css?v=1.51'>
+    <link rel='stylesheet' href='css/cardNotes.css?v=1.51'>
+    <title>TY List - WWIII American Forces</title>
+    <link rel="icon" type="image/x-icon" href="img/American.svg">
+    <script>
+        const linkQuery = "pd=TY&ntn=American&Book=TU001&nOF=1&F1=TU103b&F1-1=TU103b&F1-1c=1TU103bTU1051&F1-2=TU104&F1-2c=6TU104TU1051&F1-3=TU104&F1-3c=6TU104TU1051";
+    </script>
+</head>
+<body>
+
+<header id="main-header">
+
+<div class="logo">
+  <span id="openMenuButtonSpan" class="hamburger" onclick="openNav()">☰</span>
+  <a href="index.php?pd=TY&ntn=American&Book=TU001&nOF=1&F1=TU103b&F1-1=TU103b&F1-1c=1TU103bTU1051&F1-2=TU104&F1-2c=6TU104TU1051&F1-3=TU104&F1-3c=6TU104TU1051"> <img src="img/Card.svg" alt=""> <span id="fowListLogo">FOWList</span></a>
+</div>
+<nav>
+  <a href="showLists.php">View all lists</a>
+  <a listPrint href="listPrintGet.php?pd=TY&ntn=American&Book=TU001&nOF=1&F1=TU103b&F1-1=TU103b&F1-1c=1TU103bTU1051&F1-2=TU104&F1-2c=6TU104TU1051&F1-3=TU104&F1-3c=6TU104TU1051&cost=S7QysqoutjK2UkpyLlGyTrQytKrOtDIEMowhDAg2AmIzIDYG07W1YB1pKDqA2BgoAwA"><img class='buttonImage' src='img/viewList.svg' alt='View List' title='View List'> View List</a>
+  <a listPrintBf href="listPrintGetBFStyle.php?pd=TY&ntn=American&Book=TU001&nOF=1&F1=TU103b&F1-1=TU103b&F1-1c=1TU103bTU1051&F1-2=TU104&F1-2c=6TU104TU1051&F1-3=TU104&F1-3c=6TU104TU1051&cost=S7QysqoutjK2UkpyLlGyTrQytKrOtDIEMowhDAg2AmIzIDYG07W1YB1pKDqA2BgoAwA"><img class='buttonImage' src='img/viewListBF.svg' alt='View List Bf style' title='View List Bf style'> View List BF style</a>
+  <a id="manualLink" href="https://github.com/fowlist/FowList/wiki/User-Manual">User manual</a>
+  <a id="tyLink" href="https://fowlist.com">WWII</a>
+  
+</nav>
+      <div class="pointsSpacer"> </div>
+  
+</header>
+<nav class="sidebar" id="sidebar">
+  <span id="navClosebtn" class="closebtn" onclick="closeNav()">&times;</span>
+  
+  <form id="loginForm" method="post" action="/ty/index.php?pd=TY&ntn=American&Book=TU001&nOF=1&F1=TU103b">
+          <div class="input-group">
+
+      </div>
+
+
+  
+              <div class="input-group">
+        <label>Username</label><br>
+        <input type="text" name="username">
+      </div>
+      <div class="input-group">
+        <label>Password</label><br>
+        <input type="password" name="password">
+      </div>
+      <div class="input-group">
+        <button type="submit" class="btn" name="login_user">Login</button>
+      </div>
+      <div class="input-group">
+        Not a member?
+        <a href="createUser.htm">Sign Up</a>
+      </div>   
+      <div class="input-group">
+        Forgot password?
+        <a href="initiate_reset_password.php"> Reset password</a>
+      </div>  
+        
+      <div class='input-group'></div>   </form>
+  <a href="https://breakthroughassault.co.uk/category/podcast/shoot-and-scoot/">    <div class="sponsor">
+        <div>
+        <img src="https://breakthroughassault.co.uk/wp-content/uploads/2022/07/newlogo_big-150x150.png" alt="shoot and scoot" style="width: 100px;">
+        </div>
+        <div>
+        Thanks to Shoot and scoot podcast for sponsoring the site.
+        </div>
+
+        </div></a>
+        <div class="disclaimer">Disclamer:<br>
+        This is a free unofficial alternative tool to generate lists for flames of war. It is a complement to the books and cards, bought either physical or from here: <a href="https://forces.flamesofwar.com">the official tool</a>. For validating lists for tournament play use official tool.</div>
+          <div class="theme-selector">
+            <label for="theme">Theme: </label>
+            <select id="theme" onchange="changeTheme(this.value)">
+              <option value="default">Default</option>
+              <option value="modern">Modern</option>
+              <option value="earthy">Earthy</option>
+              <option value="dark">Dark</option>
+              <option value="german">German</option>
+              <option value="american">American</option>
+              <option value="british">British</option>
+              <option value="soviet">Soviet</option>
+              <option value="finnish">Finnish</option>
+              <option value="hungarian">Hungarian</option>
+              <option value="romanian">Romanian</option>
+              <option value="italian">Italian</option>
+            </select>
+          </div>
+        </nav>
+
+              <div id="pointsOnTop" costArray="{&quot;bCt&quot;:{&quot;1&quot;:{&quot;1&quot;:1,&quot;2&quot;:6,&quot;3&quot;:6}},&quot;fCt&quot;:{&quot;1&quot;:13}}">
+            <div class='Points'>
+              <div>
+                  13 points 
+              </div>
+            </div>
+          </div>
+    <script>
+  function openNav() {
+    document.getElementById("sidebar").classList.add("open");
+    document.getElementById("navClosebtn").classList.add("open");
+  }
+  function closeNav() {
+    document.getElementById("sidebar").classList.remove("open");
+    document.getElementById("navClosebtn").classList.remove("open");
+  }
+
+  // Set a cookie
+  function setCookie(name, value, days) {
+      const expires = new Date(Date.now() + days * 86400000).toUTCString();
+      document.cookie = `${name}=${value}; expires=${expires}; path=/`;
+  }
+
+  // Get a cookie
+  function getCookie(name) {
+      const match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+      return match ? match[2] : null;
+  }
+
+  // Change theme and save to cookie
+  function changeTheme(theme) {
+      document.body.setAttribute('data-theme', theme);
+      setCookie('theme', theme, 30); // Save theme for 30 days
+      updateNationSpecificTheme();
+  }
+  function updateNationSpecificTheme() {
+    const theme = document.body.getAttribute('data-theme');
+    const nationDivs = document.querySelectorAll('.platoon, .blackbox, h2, h3, th, .header, .collapsible, .forceCard label');
+
+    nationDivs.forEach(div => {
+      if (theme === 'default'||theme === 'modern') {
+          // Remove the override class when the default theme is active
+          div.classList.remove('theme-overridden');
+      } else {
+          // Add the override class for other themes
+          div.classList.add('theme-overridden');
+      }
+    });
+  }
+  // Load saved theme from cookie on page load
+  document.addEventListener('DOMContentLoaded', () => {
+  const savedTheme = getCookie('theme') || 'default';
+      document.body.setAttribute('data-theme', savedTheme);
+      document.getElementById('theme').value = savedTheme;
+      updateNationSpecificTheme();
+      
+  });
+
+  function openSaveLoad() {
+  const overlay = document.getElementById("saveLoadOverlay");
+  if (!overlay) return;
+  overlay.classList.remove("hidden");
+};
+
+function closeSaveLoad() {
+  const overlay = document.getElementById("saveLoadOverlay");
+  if (!overlay) return;
+  overlay.classList.add("hidden");
+};
+const filterInput = document.getElementById('listFilterInput');
+const listItems = document.querySelectorAll('.list-item');
+
+if (filterInput) {
+  filterInput.addEventListener('input', () => {
+    const filter = filterInput.value.toLowerCase();
+
+    listItems.forEach(item => {
+      const text = item.querySelector('.list-text').textContent.toLowerCase();
+      const nation = item.dataset.nation.toLowerCase();
+      const period = item.dataset.period.toLowerCase();
+      const event = item.dataset.event.toLowerCase();
+
+      if (text.includes(filter) || nation.includes(filter) || period.includes(filter) || event.includes(filter)) {
+        item.style.display = '';
+      } else {
+        item.style.display = 'none';
+      }
+      
+    });
+  });
+}
+
+</script>    <form name="form" id="form" method="get" action="index.php">
+    <div  id="page-container" class="page-container">
+    <a href="#top">    
+        <div id="backToTopButton">
+            Back to Top
+        </div>
+    </a>
+    <button type="button" id="process-link">
+        <div id="viewlistOnTop">
+                View List
+        </div>
+    </button>
+
+        <div class="header">
+        <div  class="header collapsible American">
+         
+            <div class="formHeader">
+                <b>WWIII American Forces</b>
+            </div>
+            
+                </div>
+        <div class="Formation">
+   
+            <button value='' onClick='pd.value =0; Book.value =0; ntn.value =0; this.form.submit();'><img src="img/new.svg" alt="new list" title="Clear all and start new list"></button>
+            <span>
+            <select name="pd" id="pd" onchange='this.form.submit()'>
+                <option value='' selected disabled hidden>Select period</option>
+                                    <option selected='selected'  value='TY'>Team Yankee</option>
+                                    <option  value='AT'>Asian Theatre (Custom Lists)</option>
+                                    <option  value='CpC'>Checkpoint Charlie</option>
+                            </select>
+            
+                    <button value='' onClick="clearParameterAndSubmit('pd', this.form)"><img src="img/filter.svg" alt="clear" title="Clear period"></button></span>
+            <span><select name='ntn' id='ntn' onchange=' this.form.submit();'>
+            <option value='' selecteddisabled hidden>Select Nation</option>
+<option value='ANZAC'>ANZAC</option>
+<option value='British'>British</option>
+<option value='Belgian'>Belgian</option>
+<option value='Canadian'>Canadian</option>
+<option value='Cuban'>Cuban</option>
+<option value='Czechoslovak'>Czechoslovak</option>
+<option value='Danish'>Danish</option>
+<option value='French'>French</option>
+<option value='Finnish'>Finnish</option>
+<option value='West German'>West German</option>
+<option value='Iraqi'>Iraqi</option>
+<option value='Iranian'>Iranian</option>
+<option value='Israel'>Israel</option>
+<option value='Dutch'>Dutch</option>
+<option value='Norwegian'>Norwegian</option>
+<option value='Polish'>Polish</option>
+<option value='Soviet'>Soviet</option>
+<option value='Swedish'>Swedish</option>
+<option value='Syrian'>Syrian</option>
+<option selected='selected' value='American'>American</option>
+<option value='East German'>East German</option>
+</select>
+                            <button value='' onClick="clearParameterAndSubmit('ntn', this.form)"><img src="img/filter.svg" alt="clear" title="Clear Nation"></button></span>
+            <span><select name='Book' id='Book' onchange=' this.form.submit();'>
+            <option value='' selecteddisabled hidden>Select Book</option>
+<option selected='selected' value='TU001'>WWIII American Forces</option>
+</select>
+                            <button value='' onClick="clearParameterAndSubmit('Book', this.form)"><img src="img/filter.svg" alt="clear" title="Clear Book"></button></span>
+        
+        <br>
+        <label for="dPs">
+            <input 
+            type="checkbox" 
+            name="dPs" 
+            id="dPs" 
+            value="true" 
+                        onchange='this.form.submit();'
+            >(2025) Dynamic Points
+        </label> 
+        <select name='nOF' id='nOF' onchange='this.form.submit();'>
+        
+            <option  value=0>
+            0 formations from this book 
+            </option>
+        
+            <option  selected  value=1>
+            1 formation from this book 
+            </option>
+        
+            <option  value=2>
+            2 formations from this book 
+            </option>
+        
+            <option  value=3>
+            3 formations from this book 
+            </option>
+        
+            <option  value=4>
+            4 formations from this book 
+            </option>
+        
+            <option  value=5>
+            5 formations from this book 
+            </option>
+        
+            <option  value=6>
+            6 formations from this book 
+            </option>
+                </select>
+        <select name='nOFoB' id='nOFoB' onchange='this.form.submit();'>
+                            <option  selected value=0>
+                    0 formations from other book
+                </option>
+                            <option value=1>
+                    1 formation from other book
+                </option>
+                            <option value=2>
+                    2 formations from other book
+                </option>
+                            <option value=3>
+                    3 formations from other book
+                </option>
+                        </select>
+        
+    </div>
+    </div>
+    
+    <div id="F1" class="header collapsible American">
+        <div class="formHeader">
+                        <img src='img/American.svg'> 
+
+        
+            <b>
+                                                M113 Mech Combat Team            </b>
+        </div>
+        <div class="Points">
+            <div>
+            13 Points            </div>
+        </div>
+    </div>
+        <div class="Formation" id="F1box">
+        <div class="formConfig">
+
+
+        
+<div>
+    Switch formation: 
+    <select formSelect name="F1" id="F1" onchange='this.form.submit()'>
+        <option value='' selected>Select Formation</option>
+                    <option  value='TU101b'>M1 Abrams Armored Combat Team</option>
+                    <option selected='selected'  value='TU103b'>M113 Mech Combat Team</option>
+                    <option  value='TU117a'>M113 Armored Cavalry Troop</option>
+                    <option  value='TU121a'>UH-1 Huey Infantry Combat Team</option>
+                    <option  value='TU128a'>HMMWV Cavalry Troop</option>
+                    <option  value='TU131a'>M60 Patton Armored Combat Team</option>
+                    <option  value='TU141a'>M60 Patton Tank Company</option>
+                    <option  value='TU145a'>Rifle Company</option>
+                    <option  value='TU151a'>LAV Company</option>
+                    <option  value='TU161'>Combined Arms (Heavy) Company</option>
+                    <option  value='TU163'>Combined Arms (Light) Company</option>
+                    <option  value='TU166'>Light Attack Company</option>
+                    <option  value='TU170'>M3 Bradley Armored Cavalry Troop</option>
+                    <option  value='TU191'>M48 Patton Armored Combat Team</option>
+                    <option  value='TU201'>M1A1 Abrams Armored Combat Team</option>
+                    <option  value='TU203'>M2 Bradley Mech Combat Team</option>
+            </select>
+    <button value='' name="F1" onClick="clearParameterAndSubmit('F1', this.form)"><img src="img/filter.svg" alt="clear" title="Clear Formation"></button>
+    
+</div>
+        <button type="button" class="addFormButton" onclick="decreaseNOF('nOF')"><img src="img/clear.svg" alt="Remove this formation from force"></button>
+            </div>
+
+  
+    <div class="grid">
+            <div id='F1-1box' class='box'><b>Headquarters</b>
+                    <div class="blackbox">
+                                        <button type="button" class="info-btn" data-codes="[&quot;TU103b&quot;]">i</button>
+                                                                            <input 
+                    type="checkbox" 
+                    checked 
+                    id="F1-1boxTU103b" 
+                    name="F1-1"
+                    platoonCheckbox
+                    value="TU103b"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TU103b&quot;,&quot;title&quot;:&quot;M113 Mech Combat Team HQ&quot;,&quot;teams&quot;:&quot;M16 rifle team|M113&quot;,&quot;unitType&quot;:&quot;Infantry&quot;,&quot;box_type&quot;:&quot;Headquarters|Attachment&quot;,&quot;box_nr&quot;:&quot;1&quot;,&quot;formation&quot;:&quot;TU103b&quot;,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-1&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-1boxTU103b">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/TU-InfantryHQ.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                M113 Mech Combat Team HQ            </b>
+            </span>
+            <span class="cardCode">TU103b</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    selected" 
+                    currentNrOfTeams="2" 
+                    lastPrice="1"
+                    teamsNumbers="{&quot;M16 RIFLE TEAM&quot;:&quot;1&quot;,&quot;M113&quot;:&quot;1&quot;}"  >
+                                                <div class="configBox">
+                <select id="F1-1" name="F1-1c" class="select-element" currentCost="1">
+                                    <option 
+                        selected 
+                        value="1TU103bTU1051" 
+                        cost="1" 
+                        teamsNumbers="{&quot;M16 RIFLE TEAM&quot;:&quot;1&quot;,&quot;M113&quot;:&quot;1&quot;}"
+                        nrOfTeams="2">
+                    1x M16 rifle team
+1x M113 (TU105) 1 points</option>
+                                </select>
+            </div>
+                                                                                                        <div class="Points">
+                        <div>
+                        1 Point                        </div>
+                    </div>
+                                </div>
+    </div></div>        <div id='F1-2box' class='box'><b>Infantry</b>
+                    <div class="blackbox">
+                                        <button type="button" class="info-btn" data-codes="[&quot;TU104&quot;]">i</button>
+                                                                            <input 
+                    type="checkbox" 
+                    checked 
+                    id="F1-2boxTU104" 
+                    name="F1-2"
+                    platoonCheckbox
+                    value="TU104"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TU104&quot;,&quot;title&quot;:&quot;M113 Mech Platoon&quot;,&quot;teams&quot;:&quot;M249 SAW team with M72 LAW anti-tank|M47 Dragon missile team|M113&quot;,&quot;unitType&quot;:&quot;Infantry&quot;,&quot;box_type&quot;:&quot;Infantry|Attachment|Attachment&quot;,&quot;box_nr&quot;:&quot;2&quot;,&quot;formation&quot;:&quot;TU103b&quot;,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-2&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-2boxTU104">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/TU-Infantry-MGs5-4.svg"><img src="img/TU-Infantry-Dragon.svg"><img src="img/TG-M113.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                M113 Mech Platoon            </b>
+            </span>
+            <span class="cardCode">TU104</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    selected" 
+                    currentNrOfTeams="11" 
+                    lastPrice="6"
+                    teamsNumbers="{&quot;M249 SAW TEAM WITH M72 LAW ANTI-TANK&quot;:4,&quot;M47 DRAGON MISSILE TEAM&quot;:&quot;3&quot;,&quot;M113&quot;:&quot;4&quot;}"  >
+                                                <div class="configBox">
+                <select id="F1-2" name="F1-2c" class="select-element" currentCost="6">
+                                    <option 
+                        selected 
+                        value="6TU104TU1051" 
+                        cost="6" 
+                        teamsNumbers="{&quot;M249 SAW TEAM WITH M72 LAW ANTI-TANK&quot;:4,&quot;M47 DRAGON MISSILE TEAM&quot;:&quot;3&quot;,&quot;M113&quot;:&quot;4&quot;}"
+                        nrOfTeams="11">
+                    4x M249 SAW team with M72 LAW anti-tank
+3x M47 Dragon missile team
+4x M113 (TU105) 6 points</option>
+                                    <option 
+                         
+                        value="4TU104TU1051" 
+                        cost="4" 
+                        teamsNumbers="{&quot;M249 SAW TEAM WITH M72 LAW ANTI-TANK&quot;:3,&quot;M47 DRAGON MISSILE TEAM&quot;:&quot;2&quot;,&quot;M113&quot;:&quot;3&quot;}"
+                        nrOfTeams="8">
+                    3x M249 SAW team with M72 LAW anti-tank
+2x M47 Dragon missile team
+3x M113 (TU105) 4 points</option>
+                                </select>
+            </div>
+                                <div class="optionBox">
+                        <label class="" >
+                    <input 
+                         
+                                                type="checkbox" 
+                        id="F1-2box-Op0" 
+                        name="F1-2Op0" 
+                        
+                        value="1"
+                        currentCost="1"
+                        removeTeam="M47 DRAGON MISSILE TEAM"
+                        addTeams="M47 DRAGON 2 MISSILE TEAM"
+                        numberaction="ALL"
+                        cost="1"
+                        eachPrice="">
+                    Replace the M47 Dragon missile teams with M47 Dragon 2 missile teams for +1 point.                </label>
+                            </select>
+        </div>
+                                                                                    <div class="Points">
+                        <div>
+                        6 Points                        </div>
+                    </div>
+                                </div>
+    </div></div>        <div id='F1-3box' class='box'><b>Infantry</b>
+                    <div class="blackbox">
+                                        <button type="button" class="info-btn" data-codes="[&quot;TU104&quot;]">i</button>
+                                                                            <input 
+                    type="checkbox" 
+                    checked 
+                    id="F1-3boxTU104" 
+                    name="F1-3"
+                    platoonCheckbox
+                    value="TU104"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TU104&quot;,&quot;title&quot;:&quot;M113 Mech Platoon&quot;,&quot;teams&quot;:&quot;M249 SAW team with M72 LAW anti-tank|M47 Dragon missile team|M113&quot;,&quot;unitType&quot;:&quot;Infantry&quot;,&quot;box_type&quot;:&quot;Infantry|Attachment|Attachment&quot;,&quot;box_nr&quot;:&quot;3&quot;,&quot;formation&quot;:&quot;TU103b&quot;,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-3&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-3boxTU104">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/TU-Infantry-MGs5-4.svg"><img src="img/TU-Infantry-Dragon.svg"><img src="img/TG-M113.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                M113 Mech Platoon            </b>
+            </span>
+            <span class="cardCode">TU104</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    selected" 
+                    currentNrOfTeams="11" 
+                    lastPrice="6"
+                    teamsNumbers="{&quot;M249 SAW TEAM WITH M72 LAW ANTI-TANK&quot;:4,&quot;M47 DRAGON MISSILE TEAM&quot;:&quot;3&quot;,&quot;M113&quot;:&quot;4&quot;}"  >
+                                                <div class="configBox">
+                <select id="F1-3" name="F1-3c" class="select-element" currentCost="6">
+                                    <option 
+                        selected 
+                        value="6TU104TU1051" 
+                        cost="6" 
+                        teamsNumbers="{&quot;M249 SAW TEAM WITH M72 LAW ANTI-TANK&quot;:4,&quot;M47 DRAGON MISSILE TEAM&quot;:&quot;3&quot;,&quot;M113&quot;:&quot;4&quot;}"
+                        nrOfTeams="11">
+                    4x M249 SAW team with M72 LAW anti-tank
+3x M47 Dragon missile team
+4x M113 (TU105) 6 points</option>
+                                    <option 
+                         
+                        value="4TU104TU1051" 
+                        cost="4" 
+                        teamsNumbers="{&quot;M249 SAW TEAM WITH M72 LAW ANTI-TANK&quot;:3,&quot;M47 DRAGON MISSILE TEAM&quot;:&quot;2&quot;,&quot;M113&quot;:&quot;3&quot;}"
+                        nrOfTeams="8">
+                    3x M249 SAW team with M72 LAW anti-tank
+2x M47 Dragon missile team
+3x M113 (TU105) 4 points</option>
+                                </select>
+            </div>
+                                <div class="optionBox">
+                        <label class="" >
+                    <input 
+                         
+                                                type="checkbox" 
+                        id="F1-3box-Op0" 
+                        name="F1-3Op0" 
+                        
+                        value="1"
+                        currentCost="1"
+                        removeTeam="M47 DRAGON MISSILE TEAM"
+                        addTeams="M47 DRAGON 2 MISSILE TEAM"
+                        numberaction="ALL"
+                        cost="1"
+                        eachPrice="">
+                    Replace the M47 Dragon missile teams with M47 Dragon 2 missile teams for +1 point.                </label>
+                            </select>
+        </div>
+                                                                                    <div class="Points">
+                        <div>
+                        6 Points                        </div>
+                    </div>
+                                </div>
+    </div></div>        <div id='F1-4box' class='box'><b>Infantry</b>
+                    <div class="platoon">
+                                        <button type="button" class="info-btn" data-codes="[&quot;TU104&quot;]">i</button>
+                                                                            <input 
+                    type="checkbox" 
+                     
+                    id="F1-4boxTU104" 
+                    name="F1-4"
+                    platoonCheckbox
+                    value="TU104"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TU104&quot;,&quot;title&quot;:&quot;M113 Mech Platoon&quot;,&quot;teams&quot;:&quot;M249 SAW team with M72 LAW anti-tank|M47 Dragon missile team|M113&quot;,&quot;unitType&quot;:&quot;Infantry&quot;,&quot;box_type&quot;:&quot;Infantry&quot;,&quot;box_nr&quot;:&quot;4&quot;,&quot;formation&quot;:&quot;TU103b&quot;,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-4&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-4boxTU104">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/TU-Infantry-MGs5-4.svg"><img src="img/TU-Infantry-Dragon.svg"><img src="img/TG-M113.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                M113 Mech Platoon            </b>
+            </span>
+            <span class="cardCode">TU104</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    " 
+                    currentNrOfTeams="" 
+                    lastPrice=""
+                    teamsNumbers="[]"  >
+                                </div>
+    </div></div>        <div id='F1-5box' class='box'><b>Armour</b>
+                    <div class="platoon">
+                                        <button type="button" class="info-btn" data-codes="[&quot;TU102a&quot;,&quot;TU132&quot;,&quot;TU202&quot;]">i</button>
+                                                                            <input 
+                    type="checkbox" 
+                     
+                    id="F1-5boxTU102a" 
+                    name="F1-5"
+                    platoonCheckbox
+                    value="TU102a"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TU102a&quot;,&quot;title&quot;:&quot;M1 Abrams Tank Platoon&quot;,&quot;teams&quot;:&quot;M1 Abrams&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Armour&quot;,&quot;box_nr&quot;:&quot;5&quot;,&quot;formation&quot;:&quot;TU103b&quot;,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-5&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-5boxTU102a">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/TU-M1-Abrams.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                M1 Abrams Tank Platoon            </b>
+            </span>
+            <span class="cardCode">TU102a</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    " 
+                    currentNrOfTeams="" 
+                    lastPrice=""
+                    teamsNumbers="[]"  >
+                                </div>
+    </div>            <div class="platoon">
+                                <input 
+                    type="checkbox" 
+                     
+                    id="F1-5boxTU132" 
+                    name="F1-5"
+                    platoonCheckbox
+                    value="TU132"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TU132&quot;,&quot;title&quot;:&quot;M60 Patton Tank Platoon&quot;,&quot;teams&quot;:&quot;M60 Patton&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Armour&quot;,&quot;box_nr&quot;:&quot;5&quot;,&quot;formation&quot;:&quot;TU103b&quot;,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-5&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-5boxTU132">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/TU-Patton.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                M60 Patton Tank Platoon            </b>
+            </span>
+            <span class="cardCode">TU132</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    " 
+                    currentNrOfTeams="" 
+                    lastPrice=""
+                    teamsNumbers="[]"  >
+                                </div>
+    </div>            <div class="platoon">
+                                <input 
+                    type="checkbox" 
+                     
+                    id="F1-5boxTU202" 
+                    name="F1-5"
+                    platoonCheckbox
+                    value="TU202"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TU202&quot;,&quot;title&quot;:&quot;M1A1 Abrams Tank Platoon&quot;,&quot;teams&quot;:&quot;M1A1 Abrams&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Armour&quot;,&quot;box_nr&quot;:&quot;5&quot;,&quot;formation&quot;:&quot;TU103b&quot;,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-5&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-5boxTU202">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/TU-M1A1-Abrams.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                M1A1 Abrams Tank Platoon            </b>
+            </span>
+            <span class="cardCode">TU202</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    " 
+                    currentNrOfTeams="" 
+                    lastPrice=""
+                    teamsNumbers="[]"  >
+                                </div>
+    </div></div>        <div id='F1-6box' class='box'><b>Artillery</b>
+                    <div class="platoon">
+                                        <button type="button" class="info-btn" data-codes="[&quot;TU108&quot;]">i</button>
+                                                                            <input 
+                    type="checkbox" 
+                     
+                    id="F1-6boxTU108" 
+                    name="F1-6"
+                    platoonCheckbox
+                    value="TU108"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TU108&quot;,&quot;title&quot;:&quot;M106 Heavy Mortar Platoon&quot;,&quot;teams&quot;:&quot;M106 (107mm mortar)&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Artillery&quot;,&quot;box_nr&quot;:&quot;6&quot;,&quot;formation&quot;:&quot;TU103b&quot;,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-6&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-6boxTU108">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/TU-M106.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                M106 Heavy Mortar Platoon            </b>
+            </span>
+            <span class="cardCode">TU108</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    " 
+                    currentNrOfTeams="" 
+                    lastPrice=""
+                    teamsNumbers="[]"  >
+                                </div>
+    </div></div>        <div id='F1-7box' class='box'><b>Recon</b>
+                    <div class="platoon">
+                                        <button type="button" class="info-btn" data-codes="[&quot;TU113a&quot;,&quot;TU171&quot;]">i</button>
+                                                                            <input 
+                    type="checkbox" 
+                     
+                    id="F1-7boxTU113a" 
+                    name="F1-7"
+                    platoonCheckbox
+                    value="TU113a"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TU113a&quot;,&quot;title&quot;:&quot;M113 Scout Section&quot;,&quot;teams&quot;:&quot;M113 Scout|M901 ITV (TOW-2)&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Recon&quot;,&quot;box_nr&quot;:&quot;7&quot;,&quot;formation&quot;:&quot;TU103b&quot;,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-7&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-7boxTU113a">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/TG-M113.svg"><img src="img/TU-M901.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                M113 Scout Section            </b>
+            </span>
+            <span class="cardCode">TU113a</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    " 
+                    currentNrOfTeams="" 
+                    lastPrice=""
+                    teamsNumbers="[]"  >
+                                </div>
+    </div>            <div class="platoon">
+                                <input 
+                    type="checkbox" 
+                     
+                    id="F1-7boxTU171" 
+                    name="F1-7"
+                    platoonCheckbox
+                    value="TU171"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TU171&quot;,&quot;title&quot;:&quot;M3 Bradley Scout Section&quot;,&quot;teams&quot;:&quot;M3 Bradley&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Recon&quot;,&quot;box_nr&quot;:&quot;7&quot;,&quot;formation&quot;:&quot;TU103b&quot;,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-7&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-7boxTU171">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/TU-M3Bradley.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                M3 Bradley Scout Section            </b>
+            </span>
+            <span class="cardCode">TU171</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    " 
+                    currentNrOfTeams="" 
+                    lastPrice=""
+                    teamsNumbers="[]"  >
+                                </div>
+    </div></div>        <div id='F1-8box' class='box'><b>Recon</b>
+                    <div class="platoon">
+                                        <button type="button" class="info-btn" data-codes="[&quot;TU113a&quot;,&quot;TU171&quot;]">i</button>
+                                                                            <input 
+                    type="checkbox" 
+                     
+                    id="F1-8boxTU113a" 
+                    name="F1-8"
+                    platoonCheckbox
+                    value="TU113a"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TU113a&quot;,&quot;title&quot;:&quot;M113 Scout Section&quot;,&quot;teams&quot;:&quot;M113 Scout|M901 ITV (TOW-2)&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Recon&quot;,&quot;box_nr&quot;:&quot;8&quot;,&quot;formation&quot;:&quot;TU103b&quot;,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-8&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-8boxTU113a">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/TG-M113.svg"><img src="img/TU-M901.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                M113 Scout Section            </b>
+            </span>
+            <span class="cardCode">TU113a</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    " 
+                    currentNrOfTeams="" 
+                    lastPrice=""
+                    teamsNumbers="[]"  >
+                                </div>
+    </div>            <div class="platoon">
+                                <input 
+                    type="checkbox" 
+                     
+                    id="F1-8boxTU171" 
+                    name="F1-8"
+                    platoonCheckbox
+                    value="TU171"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TU171&quot;,&quot;title&quot;:&quot;M3 Bradley Scout Section&quot;,&quot;teams&quot;:&quot;M3 Bradley&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Recon&quot;,&quot;box_nr&quot;:&quot;8&quot;,&quot;formation&quot;:&quot;TU103b&quot;,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-8&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-8boxTU171">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/TU-M3Bradley.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                M3 Bradley Scout Section            </b>
+            </span>
+            <span class="cardCode">TU171</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    " 
+                    currentNrOfTeams="" 
+                    lastPrice=""
+                    teamsNumbers="[]"  >
+                                </div>
+    </div></div>        <div id='F1-9box' class='box'><b>Anti-Tank</b>
+                    <div class="platoon">
+                                        <button type="button" class="info-btn" data-codes="[&quot;TU106a&quot;]">i</button>
+                                                                            <input 
+                    type="checkbox" 
+                     
+                    id="F1-9boxTU106a" 
+                    name="F1-9"
+                    platoonCheckbox
+                    value="TU106a"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TU106a&quot;,&quot;title&quot;:&quot;M901 ITV Anti-Tank Platoon&quot;,&quot;teams&quot;:&quot;M901 ITV (TOW)&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Anti-Tank&quot;,&quot;box_nr&quot;:&quot;9&quot;,&quot;formation&quot;:&quot;TU103b&quot;,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-9&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-9boxTU106a">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/TU-M901.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                M901 ITV Anti-Tank Platoon            </b>
+            </span>
+            <span class="cardCode">TU106a</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    " 
+                    currentNrOfTeams="" 
+                    lastPrice=""
+                    teamsNumbers="[]"  >
+                                </div>
+    </div></div>        <div id='F1-10box' class='box'><b>Anti-Tank</b>
+                    <div class="platoon">
+                                        <button type="button" class="info-btn" data-codes="[&quot;TU106a&quot;]">i</button>
+                                                                            <input 
+                    type="checkbox" 
+                     
+                    id="F1-10boxTU106a" 
+                    name="F1-10"
+                    platoonCheckbox
+                    value="TU106a"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TU106a&quot;,&quot;title&quot;:&quot;M901 ITV Anti-Tank Platoon&quot;,&quot;teams&quot;:&quot;M901 ITV (TOW)&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Anti-Tank&quot;,&quot;box_nr&quot;:&quot;10&quot;,&quot;formation&quot;:&quot;TU103b&quot;,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-10&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-10boxTU106a">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/TU-M901.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                M901 ITV Anti-Tank Platoon            </b>
+            </span>
+            <span class="cardCode">TU106a</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    " 
+                    currentNrOfTeams="" 
+                    lastPrice=""
+                    teamsNumbers="[]"  >
+                                </div>
+    </div></div>        <div id='F1-11box' class='box'><b>Anti-Tank</b>
+                    <div class="platoon">
+                                        <button type="button" class="info-btn" data-codes="[&quot;TU106a&quot;]">i</button>
+                                                                            <input 
+                    type="checkbox" 
+                     
+                    id="F1-11boxTU106a" 
+                    name="F1-11"
+                    platoonCheckbox
+                    value="TU106a"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TU106a&quot;,&quot;title&quot;:&quot;M901 ITV Anti-Tank Platoon&quot;,&quot;teams&quot;:&quot;M901 ITV (TOW)&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Anti-Tank&quot;,&quot;box_nr&quot;:&quot;11&quot;,&quot;formation&quot;:&quot;TU103b&quot;,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-11&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-11boxTU106a">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/TU-M901.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                M901 ITV Anti-Tank Platoon            </b>
+            </span>
+            <span class="cardCode">TU106a</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    " 
+                    currentNrOfTeams="" 
+                    lastPrice=""
+                    teamsNumbers="[]"  >
+                                </div>
+    </div></div>        <div id='F1-12box' class='box'><b>Anti-Tank</b>
+                    <div class="platoon">
+                                        <button type="button" class="info-btn" data-codes="[&quot;TU106a&quot;]">i</button>
+                                                                            <input 
+                    type="checkbox" 
+                     
+                    id="F1-12boxTU106a" 
+                    name="F1-12"
+                    platoonCheckbox
+                    value="TU106a"
+                    data-platoonInfo="{&quot;platoon&quot;:&quot;TU106a&quot;,&quot;title&quot;:&quot;M901 ITV Anti-Tank Platoon&quot;,&quot;teams&quot;:&quot;M901 ITV (TOW)&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Anti-Tank&quot;,&quot;box_nr&quot;:&quot;12&quot;,&quot;formation&quot;:&quot;TU103b&quot;,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;F1-12&quot;,&quot;formCard&quot;:false,&quot;formCardTitle&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;formation&quot;}">
+                <label for="F1-12boxTU106a">
+                    <span class='platoonImageSpan'>
+                    
+                    <img src="img/TU-M901.svg">                    </span>
+                            <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                M901 ITV Anti-Tank Platoon            </b>
+            </span>
+            <span class="cardCode">TU106a</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                    </label>
+
+                <div 
+                    class="selectedPlatoon 
+                    " 
+                    currentNrOfTeams="" 
+                    lastPrice=""
+                    teamsNumbers="[]"  >
+                                </div>
+    </div></div>        </div>
+    </div>
+            <div  id="F1" class='header collapsible American'>
+            <div class="formHeader"><b>Aditional formation</b></div>
+        </div>
+        <div class="Formation">
+            <button type="button" name="F2" class="addFormButton" onclick="incrementNOF('nOF')">Add one aditional formation from WWIII American Forces</button>
+            <button type="button" name="F2" class="addFormButton" onclick="incrementNOF('nOFoB')">Add formation from other book</button>
+        </div>
+        <div class="header collapsible American">
+        <div class="formHeader">
+            <img src='img/American.svg'> 
+            <b>WWIII American Forces Support</b>
+    </div>
+        <div class="Points">
+            <div>
+            0 Point            </div>
+        </div>
+    </div>
+
+        <div class="Formation">
+        <div class="grid">
+                    <div id='Sup-1box' class='box'><b>Artillery</b>
+                            <div class="platoon American">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TU107a&quot;,&quot;TU156&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-1boxTU107a" 
+                        name="Sup-1"
+                        platoonCheckbox
+                        value="TU107a"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TU107a&quot;,&quot;title&quot;:&quot;M109 Field Artillery Battery&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Artillery&quot;,&quot;box_nr&quot;:&quot;1&quot;,&quot;formation&quot;:&quot;TY: WWIII American Forces Support&quot;,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-1&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-1boxTU107a">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TB-M109.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                M109 Field Artillery Battery            </b>
+            </span>
+            <span class="cardCode">TU107a</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div>                <div class="platoon American">
+                                    
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-1boxTU156" 
+                        name="Sup-1"
+                        platoonCheckbox
+                        value="TU156"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TU156&quot;,&quot;title&quot;:&quot;Marine M109 Artillery Battery&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Artillery&quot;,&quot;box_nr&quot;:&quot;1&quot;,&quot;formation&quot;:&quot;TY: WWIII American Forces Support&quot;,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-1&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-1boxTU156">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TB-M109.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Marine M109 Artillery Battery            </b>
+            </span>
+            <span class="cardCode">TU156</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-2box' class='box'><b>Artillery</b>
+                            <div class="platoon American">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TU107a&quot;,&quot;TU156&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-2boxTU107a" 
+                        name="Sup-2"
+                        platoonCheckbox
+                        value="TU107a"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TU107a&quot;,&quot;title&quot;:&quot;M109 Field Artillery Battery&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Artillery&quot;,&quot;box_nr&quot;:&quot;2&quot;,&quot;formation&quot;:&quot;TY: WWIII American Forces Support&quot;,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-2&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-2boxTU107a">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TB-M109.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                M109 Field Artillery Battery            </b>
+            </span>
+            <span class="cardCode">TU107a</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div>                <div class="platoon American">
+                                    
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-2boxTU156" 
+                        name="Sup-2"
+                        platoonCheckbox
+                        value="TU156"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TU156&quot;,&quot;title&quot;:&quot;Marine M109 Artillery Battery&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Artillery&quot;,&quot;box_nr&quot;:&quot;2&quot;,&quot;formation&quot;:&quot;TY: WWIII American Forces Support&quot;,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-2&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-2boxTU156">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TB-M109.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Marine M109 Artillery Battery            </b>
+            </span>
+            <span class="cardCode">TU156</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-3box' class='box'><b>Artillery</b>
+                            <div class="platoon American">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TU173&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-3boxTU173" 
+                        name="Sup-3"
+                        platoonCheckbox
+                        value="TU173"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TU173&quot;,&quot;title&quot;:&quot;M270 MLRS Rocket Launcher Battery&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Artillery&quot;,&quot;box_nr&quot;:&quot;3&quot;,&quot;formation&quot;:&quot;TY: WWIII American Forces Support&quot;,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-3&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-3boxTU173">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TU-MLRS.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                M270 MLRS Rocket Launcher Battery            </b>
+            </span>
+            <span class="cardCode">TU173</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-4box' class='box'><b>Observer</b>
+                            <div class="platoon American">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TU109a&quot;,&quot;TU157&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-4boxTU109a" 
+                        name="Sup-4"
+                        platoonCheckbox
+                        value="TU109a"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TU109a&quot;,&quot;title&quot;:&quot;M113 FIST&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Observer&quot;,&quot;box_nr&quot;:&quot;4&quot;,&quot;formation&quot;:&quot;TY: WWIII American Forces Support&quot;,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-4&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-4boxTU109a">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TG-M113 OP.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                M113 FIST            </b>
+            </span>
+            <span class="cardCode">TU109a</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div>                <div class="platoon American">
+                                    
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-4boxTU157" 
+                        name="Sup-4"
+                        platoonCheckbox
+                        value="TU157"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TU157&quot;,&quot;title&quot;:&quot;Marine HMMWV OP Observation Post&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Observer&quot;,&quot;box_nr&quot;:&quot;4&quot;,&quot;formation&quot;:&quot;TY: WWIII American Forces Support&quot;,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-4&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-4boxTU157">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TU-HMMWV.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Marine HMMWV OP Observation Post            </b>
+            </span>
+            <span class="cardCode">TU157</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-5box' class='box'><b>Anti-Aircraft</b>
+                            <div class="platoon American">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TU110&quot;,&quot;TU119&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-5boxTU110" 
+                        name="Sup-5"
+                        platoonCheckbox
+                        value="TU110"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TU110&quot;,&quot;title&quot;:&quot;M163 VADS AA Platoon&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Anti-Aircraft&quot;,&quot;box_nr&quot;:&quot;5&quot;,&quot;formation&quot;:&quot;TY: WWIII American Forces Support&quot;,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-5&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-5boxTU110">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TU-M163.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                M163 VADS AA Platoon            </b>
+            </span>
+            <span class="cardCode">TU110</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div>                <div class="platoon American">
+                                    
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-5boxTU119" 
+                        name="Sup-5"
+                        platoonCheckbox
+                        value="TU119"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TU119&quot;,&quot;title&quot;:&quot;M247 Sergeant York AA Platoon&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Anti-Aircraft&quot;,&quot;box_nr&quot;:&quot;5&quot;,&quot;formation&quot;:&quot;TY: WWIII American Forces Support&quot;,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-5&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-5boxTU119">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TU-M247.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                M247 Sergeant York AA Platoon            </b>
+            </span>
+            <span class="cardCode">TU119</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-6box' class='box'><b>Anti-Aircraft</b>
+                            <div class="platoon American">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TU130&quot;,&quot;TU160&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-6boxTU130" 
+                        name="Sup-6"
+                        platoonCheckbox
+                        value="TU130"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TU130&quot;,&quot;title&quot;:&quot;HMMWV SAM Platoon&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Anti-Aircraft&quot;,&quot;box_nr&quot;:&quot;6&quot;,&quot;formation&quot;:&quot;TY: WWIII American Forces Support&quot;,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-6&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-6boxTU130">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TU-HMMWV.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                HMMWV SAM Platoon            </b>
+            </span>
+            <span class="cardCode">TU130</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div>                <div class="platoon American">
+                                    
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-6boxTU160" 
+                        name="Sup-6"
+                        platoonCheckbox
+                        value="TU160"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TU160&quot;,&quot;title&quot;:&quot;Marine LAV-AD Air Defense Platoon&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Anti-Aircraft&quot;,&quot;box_nr&quot;:&quot;6&quot;,&quot;formation&quot;:&quot;TY: WWIII American Forces Support&quot;,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-6&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-6boxTU160">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TU-LAV-AD.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Marine LAV-AD Air Defense Platoon            </b>
+            </span>
+            <span class="cardCode">TU160</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-7box' class='box'><b>Anti-Aircraft</b>
+                            <div class="platoon American">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TU120&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-7boxTU120" 
+                        name="Sup-7"
+                        platoonCheckbox
+                        value="TU120"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TU120&quot;,&quot;title&quot;:&quot;Chaparral SAM Platoon&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Anti-Aircraft&quot;,&quot;box_nr&quot;:&quot;7&quot;,&quot;formation&quot;:&quot;TY: WWIII American Forces Support&quot;,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-7&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-7boxTU120">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TU-M48.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Chaparral SAM Platoon            </b>
+            </span>
+            <span class="cardCode">TU120</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-8box' class='box'><b>Aircraft</b>
+                            <div class="platoon American">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TU111a&quot;,&quot;TU172&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-8boxTU111a" 
+                        name="Sup-8"
+                        platoonCheckbox
+                        value="TU111a"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TU111a&quot;,&quot;title&quot;:&quot;AH-1 Cobra Attack Helicopter Platoon&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Aircraft&quot;,&quot;box_type&quot;:&quot;Aircraft&quot;,&quot;box_nr&quot;:&quot;8&quot;,&quot;formation&quot;:&quot;TY: WWIII American Forces Support&quot;,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-8&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-8boxTU111a">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TU-AH1.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                AH-1 Cobra Attack Helicopter Platoon            </b>
+            </span>
+            <span class="cardCode">TU111a</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div>                <div class="platoon American">
+                                    
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-8boxTU172" 
+                        name="Sup-8"
+                        platoonCheckbox
+                        value="TU172"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TU172&quot;,&quot;title&quot;:&quot;AH-64 Apache Attack Helicopter Platoon&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Aircraft&quot;,&quot;box_type&quot;:&quot;Aircraft&quot;,&quot;box_nr&quot;:&quot;8&quot;,&quot;formation&quot;:&quot;TY: WWIII American Forces Support&quot;,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-8&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-8boxTU172">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TU-AH64.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                AH-64 Apache Attack Helicopter Platoon            </b>
+            </span>
+            <span class="cardCode">TU172</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-9box' class='box'><b>Aircraft</b>
+                            <div class="platoon American">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TU111a&quot;,&quot;TU172&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-9boxTU111a" 
+                        name="Sup-9"
+                        platoonCheckbox
+                        value="TU111a"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TU111a&quot;,&quot;title&quot;:&quot;AH-1 Cobra Attack Helicopter Platoon&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Aircraft&quot;,&quot;box_type&quot;:&quot;Aircraft&quot;,&quot;box_nr&quot;:&quot;9&quot;,&quot;formation&quot;:&quot;TY: WWIII American Forces Support&quot;,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-9&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-9boxTU111a">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TU-AH1.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                AH-1 Cobra Attack Helicopter Platoon            </b>
+            </span>
+            <span class="cardCode">TU111a</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div>                <div class="platoon American">
+                                    
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-9boxTU172" 
+                        name="Sup-9"
+                        platoonCheckbox
+                        value="TU172"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TU172&quot;,&quot;title&quot;:&quot;AH-64 Apache Attack Helicopter Platoon&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Aircraft&quot;,&quot;box_type&quot;:&quot;Aircraft&quot;,&quot;box_nr&quot;:&quot;9&quot;,&quot;formation&quot;:&quot;TY: WWIII American Forces Support&quot;,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-9&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-9boxTU172">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TU-AH64.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                AH-64 Apache Attack Helicopter Platoon            </b>
+            </span>
+            <span class="cardCode">TU172</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-10box' class='box'><b>Aircraft</b>
+                            <div class="platoon American">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TU112&quot;,&quot;TU158&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-10boxTU112" 
+                        name="Sup-10"
+                        platoonCheckbox
+                        value="TU112"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TU112&quot;,&quot;title&quot;:&quot;A-10 Warthog Fighter Flight&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Aircraft&quot;,&quot;box_type&quot;:&quot;Aircraft&quot;,&quot;box_nr&quot;:&quot;10&quot;,&quot;formation&quot;:&quot;TY: WWIII American Forces Support&quot;,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-10&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-10boxTU112">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TU-A10.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                A-10 Warthog Fighter Flight            </b>
+            </span>
+            <span class="cardCode">TU112</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div>                <div class="platoon American">
+                                    
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-10boxTU158" 
+                        name="Sup-10"
+                        platoonCheckbox
+                        value="TU158"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TU158&quot;,&quot;title&quot;:&quot;AV-8 Harrier Attack Flight&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Aircraft&quot;,&quot;box_type&quot;:&quot;Aircraft&quot;,&quot;box_nr&quot;:&quot;10&quot;,&quot;formation&quot;:&quot;TY: WWIII American Forces Support&quot;,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-10&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-10boxTU158">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TU-Harrier.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                AV-8 Harrier Attack Flight            </b>
+            </span>
+            <span class="cardCode">TU158</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-11box' class='box'><b>Infantry</b>
+                            <div class="platoon American">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TU182&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-11boxTU182" 
+                        name="Sup-11"
+                        platoonCheckbox
+                        value="TU182"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TU182&quot;,&quot;title&quot;:&quot;Team Yankee: Militia Group&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Infantry&quot;,&quot;box_type&quot;:&quot;Infantry&quot;,&quot;box_nr&quot;:&quot;11&quot;,&quot;formation&quot;:&quot;TY: WWIII American Forces Support&quot;,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-11&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-11boxTU182">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TU-Infantry-MGs5-4.svg"><img src="img/TS-Infantry-RPG7.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Team Yankee: Militia Group            </b>
+            </span>
+            <span class="cardCode">TU182</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-5-3                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>            <div id='Sup-12box' class='box'><b>Infantry</b>
+                            <div class="platoon American">
+                                            <button type="button" class="info-btn" data-codes="[&quot;TU182&quot;]">i</button>
+                                                            
+                    <input 
+                        type="checkbox" 
+                         
+                        id="Sup-12boxTU182" 
+                        name="Sup-12"
+                        platoonCheckbox
+                        value="TU182"
+                        data-platoonInfo="{&quot;platoon&quot;:&quot;TU182&quot;,&quot;title&quot;:&quot;Team Yankee: Militia Group&quot;,&quot;teams&quot;:false,&quot;unitType&quot;:&quot;Infantry&quot;,&quot;box_type&quot;:&quot;Infantry&quot;,&quot;box_nr&quot;:&quot;12&quot;,&quot;formation&quot;:&quot;TY: WWIII American Forces Support&quot;,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;Sup-12&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;Sup&quot;}">
+                    <label for="Sup-12boxTU182">
+                        <span class='platoonImageSpan'>
+                        <img src="img/TU-Infantry-MGs5-4.svg"><img src="img/TS-Infantry-RPG7.svg">                        </span>
+                                <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                Team Yankee: Militia Group            </b>
+            </span>
+            <span class="cardCode">TU182</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-5-3                </div>
+            </div>
+
+    </span>
+        </div>
+                        </label>
+                    <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                            </div>
+                
+        </div></div>  </div>
+        </div>
+            <div class="header collapsible ">
+
+        <div class="formHeader">
+            <b>Formation Support: Recon</b>
+</div>
+        <div class="Points">
+            <div>
+            0 Point            </div>
+        </div>
+    </div>
+            <div class="Formation">
+        <div class="grid">
+                        
+            <div id='outer1box' teams="LAV-25" class='box'>
+                <b>LAV-25</b>
+                                    <div class="platoon American" id="TU152box">
+                                            <label for="TU152box1">
+                        <span class='platoonImageSpan'>
+                                            <button type="button" class="info-btn" data-codes="[&quot;TU152&quot;]">i</button>
+                                                                <img src="img/TU-LAV25.svg">
+                                            </span>
+                        </label>
+                                                <input 
+                            type="checkbox" 
+                             
+                            id="TU152box1" 
+                            name="TU152box" 
+                            platoonCheckbox
+                                                        value="TU152"
+                            data-platoonInfo="{&quot;platoon&quot;:&quot;TU152&quot;,&quot;title&quot;:&quot;WWIII American Forces: LAV Platoon&quot;,&quot;teams&quot;:&quot;LAV-25&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Recon&quot;,&quot;box_nr&quot;:false,&quot;formation&quot;:false,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;TU152box&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;BlackBox&quot;}">
+                        <label for="TU152box1">
+                                    <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                WWIII Americans: LAV Platoon            </b>
+            </span>
+            <span class="cardCode">TU152</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                            </label>
+                        <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                                    </div>
+                    </div></div>                
+            <div id='outer2box' teams="M3 Bradley" class='box'>
+                <b>M3 Bradley</b>
+                                    <div class="platoon American" id="TU171box">
+                                            <label for="TU171box1">
+                        <span class='platoonImageSpan'>
+                                            <button type="button" class="info-btn" data-codes="[&quot;TU171&quot;]">i</button>
+                                                                <img src="img/TU-M3Bradley.svg">
+                                            </span>
+                        </label>
+                                                <input 
+                            type="checkbox" 
+                             
+                            id="TU171box1" 
+                            name="TU171box" 
+                            platoonCheckbox
+                                                        value="TU171"
+                            data-platoonInfo="{&quot;platoon&quot;:&quot;TU171&quot;,&quot;title&quot;:&quot;WWIII American Forces: M3 Bradley Scout Section&quot;,&quot;teams&quot;:&quot;M3 Bradley&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Recon&quot;,&quot;box_nr&quot;:false,&quot;formation&quot;:false,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;TU171box&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;BlackBox&quot;}">
+                        <label for="TU171box1">
+                                    <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                WWIII Americans: M3 Bradley Scout Section            </b>
+            </span>
+            <span class="cardCode">TU171</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                            </label>
+                        <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                                    </div>
+                    </div></div>                
+            <div id='outer3box' teams="HMMWV-M2|HMMWV (Minigun)|HMMWV-MK19" class='box'>
+                <b>HMMWV-M2, HMMWV (Minigun), HMMWV-MK19</b>
+                                    <div class="platoon American" id="TU167box">
+                                            <label for="TU167box1">
+                        <span class='platoonImageSpan'>
+                                            <button type="button" class="info-btn" data-codes="[&quot;TU167&quot;]">i</button>
+                                                                <img src="img/TU-HMMWV.svg">
+                                            <img src="img/TU-HMMWV.svg">
+                                            <img src="img/TU-HMMWV.svg">
+                                            </span>
+                        </label>
+                                                <input 
+                            type="checkbox" 
+                             
+                            id="TU167box1" 
+                            name="TU167box" 
+                            platoonCheckbox
+                                                        value="TU167"
+                            data-platoonInfo="{&quot;platoon&quot;:&quot;TU167&quot;,&quot;title&quot;:&quot;WWIII American Forces: Light Attack Platoon&quot;,&quot;teams&quot;:&quot;HMMWV-M2|HMMWV (Minigun)|HMMWV-MK19&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Recon&quot;,&quot;box_nr&quot;:false,&quot;formation&quot;:false,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;TU167box&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;BlackBox&quot;}">
+                        <label for="TU167box1">
+                                    <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                WWIII Americans: Light Attack Platoon            </b>
+            </span>
+            <span class="cardCode">TU167</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                            </label>
+                        <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                                    </div>
+                    </div></div>                
+            <div id='outer4box' teams="HMMWV-M2|HMMWV-MK19|HMMWV-TOW-2" class='box'>
+                <b>HMMWV-M2, HMMWV-MK19, HMMWV-TOW-2</b>
+                                    <div class="platoon American" id="TU129abox">
+                                            <label for="TU129abox1">
+                        <span class='platoonImageSpan'>
+                                            <button type="button" class="info-btn" data-codes="[&quot;TU129a&quot;]">i</button>
+                                                                <img src="img/TU-HMMWV.svg">
+                                            <img src="img/TU-HMMWV.svg">
+                                            <img src="img/TU-HMMWV.svg">
+                                            </span>
+                        </label>
+                                                <input 
+                            type="checkbox" 
+                             
+                            id="TU129abox1" 
+                            name="TU129abox" 
+                            platoonCheckbox
+                                                        value="TU129a"
+                            data-platoonInfo="{&quot;platoon&quot;:&quot;TU129a&quot;,&quot;title&quot;:&quot;WWIII American Forces: HMMWV Scout Section&quot;,&quot;teams&quot;:&quot;HMMWV-M2|HMMWV-MK19|HMMWV-TOW-2&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Recon&quot;,&quot;box_nr&quot;:false,&quot;formation&quot;:false,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;TU129abox&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;BlackBox&quot;}">
+                        <label for="TU129abox1">
+                                    <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                WWIII Americans: HMMWV Scout Section            </b>
+            </span>
+            <span class="cardCode">TU129a</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                            </label>
+                        <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                                    </div>
+                    </div></div>                
+            <div id='outer5box' teams="M113 Scout|M901 ITV (TOW-2)" class='box'>
+                <b>M113 Scout, M901 ITV (TOW-2)</b>
+                                    <div class="platoon American" id="TU113abox">
+                                            <label for="TU113abox1">
+                        <span class='platoonImageSpan'>
+                                            <button type="button" class="info-btn" data-codes="[&quot;TU113a&quot;]">i</button>
+                                                                <img src="img/TG-M113.svg">
+                                            <img src="img/TU-M901.svg">
+                                            </span>
+                        </label>
+                                                <input 
+                            type="checkbox" 
+                             
+                            id="TU113abox1" 
+                            name="TU113abox" 
+                            platoonCheckbox
+                                                        value="TU113a"
+                            data-platoonInfo="{&quot;platoon&quot;:&quot;TU113a&quot;,&quot;title&quot;:&quot;WWIII American Forces: M113 Scout Section&quot;,&quot;teams&quot;:&quot;M113 Scout|M901 ITV (TOW-2)&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Recon&quot;,&quot;box_nr&quot;:false,&quot;formation&quot;:false,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;TU113abox&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;BlackBox&quot;}">
+                        <label for="TU113abox1">
+                                    <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                WWIII Americans: M113 Scout Section            </b>
+            </span>
+            <span class="cardCode">TU113a</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                            </label>
+                        <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                                    </div>
+                    </div></div>  </div>
+        </div>
+            <div class="header collapsible ">
+
+        <div class="formHeader">
+            <b>Formation Support: Infantry</b>
+</div>
+        <div class="Points">
+            <div>
+            0 Point            </div>
+        </div>
+    </div>
+            <div class="Formation">
+        <div class="grid">
+                        
+            <div id='outer6box' teams="M249 SAW team with M72 LAW anti-tank|M47 Dragon missile team|M2 Bradley" class='box'>
+                <b>M249 SAW w M72 LAW, M47 Dragon missile, M2 Bradley</b>
+                                    <div class="platoon American" id="TU204box">
+                                            <label for="TU204box1">
+                        <span class='platoonImageSpan'>
+                                            <button type="button" class="info-btn" data-codes="[&quot;TU204&quot;]">i</button>
+                                                                <img src="img/TU-Infantry-MGs5-4.svg">
+                                            <img src="img/TU-Infantry-Dragon.svg">
+                                            <img src="img/TU-M2Bradley.svg">
+                                            </span>
+                        </label>
+                                                <input 
+                            type="checkbox" 
+                             
+                            id="TU204box1" 
+                            name="TU204box" 
+                            platoonCheckbox
+                                                        value="TU204"
+                            data-platoonInfo="{&quot;platoon&quot;:&quot;TU204&quot;,&quot;title&quot;:&quot;WWIII American Forces: M2 Bradley Mech Platoon&quot;,&quot;teams&quot;:&quot;M249 SAW team with M72 LAW anti-tank|M47 Dragon missile team|M2 Bradley&quot;,&quot;unitType&quot;:&quot;Infantry&quot;,&quot;box_type&quot;:&quot;Infantry&quot;,&quot;box_nr&quot;:false,&quot;formation&quot;:false,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;TU204box&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;BlackBox&quot;}">
+                        <label for="TU204box1">
+                                    <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                WWIII Americans: M2 Bradley Mech Platoon            </b>
+            </span>
+            <span class="cardCode">TU204</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                            </label>
+                        <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                                    </div>
+                    </div></div>                
+            <div id='outer7box' teams="M249 SAW team with M72 LAW anti-tank|M60 GPMG team|M47 Dragon missile team|HMMWV" class='box'>
+                <b>M249 SAW w M72 LAW, M60 GPMG, M47 Dragon missile, HMMWV</b>
+                                    <div class="platoon American" id="TU164box">
+                                            <label for="TU164box1">
+                        <span class='platoonImageSpan'>
+                                            <button type="button" class="info-btn" data-codes="[&quot;TU164&quot;]">i</button>
+                                                                <img src="img/TU-Infantry-MGs5-4.svg">
+                                            <img src="img/TU-Infantry-MGs5-4.svg">
+                                            <img src="img/TU-Infantry-Dragon.svg">
+                                            <img src="img/TU-HMMWV.svg">
+                                            </span>
+                        </label>
+                                                <input 
+                            type="checkbox" 
+                             
+                            id="TU164box1" 
+                            name="TU164box" 
+                            platoonCheckbox
+                                                        value="TU164"
+                            data-platoonInfo="{&quot;platoon&quot;:&quot;TU164&quot;,&quot;title&quot;:&quot;WWIII American Forces: Light Motor Infantry Platoon&quot;,&quot;teams&quot;:&quot;M249 SAW team with M72 LAW anti-tank|M60 GPMG team|M47 Dragon missile team|HMMWV&quot;,&quot;unitType&quot;:&quot;Infantry&quot;,&quot;box_type&quot;:&quot;Infantry&quot;,&quot;box_nr&quot;:false,&quot;formation&quot;:false,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;TU164box&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;BlackBox&quot;}">
+                        <label for="TU164box1">
+                                    <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                WWIII Americans: Light Motor Infantry Platoon            </b>
+            </span>
+            <span class="cardCode">TU164</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                            </label>
+                        <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                                    </div>
+                    </div></div>                
+            <div id='outer8box' teams="M249 SAW team with M72 LAW anti-tank|AAVP7" class='box'>
+                <b>M249 SAW w M72 LAW, AAVP7</b>
+                                    <div class="platoon American" id="TU146box">
+                                            <label for="TU146box1">
+                        <span class='platoonImageSpan'>
+                                            <button type="button" class="info-btn" data-codes="[&quot;TU146&quot;]">i</button>
+                                                                <img src="img/TU-Infantry-MGs5-4.svg">
+                                            <img src="img/TU-AAVP7.svg">
+                                            </span>
+                        </label>
+                                                <input 
+                            type="checkbox" 
+                             
+                            id="TU146box1" 
+                            name="TU146box" 
+                            platoonCheckbox
+                                                        value="TU146"
+                            data-platoonInfo="{&quot;platoon&quot;:&quot;TU146&quot;,&quot;title&quot;:&quot;WWIII American Forces: Rifle Platoon&quot;,&quot;teams&quot;:&quot;M249 SAW team with M72 LAW anti-tank|AAVP7&quot;,&quot;unitType&quot;:&quot;Infantry&quot;,&quot;box_type&quot;:&quot;Infantry&quot;,&quot;box_nr&quot;:false,&quot;formation&quot;:false,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;TU146box&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;BlackBox&quot;}">
+                        <label for="TU146box1">
+                                    <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                WWIII Americans: Rifle Platoon            </b>
+            </span>
+            <span class="cardCode">TU146</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                            </label>
+                        <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                                    </div>
+                    </div></div>                
+            <div id='outer9box' teams="M249 SAW team with M72 LAW anti-tank|M47 Dragon missile team|UH-1 Huey" class='box'>
+                <b>M249 SAW w M72 LAW, M47 Dragon missile, UH-1 Huey</b>
+                                    <div class="platoon American" id="TU122box">
+                                            <label for="TU122box1">
+                        <span class='platoonImageSpan'>
+                                            <button type="button" class="info-btn" data-codes="[&quot;TU122&quot;]">i</button>
+                                                                <img src="img/TU-Infantry-MGs5-4.svg">
+                                            <img src="img/TU-Infantry-Dragon.svg">
+                                            <img src="img/TG-UH1.svg">
+                                            </span>
+                        </label>
+                                                <input 
+                            type="checkbox" 
+                             
+                            id="TU122box1" 
+                            name="TU122box" 
+                            platoonCheckbox
+                                                        value="TU122"
+                            data-platoonInfo="{&quot;platoon&quot;:&quot;TU122&quot;,&quot;title&quot;:&quot;WWIII American Forces: Uh-1 Huey Rifle Platoon&quot;,&quot;teams&quot;:&quot;M249 SAW team with M72 LAW anti-tank|M47 Dragon missile team|UH-1 Huey&quot;,&quot;unitType&quot;:&quot;Infantry&quot;,&quot;box_type&quot;:&quot;Infantry&quot;,&quot;box_nr&quot;:false,&quot;formation&quot;:false,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;TU122box&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;BlackBox&quot;}">
+                        <label for="TU122box1">
+                                    <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                WWIII Americans: Uh-1 Huey Rifle Platoon            </b>
+            </span>
+            <span class="cardCode">TU122</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                            </label>
+                        <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                                    </div>
+                    </div></div>  </div>
+        </div>
+            <div class="header collapsible ">
+
+        <div class="formHeader">
+            <b>Formation Support: Armour</b>
+</div>
+        <div class="Points">
+            <div>
+            0 Point            </div>
+        </div>
+    </div>
+            <div class="Formation">
+        <div class="grid">
+                        
+            <div id='outer10box' teams="M1A1HC Abrams" class='box'>
+                <b>M1A1HC Abrams</b>
+                                    <div class="platoon American" id="TU202zbox">
+                                            <label for="TU202zbox1">
+                        <span class='platoonImageSpan'>
+                                            <button type="button" class="info-btn" data-codes="[&quot;TU202z&quot;]">i</button>
+                                                                <img src="img/TU-M1A1-Abrams.svg">
+                                            </span>
+                        </label>
+                                                <input 
+                            type="checkbox" 
+                             
+                            id="TU202zbox1" 
+                            name="TU202zbox" 
+                            platoonCheckbox
+                                                        value="TU202z"
+                            data-platoonInfo="{&quot;platoon&quot;:&quot;TU202z&quot;,&quot;title&quot;:&quot;WWIII American Forces: M1A1HC Abrams Tank Platoon&quot;,&quot;teams&quot;:&quot;M1A1HC Abrams&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Armour&quot;,&quot;box_nr&quot;:false,&quot;formation&quot;:false,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;TU202zbox&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;BlackBox&quot;}">
+                        <label for="TU202zbox1">
+                                    <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                WWIII Americans: M1A1HC Abrams Tank Platoon            </b>
+            </span>
+            <span class="cardCode">TU202z</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                            </label>
+                        <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                                    </div>
+                    </div></div>                
+            <div id='outer11box' teams="M48" class='box'>
+                <b>M48</b>
+                                    <div class="platoon American" id="TU192box">
+                                            <label for="TU192box1">
+                        <span class='platoonImageSpan'>
+                                            <button type="button" class="info-btn" data-codes="[&quot;TU192&quot;]">i</button>
+                                                                <img src="img/TU-M48-P.svg">
+                                            </span>
+                        </label>
+                                                <input 
+                            type="checkbox" 
+                             
+                            id="TU192box1" 
+                            name="TU192box" 
+                            platoonCheckbox
+                                                        value="TU192"
+                            data-platoonInfo="{&quot;platoon&quot;:&quot;TU192&quot;,&quot;title&quot;:&quot;WWIII American Forces: M48 Patton Tank Platoon&quot;,&quot;teams&quot;:&quot;M48&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Armour&quot;,&quot;box_nr&quot;:false,&quot;formation&quot;:false,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;TU192box&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;BlackBox&quot;}">
+                        <label for="TU192box1">
+                                    <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                WWIII Americans: M48 Patton Tank Platoon            </b>
+            </span>
+            <span class="cardCode">TU192</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-5-3                </div>
+            </div>
+
+    </span>
+        </div>
+                            </label>
+                        <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                                    </div>
+                    </div></div>                
+            <div id='outer12box' teams="M1A1 Abrams" class='box'>
+                <b>M1A1 Abrams</b>
+                                    <div class="platoon American" id="TU202box">
+                                            <label for="TU202box1">
+                        <span class='platoonImageSpan'>
+                                            <button type="button" class="info-btn" data-codes="[&quot;TU202&quot;]">i</button>
+                                                                <img src="img/TU-M1A1-Abrams.svg">
+                                            </span>
+                        </label>
+                                                <input 
+                            type="checkbox" 
+                             
+                            id="TU202box1" 
+                            name="TU202box" 
+                            platoonCheckbox
+                                                        value="TU202"
+                            data-platoonInfo="{&quot;platoon&quot;:&quot;TU202&quot;,&quot;title&quot;:&quot;WWIII American Forces: M1A1 Abrams Tank Platoon&quot;,&quot;teams&quot;:&quot;M1A1 Abrams&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Armour&quot;,&quot;box_nr&quot;:false,&quot;formation&quot;:false,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;TU202box&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;BlackBox&quot;}">
+                        <label for="TU202box1">
+                                    <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                WWIII Americans: M1A1 Abrams Tank Platoon            </b>
+            </span>
+            <span class="cardCode">TU202</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                            </label>
+                        <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                                    </div>
+                    </div></div>                
+            <div id='outer13box' teams="RDF/LT" class='box'>
+                <b>RDF/LT</b>
+                                    <div class="platoon American" id="TU162box">
+                                            <label for="TU162box1">
+                        <span class='platoonImageSpan'>
+                                            <button type="button" class="info-btn" data-codes="[&quot;TU162&quot;]">i</button>
+                                                                <img src="img/TU-RDFLT.svg">
+                                            </span>
+                        </label>
+                                                <input 
+                            type="checkbox" 
+                             
+                            id="TU162box1" 
+                            name="TU162box" 
+                            platoonCheckbox
+                                                        value="TU162"
+                            data-platoonInfo="{&quot;platoon&quot;:&quot;TU162&quot;,&quot;title&quot;:&quot;WWIII American Forces: RDF\/LT Assault Gun Platoon&quot;,&quot;teams&quot;:&quot;RDF\/LT&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Armour&quot;,&quot;box_nr&quot;:false,&quot;formation&quot;:false,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;TU162box&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;BlackBox&quot;}">
+                        <label for="TU162box1">
+                                    <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                WWIII Americans: RDF/LT Assault Gun Platoon            </b>
+            </span>
+            <span class="cardCode">TU162</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                            </label>
+                        <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                                    </div>
+                    </div></div>                
+            <div id='outer14box' teams="M1 Abrams" class='box'>
+                <b>M1 Abrams</b>
+                                    <div class="platoon American" id="TU102abox">
+                                            <label for="TU102abox1">
+                        <span class='platoonImageSpan'>
+                                            <button type="button" class="info-btn" data-codes="[&quot;TU102a&quot;]">i</button>
+                                                                <img src="img/TU-M1-Abrams.svg">
+                                            </span>
+                        </label>
+                                                <input 
+                            type="checkbox" 
+                             
+                            id="TU102abox1" 
+                            name="TU102abox" 
+                            platoonCheckbox
+                                                        value="TU102a"
+                            data-platoonInfo="{&quot;platoon&quot;:&quot;TU102a&quot;,&quot;title&quot;:&quot;WWIII American Forces: M1 Abrams Tank Platoon&quot;,&quot;teams&quot;:&quot;M1 Abrams&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Armour&quot;,&quot;box_nr&quot;:false,&quot;formation&quot;:false,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;TU102abox&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;BlackBox&quot;}">
+                        <label for="TU102abox1">
+                                    <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                WWIII Americans: M1 Abrams Tank Platoon            </b>
+            </span>
+            <span class="cardCode">TU102a</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                            </label>
+                        <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                                    </div>
+                    </div></div>                
+            <div id='outer15box' teams="M60 Patton (acc)" class='box'>
+                <b>M60 Patton (acc)</b>
+                                    <div class="platoon">
+                                            <label for="TU142abox1">
+                        <span class='platoonImageSpan'>
+                                            <button type="button" class="info-btn" data-codes="[&quot;TU142a&quot;,&quot;TU142&quot;]">i</button>
+                                                                <img src="img/TU-Patton.svg">
+                                            </span>
+                        </label>
+                                                    </div>
+                                                    <div class="platoon American" id="TU142abox">
+                                                <input 
+                            type="checkbox" 
+                             
+                            id="TU142abox1" 
+                            name="TU142abox" 
+                            platoonCheckbox
+                                                        value="TU142a"
+                            data-platoonInfo="{&quot;platoon&quot;:&quot;TU142a&quot;,&quot;title&quot;:&quot;WWIII American Forces: M60 Patton Tank Platoon (ERA)&quot;,&quot;teams&quot;:&quot;M60 Patton (acc)&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Armour&quot;,&quot;box_nr&quot;:false,&quot;formation&quot;:false,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;TU142abox&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;BlackBox&quot;}">
+                        <label for="TU142abox1">
+                                    <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                WWIII Americans: M60 Patton Tank Platoon (ERA)            </b>
+            </span>
+            <span class="cardCode">TU142a</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                            </label>
+                        <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                                    </div>
+                    </div>                            <div class="platoon American" id="TU142box">
+                                                <input 
+                            type="checkbox" 
+                             
+                            id="TU142box1" 
+                            name="TU142box" 
+                            platoonCheckbox
+                                                        value="TU142"
+                            data-platoonInfo="{&quot;platoon&quot;:&quot;TU142&quot;,&quot;title&quot;:&quot;WWIII American Forces: M60 Patton Tank Platoon&quot;,&quot;teams&quot;:&quot;M60 Patton (acc)&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Armour&quot;,&quot;box_nr&quot;:false,&quot;formation&quot;:false,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;TU142box&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;BlackBox&quot;}">
+                        <label for="TU142box1">
+                                    <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                WWIII Americans: M60 Patton Tank Platoon            </b>
+            </span>
+            <span class="cardCode">TU142</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    3-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                            </label>
+                        <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                                    </div>
+                    </div></div>                
+            <div id='outer16box' teams="M60 Patton" class='box'>
+                <b>M60 Patton</b>
+                                    <div class="platoon American" id="TU132box">
+                                            <label for="TU132box1">
+                        <span class='platoonImageSpan'>
+                                            <button type="button" class="info-btn" data-codes="[&quot;TU132&quot;]">i</button>
+                                                                <img src="img/TU-Patton.svg">
+                                            </span>
+                        </label>
+                                                <input 
+                            type="checkbox" 
+                             
+                            id="TU132box1" 
+                            name="TU132box" 
+                            platoonCheckbox
+                                                        value="TU132"
+                            data-platoonInfo="{&quot;platoon&quot;:&quot;TU132&quot;,&quot;title&quot;:&quot;WWIII American Forces: M60 Patton Tank Platoon&quot;,&quot;teams&quot;:&quot;M60 Patton&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Armour&quot;,&quot;box_nr&quot;:false,&quot;formation&quot;:false,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;TU132box&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;BlackBox&quot;}">
+                        <label for="TU132box1">
+                                    <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                WWIII Americans: M60 Patton Tank Platoon            </b>
+            </span>
+            <span class="cardCode">TU132</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-4-4                </div>
+            </div>
+
+    </span>
+        </div>
+                            </label>
+                        <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                                    </div>
+                    </div></div>  </div>
+        </div>
+            <div class="header collapsible ">
+
+        <div class="formHeader">
+            <b>Formation Support: Anti-Tank</b>
+</div>
+        <div class="Points">
+            <div>
+            0 Point            </div>
+        </div>
+    </div>
+            <div class="Formation">
+        <div class="grid">
+                        
+            <div id='outer17box' teams="HMMWV-TOW" class='box'>
+                <b>HMMWV-TOW</b>
+                                    <div class="platoon American" id="TU168box">
+                                            <label for="TU168box1">
+                        <span class='platoonImageSpan'>
+                                            <button type="button" class="info-btn" data-codes="[&quot;TU168&quot;]">i</button>
+                                                                <img src="img/TU-HMMWV.svg">
+                                            </span>
+                        </label>
+                                                <input 
+                            type="checkbox" 
+                             
+                            id="TU168box1" 
+                            name="TU168box" 
+                            platoonCheckbox
+                                                        value="TU168"
+                            data-platoonInfo="{&quot;platoon&quot;:&quot;TU168&quot;,&quot;title&quot;:&quot;WWIII American Forces: HMMWV Fire Support Platoon&quot;,&quot;teams&quot;:&quot;HMMWV-TOW&quot;,&quot;unitType&quot;:&quot;Tank&quot;,&quot;box_type&quot;:&quot;Anti-Tank&quot;,&quot;box_nr&quot;:false,&quot;formation&quot;:false,&quot;nation&quot;:&quot;American&quot;,&quot;forceNation&quot;:&quot;American&quot;,&quot;book&quot;:&quot;WWIII American Forces&quot;,&quot;boxPositionID&quot;:&quot;TU168box&quot;,&quot;formCard&quot;:false,&quot;cardNr&quot;:false,&quot;dynamic&quot;:false,&quot;pd&quot;:&quot;TY&quot;,&quot;currentFormation&quot;:&quot;BlackBox&quot;}">
+                        <label for="TU168box1">
+                                    <div class="title">
+            <span class="insignia nation"><img src='img/American.svg'></span>
+            <span class="titleGrid">
+            <b>
+                WWIII Americans: HMMWV Fire Support Platoon            </b>
+            </span>
+            <span class="cardCode">TU168</span>
+            <span>
+            <div class='MSI'>
+                <div>
+                    4-3-4                </div>
+            </div>
+
+    </span>
+        </div>
+                            </label>
+                        <div class="selectedPlatoon " currentNrOfTeams="" lastPrice="" >
+                                                    </div>
+                    </div></div>  </div>
+        </div>
+        
+<label for="customList">
+              <input 
+              type="checkbox" 
+              name="customList" 
+              id="customList" 
+              value="true" 
+                            onchange='this.form.submit();'
+              >Custom list (Not adhering to the Black box rules)
+          </label> 
+</div>
+<!-- Info Overlay -->
+<div id="infoOverlay" class="hidden">
+    <div id="infoContent">
+        <button type="button"  id="closeOverlay">Close</button>
+        <table id="platoonDetails"></table>
+    </div>
+</div>
+</form>
+</body>
+</html>

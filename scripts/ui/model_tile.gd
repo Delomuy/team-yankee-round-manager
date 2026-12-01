@@ -17,6 +17,8 @@ var drag_payload: Dictionary = {}
 var _color: Color = Color(0.3, 0.3, 0.3)
 var _letter: String = "I"
 var _mark: int = Mark.NONE
+static var _skip_release: bool = false   # the release that ends a double-click is not a click (static: the panel
+                                         # rebuilds its tiles after every click, so the release reaches a new tile)
 var _shots_row: HBoxContainer
 var _shots_lbl: Label
 
@@ -69,7 +71,7 @@ func setup(u: UnitInstance, m: TeamState, color: Color) -> ModelTile:
 	var code_lbl: Label = UIUtil.bold_label(m.code, 14, UIUtil.INK)
 	code_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	v.add_child(code_lbl)
-	var name_lbl: Label = UIUtil.label(m.kind, UIUtil.INK)
+	var name_lbl: Label = UIUtil.label(m.shown_kind(), UIUtil.INK)
 	name_lbl.add_theme_font_size_override("font_size", 10)
 	name_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	name_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -102,10 +104,10 @@ func setup(u: UnitInstance, m: TeamState, color: Color) -> ModelTile:
 	for wi in m.weapons:
 		if int(wi) < u.data.weapons.size():
 			names.append(u.data.weapons[int(wi)].weapon_name)
-	var lines: PackedStringArray = ["%s  %s" % [m.code, m.kind], u.label]
+	var lines: PackedStringArray = ["%s  %s" % [m.code, m.shown_kind()], u.label]
 	lines.append(Lang.t("To hit this model: %s  (Is Hit On)") % TYRules.needed_text(u.data.is_hit_on))
 	if u.uses_armour():
-		lines.append(Lang.t("Armour: front %d / side %d / top %d") % [u.armour("front"), u.armour("side"), u.armour("top")])
+		lines.append(Lang.t("Armour: front %d / side %d / top %d") % [u.armour("front", m), u.armour("side", m), u.armour("top", m)])
 	else:
 		lines.append(Lang.t("Save: %s") % TYRules.needed_text(u.save_value()))
 	if m.status != TeamState.Status.OK:
@@ -156,11 +158,32 @@ func _restyle() -> void:
 	add_theme_stylebox_override("panel", AppTheme.box(fill, MARK_COLORS[_mark] if marked else _color, 4 if marked else 2, 8, 4, 3))
 
 
+## A click (on release) emits `clicked`. A double-click shows the unit's card (user request 2026-11-21) and emits
+## `clicked` once more, so the first click of the pair is undone (choosing a shooter / target is a toggle); the
+## release that ends the double-click is ignored.
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		var mb: InputEventMouseButton = event
-		if mb.button_index == MOUSE_BUTTON_LEFT and not mb.pressed:
+		if mb.button_index != MOUSE_BUTTON_LEFT:
+			return
+		if mb.pressed and mb.double_click:
+			_skip_release = true
+			accept_event()
+			show_card()
 			clicked.emit(model)
+		elif mb.pressed:
+			_skip_release = false                # the window may have taken that release: a new press starts afresh
+		else:
+			if _skip_release:
+				_skip_release = false
+				return
+			clicked.emit(model)
+
+
+## The card of this model's unit in a window (on the tile's window: the tile itself may be rebuilt at once).
+func show_card() -> void:
+	if unit != null and is_inside_tree():
+		CardView.popup(unit.data, get_window())
 
 
 ## The whole tile follows the mouse.

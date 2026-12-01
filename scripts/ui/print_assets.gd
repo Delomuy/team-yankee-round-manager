@@ -223,6 +223,37 @@ static func emblem_icon(nation: String, px: int) -> Texture2D:
 	return tex
 
 
+## The HQ emblem (white laurel + "HQ" on transparent), shown right of the name on HQ cards (UnitData.is_hq), with
+## the nation's emblem on the left: card tiles, the card window and printed cards. File assets/hq_emblem.png
+## (user://assets first, like the other pictures). Null when missing.
+static func hq_emblem() -> Texture2D:
+	for d: String in _dirs():
+		var p: String = _find_image(d.path_join("hq_emblem"))
+		if p != "":
+			return _texture(p)
+	return null
+
+
+## The HQ emblem shrunk to at most `px` pixels, or null. Cached per size.
+static func hq_icon(px: int) -> Texture2D:
+	var key: String = "hq_icon|%d" % px
+	if _cache.has(key):
+		return _cache[key]
+	var tex: Texture2D = null
+	var full: Texture2D = hq_emblem()
+	if full != null:
+		var img: Image = full.get_image()
+		if img != null and not img.is_empty():
+			if img.is_compressed():
+				img.decompress()
+			var k: float = float(px) / float(maxi(img.get_width(), img.get_height()))
+			if k < 1.0:
+				img.resize(maxi(int(img.get_width() * k), 1), maxi(int(img.get_height() * k), 1), Image.INTERPOLATE_LANCZOS)
+			tex = ImageTexture.create_from_image(img)
+	_cache[key] = tex
+	return tex
+
+
 ## The emblem printed on a card: its own choice if that emblem still exists, else the nation's default.
 static func emblem_for(u: UnitData) -> String:
 	var own: String = card_choice(String(u.id))

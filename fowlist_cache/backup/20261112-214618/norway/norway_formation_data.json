@@ -1,0 +1,208 @@
+{
+  "_help": [
+    "One file per nation: data/<prefix>/<prefix>_formation_data.json, in the nation's folder next to its unit file (us, ussr, wgermany ...).",
+    "nation: exactly the nation name used in the unit file (American, Soviet, WestGerman, British ...).",
+    "formations: one entry per formation.",
+    "Formations can be made and changed in the program (main menu > Formations), which rewrites this file.",
+    "  id: any unique text (used inside saved armies). name: shown in the army editor. hq: card id of the HQ unit.",
+    "  division: the division the formation belongs to (e.g. 228th Guards); optional.",
+    "  slots: the boxes of the formation diagram, in order. Each slot holds ONE unit.",
+    "    id: unique inside the formation (used by 'exclusive'). group: the small heading of the box (Infantry, Armour, Red Banner ...).",
+    "    compulsory: true = black box (must be filled to field the formation), false = grey box (optional).",
+    "    units: the card ids that may fill the slot. Several ids = the OR choices of the diagram (pick one).",
+    "    A unit that can be taken three times is three slots (see company_1 .. company_3).",
+    "  exclusive: lists of slot ids of which only ONE may be filled, e.g. [[\"recon\", \"anti_tank\"]] = recon OR anti-tank.",
+    "Units inside a formation do not count towards the unit limits of the army; the slots are the limit.",
+    "Fields starting with _ are ignored."
+  ],
+  "nation": "Norwegian",
+  "formations": [
+    {
+      "id": "norway_tno101",
+      "name": "Leopard 1 Tank Squadron",
+      "division": "",
+      "hq": "TNO101",
+      "slots": [
+        {
+          "id": "armour_2",
+          "group": "Armour",
+          "compulsory": true,
+          "units": [
+            "TNO102"
+          ]
+        },
+        {
+          "id": "armour_3",
+          "group": "Armour",
+          "compulsory": true,
+          "units": [
+            "TNO102"
+          ]
+        },
+        {
+          "id": "armour_4",
+          "group": "Armour",
+          "compulsory": false,
+          "units": [
+            "TNO102"
+          ]
+        },
+        {
+          "id": "infantry_5",
+          "group": "Infantry",
+          "compulsory": false,
+          "units": [
+            "TNO106"
+          ]
+        },
+        {
+          "id": "anti_tank_6",
+          "group": "Anti-Tank",
+          "compulsory": false,
+          "units": [
+            "TNO111"
+          ]
+        },
+        {
+          "id": "artillery_7",
+          "group": "Artillery",
+          "compulsory": false,
+          "units": [
+            "TNO110"
+          ]
+        }
+      ],
+      "exclusive": [],
+      "_source": "fowlist.com (tools/fetch_fowlist.py)",
+      "_fowlist": {
+        "code": "TNO101",
+        "book": "Nordic: Norwegian Forces"
+      }
+    },
+    {
+      "id": "norway_tno103",
+      "name": "M48A5 Tank Squadron HQ",
+      "division": "",
+      "hq": "TNO103",
+      "slots": [
+        {
+          "id": "armour_2",
+          "group": "Armour",
+          "compulsory": true,
+          "units": [
+            "TNO104"
+          ]
+        },
+        {
+          "id": "armour_3",
+          "group": "Armour",
+          "compulsory": true,
+          "units": [
+            "TNO104"
+          ]
+        },
+        {
+          "id": "armour_4",
+          "group": "Armour",
+          "compulsory": false,
+          "units": [
+            "TNO104"
+          ]
+        },
+        {
+          "id": "infantry_5",
+          "group": "Infantry",
+          "compulsory": false,
+          "units": [
+            "TNO106"
+          ]
+        },
+        {
+          "id": "anti_tank_6",
+          "group": "Anti-Tank",
+          "compulsory": false,
+          "units": [
+            "TNO111"
+          ]
+        },
+        {
+          "id": "artillery_7",
+          "group": "Artillery",
+          "compulsory": false,
+          "units": [
+            "TNO110"
+          ]
+        }
+      ],
+      "exclusive": [],
+      "_source": "fowlist.com (tools/fetch_fowlist.py)",
+      "_fowlist": {
+        "code": "TNO103",
+        "book": "Nordic: Norwegian Forces"
+      }
+    },
+    {
+      "id": "norway_tno105",
+      "name": "M113 Storm Squadron",
+      "division": "",
+      "hq": "TNO105",
+      "slots": [
+        {
+          "id": "infantry_2",
+          "group": "Infantry",
+          "compulsory": true,
+          "units": [
+            "TNO106"
+          ]
+        },
+        {
+          "id": "infantry_3",
+          "group": "Infantry",
+          "compulsory": true,
+          "units": [
+            "TNO106"
+          ]
+        },
+        {
+          "id": "infantry_4",
+          "group": "Infantry",
+          "compulsory": false,
+          "units": [
+            "TNO106"
+          ]
+        },
+        {
+          "id": "anti_tank_5",
+          "group": "Anti-Tank",
+          "compulsory": false,
+          "units": [
+            "TNO111"
+          ]
+        },
+        {
+          "id": "armour_6",
+          "group": "Armour",
+          "compulsory": false,
+          "units": [
+            "TNO102"
+          ]
+        },
+        {
+          "id": "artillery_7",
+          "group": "Artillery",
+          "compulsory": false,
+          "units": [
+            "TNO109",
+            "TNO110"
+          ]
+        }
+      ],
+      "exclusive": [],
+      "_source": "fowlist.com (tools/fetch_fowlist.py)",
+      "_fowlist": {
+        "code": "TNO105",
+        "book": "Nordic: Norwegian Forces"
+      }
+    }
+  ]
+}

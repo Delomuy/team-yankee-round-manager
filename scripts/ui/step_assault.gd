@@ -36,10 +36,9 @@ var _status: RichTextLabel
 
 
 func build() -> void:
-	add_child(UIUtil.heading(player_title("Assault Step")))
-	add_child(UIUtil.note("Only Infantry and Armoured Tanks may Assault (not after Dashing, not Unarmoured Tanks). Choose the assaulting "
+	add_child(step_top("Assault Step", Lang.t("Only Infantry and Armoured Tanks may Assault (not after Dashing, not Unarmoured Tanks). Choose the assaulting "
 			+ "models and the defending models, then work through the numbered buttons. After a successful Counterattack the roles "
-			+ "swap and you repeat steps 5-6."))
+			+ "swap and you repeat steps 5-6."), []))
 
 	var bar: HBoxContainer = UIUtil.hbox(8)
 	_att_btn = UIUtil.button("1. Assaulting models", _on_attackers_pressed)

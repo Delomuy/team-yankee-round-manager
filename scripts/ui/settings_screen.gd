@@ -1,15 +1,18 @@
 class_name SettingsScreen
 extends MarginContainer
-## The Settings section, in two boxes. Game options: typing in dice results by hand, no Morale, limit unit
-## quantities, use formations. Program settings: the language (Lang, one file per language in lang/) and the picture
-## shown on the start menu instead of the program name. Every change is saved at once (AppSettings).
+## The Settings section, in three boxes. Game options: typing in dice results by hand, no Morale, limit unit
+## quantities, use formations. Battle statistics: Past battles / Global statistics (BattleStatsDialog). Program settings: the language (Lang, one file per language in lang/), the window mode
+## (AppSettings.display_mode) and the picture shown on the start menu instead of the program name. Program folders:
+## ProgramFolders.rows (each folder opened in the file explorer). Every change is saved at once (AppSettings).
 ## "Hide HQ units" lives in the Cards section (CardBrowser).
 
 signal title_changed
+signal sections_changed                         # Hide the Battle and Test range sections was ticked / unticked
 
 var _lang_opt: OptionButton
 var _lang_codes: Array[String] = []
 var _lang_note: Label
+var _display_opt: OptionButton
 var _chk_manual: CheckBox
 var _chk_no_morale: CheckBox
 var _chk_formations: CheckBox
@@ -37,12 +40,19 @@ func _init() -> void:
 	game.add_child(UIUtil.note("When ticked, every roll the program makes (to hit, saves, armour, Firepower, Remount, Rally, "
 			+ "Cross Checks, tests, Range In ...) stops and asks for the results you rolled. The window says what the dice "
 			+ "are for and what they need. 'Roll for me' lets the program roll that batch."))
-	game.add_child(UIUtil.note("'Hide HQ units' is a tick box in the Cards section, above the cards."))
+	game.add_child(UIUtil.note("'Hide HQ units' is a tick box in Unit library > Cards, above the cards."))
 	_chk_no_morale = _ink(UIUtil.check("Don't use Morale", AppSettings.no_morale()))
 	_chk_no_morale.toggled.connect(_on_no_morale_toggled)
 	game.add_child(_chk_no_morale)
 	game.add_child(UIUtil.note("Play without Unit and Formation Morale checks. (Morale is not programmed yet, so for now "
 			+ "this is only remembered.)"))
+	var chk_alt: CheckBox = _ink(UIUtil.check("Alternating unit activations", AppSettings.alternate_activations()))
+	chk_alt.toggled.connect(func(on: bool) -> void: AppSettings.set_alternate_activations(on))
+	game.add_child(chk_alt)
+	game.add_child(UIUtil.note("Instead of whole turns, the players take turns choosing one unit (card), which plays all its "
+			+ "steps (Starting, Movement, Shooting, Artillery, Assault); then the next player chooses one of theirs. HQ "
+			+ "units act after every other unit of their army. A player whose units have all acted is passed over, and the "
+			+ "round ends when every unit has acted. Used by battles started after the change."))
 	_chk_limit = _ink(UIUtil.check("Limit unit quantities", AppSettings.limit_units()))
 	_chk_limit.toggled.connect(_on_limit_toggled)
 	game.add_child(_chk_limit)
@@ -86,6 +96,28 @@ func _init() -> void:
 	title.add_child(UIUtil.note("One file per language in the lang folder (lang/es.json ...): English text -> translation. "
 			+ "To add a language, copy lang/en.json, change its code and name and translate the texts; texts left out stay "
 			+ "in English. Card names, rules and other card data are not translated."))
+	var win_row: HBoxContainer = UIUtil.hbox(8)
+	win_row.add_child(UIUtil.label("Window:"))
+	_display_opt = OptionButton.new()
+	for m: Array in AppSettings.DISPLAY_MODES:
+		_display_opt.add_item(str(m[1]))
+		if m[0] == AppSettings.display_mode():
+			_display_opt.select(_display_opt.item_count - 1)
+	_display_opt.item_selected.connect(func(i: int) -> void:
+		AppSettings.set_display_mode(str(AppSettings.DISPLAY_MODES[i][0])))
+	win_row.add_child(UIUtil.narrow(_display_opt, 300))
+	title.add_child(win_row)
+	title.add_child(UIUtil.note("Windowed: a normal window you can move and resize. Fullscreen windowed: the whole screen "
+			+ "without borders, quick to switch to other programs. Fullscreen (exclusive): the program takes the screen over. "
+			+ "The choice is kept for the next start."))
+	var chk_hide: CheckBox = _ink(UIUtil.check("Hide the Battle and Test range sections", AppSettings.hide_battle()))
+	chk_hide.toggled.connect(func(on: bool) -> void:
+		AppSettings.set_hide_battle(on)
+		sections_changed.emit())
+	title.add_child(chk_hide)
+	title.add_child(UIUtil.note("For using the program only to look up cards and rules and to build armies: Battle and Test "
+			+ "range leave the start menu and the bar on top, and Armies has no 'Start battle' button. Untick it to get "
+			+ "them back (a battle already started is kept)."))
 	title.add_child(UIUtil.bold_label("Start menu title", 14, UIUtil.INK, HORIZONTAL_ALIGNMENT_LEFT))
 	title.add_child(UIUtil.note(tr("The start menu shows the name \"%s\". Choose a picture to show instead (PNG, JPG or WEBP).") % AppSettings.PROGRAM_NAME))
 	var row: HBoxContainer = UIUtil.hbox(8)
@@ -100,6 +132,25 @@ func _init() -> void:
 	_title_preview.custom_minimum_size = Vector2(360, 140)
 	title.add_child(_title_preview)
 	col.add_child(UIUtil.paper_frame(title, AppTheme.EDGE, 8, 12, 10, 2))
+
+	# ---- battle statistics (saved when a battle ends)
+	var stats: VBoxContainer = UIUtil.vbox(6)
+	stats.add_child(UIUtil.bold_label("Battle statistics", 16, UIUtil.INK, HORIZONTAL_ALIGNMENT_LEFT))
+	stats.add_child(UIUtil.note("Every battle is saved when it ends (the 'End battle' button, or when only one side is left): "
+			+ "the result, each side's losses, the dice and hits, the Best unit and the other awards. Look at a past battle "
+			+ "or at the statistics of every battle together."))
+	var stats_row: HBoxContainer = UIUtil.hbox(8)
+	stats_row.add_child(UIUtil.button("Past battles...", func() -> void: BattleStatsDialog.open(self).show_tab(BattleStatsDialog.TAB_PAST)))
+	stats_row.add_child(UIUtil.button("Global statistics...", func() -> void: BattleStatsDialog.open(self).show_tab(BattleStatsDialog.TAB_GLOBAL)))
+	stats.add_child(stats_row)
+	col.add_child(UIUtil.paper_frame(stats, AppTheme.EDGE, 8, 12, 10, 2))
+
+	# ---- the program's folders
+	var folders: VBoxContainer = UIUtil.vbox(6)
+	folders.add_child(UIUtil.bold_label("Program folders", 16, UIUtil.INK, HORIZONTAL_ALIGNMENT_LEFT))
+	folders.add_child(UIUtil.note("Where the program keeps its files. 'Open folder' shows one in the file explorer."))
+	folders.add_child(ProgramFolders.rows(760))
+	col.add_child(UIUtil.paper_frame(folders, AppTheme.EDGE, 8, 12, 10, 2))
 
 	var scroll: ScrollContainer = ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
