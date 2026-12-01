@@ -6,15 +6,15 @@
 /export/
 *.pck
 
-/card_images/
+/card_images/**
 !/card_images/README.txt
 
 
-/card_models/cammo/
-/card_models/infantry
-/card_models/models
-/card_models/sky
-/card_models/textures
+/card_models/cammo/**
+/card_models/infantry/**
+/card_models/models/**
+/card_models/sky/**
+/card_models/textures/**
 /card_models/index.json
 /card_models/models.json
 
