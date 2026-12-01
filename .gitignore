@@ -14,7 +14,7 @@
 
 /fowlist_cache/*
 
-
+/data/*
 
 # Rulebook, Quick Reference and Special Rules PDF: Battlefront's copyrighted material, kept on this computer only
 /relevant docs/*
