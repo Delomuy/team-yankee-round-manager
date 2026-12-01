@@ -2,5 +2,32 @@
 .godot/
 /android/
 
-# 3D card models (made by the Asset Explorer's export_models.py, ~1 MB each)
+# Exported builds of the program (Project > Export): share them as GitHub Releases, not in the code
+/export/
+*.pck
+
+/card_images/
+
 /card_models/
+
+/executables/
+
+/fowlist_cache/
+
+
+
+# Rulebook, Quick Reference and Special Rules PDF: Battlefront's copyrighted material, kept on this computer only
+/relevant docs/
+
+# Personal: the armies saved in the program (remove this line to share them with the repository)
+/saved_army/
+
+# Pages cached by tools/fetch_fowlist.py, its report and the backups it makes
+/fowlist_cache/
+
+# Python and system clutter
+__pycache__/
+*.pyc
+Thumbs.db
+desktop.ini
+.DS_Store
