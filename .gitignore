@@ -6,18 +6,18 @@
 /export/
 *.pck
 
-/card_images/
+/card_images/*
 
-/card_models/
+/card_models/*
 
-/executables/
+/executables/*
 
-/fowlist_cache/
+/fowlist_cache/*
 
 
 
 # Rulebook, Quick Reference and Special Rules PDF: Battlefront's copyrighted material, kept on this computer only
-/relevant docs/
+/relevant docs/*
 
 # Personal: the armies saved in the program (remove this line to share them with the repository)
 /saved_army/
