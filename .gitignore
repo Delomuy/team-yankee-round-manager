@@ -6,27 +6,27 @@
 /export/
 *.pck
 
-/card_images/*
+/card_images
 
-/card_models/*
+/card_models
 
-/executables/*
+/executables
 
-/fowlist_cache/*
+/fowlist_cache
 
-/data/*
+/data
 
 # Rulebook, Quick Reference and Special Rules PDF: Battlefront's copyrighted material, kept on this computer only
-/relevant docs/*
+/relevant docs
 
 # Personal: the armies saved in the program (remove this line to share them with the repository)
-/saved_army/
+/saved_army
 
 # Pages cached by tools/fetch_fowlist.py, its report and the backups it makes
-/fowlist_cache/
+/fowlist_cache
 
 # Python and system clutter
-__pycache__/
+__pycache__
 *.pyc
 Thumbs.db
 desktop.ini
