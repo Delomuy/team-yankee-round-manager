@@ -1,0 +1,253 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://csharp/ui/PaperPanel.cs" id="paper"]
+
+[sub_resource type="FontVariation" id="bold"]
+variation_embolden = 0.9
+
+[node name="TestSide" type="PanelContainer"]
+size_flags_horizontal = 3
+script = ExtResource("paper")
+Radius = 10
+Border = 2
+MarginH = 8
+MarginV = 6
+
+[node name="Body" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Top" type="HBoxContainer" parent="Body"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="PresetLabel" type="Label" parent="Body/Top"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Preset:"
+
+[node name="Preset" type="OptionButton" parent="Body/Top"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(190, 0)
+clip_text = true
+fit_to_longest_item = false
+
+[node name="CardLabel" type="Label" parent="Body/Top"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "or card id:"
+
+[node name="CardId" type="LineEdit" parent="Body/Top"]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "e.g. TU102"
+custom_minimum_size = Vector2(100, 0)
+
+[node name="CopyCard" type="Button" parent="Body/Top"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Copy card"
+
+[node name="Head" type="HBoxContainer" parent="Body"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="NameLabel" type="Label" parent="Body/Head"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Name"
+
+[node name="UnitName" type="LineEdit" parent="Body/Head"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="KindLabel" type="Label" parent="Body/Head"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Type"
+
+[node name="Kind" type="OptionButton" parent="Body/Head"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(170, 0)
+clip_text = true
+fit_to_longest_item = false
+
+[node name="Numbers" type="GridContainer" parent="Body"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 4
+columns = 6
+
+[node name="NumbersNote" type="Label" parent="Body"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+autowrap_mode = 3
+text = "Front / Side / Top = armour. Save, Assault, Counterattack 0 = none; Cross 0 = no check. Tactical, Terrain, Cross-country and Road are the move and dash distances in cm."
+
+[node name="RulesLabel" type="Label" parent="Body"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Special rules of the unit (comma separated):"
+
+[node name="Rules" type="LineEdit" parent="Body"]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "Thermal Imaging, Passengers 2, Scout, Observer, ERA ..."
+
+[node name="WeaponsTitle" type="Label" parent="Body"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 0
+text = "Weapons  (ROF 0 = cannot fire in that state; minimum range for missiles)"
+
+[node name="Weapons" type="GridContainer" parent="Body"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 3
+theme_override_constants/v_separation = 4
+columns = 9
+
+[node name="HeaderName" type="Label" parent="Body/Weapons"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.22, 0.12, 1)
+text = "Name"
+theme_override_font_sizes/font_size = 13
+
+[node name="HeaderRange" type="Label" parent="Body/Weapons"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.22, 0.12, 1)
+text = "Range"
+theme_override_font_sizes/font_size = 13
+
+[node name="HeaderMin" type="Label" parent="Body/Weapons"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.22, 0.12, 1)
+text = "Min"
+theme_override_font_sizes/font_size = 13
+
+[node name="HeaderROFH" type="Label" parent="Body/Weapons"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.22, 0.12, 1)
+text = "ROF H"
+theme_override_font_sizes/font_size = 13
+
+[node name="HeaderROFM" type="Label" parent="Body/Weapons"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.22, 0.12, 1)
+text = "ROF M"
+theme_override_font_sizes/font_size = 13
+
+[node name="HeaderAT" type="Label" parent="Body/Weapons"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.22, 0.12, 1)
+text = "AT"
+theme_override_font_sizes/font_size = 13
+
+[node name="HeaderFP" type="Label" parent="Body/Weapons"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.22, 0.12, 1)
+text = "FP"
+theme_override_font_sizes/font_size = 13
+
+[node name="HeaderFire" type="Label" parent="Body/Weapons"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.22, 0.12, 1)
+text = "Fire"
+theme_override_font_sizes/font_size = 13
+
+[node name="HeaderWeaponrules" type="Label" parent="Body/Weapons"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.22, 0.12, 1)
+text = "Weapon rules"
+theme_override_font_sizes/font_size = 13
+
+[node name="SituationTitle" type="Label" parent="Body"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 0
+text = "Situation when the test starts"
+
+[node name="Situation" type="GridContainer" parent="Body"]
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 4
+columns = 4
+
+[node name="MovedLabel" type="Label" parent="Body/Situation"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "It moved:"
+
+[node name="Moved" type="OptionButton" parent="Body/Situation"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="DistanceLabel" type="Label" parent="Body/Situation"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Distance cm:"
+
+[node name="Distance" type="SpinBox" parent="Body/Situation"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 0.0
+max_value = 200.0
+value = 0.0
+
+[node name="BailedLabel" type="Label" parent="Body/Situation"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Bailed Out models:"
+
+[node name="Bailed" type="SpinBox" parent="Body/Situation"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 0.0
+max_value = 12.0
+value = 0.0
+
+[node name="BoggedLabel" type="Label" parent="Body/Situation"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Bogged Down models:"
+
+[node name="Bogged" type="SpinBox" parent="Body/Situation"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 0.0
+max_value = 12.0
+value = 0.0
+
+[node name="Checks" type="HFlowContainer" parent="Body"]
+layout_mode = 2
+theme_override_constants/h_separation = 12
+
+[node name="Pinned" type="CheckBox" parent="Body/Checks"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Pinned Down"
+
+[node name="Foxholes" type="CheckBox" parent="Body/Checks"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "In Foxholes"
+
+[node name="Building" type="CheckBox" parent="Body/Checks"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "In a building"
+
+[node name="Shot" type="CheckBox" parent="Body/Checks"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Already shot (not Gone to Ground)"

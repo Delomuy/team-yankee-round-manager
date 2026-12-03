@@ -4,7 +4,7 @@ Collects the program's interface texts into lang/en.json (the template for a new
 each other language file (lang/<code>.json) still lacks.
 
 A language file:  {"code": "es", "name": "Español", "strings": {"English text": "translated text", ...}}
-The keys are the English texts exactly as the code writes them (see scripts/data/lang.gd). This script finds the
+The keys are the English texts exactly as the code writes them (see csharp/Lang.cs). This script finds the
 texts given to UIUtil.label / button / check / note ..., to .text / .tooltip_text / .title / .dialog_text ... =, to
 add_item / add_button / UIUtil.option([...]) and to tr() / Lang.t(), also when they are split over several lines with
 "+". Texts formatted with "%" are only taken when written inside tr("...") or Lang.t("...") (the code translates them
@@ -27,14 +27,20 @@ LANG_DIR = PROJECT / "lang"
 LIT = r'"(?:[^"\\\n]|\\.)*"'
 CHAIN = re.compile(rf'({LIT}(?:\s*\\?\s*\+\s*{LIT})*)(\s*%)?')
 CONTEXT = re.compile(
-    r'(?:UIUtil\.(?:label|bold_label|button|check|note|heading|section|small_button|title_bar)\(\s*'
+    r'(?:(?:UIUtil|UIActions|CardActions)\.(?:label|bold_label|button|check|note|heading|section|small_button|title_bar)\(\s*'
     r'|\.(?:text|tooltip_text|title|ok_button_text|cancel_button_text|dialog_text|placeholder_text)\s*=\s*'
+    r'|\.(?:Text|TooltipText|Title|DialogText|OkButtonText|PlaceholderText)\s*=\s*'          # C# properties
     r'|\b_?(?:grid_frame|_row)\(\s*'
-    r'|\badd_(?:item|button|check_item)\(\s*'
-    r'|(?P<tr>\btr|Lang\.t)\(\s*)')
+    r'|\bgrid_box\([^,()]*(?:\([^()]*\))?[^,()]*,\s*'          # StepPanel.grid_box(frame, "TITLE", colour)
+    r'|\b(?:add_(?:item|button|check_item)|Add(?:Item|Button|CheckItem))\(\s*'
+    r'|\bMakeButton\(\s*'                                       # StepPanel.MakeButton("Start again", handler)
+    r'|(?P<tr>\b[tT]r|Lang\.[tT])\(\s*)')
+# texts written on nodes in a scene (Godot translates them itself)
+SCENE_TEXT = re.compile(rf'^(?:text|tooltip_text|title|placeholder_text|ok_button_text|popup/item_\d+/text) = ({LIT})', re.M)
 # Texts held in constants or passed through variables, which the scan cannot see (MainMenu.SECTIONS / HINTS,
 # main.gd SECTIONS, CardBrowser._confirm titles). Add a text here when it is shown but never found by the scan.
 CONSTANT_TEXTS = [
+    "Armour", "All cards", "With a picture", "Without a picture", "All types", "Ground", "Air",   # texts in const arrays the scan misses
     "Cards", "Formations", "Armies", "Battle", "Test range", "Settings",
     "Browse every unit card", "Every nation's formations: look at them, try them out, edit them",
     "Build the armies of 2 to 8 players", "Run the battle step by step", "Try any rule with two test units",
@@ -53,12 +59,17 @@ CONSTANT_TEXTS = [
     "Saved armies", "One file per saved army.", "Card pictures", "Pictures named after the card id, like TU102.png.",
     "Model icons", "Icons of the models in battle.", "Flags and emblems", "Used on printed cards and in the program.",
     "Settings and logs", "settings.cfg, the title picture and the run logs (logs/godot.log).",
+    # C# "x ? "text" : ..." assignments the scan misses (AssaultPanel, DeployPanel, BattleScreen)
+    "The assault is over: press 'Finish / start again'.", "A Counterattack has no Defensive Fire.", "No infantry to carry.", "Admin: ON",
     # BattleScreen admin mode (_admin_check / _admin_button texts, model states in the log)
     "Moved", "Shot", "Pinned", "Kill all", "Revive all", "Destroyed", "OK", "Bailed out",
     # RuleLibrary menus: special rule categories (Lang.t(category) in build_model)
     "Weapon", "Equipment", "Ability", "Other",
     # CoreRulesDB.table_bbcode column headings (data/rules/core_rules.json "columns")
     "Terrain", "Going", "Dash speed", "Height", "Bulletproof Cover", "Notes",
+    # C# "x ? "text" : ..." in the card screens (FlagsEmblemsDialog, UnitSheet's swap button); "%d" was read from
+    # the GDScript CardView._cells(["...", "%d" % cost]) and is kept so en.json stays the same
+    "No flag yet: the cards get a plain background in the nation colour.", "Picture", "%d",
     # nation labels (RulesDB.nation_label; the nation filter shows the raw names, hence EastGerman / WestGerman)
     "American", "ANZAC", "Belgian", "British", "Canadian", "Cuban", "Czechoslovak", "Danish", "Dutch", "East German", "EastGerman", "Finnish", "France", "Iranian", "Iraqi", "Israeli", "Norwegian", "Polish", "Soviet", "Swedish", "Syrian", "West German", "WestGerman",
 ]
@@ -74,7 +85,12 @@ def literal(chain):
 
 def scan():
     found = {}
-    for f in sorted((PROJECT / "scripts").rglob("*.gd")):
+    for f in sorted((PROJECT / "scenes").glob("*.tscn")):
+        for m in SCENE_TEXT.finditer(f.read_text(encoding="utf-8")):
+            s = literal(m.group(1))
+            if len(s.strip()) >= 2 and re.search(r"[A-Za-z]", s) and s != "TY helper":   # the program name
+                found.setdefault(s, f.name)
+    for f in sorted((PROJECT / "scripts").rglob("*.gd")) + sorted((PROJECT / "csharp").rglob("*.cs")):
         if "tests" in f.parts:
             continue
         text = f.read_text(encoding="utf-8")
@@ -89,7 +105,8 @@ def scan():
                 continue
             found.setdefault(s, f.name)
         # lists of shown names kept in constants (step names, move kinds, orders, headings, menu sections and hints)
-        for m in re.finditer(r'const (?:SECTIONS|PHASE_NAMES|MOVE_NAMES|STEPS|STEP_NAMES|HEADERS|ORDERS|HINTS)\s*:?=\s*([\[{])', text):
+        # (GDScript "const X := [...]", C# "static readonly string[] X = { ... }")
+        for m in re.finditer(r'(?:const|static readonly [\w\[\]<>.]+) (?:SECTIONS|PHASE_NAMES|MOVE_NAMES|STEPS|STEP_NAMES|HEADERS|ORDERS|HINTS)\s*:?=\s*([\[{])', text):
             close = "]" if m.group(1) == "[" else "}"
             depth, j = 0, m.start(1)
             while j < len(text):
@@ -102,8 +119,9 @@ def scan():
                 s = ast.literal_eval(p)
                 if re.search(r"[A-Za-z]", s) and not re.fullmatch(r"[a-z_]+", s):
                     found.setdefault(s, f.name)
-        for m in re.finditer(r'(?:UIUtil\.option|_cells)\(\s*\[([^\]]*)\]', text):     # drop-downs: UIUtil.option(["All types", ...])
-            for p in re.findall(LIT, m.group(1)):
+        # drop-downs / table rows: UIUtil.option(["All types", ...]), C# _cells(new[] { "Weapon", ... })
+        for m in re.finditer(r'(?:UIUtil\.option|_cells)\(\s*(?:\[([^\]]*)\]|new(?:\s+string)?\s*\[\]\s*\{([^}]*)\})', text):
+            for p in re.findall(LIT, m.group(1) or m.group(2)):
                 s = ast.literal_eval(p)
                 if len(s.strip()) >= 2 and re.search(r"[A-Za-z]", s):
                     found.setdefault(s, f.name)

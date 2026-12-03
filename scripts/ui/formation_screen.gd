@@ -13,12 +13,18 @@ extends VBoxContainer
 ## the cards of a slot that is exclusive with a filled slot, and cards exclusive (unit file) with a unit in the army.
 ## Click a card to choose it; click a chosen card to set its size and upgrades (and, for an additional unit, to
 ## remove it). Clicking a greyed OR alternative of the same slot swaps the choice.
+## Layout: scenes/formation_screen.tscn (create with make()); each slot is a scenes/slot_column.tscn with the cards
+## added here, with or_tag.tscn between OR choices, card_strip.tscn for folded cards and missing_card.tscn for ids the
+## unit data lacks.
 
 signal back_requested
 ## Preview mode (Formations section): "Edit formation" was pressed.
 signal edit_requested(formation_id: String)
 
 const CARD := Vector2(165, 232)
+const SLOT_COLUMN := preload("res://scenes/slot_column.tscn")
+const OR_TAG := preload("res://scenes/or_tag.tscn")
+const MISSING_CARD := preload("res://scenes/missing_card.tscn")
 
 var _army: Army
 var _preview: bool = false
@@ -37,68 +43,36 @@ var _top_flow: HFlowContainer
 var _bottom_flow: HFlowContainer
 
 
-func _init() -> void:
-	size_flags_vertical = Control.SIZE_EXPAND_FILL
-	add_theme_constant_override("separation", 6)
-	var top: HBoxContainer = UIUtil.hbox(10)
-	_back_btn = UIUtil.button("< Back to armies", _on_back)
-	top.add_child(_back_btn)
-	_title = UIUtil.heading("")
-	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	top.add_child(_title)
-	_clear_btn = UIUtil.button("Clear choices", func() -> void:
+## A new one (scenes/formation_screen.tscn).
+static func make() -> FormationScreen:
+	return (load("res://scenes/formation_screen.tscn") as PackedScene).instantiate()
+
+
+func _notification(what: int) -> void:
+	if what != NOTIFICATION_SCENE_INSTANTIATED:
+		return
+	_back_btn = %Back
+	_back_btn.pressed.connect(_on_back)
+	_title = %Title
+	_clear_btn = %ClearChoices
+	_clear_btn.pressed.connect(func() -> void:
 		var f: FormationData = _army.main_formation() if _army != null else null
 		if f != null:
 			_army.set_main_formation("")
 			_army.set_main_formation(f.id)
 			refresh())
-	_clear_btn.visible = false
-	top.add_child(_clear_btn)
-	_edit_btn = UIUtil.button("Edit formation", func() -> void:
+	_edit_btn = %EditFormation
+	_edit_btn.pressed.connect(func() -> void:
 		var f: FormationData = _army.main_formation() if _army != null else null
 		if f != null:
 			edit_requested.emit(f.id))
-	_edit_btn.visible = false
-	top.add_child(_edit_btn)
-	top.add_child(UIUtil.label("Formation:"))
-	_form_opt = UIUtil.narrow(OptionButton.new(), 400)
+	_form_opt = %Formation
 	_form_opt.item_selected.connect(_on_formation_chosen)
-	top.add_child(_form_opt)
-	_points = UIUtil.bold_label("", 15, UIUtil.INK, HORIZONTAL_ALIGNMENT_RIGHT)
-	_points.custom_minimum_size = Vector2(200, 0)
-	top.add_child(_points)
-	add_child(top)
-	_status = UIUtil.note("")
-	add_child(_status)
-	_problems = UIUtil.label("", UIUtil.BAD)
-	_problems.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	add_child(_problems)
-
-	var scroll: ScrollContainer = ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	var body: VBoxContainer = UIUtil.vbox(10)
-	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	body.add_child(UIUtil.bold_label("HEADQUARTERS AND COMPULSORY UNITS", 18, AppTheme.BROWN, HORIZONTAL_ALIGNMENT_LEFT))
-	body.add_child(UIUtil.note("Always part of the formation. Click a card to set its size and upgrades; where a slot offers "
-			+ "several cards (OR), click another card to swap."))
-	_top_flow = _flow()
-	body.add_child(_top_flow)
-	body.add_child(UIUtil.bold_label("ADDITIONAL UNITS", 18, AppTheme.BROWN, HORIZONTAL_ALIGNMENT_LEFT))
-	body.add_child(UIUtil.note("Optional units that scale the formation up. Click a card to take it (gold outline), click it "
-			+ "again to change its size and upgrades or remove it. Greyed-out cards are exclusive with a chosen one."))
-	_bottom_flow = _flow()
-	body.add_child(_bottom_flow)
-	scroll.add_child(body)
-	add_child(scroll)
-
-
-func _flow() -> HFlowContainer:
-	var f: HFlowContainer = HFlowContainer.new()
-	f.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	f.add_theme_constant_override("h_separation", 12)
-	f.add_theme_constant_override("v_separation", 12)
-	return f
+	_points = %Points
+	_status = %Status
+	_problems = %Problems
+	_top_flow = %TopFlow
+	_bottom_flow = %BottomFlow
 
 
 ## Shows the formation of roster player `index`.
@@ -176,9 +150,11 @@ func refresh() -> void:
 # ------------------------------------------------------------------ one slot = one column of OR choices
 
 func _slot_column(key: String, slot_id: String, group: String, choices: PackedStringArray, compulsory: bool, tag: String) -> Control:
-	var v: VBoxContainer = UIUtil.vbox(4)
-	v.add_child(UIUtil.bold_label(group.to_upper(), 12, UIUtil.INK))
-	v.add_child(UIUtil.label(tag, UIUtil.MUTED))
+	var column: PaperPanel = SLOT_COLUMN.instantiate()           # scenes/slot_column.tscn
+	column.FrameColor = Color(0.05, 0.05, 0.05) if compulsory else Color(0.55, 0.55, 0.55)
+	var v: VBoxContainer = column.get_node("%Cards")
+	(column.get_node("%Group") as Label).text = group.to_upper()
+	(column.get_node("%Tag") as Label).text = tag
 	var e: ArmyEntry = _army.slot_entry(key, slot_id)
 	var featured: String = _featured(key, slot_id, choices, e)
 	for i in choices.size():
@@ -193,7 +169,7 @@ func _slot_column(key: String, slot_id: String, group: String, choices: PackedSt
 		if String(u.id) != featured:
 			# every card but the featured one is folded to one line (OR alternatives, exclusive slots ...);
 			# a folded card that can be taken still takes it when clicked
-			var strip: CardStrip = CardStrip.new().setup(u, CARD.x, why)
+			var strip: CardStrip = CardStrip.make().setup(u, CARD.x, why)
 			strip.clicked.connect(_on_card_clicked.bind(key, slot_id, compulsory))
 			strip.activated.connect(func(cu: UnitData) -> void: CardView.popup(cu, self))
 			v.add_child(strip)
@@ -208,8 +184,7 @@ func _slot_column(key: String, slot_id: String, group: String, choices: PackedSt
 		tile.clicked.connect(_on_card_clicked.bind(key, slot_id, compulsory))
 		tile.activated.connect(func(cu: UnitData) -> void: CardView.popup(cu, self))
 		v.add_child(tile)
-	var frame_color: Color = Color(0.05, 0.05, 0.05) if compulsory else Color(0.55, 0.55, 0.55)
-	return UIUtil.paper_frame(v, frame_color, 10, 6, 6, 2)
+	return column
 
 
 ## The one card of a slot shown in full ("" = none, the whole slot is folded):
@@ -288,26 +263,15 @@ func _grey_reason(key: String, slot_id: String, u: UnitData, e: ArmyEntry) -> St
 	return _army.army_clash(u)
 
 
-## The red OR between two choices of a slot.
+## The red OR between two choices of a slot (scenes/or_tag.tscn).
 func _or_tag() -> Control:
-	var p: PanelContainer = PanelContainer.new()
-	p.add_theme_stylebox_override("panel", AppTheme.box(AppTheme.RED, Color.WHITE, 2, 6, 6, 1))
-	p.custom_minimum_size = Vector2(90, 0)
-	p.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	p.add_child(UIUtil.bold_label("OR", 15, Color.WHITE))
-	return p
+	return OR_TAG.instantiate()
 
 
-## A card id named in the formation file that is not in the unit data.
+## A card id named in the formation file that is not in the unit data (scenes/missing_card.tscn).
 func _missing_card(uid: String) -> Control:
-	var p: PanelContainer = PanelContainer.new()
-	p.add_theme_stylebox_override("panel", AppTheme.box(Color(0.85, 0.84, 0.80), Color(0.6, 0.6, 0.6), 2, 9, 8, 8))
-	p.custom_minimum_size = CARD
-	var l: Label = UIUtil.label(Lang.t("%s\n\nno card in the unit data yet") % uid, UIUtil.MUTED)
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	p.add_child(l)
+	var p: PanelContainer = MISSING_CARD.instantiate()
+	(p.get_node("%Text") as Label).text = Lang.t("%s\n\nno card in the unit data yet") % uid
 	p.tooltip_text = Lang.t("Card %s is named in the formation file but is not in data/*_units.json.") % uid
 	return p
 
@@ -339,7 +303,7 @@ func _on_card_clicked(u: UnitData, key: String, slot_id: String, compulsory: boo
 
 ## The card window for a chosen card: size and upgrades (one copy); additional units can also be removed here.
 func _open_card(key: String, slot_id: String, u: UnitData, option_index: int, upgrades: Dictionary, removable: bool) -> void:
-	var dlg: UnitEditDialog = UnitEditDialog.new().setup(u, option_index, upgrades, 1, false)
+	var dlg: UnitEditDialog = UnitEditDialog.make().setup(u, option_index, upgrades, 1, false)
 	dlg.set_max_copies(1)
 	dlg.ok_button_text = "Apply"
 	if removable:

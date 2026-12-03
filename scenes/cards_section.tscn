@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://csharp/ui/cards/CardsSection.cs" id="script"]
+[ext_resource type="PackedScene" path="res://scenes/card_browser.tscn" id="browser"]
+
+[node name="CardsSection" type="VBoxContainer"]
+script = ExtResource("script")
+size_flags_vertical = 3
+
+[node name="NationsPage" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+size_flags_vertical = 3
+
+[node name="Top" type="HBoxContainer" parent="NationsPage"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Heading" type="Label" parent="NationsPage/Top"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.22, 0.12, 1)
+theme_override_font_sizes/font_size = 20
+size_flags_horizontal = 3
+text = "Cards of every nation"
+
+[node name="FlagsAndEmblems" type="Button" parent="NationsPage/Top"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Flags and emblems..."
+tooltip_text = "The nation flags and emblems used on printed cards (Import, export and print > Print cards...)"
+
+[node name="Note" type="Label" parent="NationsPage"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+size_flags_horizontal = 3
+autowrap_mode = 3
+text = "Click a nation to see its cards, or 'All nations' to see every card. New nations and imports are in Import, export and print (top right)."
+
+[node name="Scroll" type="ScrollContainer" parent="NationsPage"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+size_flags_vertical = 3
+
+[node name="Nations" type="HFlowContainer" parent="NationsPage/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 14
+
+[node name="CardList" parent="." instance=ExtResource("browser")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+visible = false

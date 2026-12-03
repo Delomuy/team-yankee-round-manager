@@ -1,0 +1,114 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://csharp/MainMenu.cs" id="1_menu"]
+
+[sub_resource type="FontVariation" id="FontVariation_bold"]
+variation_embolden = 0.9
+
+[node name="Menu" type="CenterContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="Column" type="VBoxContainer" parent="."]
+custom_minimum_size = Vector2(460, 0)
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TitlePicture" type="TextureRect" parent="Column"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleName" type="Label" parent="Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.235, 0.153, 1)
+theme_override_fonts/font = SubResource("FontVariation_bold")
+theme_override_font_sizes/font_size = 64
+text = "TY helper"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Column"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_fonts/font = SubResource("FontVariation_bold")
+theme_override_font_sizes/font_size = 15
+text = "Team Yankee unit, army and battle manager"
+horizontal_alignment = 1
+
+[node name="TitleGap" type="Control" parent="Column"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="Sections" type="VBoxContainer" parent="Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Unit library" type="Button" parent="Column/Sections"]
+custom_minimum_size = Vector2(460, 46)
+layout_mode = 2
+tooltip_text = "Every nation's unit cards and formations: browse, try out and edit them"
+theme_override_font_sizes/font_size = 22
+text = "Unit library"
+
+[node name="Rule library" type="Button" parent="Column/Sections"]
+custom_minimum_size = Vector2(460, 46)
+layout_mode = 2
+tooltip_text = "Look up the core rules and every special rule"
+theme_override_font_sizes/font_size = 22
+text = "Rule library"
+
+[node name="Armies" type="Button" parent="Column/Sections"]
+custom_minimum_size = Vector2(460, 46)
+layout_mode = 2
+tooltip_text = "Build the armies of 2 to 8 players"
+theme_override_font_sizes/font_size = 22
+text = "Armies"
+
+[node name="Battle" type="Button" parent="Column/Sections"]
+custom_minimum_size = Vector2(460, 46)
+layout_mode = 2
+tooltip_text = "Run the battle step by step"
+theme_override_font_sizes/font_size = 22
+text = "Battle"
+
+[node name="Test range" type="Button" parent="Column/Sections"]
+custom_minimum_size = Vector2(460, 46)
+layout_mode = 2
+tooltip_text = "Try any rule with two test units"
+theme_override_font_sizes/font_size = 22
+text = "Test range"
+
+[node name="Settings" type="Button" parent="Column/Sections"]
+custom_minimum_size = Vector2(460, 46)
+layout_mode = 2
+tooltip_text = "Game options (dice input ...), language and title picture"
+theme_override_font_sizes/font_size = 22
+text = "Settings"
+
+[node name="Export" type="Button" parent="Column"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(460, 46)
+layout_mode = 2
+tooltip_text = "Print cards and 3D tokens, model lists, .zip backups, imports and new nations"
+theme_override_font_sizes/font_size = 22
+text = "Import, export and print"
+
+[node name="ExitGap" type="Control" parent="Column"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="Exit" type="Button" parent="Column"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(460, 46)
+layout_mode = 2
+tooltip_text = "Close the program"
+theme_override_font_sizes/font_size = 22
+text = "Exit"

@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/army_name_dialog.gd" id="script"]
+
+[node name="ArmyNameDialog" type="ConfirmationDialog"]
+script = ExtResource("script")
+dialog_hide_on_ok = false
+
+[node name="Body" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Intro" type="Label" parent="Body"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+visible = false
+custom_minimum_size = Vector2(480, 0)
+autowrap_mode = 3
+
+[node name="NameLabel" type="Label" parent="Body"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Name"
+
+[node name="ArmyName" type="LineEdit" parent="Body"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(480, 0)
+layout_mode = 2
+
+[node name="ProblemRow" type="HBoxContainer" parent="Body"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Problem" type="Label" parent="Body/ProblemRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74, 0.1, 0.1, 1)
+custom_minimum_size = Vector2(310, 0)
+size_flags_horizontal = 3
+autowrap_mode = 3
+
+[node name="UseFree" type="Button" parent="Body/ProblemRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = ""
+size_flags_vertical = 4
+
+[node name="DescriptionLabel" type="Label" parent="Body"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Description"
+
+[node name="Description" type="TextEdit" parent="Body"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(480, 110)
+layout_mode = 2
+placeholder_text = "Description (what this army is for, tactics, notes ...)"
+wrap_mode = 1

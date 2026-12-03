@@ -1,0 +1,77 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://csharp/ui/PaperPanel.cs" id="paper"]
+[ext_resource type="Script" path="res://csharp/ui/cards/TokenPreview.cs" id="preview"]
+
+[node name="TokenCard" type="PanelContainer"]
+script = ExtResource("paper")
+Radius = 6
+Border = 1
+MarginH = 6
+MarginV = 4
+FrameColor = Color(0.39, 0.32, 0.24, 1)
+
+[node name="Col" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Picture" type="Control" parent="Col"]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("preview")
+
+[node name="SizeMm" type="Label" parent="Col"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+horizontal_alignment = 1
+
+[node name="Tick" type="CheckBox" parent="Col"]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+
+[node name="CopiesRow" type="HBoxContainer" parent="Col"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="CopiesLabel" type="Label" parent="Col/CopiesRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Copies"
+
+[node name="Count" type="SpinBox" parent="Col/CopiesRow"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 1.0
+max_value = 60.0
+value = 1.0
+
+[node name="EmblemRow" type="HBoxContainer" parent="Col"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+visible = false
+
+[node name="EmblemLabel" type="Label" parent="Col/EmblemRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Emblem"
+
+[node name="Emblem" type="OptionButton" parent="Col/EmblemRow"]
+unique_name_in_owner = true
+layout_mode = 2
+selected = 0
+item_count = 1
+popup/item_0/text = "None (star)"
+popup/item_0/id = 0
+custom_minimum_size = Vector2(130, 0)
+clip_text = true
+fit_to_longest_item = false
+tooltip_text = "The nation's emblem (Flags and emblems in the Unit library), in at most 4 filaments in all"
+
+[node name="EmblemRows" type="VBoxContainer" parent="Col"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 2
+visible = false

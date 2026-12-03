@@ -1,0 +1,138 @@
+[gd_scene format=3]
+
+[node name="EditorCard" type="VBoxContainer"]
+theme_override_constants/separation = 6
+
+[node name="Grid" type="GridContainer" parent="."]
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 6
+columns = 4
+
+[node name="IdLabel" type="Label" parent="Grid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Card id:"
+
+[node name="Id" type="LineEdit" parent="Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(160, 0)
+
+[node name="NameLabel" type="Label" parent="Grid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Name:"
+
+[node name="UnitName" type="LineEdit" parent="Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(360, 0)
+
+[node name="NationLabel" type="Label" parent="Grid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Nation:"
+
+[node name="NationRow" type="HBoxContainer" parent="Grid"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Nation" type="OptionButton" parent="Grid/NationRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="NewNation" type="Button" parent="Grid/NationRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "New..."
+tooltip_text = "Add a nation (name, file prefix, card colour)"
+
+[node name="KindLabel" type="Label" parent="Grid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Kind of unit:"
+
+[node name="Kind" type="OptionButton" parent="Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+selected = 0
+item_count = 3
+popup/item_0/text = "Armoured"
+popup/item_0/id = 0
+popup/item_1/text = "Ground"
+popup/item_1/id = 1
+popup/item_2/text = "Air"
+popup/item_2/id = 2
+tooltip_text = "Armoured: has armour (tanks, APCs, SP guns). Ground: infantry and guns (save, rally). Air: helicopters and planes."
+
+[node name="TypeLabel" type="Label" parent="Grid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Card type:"
+
+[node name="TypeRow" type="HBoxContainer" parent="Grid"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="UnitType" type="LineEdit" parent="Grid/TypeRow"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(220, 0)
+
+[node name="TypePick" type="MenuButton" parent="Grid/TypeRow"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Card types used on the cards"
+text = "v"
+flat = false
+
+[node name="AircraftLabel" type="Label" parent="Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Aircraft:"
+visible = false
+
+[node name="Aircraft" type="OptionButton" parent="Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+selected = 0
+item_count = 2
+popup/item_0/text = "helicopter"
+popup/item_0/id = 0
+popup/item_1/text = "jet"
+popup/item_1/id = 1
+visible = false
+
+[node name="Spacer1" type="Control" parent="Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Spacer2" type="Control" parent="Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="TransportRow" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Attachment" type="CheckBox" parent="TransportRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Transport / attachment card (not bought on its own)"
+tooltip_text = "Transports (BTR-60 Transport, M113 ...) come with the unit that rides in them and have no sizes of their own."
+
+[node name="PassengersLabel" type="Label" parent="TransportRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Passengers:"
+
+[node name="Passengers" type="SpinBox" parent="TransportRow"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 0.0
+max_value = 20.0
+value = 0.0
+tooltip_text = "How many infantry teams fit inside (the 'Passengers N' rule). 0 = carries nobody."

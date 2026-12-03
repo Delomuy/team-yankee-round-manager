@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[node name="CardPopup" type="AcceptDialog"]
+ok_button_text = "Close"
+
+[node name="Scroll" type="ScrollContainer" parent="."]
+unique_name_in_owner = true
+horizontal_scroll_mode = 0

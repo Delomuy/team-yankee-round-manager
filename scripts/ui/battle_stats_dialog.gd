@@ -3,7 +3,7 @@ extends AcceptDialog
 ## The statistics of the saved battles (user request 2026-11-22; Settings > Battle statistics, and the end-of-battle
 ## page). Two tabs: "Past battles" = the list of every saved battle (BattleStats.list, newest first) and the
 ## end-of-battle page of the one picked (BattleStats.report_bbcode), with "Delete this battle..."; "Global statistics"
-## = every saved battle together (BattleStats.global_bbcode).
+## = every saved battle together (BattleStats.global_bbcode). Layout: scenes/battle_stats_dialog.tscn.
 
 const TAB_PAST := 0
 const TAB_GLOBAL := 1
@@ -17,52 +17,28 @@ var _records: Array = []
 
 ## Opens the window on `host`'s window, with the battle `select_id` picked ("" = the newest).
 static func open(host: Node, select_id: String = "") -> BattleStatsDialog:
-	var dlg: BattleStatsDialog = BattleStatsDialog.new()
+	var dlg: BattleStatsDialog = (load("res://scenes/battle_stats_dialog.tscn") as PackedScene).instantiate()
 	(host.get_window() if host.is_inside_tree() else host).add_child(dlg)
 	dlg.refresh(select_id)
 	dlg.popup_centered(Vector2i(1440, 800))
 	return dlg
 
 
-func _init() -> void:
-	title = "Battle statistics"
-	ok_button_text = "Close"
+func _notification(what: int) -> void:
+	if what != NOTIFICATION_SCENE_INSTANTIATED:
+		return
 	add_button("Delete this battle...", false, "delete")
 	add_button("Open folder", false, "folder")
 	custom_action.connect(_on_action)
 	confirmed.connect(queue_free)
 	canceled.connect(queue_free)
-	_tabs = TabContainer.new()
-	_tabs.custom_minimum_size = Vector2(1400, 700)
-
-	var past: HBoxContainer = UIUtil.hbox(10)
-	var left: VBoxContainer = UIUtil.vbox(4)
-	left.custom_minimum_size = Vector2(400, 0)
-	left.add_child(UIUtil.bold_label("Saved battles, newest first", 14, UIUtil.INK, HORIZONTAL_ALIGNMENT_LEFT))
-	_list = ItemList.new()
-	_list.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_list.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	_tabs = %Tabs
+	_list = %List
 	_list.item_selected.connect(_show_battle)
-	left.add_child(_list)
-	past.add_child(left)
-	_report = _rich()
-	past.add_child(UIUtil.expand(UIUtil.paper_frame(_report, AppTheme.EDGE, 8, 12, 8, 2), true, true))
-	_tabs.add_child(past)
+	_report = %Report
+	_global = %GlobalReport
 	_tabs.set_tab_title(TAB_PAST, Lang.t("Past battles"))
-
-	_global = _rich()
-	var g: Control = UIUtil.paper_frame(_global, AppTheme.EDGE, 8, 12, 8, 2)
-	_tabs.add_child(g)
 	_tabs.set_tab_title(TAB_GLOBAL, Lang.t("Global statistics"))
-	add_child(_tabs)
-
-
-func _rich() -> RichTextLabel:
-	var r: RichTextLabel = UIUtil.rich(300)
-	r.add_theme_color_override("default_color", UIUtil.INK)
-	r.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	r.selection_enabled = true
-	return r
 
 
 ## Reads the saved battles again and picks `select_id` ("" = the newest).

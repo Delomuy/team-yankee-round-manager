@@ -35,97 +35,44 @@ var _tiles: Dictionary = {}              # card key -> CardTile
 var _problems: Label
 
 
-func _init() -> void:
-	size_flags_vertical = Control.SIZE_EXPAND_FILL
-	add_theme_constant_override("separation", 6)
+## A new editor (scenes/army_editor.tscn).
+static func make() -> ArmyEditor:
+	return (load("res://scenes/army_editor.tscn") as PackedScene).instantiate()
 
-	# ---- top bar
-	var top: HBoxContainer = UIUtil.hbox(10)
-	top.add_child(UIUtil.button("< Back to armies", _on_back))
-	_title = UIUtil.heading("")
-	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	top.add_child(_title)
-	top.add_child(UIUtil.label("Name:"))
-	_name_edit = LineEdit.new()
-	_name_edit.custom_minimum_size = Vector2(180, 0)
+
+## The layout is the scene; the army list (a drop zone) is moved into the card selector, beside its cards.
+func _notification(what: int) -> void:
+	if what != NOTIFICATION_SCENE_INSTANTIATED:
+		return
+	_title = %Title
+	_name_edit = %NameEdit
+	_limit = %Limit
+	_status = %Status
+	_browser = %Browser
+	_pane = %ArmyPane
+	_totals = %Totals
+	_problems = %Problems
+	_empty_hint = %EmptyHint
+	_list = %List
+	_mode_hint = %ModeHint
+	_accept_btn = %Accept
+	_remove_btn = %Remove
+	(%Back as Button).pressed.connect(_on_back)
 	_name_edit.text_changed.connect(_on_name_changed)
-	top.add_child(_name_edit)
-	top.add_child(UIUtil.label("Points limit (0 = none):"))
-	_limit = UIUtil.spin(0, 5000, 0)
 	_limit.value_changed.connect(_on_limit_changed)
-	top.add_child(_limit)
-	add_child(top)
-	_status = UIUtil.note("")
-	add_child(_status)
-
-	# ---- body: card selector | army list
-	_browser = CardBrowser.new()
+	_accept_btn.pressed.connect(_on_accept)
+	_remove_btn.toggled.connect(_on_remove_toggled)
+	(%Clear as Button).pressed.connect(_on_clear)
 	_browser.drag_cards = true
 	_browser.open_on_activate = false                  # double-click opens the army editor's own window (no picture buttons)
 	_browser.unit_activated.connect(_on_catalog_activated)
-	_browser.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_browser.army_card_returned.connect(_on_army_card_returned)
-	_browser.add_child(_build_army_pane())
-	add_child(_browser)
-
-
-func _build_army_pane() -> Control:
-	var pane: DropZone = DropZone.new()
-	_pane = pane
-	pane.accepts = "catalog"
-	pane.dropped.connect(_on_catalog_dropped)
-	pane.add_theme_stylebox_override("panel", AppTheme.box(Color(0.30, 0.235, 0.153), AppTheme.CLEAR, 0, 8, 6, 6))
-	pane.custom_minimum_size = Vector2(380, 0)
-	pane.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	pane.size_flags_stretch_ratio = 2.0
-	var v: VBoxContainer = UIUtil.vbox(6)
-	pane.add_child(v)
-
-	_totals = UIUtil.bold_label("", 16, Color.WHITE, HORIZONTAL_ALIGNMENT_LEFT)
-	_totals.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART      # the formation name can be long
-	_totals.custom_minimum_size = Vector2(200, 0)
-	v.add_child(_totals)
-	_problems = UIUtil.label("", Color(1, 0.8, 0.7))
-	_problems.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	v.add_child(_problems)
-
-	var paper: PanelContainer = PanelContainer.new()
-	var paper_holder: MarginContainer = UIUtil.round_holder(paper, 8, 6, 6, Color(0.95, 0.94, 0.91))
-	paper.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	paper.mouse_filter = Control.MOUSE_FILTER_PASS         # a drop on the paper still reaches the drop zone
-	var scroll: ScrollContainer = ScrollContainer.new()
-	scroll.mouse_filter = Control.MOUSE_FILTER_PASS
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	var inner: VBoxContainer = UIUtil.vbox(6)
-	inner.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_empty_hint = UIUtil.note("Drag cards here from the card selector on the left.")
-	inner.add_child(_empty_hint)
-	_list = HFlowContainer.new()
-	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_list.add_theme_constant_override("h_separation", 8)
-	_list.add_theme_constant_override("v_separation", 8)
-	inner.add_child(_list)
-	scroll.add_child(inner)
-	paper_holder.add_child(scroll)
-	v.add_child(paper)
-
-	_mode_hint = UIUtil.label("Remove mode: click a card to mark another copy (right-click: one less), then press Accept.", Color(1, 0.9, 0.6))
-	_mode_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_mode_hint.visible = false
-	v.add_child(_mode_hint)
-
-	var btns: HBoxContainer = UIUtil.hbox(6)
-	_accept_btn = UIUtil.button("Accept", _on_accept)
-	_accept_btn.visible = false
-	btns.add_child(_accept_btn)
-	_remove_btn = Button.new()
-	_remove_btn.text = "Remove selected"
-	_remove_btn.toggle_mode = true
-	_remove_btn.toggled.connect(_on_remove_toggled)
-	btns.add_child(_remove_btn)
-	btns.add_child(UIUtil.button("Clear army", _on_clear))
-	v.add_child(btns)
-	return pane
+	_pane.accepts = "catalog"
+	_pane.dropped.connect(_on_catalog_dropped)
+	_pane.add_theme_stylebox_override("panel", AppTheme.box(Color(0.30, 0.235, 0.153), UIDefs.CLEAR, 0, 8, 6, 6))
+	remove_child(_pane)
+	_pane.owner = null
+	_browser.add_child(_pane)
 
 
 ## Shows the army of roster player `index` (the card selector starts on that player's main army).
@@ -136,8 +83,8 @@ func open_player(index: int) -> void:
 	_limit.set_value_no_signal(_army.points_limit)
 	_status.text = ""
 	_browser.set_nation(_army.nation)
-	var frame: Color = UnitSheet.color_for(_army.nation) if _army.nation != "" else AppTheme.BROWN
-	_pane.add_theme_stylebox_override("panel", AppTheme.box(frame, AppTheme.CLEAR, 0, 8, 6, 6))
+	var frame: Color = UnitSheet.color_for(_army.nation) if _army.nation != "" else UIDefs.BROWN
+	_pane.add_theme_stylebox_override("panel", AppTheme.box(frame, UIDefs.CLEAR, 0, 8, 6, 6))
 	_refresh()
 
 
@@ -260,7 +207,7 @@ func _on_catalog_activated(u: UnitData) -> void:
 
 ## Opens the card window. `edit_key` = "" adds a new card; otherwise it changes the army card with that key.
 func _open_edit(u: UnitData, option_index: int, upgrades: Dictionary, count: int, edit_key: String) -> void:
-	var dlg: UnitEditDialog = UnitEditDialog.new().setup(u, option_index, upgrades, count, edit_key == "")
+	var dlg: UnitEditDialog = UnitEditDialog.make().setup(u, option_index, upgrades, count, edit_key == "")
 	if AppSettings.limit_units():
 		dlg.set_max_copies(_army.room_for(u) + (count if edit_key != "" else 0))
 	add_child(dlg)
@@ -371,10 +318,10 @@ func _on_name_changed(text: String) -> void:
 	if _army != null:
 		_army.army_name = text if text.strip_edges() != "" else "Player"
 		_update_header()
-		var used: String = ArmyFiles.name_use(_army.army_name, _army, _army.saved_path)
+		var used: String = ArmyFiles.name_use(_army.army_name, _army, _army.saved_path, [])
 		_status.text = Lang.t("This name is already used by %s.") % used if used != "" else ""
 		if used != "":
-			_name_edit.add_theme_color_override("font_color", UIUtil.BAD)
+			_name_edit.add_theme_color_override("font_color", UIDefs.BAD)
 		else:
 			_name_edit.remove_theme_color_override("font_color")
 

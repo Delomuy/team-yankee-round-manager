@@ -1,0 +1,89 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://csharp/ui/PaperPanel.cs" id="paper"]
+
+[sub_resource type="FontVariation" id="bold"]
+variation_embolden = 0.9
+
+[node name="EditorSize" type="PanelContainer"]
+script = ExtResource("paper")
+Radius = 8
+Border = 1
+MarginH = 8
+MarginV = 6
+
+[node name="Lines" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Top" type="HBoxContainer" parent="Lines"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SizeTitle" type="Label" parent="Lines/Top"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+
+[node name="LabelLabel" type="Label" parent="Lines/Top"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Label:"
+
+[node name="SizeLabel" type="LineEdit" parent="Lines/Top"]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "made from the models when empty"
+size_flags_horizontal = 3
+
+[node name="PointsLabel" type="Label" parent="Lines/Top"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Points"
+
+[node name="Points" type="SpinBox" parent="Lines/Top"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 0.0
+max_value = 999.0
+value = 0.0
+
+[node name="DynamicLabel" type="Label" parent="Lines/Top"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Dynamic points"
+
+[node name="Dynamic" type="SpinBox" parent="Lines/Top"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 0.0
+max_value = 999.0
+value = 0.0
+
+[node name="DeleteSize" type="Button" parent="Lines/Top"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Delete size"
+
+[node name="Models" type="GridContainer" parent="Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 6
+columns = 4
+
+[node name="Buttons" type="HBoxContainer" parent="Lines"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="AddModels" type="Button" parent="Lines/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "+ Models"
+
+[node name="AddTransport" type="Button" parent="Lines/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "+ Transport vehicles"

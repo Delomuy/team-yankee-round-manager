@@ -1,0 +1,267 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/test_lab.gd" id="script"]
+[ext_resource type="PackedScene" path="res://scenes/test_side.tscn" id="tside"]
+
+[sub_resource type="FontVariation" id="bold"]
+variation_embolden = 0.9
+
+[node name="TestRange" type="VBoxContainer"]
+script = ExtResource("script")
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+
+[node name="Home" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+size_flags_vertical = 3
+
+[node name="HomeTop" type="HBoxContainer" parent="Home"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HomeTitle" type="Label" parent="Home/HomeTop"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.22, 0.12, 1)
+text = "Test range: choose what to test"
+theme_override_font_sizes/font_size = 20
+
+[node name="Spacer" type="Control" parent="Home/HomeTop"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="FreeTest" type="Button" parent="Home/HomeTop"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Free test: fill in both units yourself >"
+
+[node name="Tabs" type="TabContainer" parent="Home"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+current_tab = 0
+
+[node name="Combat scenarios" type="HBoxContainer" parent="Home/Tabs"]
+layout_mode = 2
+theme_override_constants/separation = 10
+size_flags_vertical = 3
+metadata/_tab_index = 0
+
+[node name="ScenarioList" type="ItemList" parent="Home/Tabs/Combat scenarios"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(330, 0)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ScenarioScroll" type="ScrollContainer" parent="Home/Tabs/Combat scenarios"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="ScenarioBox" type="VBoxContainer" parent="Home/Tabs/Combat scenarios/ScenarioScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+size_flags_horizontal = 3
+
+[node name="Special rules" type="HBoxContainer" parent="Home/Tabs"]
+layout_mode = 2
+theme_override_constants/separation = 10
+visible = false
+size_flags_vertical = 3
+metadata/_tab_index = 1
+
+[node name="RuleLeft" type="VBoxContainer" parent="Home/Tabs/Special rules"]
+layout_mode = 2
+theme_override_constants/separation = 4
+custom_minimum_size = Vector2(330, 0)
+
+[node name="RuleFilter" type="LineEdit" parent="Home/Tabs/Special rules/RuleLeft"]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "Find a rule..."
+
+[node name="OnlyApplied" type="CheckBox" parent="Home/Tabs/Special rules/RuleLeft"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Only rules the program applies"
+
+[node name="RuleList" type="ItemList" parent="Home/Tabs/Special rules/RuleLeft"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="RuleNote" type="Label" parent="Home/Tabs/Special rules/RuleLeft"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+autowrap_mode = 3
+text = "Rules in grey only have a description: the program does not apply them yet."
+
+[node name="RuleRight" type="VBoxContainer" parent="Home/Tabs/Special rules"]
+layout_mode = 2
+theme_override_constants/separation = 8
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="RuleText" type="RichTextLabel" parent="Home/Tabs/Special rules/RuleRight"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 160)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.07, 0.07, 0.07, 1)
+bbcode_enabled = true
+size_flags_vertical = 3
+
+[node name="TestTitle" type="Label" parent="Home/Tabs/Special rules/RuleRight"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 0
+text = "The test"
+
+[node name="RuleTest" type="Label" parent="Home/Tabs/Special rules/RuleRight"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+autowrap_mode = 3
+text = "Pick a rule on the left."
+
+[node name="RuleButtons" type="HFlowContainer" parent="Home/Tabs/Special rules/RuleRight"]
+layout_mode = 2
+theme_override_constants/h_separation = 8
+
+[node name="Compare" type="Button" parent="Home/Tabs/Special rules/RuleRight/RuleButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = ""
+disabled = true
+
+[node name="WithRule" type="Button" parent="Home/Tabs/Special rules/RuleRight/RuleButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Open the test with the rule >"
+disabled = true
+
+[node name="WithoutRule" type="Button" parent="Home/Tabs/Special rules/RuleRight/RuleButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Open the test without the rule >"
+disabled = true
+
+[node name="RuleResult" type="RichTextLabel" parent="Home/Tabs/Special rules/RuleRight"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 180)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.07, 0.07, 0.07, 1)
+bbcode_enabled = true
+size_flags_vertical = 3
+
+[node name="Settings" type="ScrollContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Form" type="VBoxContainer" parent="Settings"]
+layout_mode = 2
+theme_override_constants/separation = 8
+size_flags_horizontal = 3
+
+[node name="FormTop" type="HBoxContainer" parent="Settings/Form"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BackToTests" type="Button" parent="Settings/Form/FormTop"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "< Back to the tests"
+
+[node name="FormHeading" type="Label" parent="Settings/Form/FormTop"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.22, 0.12, 1)
+text = "Test range: the two test units"
+theme_override_font_sizes/font_size = 20
+
+[node name="FormTitle" type="Label" parent="Settings/Form"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 0
+autowrap_mode = 3
+
+[node name="FormHow" type="Label" parent="Settings/Form"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+autowrap_mode = 3
+text = "Change anything you like: pick a preset or copy a real card, then change any number, weapon or special rule (special rules are typed as on the cards, separated by commas, e.g. 'Thermal Imaging, Passengers 2'), and the situation each unit is in. Press 'Start the test': the normal round manager opens on the two units; every panel explains its numbers before you roll, and the event log shows each roll and each special rule that was applied. 'Test settings' brings you back here."
+
+[node name="FormBar" type="HBoxContainer" parent="Settings/Form"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="StepLabel" type="Label" parent="Settings/Form/FormBar"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Start at:"
+
+[node name="Step" type="OptionButton" parent="Settings/Form/FormBar"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="PlayerLabel" type="Label" parent="Settings/Form/FormBar"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Who plays:"
+
+[node name="Player" type="OptionButton" parent="Settings/Form/FormBar"]
+unique_name_in_owner = true
+layout_mode = 2
+selected = 0
+item_count = 2
+popup/item_0/text = "Unit A plays, B is the enemy"
+popup/item_0/id = 0
+popup/item_1/text = "Unit B plays, A is the enemy"
+popup/item_1/id = 1
+
+[node name="StartTest" type="Button" parent="Settings/Form/FormBar"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Start the test"
+custom_minimum_size = Vector2(180, 40)
+
+[node name="Status" type="Label" parent="Settings/Form/FormBar"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74, 0.1, 0.1, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 0
+
+[node name="Sides" type="HBoxContainer" parent="Settings/Form"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SideA" parent="Settings/Form/Sides" instance=ExtResource("tside")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="SideB" parent="Settings/Form/Sides" instance=ExtResource("tside")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="BattleHolder" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+visible = false
+size_flags_vertical = 3

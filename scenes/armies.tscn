@@ -1,0 +1,247 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/army_builder.gd" id="script"]
+[ext_resource type="Script" path="res://csharp/ui/PaperPanel.cs" id="paper"]
+[ext_resource type="PackedScene" path="res://scenes/army_editor.tscn" id="editor"]
+[ext_resource type="PackedScene" path="res://scenes/saved_armies.tscn" id="saved"]
+
+[sub_resource type="FontVariation" id="bold"]
+variation_embolden = 0.9
+
+[node name="Armies" type="VBoxContainer"]
+script = ExtResource("script")
+size_flags_vertical = 3
+
+[node name="SetupPage" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+size_flags_vertical = 3
+
+[node name="Heading" type="Label" parent="SetupPage"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.235, 0.153, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+text = "MAIN ARMY OF EACH PLAYER"
+
+[node name="Intro" type="Label" parent="SetupPage"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+size_flags_horizontal = 3
+autowrap_mode = 3
+text = "Choose a name and the nation each player is leading. The card selector starts on that nation; you can still pick cards from any other nation (allies) while building the list. Use + and - to add or remove players (a battle is fought between two armies; with more players you choose which two fight when you press Start battle)."
+
+[node name="Scroll" type="ScrollContainer" parent="SetupPage"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+size_flags_vertical = 3
+custom_minimum_size = Vector2(0, 160)
+
+[node name="Body" type="VBoxContainer" parent="SetupPage/Scroll"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="PlayerGrid" type="GridContainer" parent="SetupPage/Scroll/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 5
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 10
+
+[node name="Header0" type="Label" parent="SetupPage/Scroll/Body/PlayerGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.235, 0.153, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 12
+uppercase = true
+text = "Player"
+
+[node name="Header1" type="Label" parent="SetupPage/Scroll/Body/PlayerGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.235, 0.153, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 12
+uppercase = true
+text = "Name"
+
+[node name="Header2" type="Label" parent="SetupPage/Scroll/Body/PlayerGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.235, 0.153, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 12
+uppercase = true
+text = "Main army"
+
+[node name="Header3" type="Label" parent="SetupPage/Scroll/Body/PlayerGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.235, 0.153, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 12
+uppercase = true
+text = "Points limit (0 = none)"
+
+[node name="Header4" type="Label" parent="SetupPage/Scroll/Body/PlayerGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.235, 0.153, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 12
+uppercase = true
+text = "Formation"
+
+[node name="CountRow" type="HBoxContainer" parent="SetupPage/Scroll/Body"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Minus" type="Button" parent="SetupPage/Scroll/Body/CountRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "-"
+custom_minimum_size = Vector2(46, 38)
+tooltip_text = "Remove the last player"
+
+[node name="Plus" type="Button" parent="SetupPage/Scroll/Body/CountRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "+"
+custom_minimum_size = Vector2(46, 38)
+tooltip_text = "Add a player"
+
+[node name="PlayerCount" type="Label" parent="SetupPage/Scroll/Body/CountRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 16
+
+[node name="PageButtons" type="HBoxContainer" parent="SetupPage/Scroll/Body"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Create" type="Button" parent="SetupPage/Scroll/Body/PageButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Create armies >"
+
+[node name="SetupSaved" type="Button" parent="SetupPage/Scroll/Body/PageButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Saved armies..."
+
+[node name="SetupProblem" type="Label" parent="SetupPage/Scroll/Body/PageButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74, 0.1, 0.1, 1)
+
+[node name="FormationsOn" type="Label" parent="SetupPage/Scroll/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+size_flags_horizontal = 3
+autowrap_mode = 3
+text = "Settings > Use formations is on: every army has a formation (pick it beside the nation). Armies without one cannot be made or loaded."
+
+[node name="OverviewPage" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+size_flags_vertical = 3
+
+[node name="Top" type="HBoxContainer" parent="OverviewPage"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Heading" type="Label" parent="OverviewPage/Top"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.22, 0.12, 1)
+theme_override_font_sizes/font_size = 20
+text = "Armies"
+
+[node name="DynamicPoints" type="CheckBox" parent="OverviewPage/Top"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Use dynamic points"
+
+[node name="OverviewStatus" type="Label" parent="OverviewPage/Top"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+size_flags_horizontal = 3
+
+[node name="Players" type="Button" parent="OverviewPage/Top"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Players / main armies"
+
+[node name="OverviewSaved" type="Button" parent="OverviewPage/Top"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Saved armies..."
+
+[node name="StartBattle" type="Button" parent="OverviewPage/Top"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Start battle"
+custom_minimum_size = Vector2(170, 38)
+
+[node name="Scroll" type="ScrollContainer" parent="OverviewPage"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+size_flags_vertical = 3
+
+[node name="Blocks" type="HFlowContainer" parent="OverviewPage/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 16
+
+[node name="Editor" parent="." instance=ExtResource("editor")]
+unique_name_in_owner = true
+layout_mode = 2
+visible = false
+
+[node name="Saved" parent="." instance=ExtResource("saved")]
+unique_name_in_owner = true
+layout_mode = 2
+visible = false
+
+[node name="TeamsDialog" type="AcceptDialog" parent="."]
+unique_name_in_owner = true
+title = "Teams for this battle"
+ok_button_text = "Start battle"
+visible = false
+
+[node name="Box" type="PanelContainer" parent="TeamsDialog"]
+layout_mode = 2
+script = ExtResource("paper")
+Radius = 6
+Border = 2
+MarginH = 14
+MarginV = 12
+
+[node name="Rows" type="VBoxContainer" parent="TeamsDialog/Box"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Heading" type="Label" parent="TeamsDialog/Box/Rows"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.22, 0.12, 1)
+theme_override_font_sizes/font_size = 20
+text = "Who fights, and in which team?"
+
+[node name="TeamsNote" type="Label" parent="TeamsDialog/Box/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+size_flags_horizontal = 3
+autowrap_mode = 3
+custom_minimum_size = Vector2(460, 0)
+
+[node name="TeamsGrid" type="GridContainer" parent="TeamsDialog/Box/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 2
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 6

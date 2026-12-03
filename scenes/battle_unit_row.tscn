@@ -1,0 +1,93 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://csharp/ui/PaperPanel.cs" id="paper"]
+
+[sub_resource type="FontVariation" id="bold"]
+variation_embolden = 0.9
+
+[node name="BattleUnitRow" type="VBoxContainer"]
+theme_override_constants/separation = 4
+
+[node name="NameRow" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Card" type="Button" parent="NameRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+focus_mode = 0
+tooltip_text = "Show the unit's card"
+theme_override_font_sizes/font_size = 11
+text = "Card"
+
+[node name="Name" type="Button" parent="NameRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Click: the models of this unit, their weapons and their icon"
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 12
+flat = true
+alignment = 0
+text_overrun_behavior = 3
+clip_text = true
+
+[node name="Admin" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+script = ExtResource("paper")
+Radius = 6
+Border = 1
+MarginH = 4
+MarginV = 2
+FrameColor = Color(0.7, 0.12, 0.1, 1)
+
+[node name="Row" type="HFlowContainer" parent="Admin"]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+
+[node name="Moved" type="CheckBox" parent="Admin/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_font_sizes/font_size = 12
+text = "Moved"
+
+[node name="Shot" type="CheckBox" parent="Admin/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_font_sizes/font_size = 12
+text = "Shot"
+
+[node name="Pinned" type="CheckBox" parent="Admin/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_font_sizes/font_size = 12
+text = "Pinned"
+
+[node name="KillAll" type="Button" parent="Admin/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 12
+text = "Kill all"
+
+[node name="ReviveAll" type="Button" parent="Admin/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 12
+text = "Revive all"
+
+[node name="Models" type="HFlowContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 5
+theme_override_constants/v_separation = 5

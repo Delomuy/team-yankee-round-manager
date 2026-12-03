@@ -1,0 +1,183 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://csharp/ui/cards/CardAlignDialog.cs" id="script"]
+[ext_resource type="Script" path="res://csharp/ui/PaperPanel.cs" id="paper"]
+
+[sub_resource type="FontVariation" id="bold"]
+variation_embolden = 0.9
+
+[node name="CardAlignDialog" type="AcceptDialog"]
+script = ExtResource("script")
+title = "Check front / back alignment"
+ok_button_text = "Done"
+
+[node name="SaveTimer" type="Timer" parent="."]
+unique_name_in_owner = true
+wait_time = 0.4
+one_shot = true
+
+[node name="Body" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Note" type="Label" parent="Body"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "The first page of fronts with its page of backs laid over it at half strength, as you see them when you hold the printed sheet against the light. If your printer puts the backs a little to one side, move them the same amount the other way (a back printed 1 mm to the left needs 1 mm to the right)."
+custom_minimum_size = Vector2(1300, 0)
+autowrap_mode = 3
+
+[node name="Status" type="Label" parent="Body"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+
+[node name="Views" type="HBoxContainer" parent="Body"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="PageFrame" type="PanelContainer" parent="Body/Views"]
+layout_mode = 2
+script = ExtResource("paper")
+Radius = 4
+Border = 1
+MarginH = 4
+MarginV = 4
+FrameColor = Color(0.39, 0.32, 0.24, 1)
+
+[node name="PageBox" type="Control" parent="Body/Views/PageFrame"]
+custom_minimum_size = Vector2(772.2, 546)
+layout_mode = 2
+
+[node name="PageFront" type="TextureRect" parent="Body/Views/PageFrame/PageBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(772.2, 546)
+offset_right = 772.2
+offset_bottom = 546.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+
+[node name="PageBack" type="TextureRect" parent="Body/Views/PageFrame/PageBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(772.2, 546)
+offset_right = 772.2
+offset_bottom = 546.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="ZoomCol" type="VBoxContainer" parent="Body/Views"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ZoomTitle" type="Label" parent="Body/Views/ZoomCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.235, 0.153, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 0
+text = "A CARD CORNER, ENLARGED"
+
+[node name="ZoomFrame" type="PanelContainer" parent="Body/Views/ZoomCol"]
+layout_mode = 2
+script = ExtResource("paper")
+Radius = 4
+Border = 1
+MarginH = 4
+MarginV = 4
+FrameColor = Color(0.39, 0.32, 0.24, 1)
+
+[node name="ZoomBox" type="Control" parent="Body/Views/ZoomCol/ZoomFrame"]
+clip_contents = true
+custom_minimum_size = Vector2(400, 300)
+layout_mode = 2
+
+[node name="ZoomFront" type="TextureRect" parent="Body/Views/ZoomCol/ZoomFrame/ZoomBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 300)
+offset_right = 400.0
+offset_bottom = 300.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+
+[node name="ZoomBack" type="TextureRect" parent="Body/Views/ZoomCol/ZoomFrame/ZoomBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 300)
+offset_right = 400.0
+offset_bottom = 300.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="ZoomNote" type="Label" parent="Body/Views/ZoomCol"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+autowrap_mode = 3
+text = "10 pixels = 1 mm. The thin grey lines are the cut lines of the front and the back."
+custom_minimum_size = Vector2(360, 0)
+
+[node name="Grid" type="GridContainer" parent="Body"]
+layout_mode = 2
+theme_override_constants/h_separation = 10
+columns = 3
+
+[node name="XLabel" type="Label" parent="Body/Grid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Move the backs left / right"
+
+[node name="X" type="HSlider" parent="Body/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(520, 0)
+layout_mode = 2
+size_flags_vertical = 4
+min_value = -5.0
+max_value = 5.0
+step = 0.1
+
+[node name="XValue" type="Label" parent="Body/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+custom_minimum_size = Vector2(150, 0)
+
+[node name="YLabel" type="Label" parent="Body/Grid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Move the backs up / down"
+
+[node name="Y" type="HSlider" parent="Body/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(520, 0)
+layout_mode = 2
+size_flags_vertical = 4
+min_value = -5.0
+max_value = 5.0
+step = 0.1
+
+[node name="YValue" type="Label" parent="Body/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+custom_minimum_size = Vector2(150, 0)
+
+[node name="Row" type="HBoxContainer" parent="Body"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="NoShift" type="Button" parent="Body/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "No shift (0 mm)"
+
+[node name="Note" type="Label" parent="Body/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+autowrap_mode = 3
+text = "The shift is kept and used for every double-sided print."

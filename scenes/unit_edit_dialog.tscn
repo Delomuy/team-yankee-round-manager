@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://csharp/ui/cards/UnitEditDialog.cs" id="script"]
+
+[sub_resource type="FontVariation" id="bold"]
+variation_embolden = 0.9
+
+[node name="UnitEditDialog" type="AcceptDialog"]
+script = ExtResource("script")
+
+[node name="Body" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Scroll" type="ScrollContainer" parent="Body"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="CopiesRow" type="HBoxContainer" parent="Body"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="CopiesLabel" type="Label" parent="Body/CopiesRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Copies of this unit:"
+
+[node name="Copies" type="SpinBox" parent="Body/CopiesRow"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 1.0
+max_value = 30.0
+value = 1.0
+
+[node name="Price" type="Label" parent="Body/CopiesRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 0
+size_flags_horizontal = 3

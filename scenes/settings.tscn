@@ -1,0 +1,342 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://csharp/ui/SettingsScreen.cs" id="script"]
+[ext_resource type="Script" path="res://csharp/ui/PaperPanel.cs" id="paper"]
+
+[sub_resource type="FontVariation" id="bold"]
+variation_embolden = 0.9
+
+[node name="Settings" type="MarginContainer"]
+script = ExtResource("script")
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 16
+
+[node name="Scroll" type="ScrollContainer" parent="."]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Column" type="VBoxContainer" parent="Scroll"]
+layout_mode = 2
+theme_override_constants/separation = 10
+custom_minimum_size = Vector2(980, 0)
+size_flags_horizontal = 0
+
+[node name="Heading" type="Label" parent="Scroll/Column"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.22, 0.12, 1)
+theme_override_font_sizes/font_size = 20
+text = "Settings"
+
+[node name="GameBox" type="PanelContainer" parent="Scroll/Column"]
+layout_mode = 2
+script = ExtResource("paper")
+
+[node name="List" type="VBoxContainer" parent="Scroll/Column/GameBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Scroll/Column/GameBox/List"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 16
+text = "Game options"
+
+[node name="ManualDice" type="CheckBox" parent="Scroll/Column/GameBox/List"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Type in every dice result myself (roll real dice)"
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_pressed_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_hover_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_focus_color = Color(0.07, 0.07, 0.07, 1)
+
+[node name="ManualDiceNote" type="Label" parent="Scroll/Column/GameBox/List"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+size_flags_horizontal = 3
+autowrap_mode = 3
+text = "When ticked, every roll the program makes (to hit, saves, armour, Firepower, Remount, Rally, Cross Checks, tests, Range In ...) stops and asks for the results you rolled. The window says what the dice are for and what they need. 'Roll for me' lets the program roll that batch."
+
+[node name="HideHqNote" type="Label" parent="Scroll/Column/GameBox/List"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+size_flags_horizontal = 3
+autowrap_mode = 3
+text = "'Hide HQ units' is a tick box in Unit library > Cards, above the cards."
+
+[node name="NoMorale" type="CheckBox" parent="Scroll/Column/GameBox/List"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Don't use Morale"
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_pressed_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_hover_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_focus_color = Color(0.07, 0.07, 0.07, 1)
+
+[node name="NoMoraleNote" type="Label" parent="Scroll/Column/GameBox/List"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+size_flags_horizontal = 3
+autowrap_mode = 3
+text = "Play without Unit and Formation Morale checks. (Morale is not programmed yet, so for now this is only remembered.)"
+
+[node name="Alternate" type="CheckBox" parent="Scroll/Column/GameBox/List"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Alternating unit activations"
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_pressed_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_hover_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_focus_color = Color(0.07, 0.07, 0.07, 1)
+
+[node name="AlternateNote" type="Label" parent="Scroll/Column/GameBox/List"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+size_flags_horizontal = 3
+autowrap_mode = 3
+text = "Instead of whole turns, the players take turns choosing one unit (card), which plays all its steps (Starting, Movement, Shooting, Artillery, Assault); then the next player chooses one of theirs. HQ units act after every other unit of their army. A player whose units have all acted is passed over, and the round ends when every unit has acted. Used by battles started after the change."
+
+[node name="LimitUnits" type="CheckBox" parent="Scroll/Column/GameBox/List"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Limit unit quantities"
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_pressed_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_hover_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_focus_color = Color(0.07, 0.07, 0.07, 1)
+
+[node name="LimitUnitsNote" type="Label" parent="Scroll/Column/GameBox/List"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+size_flags_horizontal = 3
+autowrap_mode = 3
+text = "Outside formations, artillery and AA units can be taken at most 2 times each and every other unit once; units marked as exclusive cannot be taken together. The numbers are in the unit files (max_copies, exclusive_with). Units inside a formation do not count: the formation's slots are their limit."
+
+[node name="UseFormations" type="CheckBox" parent="Scroll/Column/GameBox/List"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Use formations (every army must have one)"
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_pressed_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_hover_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_focus_color = Color(0.07, 0.07, 0.07, 1)
+
+[node name="FormationsMessage" type="Label" parent="Scroll/Column/GameBox/List"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74, 0.1, 0.1, 1)
+visible = false
+autowrap_mode = 3
+
+[node name="FormationsNote" type="Label" parent="Scroll/Column/GameBox/List"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+size_flags_horizontal = 3
+autowrap_mode = 3
+text = "When ticked, every army is made with a formation (Armies > Players / main armies) and armies without one cannot be loaded from the saved armies. It can only be ticked when no army without a formation has unsaved units: save those armies first (Armies > Saved armies); when you tick it, the armies without a formation are closed (they stay in their saved files). Anatomy of a Formation:\n  •  HQ Unit: every formation is led by a Headquarters unit that commands the platoons of that formation.\n  •  Compulsory Units: the minimum combat platoons or companies you must field to unlock the formation.\n  •  Optional Units: extra combat or support platoons that scale the formation up (extra tank platoons, anti-tank sections, mortar carriers, scout teams ...).\n  •  Formation Command: the formation commander only gives leadership bonuses to units of their own formation."
+
+[node name="ProgramBox" type="PanelContainer" parent="Scroll/Column"]
+layout_mode = 2
+script = ExtResource("paper")
+
+[node name="List" type="VBoxContainer" parent="Scroll/Column/ProgramBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Scroll/Column/ProgramBox/List"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 16
+text = "Program settings"
+
+[node name="LanguageRow" type="HBoxContainer" parent="Scroll/Column/ProgramBox/List"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Caption" type="Label" parent="Scroll/Column/ProgramBox/List/LanguageRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Language:"
+
+[node name="Language" type="OptionButton" parent="Scroll/Column/ProgramBox/List/LanguageRow"]
+unique_name_in_owner = true
+layout_mode = 2
+auto_translate_mode = 2
+custom_minimum_size = Vector2(200, 0)
+clip_text = true
+fit_to_longest_item = false
+
+[node name="LanguageMessage" type="Label" parent="Scroll/Column/ProgramBox/List"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+size_flags_horizontal = 3
+autowrap_mode = 3
+
+[node name="LanguageNote" type="Label" parent="Scroll/Column/ProgramBox/List"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+size_flags_horizontal = 3
+autowrap_mode = 3
+text = "One file per language in the lang folder (lang/es.json ...): English text -> translation. To add a language, copy lang/en.json, change its code and name and translate the texts; texts left out stay in English. Card names, rules and other card data are not translated."
+
+[node name="WindowRow" type="HBoxContainer" parent="Scroll/Column/ProgramBox/List"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Caption" type="Label" parent="Scroll/Column/ProgramBox/List/WindowRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Window:"
+
+[node name="WindowMode" type="OptionButton" parent="Scroll/Column/ProgramBox/List/WindowRow"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(300, 0)
+clip_text = true
+fit_to_longest_item = false
+
+[node name="WindowNote" type="Label" parent="Scroll/Column/ProgramBox/List"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+size_flags_horizontal = 3
+autowrap_mode = 3
+text = "Windowed: a normal window you can move and resize. Fullscreen windowed: the whole screen without borders, quick to switch to other programs. Fullscreen (exclusive): the program takes the screen over. The choice is kept for the next start."
+
+[node name="HideBattle" type="CheckBox" parent="Scroll/Column/ProgramBox/List"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Hide the Battle and Test range sections"
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_pressed_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_hover_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_focus_color = Color(0.07, 0.07, 0.07, 1)
+
+[node name="HideBattleNote" type="Label" parent="Scroll/Column/ProgramBox/List"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+size_flags_horizontal = 3
+autowrap_mode = 3
+text = "For using the program only to look up cards and rules and to build armies: Battle and Test range leave the start menu and the bar on top, and Armies has no 'Start battle' button. Untick it to get them back (a battle already started is kept)."
+
+[node name="MenuTitleCaption" type="Label" parent="Scroll/Column/ProgramBox/List"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 14
+text = "Start menu title"
+
+[node name="MenuTitleNote" type="Label" parent="Scroll/Column/ProgramBox/List"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+size_flags_horizontal = 3
+autowrap_mode = 3
+
+[node name="PictureRow" type="HBoxContainer" parent="Scroll/Column/ProgramBox/List"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Choose" type="Button" parent="Scroll/Column/ProgramBox/List/PictureRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Choose picture..."
+
+[node name="Remove" type="Button" parent="Scroll/Column/ProgramBox/List/PictureRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Remove picture"
+
+[node name="TitleState" type="Label" parent="Scroll/Column/ProgramBox/List"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+
+[node name="TitlePreview" type="TextureRect" parent="Scroll/Column/ProgramBox/List"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(360, 140)
+expand_mode = 1
+stretch_mode = 4
+
+[node name="StatisticsBox" type="PanelContainer" parent="Scroll/Column"]
+layout_mode = 2
+script = ExtResource("paper")
+
+[node name="List" type="VBoxContainer" parent="Scroll/Column/StatisticsBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Scroll/Column/StatisticsBox/List"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 16
+text = "Battle statistics"
+
+[node name="Note" type="Label" parent="Scroll/Column/StatisticsBox/List"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+size_flags_horizontal = 3
+autowrap_mode = 3
+text = "Every battle is saved when it ends (the 'End battle' button, or when only one side is left): the result, each side's losses, the dice and hits, the Best unit and the other awards. Look at a past battle or at the statistics of every battle together."
+
+[node name="Buttons" type="HBoxContainer" parent="Scroll/Column/StatisticsBox/List"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PastBattles" type="Button" parent="Scroll/Column/StatisticsBox/List/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Past battles..."
+
+[node name="GlobalStatistics" type="Button" parent="Scroll/Column/StatisticsBox/List/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Global statistics..."
+
+[node name="FoldersBox" type="PanelContainer" parent="Scroll/Column"]
+layout_mode = 2
+script = ExtResource("paper")
+
+[node name="List" type="VBoxContainer" parent="Scroll/Column/FoldersBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Scroll/Column/FoldersBox/List"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 16
+text = "Program folders"
+
+[node name="Note" type="Label" parent="Scroll/Column/FoldersBox/List"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+size_flags_horizontal = 3
+autowrap_mode = 3
+text = "Where the program keeps its files. 'Open folder' shows one in the file explorer."
+
+[node name="Folders" type="VBoxContainer" parent="Scroll/Column/FoldersBox/List"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="PictureDialog" type="FileDialog" parent="."]
+unique_name_in_owner = true
+title = "Choose the title picture"
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.png, *.jpg, *.jpeg, *.webp ; Images")
+use_native_dialog = true
+visible = false

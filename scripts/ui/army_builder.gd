@@ -27,26 +27,53 @@ var _setup_rows: Array = []       # per player: {"name": LineEdit, "nation": Opt
 var _setup_problem: Label          # repeated army names (Create armies > refuses them)
 
 
+const SETUP_ROW := preload("res://scenes/player_setup_row.tscn")
+const COLUMN := preload("res://scenes/army_column.tscn")
+const HEADERS_IN_GRID := 5                        # the column captions, always the first cells of the player grid
+
+var _teams_dialog: AcceptDialog
+var _team_picks: Array = []
+
+
+## A new Armies section (scenes/armies.tscn).
+static func make() -> ArmyBuilderScreen:
+	return (load("res://scenes/armies.tscn") as PackedScene).instantiate()
+
+
 func _ready() -> void:
-	size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_setup_page = UIUtil.vbox(10)
-	_setup_page.size_flags_vertical = Control.SIZE_EXPAND_FILL       # without this the scroll area below collapses to nothing
-	add_child(_setup_page)
-	_overview_page = _build_overview_page()
-	add_child(_overview_page)
-	_editor = ArmyEditor.new()
+	_setup_page = %SetupPage
+	_overview_page = %OverviewPage
+	_editor = %Editor
+	_saved = %Saved
+	_blocks = %Blocks
+	_dyn = %DynamicPoints
+	_status = %OverviewStatus
+	_start_btn = %StartBattle
+	_setup_problem = %SetupProblem
+	(%Minus as Button).pressed.connect(_on_remove_player)
+	(%Plus as Button).pressed.connect(_on_add_player)
+	(%Create as Button).pressed.connect(_on_setup_done)
+	(%SetupSaved as Button).pressed.connect(show_saved)
+	(%Players as Button).pressed.connect(_show_setup)
+	(%OverviewSaved as Button).pressed.connect(show_saved)
+	_start_btn.pressed.connect(_on_start)
+	_start_btn.visible = not AppSettings.hide_battle()
+	_dyn.set_pressed_no_signal(ArmyManager.use_dynamic_points)
+	_dyn.toggled.connect(_on_dynamic_toggled)
 	_editor.back_requested.connect(_show_overview)
-	add_child(_editor)
-	_formation = FormationScreen.new()
+	_formation = FormationScreen.make()             # scenes/formation_screen.tscn
 	_formation.back_requested.connect(_show_overview)
 	add_child(_formation)
-	_saved = SavedArmiesPage.new()
 	_saved.back_requested.connect(_show_overview)
 	_saved.roster_changed.connect(_on_roster_changed)
 	_saved.army_saved.connect(func() -> void:
 		if _overview_page.visible:
 			_show_overview())
-	add_child(_saved)
+	_teams_dialog = %TeamsDialog
+	_teams_dialog.add_cancel_button("Cancel")
+	_teams_dialog.confirmed.connect(_on_teams_chosen)
+	(%TeamsNote as Label).text = Lang.t("Give every player a team. Players with the same team fight together and play their turn together; ") \
+			+ Lang.t("every other team is their enemy. 2 to %d players can fight, in at least two teams. Team A plays first, then B, C, D.") % BattleDefs.MAX_PLAYERS
 	ArmyManager.roster_changed.connect(_on_roster_changed)
 	if ArmyManager.roster.is_empty():
 		ArmyManager.set_player_count(2)               # two armies: American and Soviet (ArmyManager.DEFAULT_NATIONS)
@@ -100,80 +127,45 @@ func _on_roster_changed() -> void:
 # ------------------------------------------------------------------ page 1: players and main armies
 
 func _build_setup_page() -> void:
-	UIUtil.clear_children(_setup_page)
+	var grid: GridContainer = %PlayerGrid
+	while grid.get_child_count() > HEADERS_IN_GRID:
+		var old: Node = grid.get_child(HEADERS_IN_GRID)
+		grid.remove_child(old)
+		old.queue_free()
 	_setup_rows.clear()
-	_setup_page.add_child(UIUtil.bold_label("MAIN ARMY OF EACH PLAYER", 26, AppTheme.BROWN))
-	_setup_page.add_child(UIUtil.note("Choose a name and the nation each player is leading. The card selector starts on that nation; "
-			+ "you can still pick cards from any other nation (allies) while building the list. Use + and - to add or remove players "
-			+ "(a battle is fought between two armies; with more players you choose which two fight when you press Start battle)."))
+	_setup_problem.text = ""
 	var nations: Array = UnitDatabase.get_nations()
-	var grid: GridContainer = GridContainer.new()
-	grid.columns = 5
-	grid.add_theme_constant_override("h_separation", 12)
-	grid.add_theme_constant_override("v_separation", 10)
-	for h in ["Player", "Name", "Main army", "Points limit (0 = none)", "Formation"]:
-		grid.add_child(UIUtil.bold_label(String(h).to_upper(), 12, AppTheme.BROWN, HORIZONTAL_ALIGNMENT_LEFT))
 	for i in ArmyManager.roster.size():
 		var army: Army = ArmyManager.roster[i]
-		grid.add_child(UIUtil.bold_label(Lang.t("Player %d") % (i + 1), 16, UIUtil.INK, HORIZONTAL_ALIGNMENT_LEFT))
-		var name_edit: LineEdit = LineEdit.new()
+		var cells: Node = SETUP_ROW.instantiate()          # its five children become the cells of one grid row
+		var player: Label = cells.get_node("Player")
+		player.text = Lang.t("Player %d") % (i + 1)
+		var name_edit: LineEdit = cells.get_node("Name")
 		name_edit.text = army.army_name
-		name_edit.custom_minimum_size = Vector2(220, 0)
-		grid.add_child(name_edit)
-		var nation_opt: OptionButton = OptionButton.new()
-		nation_opt.custom_minimum_size = Vector2(190, 0)
+		var nation_opt: OptionButton = cells.get_node("Nation")
 		for n in nations:
-			UIUtil.add_nation_item(nation_opt, String(n))
+			UIUtil.add_nation_item(nation_opt, String(n), "")
 		var at: int = nations.find(army.nation)
 		nation_opt.select(at if at >= 0 else i % maxi(nations.size(), 1))
-		grid.add_child(nation_opt)
-		var limit: SpinBox = UIUtil.spin(0, 5000, army.points_limit)
-		grid.add_child(limit)
-		# ---- formation: tick box, and beside it the formations of the row's main army
-		var frow: HBoxContainer = UIUtil.hbox(6)
-		var use: CheckBox = UIUtil.check("Uses a formation", army.use_formations)
-		for key in ["font_color", "font_pressed_color", "font_hover_color", "font_hover_pressed_color", "font_focus_color", "font_disabled_color"]:
-			use.add_theme_color_override(key, UIUtil.INK)
-		frow.add_child(use)
-		var form_opt: OptionButton = UIUtil.narrow(OptionButton.new(), 400)
-		frow.add_child(form_opt)
-		grid.add_child(frow)
+		var limit: SpinBox = cells.get_node("Limit")
+		limit.value = army.points_limit
+		var use: CheckBox = cells.get_node("Formation/Use")
+		use.button_pressed = army.use_formations
+		var form_opt: OptionButton = cells.get_node("Formation/Formations")
 		var row: Dictionary = {"name": name_edit, "nation": nation_opt, "limit": limit, "use": use, "formation": form_opt, "fids": []}
 		_setup_rows.append(row)
+		for cell: Node in cells.get_children():
+			cells.remove_child(cell)
+			cell.owner = null
+			grid.add_child(cell)
+		cells.free()
 		_fill_formations(row, army)
 		use.toggled.connect(_on_use_formation_toggled.bind(row))
 		nation_opt.item_selected.connect(_on_setup_nation_changed.bind(row))
-	# the rows, then right under them the + / - and the page buttons (they used to sit at the bottom of the screen)
-	var scroll: ScrollContainer = ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.custom_minimum_size = Vector2(0, 160)
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	var body: VBoxContainer = UIUtil.vbox(12)
-	body.add_child(grid)
-	scroll.add_child(body)
-	_setup_page.add_child(scroll)
-	var count_row: HBoxContainer = UIUtil.hbox(8)
-	var minus: Button = UIUtil.button("-", _on_remove_player)
-	minus.custom_minimum_size = Vector2(46, 38)
-	minus.disabled = ArmyManager.roster.size() <= 2
-	minus.tooltip_text = "Remove the last player"
-	var plus: Button = UIUtil.button("+", _on_add_player)
-	plus.custom_minimum_size = Vector2(46, 38)
-	plus.disabled = ArmyManager.roster.size() >= ArmyManager.MAX_PLAYERS
-	plus.tooltip_text = "Add a player"
-	count_row.add_child(minus)
-	count_row.add_child(plus)
-	count_row.add_child(UIUtil.bold_label(Lang.t("%d players") % ArmyManager.roster.size(), 16, UIUtil.INK, HORIZONTAL_ALIGNMENT_LEFT))
-	body.add_child(count_row)
-	var btns: HBoxContainer = UIUtil.hbox(8)
-	btns.add_child(UIUtil.button("Create armies >", _on_setup_done))
-	btns.add_child(UIUtil.button("Saved armies...", show_saved))
-	_setup_problem = UIUtil.label("", UIUtil.BAD)
-	btns.add_child(_setup_problem)
-	body.add_child(btns)
-	if AppSettings.use_formations():
-		body.add_child(UIUtil.note("Settings > Use formations is on: every army has a formation (pick it beside the "
-				+ "nation). Armies without one cannot be made or loaded."))
+	(%Minus as Button).disabled = ArmyManager.roster.size() <= 2
+	(%Plus as Button).disabled = ArmyManager.roster.size() >= ArmyManager.MAX_PLAYERS
+	(%PlayerCount as Label).text = Lang.t("%d players") % ArmyManager.roster.size()
+	(%FormationsOn as Control).visible = AppSettings.use_formations()
 
 
 ## Fills a row's formation drop-down with the formations of the nation picked in that row. The drop-down is shown
@@ -277,36 +269,6 @@ static func repeated_names_problem() -> String:
 
 # ------------------------------------------------------------------ page 2: overview
 
-func _build_overview_page() -> VBoxContainer:
-	var v: VBoxContainer = UIUtil.vbox(8)
-	v.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	var top: HBoxContainer = UIUtil.hbox(12)
-	top.add_child(UIUtil.heading("Armies"))
-	_dyn = UIUtil.check("Use dynamic points", ArmyManager.use_dynamic_points)
-	_dyn.toggled.connect(_on_dynamic_toggled)
-	top.add_child(_dyn)
-	_status = UIUtil.label("")
-	UIUtil.expand(_status)
-	top.add_child(_status)
-	top.add_child(UIUtil.button("Players / main armies", _show_setup))
-	top.add_child(UIUtil.button("Saved armies...", show_saved))
-	_start_btn = UIUtil.button("Start battle", _on_start)
-	_start_btn.custom_minimum_size = Vector2(170, 38)
-	_start_btn.visible = not AppSettings.hide_battle()
-	top.add_child(_start_btn)
-	v.add_child(top)
-	var scroll: ScrollContainer = ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_blocks = HFlowContainer.new()
-	_blocks.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_blocks.add_theme_constant_override("h_separation", 16)
-	_blocks.add_theme_constant_override("v_separation", 16)
-	scroll.add_child(_blocks)
-	v.add_child(scroll)
-	return v
-
-
 ## Shows or hides Start battle after Settings > Hide the Battle and Test range sections changed.
 func refresh_sections() -> void:
 	if _start_btn != null:
@@ -321,68 +283,59 @@ func _show_setup() -> void:
 func _show_overview() -> void:
 	UIUtil.clear_children(_blocks)
 	for i in ArmyManager.roster.size():
-		var col: VBoxContainer = UIUtil.vbox(6)
-		var block: PlayerBlock = PlayerBlock.new().setup(i, ArmyManager.roster[i])
-		block.opened.connect(_open_editor)
-		col.add_child(block)
+		var col: Control = COLUMN.instantiate()
 		var army: Army = ArmyManager.roster[i]
-		if army.use_formations:
-			col.add_child(_formation_section(i, army))
-		col.add_child(_save_row(i, army))
 		_blocks.add_child(col)
+		var block: PlayerBlock = col.get_node("Block")
+		block.setup(i, army)
+		block.opened.connect(_open_editor)
+		_formation_section(col, i, army)
+		_save_row(col, i, army)
 	_dyn.set_pressed_no_signal(ArmyManager.use_dynamic_points)
 	_show_page(_overview_page)
 
 
 ## The formation section under an army's block: formation name, points, what is still missing, and the button that
 ## opens the formation screen.
-func _formation_section(index: int, army: Army) -> Control:
-	var v: VBoxContainer = UIUtil.vbox(4)
-	v.custom_minimum_size = Vector2(330, 0)
-	v.add_child(UIUtil.bold_label("FORMATION", 12, AppTheme.BROWN, HORIZONTAL_ALIGNMENT_LEFT))
+func _formation_section(col: Control, index: int, army: Army) -> void:
+	var box: Control = col.get_node("Formation")
+	box.visible = army.use_formations
+	if not army.use_formations:
+		return
+	var rows: Node = box.get_node("Rows")
 	var f: FormationData = army.main_formation()
 	var key: String = army.main_formation_key()
-	if f == null:
-		v.add_child(UIUtil.label("No formation chosen (Players / main armies page).", UIUtil.BAD))
-	else:
-		if f.division != "":
-			v.add_child(UIUtil.label(f.division, AppTheme.BROWN))
-		var row: HBoxContainer = UIUtil.hbox(8)
-		var nm: Label = UIUtil.bold_label(Lang.t("%s   %d pts") % [f.name, army.formation_points(key)], 14, UIUtil.INK, HORIZONTAL_ALIGNMENT_LEFT)
-		nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		nm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		row.add_child(nm)
+	(rows.get_node("NoFormation") as Control).visible = f == null
+	(rows.get_node("Division") as Control).visible = f != null and f.division != ""
+	(rows.get_node("NameRow") as Control).visible = f != null
+	(rows.get_node("State") as Control).visible = f != null
+	if f != null:
+		(rows.get_node("Division") as Label).text = f.division
+		(rows.get_node("NameRow/FormationName") as Label).text = Lang.t("%s   %d pts") % [f.name, army.formation_points(key)]
 		var pics: TextureRect = UIUtil.formation_icons(f, 24)
 		if pics != null:
-			row.add_child(pics)
-		v.add_child(row)
+			rows.get_node("NameRow/Pictures").add_child(pics)
 		var problems: PackedStringArray = army.formation_problems(key)
-		var state: Label = UIUtil.label("Ready to field." if problems.is_empty() else "Missing: " + "; ".join(problems),
-				UIUtil.GOOD if problems.is_empty() else UIUtil.BAD)
-		state.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		v.add_child(state)
-	var b: Button = UIUtil.button("Edit formation", _open_formation.bind(index))
+		var state: Label = rows.get_node("State")
+		state.text = "Ready to field." if problems.is_empty() else "Missing: " + "; ".join(problems)
+		state.add_theme_color_override("font_color", UIDefs.GOOD if problems.is_empty() else UIDefs.BAD)
+	var b: Button = rows.get_node("EditFormation")
+	b.pressed.connect(_open_formation.bind(index))
 	b.disabled = FormationDB.for_nation(army.nation).is_empty()
-	v.add_child(b)
-	var color: Color = UnitSheet.color_for(army.nation) if army.nation != "" else AppTheme.BROWN
-	return UIUtil.paper_frame(v, color, 10, 10, 8, 2)
+	box.set("FrameColor", UnitSheet.color_for(army.nation) if army.nation != "" else UIDefs.BROWN)
 
 
 ## Under each army: whether it is saved, and Save army (to saved_army/NAME_NATION_army.json).
-func _save_row(index: int, army: Army) -> Control:
-	var row: HBoxContainer = UIUtil.hbox(8)
-	var b: Button = UIUtil.button("Save army", _saved.save_player.bind(index))
+func _save_row(col: Control, index: int, army: Army) -> void:
+	var b: Button = col.get_node("SaveRow/Save")
+	b.pressed.connect(_saved.save_player.bind(index))
 	b.tooltip_text = Lang.t("Save to %s") % ArmyFiles.file_name(army)
-	row.add_child(b)
-	var ex: Button = UIUtil.button("Print / export...", func() -> void: ExportDialog.open(self, army))
-	ex.tooltip_text = "Print this army's cards or list its models (the Import, export and print window, set to this army)"
+	var ex: Button = col.get_node("SaveRow/Export")
+	ex.pressed.connect(func() -> void: ExportDialog.open(self, army))
 	ex.disabled = army.entries.is_empty()
-	row.add_child(ex)
-	var l: Label = UIUtil.label(SavedArmiesPage.saved_text(army), UIUtil.GOOD if army.is_saved() else UIUtil.MUTED)
-	l.custom_minimum_size = Vector2(150, 0)
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	row.add_child(l)
-	return row
+	var l: Label = col.get_node("SaveRow/SavedState")
+	l.text = SavedArmiesPage.saved_text(army)
+	l.add_theme_color_override("font_color", UIDefs.GOOD if army.is_saved() else UIDefs.MUTED)
 
 
 func _open_editor(index: int) -> void:
@@ -421,50 +374,32 @@ func _on_start() -> void:
 ## More than two players: who plays (2 to 4 of them) and in which team. Players with the same team fight together,
 ## so 2v2, 3v1, 2v1, 1v1v1, 2v1v1 or everyone against everyone are all possible.
 func _ask_teams() -> void:
-	var dlg: AcceptDialog = AcceptDialog.new()
-	dlg.title = "Teams for this battle"
-	dlg.ok_button_text = "Start battle"
-	dlg.add_cancel_button("Cancel")
-	var v: VBoxContainer = UIUtil.vbox(8)
-	v.add_child(UIUtil.heading("Who fights, and in which team?"))
-	var note: Label = UIUtil.note(Lang.t("Give every player a team. Players with the same team fight together and play their turn together; ")
-			+ Lang.t("every other team is their enemy. 2 to %d players can fight, in at least two teams. Team A plays first, then B, C, D.") % BattleState.MAX_PLAYERS)
-	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	note.custom_minimum_size = Vector2(460, 0)
-	v.add_child(note)
-	var picks: Array = []
-	var grid: GridContainer = GridContainer.new()
-	grid.columns = 2
-	grid.add_theme_constant_override("h_separation", 14)
-	grid.add_theme_constant_override("v_separation", 6)
+	var grid: GridContainer = %TeamsGrid
+	UIUtil.clear_children(grid)
+	_team_picks = []
 	for i in ArmyManager.roster.size():
 		var a: Army = ArmyManager.roster[i]
-		grid.add_child(UIUtil.bold_label(Lang.t("%s  (%s, %d pts)") % [a.army_name, RulesDB.nation_label(a.nation), a.total_points()], 14, UIUtil.INK, HORIZONTAL_ALIGNMENT_LEFT))
+		grid.add_child(UIUtil.bold_label(Lang.t("%s  (%s, %d pts)") % [a.army_name, RulesDB.nation_label(a.nation), a.total_points()], 14, UIDefs.INK, HORIZONTAL_ALIGNMENT_LEFT))
 		var opt: OptionButton = OptionButton.new()
 		opt.add_item("Not playing")
-		for t in BattleState.TEAM_NAMES:
+		for t in BattleDefs.TEAM_NAMES:
 			opt.add_item(String(t))
-		opt.select(1 + i % 2 if i < BattleState.MAX_PLAYERS else 0)        # A, B, A, B; the rest sit out
+		opt.select(1 + i % 2 if i < BattleDefs.MAX_PLAYERS else 0)        # A, B, A, B; the rest sit out
 		opt.custom_minimum_size = Vector2(150, 0)
 		grid.add_child(opt)
-		picks.append(opt)
-	v.add_child(grid)
-	dlg.add_child(UIUtil.paper_frame(v, AppTheme.EDGE, 6, 14, 12, 2))
-	add_child(dlg)
-	dlg.confirmed.connect(_on_teams_chosen.bind(dlg, picks))
-	dlg.canceled.connect(dlg.queue_free)
-	dlg.popup_centered()
+		_team_picks.append(opt)
+	_teams_dialog.reset_size()
+	_teams_dialog.popup_centered()
 
 
-func _on_teams_chosen(dlg: AcceptDialog, picks: Array) -> void:
+func _on_teams_chosen() -> void:
 	var players: Array = []
 	var teams: Array = []
-	for i in picks.size():
-		var sel: int = (picks[i] as OptionButton).selected
+	for i in _team_picks.size():
+		var sel: int = (_team_picks[i] as OptionButton).selected
 		if sel > 0:
 			players.append(i)
 			teams.append(sel - 1)
-	dlg.queue_free()
 	_launch(players, teams)
 
 
@@ -486,8 +421,8 @@ func _launch(players: Array, teams: Array) -> void:
 static func battle_problem(players: Array, teams: Array) -> String:
 	if players.size() < 2:
 		return "At least two players must fight."
-	if players.size() > BattleState.MAX_PLAYERS:
-		return Lang.t("A battle has at most %d players (set the others to 'Not playing').") % BattleState.MAX_PLAYERS
+	if players.size() > BattleDefs.MAX_PLAYERS:
+		return Lang.t("A battle has at most %d players (set the others to 'Not playing').") % BattleDefs.MAX_PLAYERS
 	var distinct: Dictionary = {}
 	for t in teams:
 		distinct[int(t)] = true

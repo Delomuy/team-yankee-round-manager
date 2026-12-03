@@ -1,0 +1,101 @@
+[gd_scene format=3]
+
+[node name="CardWindow" type="AcceptDialog"]
+ok_button_text = "Close"
+
+[node name="Body" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Buttons" type="HBoxContainer" parent="Body"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Attach" type="Button" parent="Body/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Attach picture..."
+
+[node name="Remove" type="Button" parent="Body/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Remove picture"
+
+[node name="WeaponsPerModel" type="Button" parent="Body/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Weapons per model..."
+
+[node name="Gap" type="Control" parent="Body/Buttons"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 2
+
+[node name="Edit" type="Button" parent="Body/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Edit card..."
+visible = false
+tooltip_text = "Change this card. A card from the original files keeps its original: 'Restore original' brings it back."
+
+[node name="Copy" type="Button" parent="Body/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Copy card..."
+visible = false
+
+[node name="Restore" type="Button" parent="Body/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Restore original"
+visible = false
+tooltip_text = "Throw away your changes and use the card from the original files again."
+
+[node name="Delete" type="Button" parent="Body/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Delete card..."
+visible = false
+
+[node name="EmblemRow" type="HBoxContainer" parent="Body"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+visible = false
+
+[node name="EmblemLabel" type="Label" parent="Body/EmblemRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Emblem when printed"
+
+[node name="Emblem" type="OptionButton" parent="Body/EmblemRow"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Hint" type="Label" parent="Body"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+autowrap_mode = 3
+custom_minimum_size = Vector2(400, 0)
+
+[node name="Scroll" type="ScrollContainer" parent="Body"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="CardBox" type="VBoxContainer" parent="Body/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 0
+size_flags_horizontal = 3
+
+[node name="PictureFile" type="FileDialog" parent="."]
+unique_name_in_owner = true
+title = "Choose a picture for this card"
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.png, *.jpg, *.jpeg, *.webp ; Images")
+use_native_dialog = true

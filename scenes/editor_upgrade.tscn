@@ -1,0 +1,88 @@
+[gd_scene format=3]
+
+[node name="EditorUpgrade" type="VBoxContainer"]
+theme_override_constants/separation = 4
+
+[node name="Row" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Text" type="LineEdit" parent="Row"]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "Add AT-11 Sniper missile for +1 point."
+size_flags_horizontal = 3
+
+[node name="PointsLabel" type="Label" parent="Row"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Points"
+
+[node name="Cost" type="SpinBox" parent="Row"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = -99.0
+max_value = 99.0
+value = 0.0
+
+[node name="Kind" type="OptionButton" parent="Row"]
+unique_name_in_owner = true
+layout_mode = 2
+selected = 0
+item_count = 3
+popup/item_0/text = "once for the unit"
+popup/item_0/id = 0
+popup/item_1/text = "each one picked"
+popup/item_1/id = 1
+popup/item_2/text = "for every model"
+popup/item_2/id = 2
+tooltip_text = "Once: '+1 point'.  Each one picked: '+1 point each' for 'any or all' / 'up to two' (the player sets how many).\nFor every model: '+1 point per tank', 'all M109 ... +1 point each', 'per two aircraft' (counted from the size)."
+
+[node name="Remove" type="Button" parent="Row"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "X"
+
+[node name="CountRow" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+visible = false
+
+[node name="CountLabel" type="Label" parent="CountRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "   Count only models named"
+
+[node name="CountModels" type="LineEdit" parent="CountRow"]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "empty = every model of the size (e.g. Milan)"
+custom_minimum_size = Vector2(300, 0)
+
+[node name="FixedLabel" type="Label" parent="CountRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "or a fixed number"
+
+[node name="Fixed" type="SpinBox" parent="CountRow"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 0.0
+max_value = 99.0
+value = 0.0
+tooltip_text = "0 = count the models of the size. Use a number when the models come from another option."
+
+[node name="GroupLabel" type="Label" parent="CountRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "one cost per"
+
+[node name="Group" type="SpinBox" parent="CountRow"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 1.0
+max_value = 20.0
+value = 1.0
+tooltip_text = "2 = '+3 points per two aircraft'; 8 = 'for every eight (or part thereof) teams'."
+suffix = "models"

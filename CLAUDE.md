@@ -1,5 +1,9 @@
 # Team Yankee unit manager and round manager — project context
 
+**This folder is the C# port.** Read `PORT_PLAN.md` first: it gives the build and test commands and what is ported,
+and it overrides what follows (which describes the GDScript original): C# and node scenes are wanted here, and only
+Godot .NET can run it.
+
 Godot 4 project (GDScript only) for the tabletop wargame **Team Yankee**: browse unit cards, build armies with
 points, and run a battle step by step with every roll made and explained by the program.
 

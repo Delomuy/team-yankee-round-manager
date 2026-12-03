@@ -1,0 +1,89 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/scenario_side.tscn" id="side"]
+
+[sub_resource type="FontVariation" id="bold"]
+variation_embolden = 0.9
+
+[node name="ScenarioDetail" type="VBoxContainer"]
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.22, 0.12, 1)
+theme_override_font_sizes/font_size = 20
+
+[node name="Text" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+autowrap_mode = 3
+
+[node name="HowTo" type="Label" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+autowrap_mode = 3
+text = "Choose the units and how they start. 'Show the units' opens both units in full, where every number, weapon and special rule can still be changed; 'Start the test' goes straight to the round manager."
+
+[node name="SideA" parent="." instance=ExtResource("side")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="SideB" parent="." instance=ExtResource("side")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Bar" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="StepLabel" type="Label" parent="Bar"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Start at:"
+
+[node name="Step" type="OptionButton" parent="Bar"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="PlayerLabel" type="Label" parent="Bar"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Who plays:"
+
+[node name="Player" type="OptionButton" parent="Bar"]
+unique_name_in_owner = true
+layout_mode = 2
+selected = 0
+item_count = 2
+popup/item_0/text = "Unit A plays, B is the enemy"
+popup/item_0/id = 0
+popup/item_1/text = "Unit B plays, A is the enemy"
+popup/item_1/id = 1
+
+[node name="Go" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ShowUnits" type="Button" parent="Go"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Show the units >"
+
+[node name="Start" type="Button" parent="Go"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Start the test"
+custom_minimum_size = Vector2(180, 40)
+
+[node name="Status" type="Label" parent="Go"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74, 0.1, 0.1, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 0

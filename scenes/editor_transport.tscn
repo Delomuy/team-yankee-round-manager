@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[node name="EditorTransport" type="VBoxContainer"]
+theme_override_constants/separation = 4
+
+[node name="RidesIn" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+
+[node name="Row" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="LinkLabel" type="Label" parent="Row"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Link transport card"
+
+[node name="Transport" type="OptionButton" parent="Row"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(360, 0)
+clip_text = true
+fit_to_longest_item = false
+
+[node name="PerSizeLabel" type="Label" parent="Row"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "vehicles per size"
+
+[node name="Count" type="SpinBox" parent="Row"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 1.0
+max_value = 99.0
+value = 1.0
+
+[node name="AddToEvery" type="Button" parent="Row"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Add to every size"
+
+[node name="Note" type="Label" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+autowrap_mode = 3
+text = "Adds a row of that transport to every size that has none yet; set the number of vehicles of each size in its rows above. Remove a transport by deleting its rows."

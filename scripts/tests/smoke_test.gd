@@ -5,6 +5,7 @@ extends Node
 
 var _checks: int = 0
 var _problems: int = 0
+var _thumbs_got: Array = []                 # thumbnails handed to _got_thumbnail (CardImages test)
 
 
 ## The rolling functions are coroutines (dice can be typed in by the user), so every test that rolls is awaited.
@@ -55,6 +56,8 @@ func _ready() -> void:
 	_test_compulsory_preselect()
 	await get_tree().process_frame
 	_test_tokens()
+	await get_tree().process_frame
+	_test_dice_input()
 	await get_tree().process_frame
 	_test_activations()
 	await get_tree().process_frame
@@ -107,7 +110,7 @@ func _test_armour_variants() -> void:
 	if opt == null:
 		print("  [armour variants] not tested: TU102a has no size of 3+")
 		return
-	var u: UnitInstance = UnitInstance.new(card, opt, 1)
+	var u: UnitInstance = UnitInstance.create(card, opt, 1)
 	u.set_code("TA")
 	var text: String = ""
 	for up: Dictionary in card.upgrades:
@@ -148,7 +151,7 @@ func _test_armour_variants() -> void:
 			and ArmoredUnitData.short_names(["Challenger 2", "Challenger 2 (CAM)"]) == ["Challenger 2", "Challenger 2 (CAM)"]
 			and ArmoredUnitData.short_names(["M3 Bradley", "M3A2 Bradley"]) == ["M3", "M3A2"],
 			"armour variants: short names like the force builder")
-	var sheet: UnitSheet = UnitSheet.new().setup(card)
+	var sheet: UnitSheet = UnitSheet.make().setup(card, false, false, 0)
 	add_child(sheet)
 	sheet.queue_free()
 	var tile: CardTile = CardTile.new()
@@ -158,9 +161,9 @@ func _test_armour_variants() -> void:
 	var face: CardFace = CardFace.new().setup(card, false)
 	add_child(face)
 	face.queue_free()
-	var view: String = CardView.build_bbcode(card)
+	var view: String = CardView.build_bbcode(card, false)
 	_check(view.contains("IPM1 Abrams") and view.contains("ERA"), "armour variants: the card text lists both armour types")
-	var ed: UnitEditor = UnitEditor.new().setup(card, UnitEditor.Mode.EDIT)
+	var ed: UnitEditor = UnitEditor.make().setup(card, CardDefs.EditorMode.EDIT, "")
 	add_child(ed)
 	ed.finish()
 	_check(ed.card().get("armour_variants", []) == back.get("armour_variants"), "armour variants: the card editor keeps them")
@@ -192,7 +195,7 @@ func _test_armour_variants() -> void:
 	var m3: UnitData = UnitDatabase.get_unit(&"TU171")
 	if m3 != null:
 		for o: UnitOption in m3.options:
-			var su: UnitInstance = UnitInstance.new(m3, o, 1)
+			var su: UnitInstance = UnitInstance.create(m3, o, 1)
 			if su.teams[0].kind == "M3A2 Bradley":
 				_check(su.armour("front", su.teams[0]) == 5 and su.armour_rules(su.teams[0]).has("Appliqué Armour")
 						and not su.armour_rules(null).has("Appliqué Armour"),
@@ -230,18 +233,18 @@ func _test_armour_variants() -> void:
 ## battle ends by itself (one side left) and shows the end page, the record is saved in user://smoke_battle_stats,
 ## listed, summed up, ended again as a draw (same file), and the statistics window lists it.
 func _test_battle_stats() -> void:
-	BattleStats.dir_override = "user://smoke_battle_stats"
+	BattleStats.set_dir_override("user://smoke_battle_stats")
 	for old: Dictionary in BattleStats.list():
 		BattleStats.delete(str(old["_path"]))
 	var a_data: UnitData = TestUnits.unit_from_config(TestUnits.preset("Main battle tank"), 0)
 	var b_data: UnitData = TestUnits.unit_from_config(TestUnits.preset("Infantry platoon"), 1)
-	var a: UnitInstance = UnitInstance.new(a_data, a_data.options[0], 0)
-	var b: UnitInstance = UnitInstance.new(b_data, b_data.options[0], 1)
+	var a: UnitInstance = UnitInstance.create(a_data, a_data.options[0], 0)
+	var b: UnitInstance = UnitInstance.create(b_data, b_data.options[0], 1)
 	var st: BattleState = BattleState.new()
 	st.setup_units(["Anna", "Ben"], [0, 1], [[a], [b]])
 	st.stats = BattleStats.new()
 	st.stats.begin(st)
-	var screen: BattleScreen = BattleScreen.new()
+	var screen: BattleScreen = BattleScreen.make()
 	add_child(screen)
 	screen.start(st)
 	st.next_phase()
@@ -256,8 +259,8 @@ func _test_battle_stats() -> void:
 			m.fired.clear()
 		await Combat.fire_weapon(st, a, mg, a.teams.size(), b, 0, {"range_cm": 10, "facing": "front", "target_stationary": true})
 	_check(b.is_destroyed(), "battle stats: the rifle platoon is shot to pieces (%d volleys)" % guard)
-	var rec_a: Dictionary = st.stats._rec(a)
-	var rec_b: Dictionary = st.stats._rec(b)
+	var rec_a: Dictionary = st.stats.unit_record(a)
+	var rec_b: Dictionary = st.stats.unit_record(b)
 	_check(int(rec_a["kills"]) == b.teams.size() and int(rec_a["units_destroyed"]) == 1 and int(rec_a["dice"]) > 0
 			and int(rec_a["hits"]) <= int(rec_a["dice"]) and int(rec_b["hits_taken"]) >= b.teams.size(),
 			"battle stats: every kill and the unit are credited to the shooter (%d kills, %d units, %d dice, %d hits, %d hits taken)"
@@ -289,7 +292,37 @@ func _test_battle_stats() -> void:
 	screen.queue_free()
 	for old: Dictionary in BattleStats.list():
 		BattleStats.delete(str(old["_path"]))
-	BattleStats.dir_override = ""
+	BattleStats.set_dir_override("")
+
+
+## The typed-in dice window (autoload DiceInput, a scene): its buttons answer, also through TYRules.
+func _test_dice_input() -> void:
+	var dialog: AcceptDialog = DiceInput.get_node("Dialog")
+	var keys: Node = DiceInput.get_node("Dialog/Column/Keys")
+	var press := func(n: int) -> void: (keys.get_node(str(n)) as Button).pressed.emit()
+	var got: Array = []
+	var handler := func(values: Array) -> void: got.append(values)
+	DiceInput.Answered.connect(handler)
+	DiceInput.Ask(3, "Smoke test", 4)
+	press.call(6)
+	press.call(2)
+	_check(DiceInput.IsBusy() and dialog.get_ok_button().disabled and got.is_empty(), "dice: two of three entered is not enough")
+	press.call(5)
+	dialog.get_ok_button().pressed.emit()
+	_check(got == [[6, 2, 5]] and not DiceInput.IsBusy(), "dice: the three results are returned (%s)" % str(got))
+	DiceInput.Ask(4, "Smoke test", 0)
+	press.call(3)
+	(dialog.find_child("Roll", true, false) as Button).pressed.emit()
+	_check(got.size() == 2 and (got[1] as Array).size() == 4 and int(got[1][0]) == 3, "dice: Roll for me keeps the typed die and rolls the rest")
+	DiceInput.Answered.disconnect(handler)
+	AppSettings.set_manual_dice(true, false)
+	var rolled: Array = []
+	var roll := func() -> void: rolled.append(await TYRules.d6("Smoke test", 4))
+	roll.call()
+	_check(rolled.is_empty() and dialog.visible, "dice: a rule waits for the typed die")
+	press.call(4)
+	_check(rolled == [4] and not dialog.visible, "dice: one die is taken as soon as it is pressed (%s)" % str(rolled))
+	AppSettings.set_manual_dice(false, false)
 
 
 ## 3D-printable tokens: every token in both print directions gives two closed meshes that together fill the token,
@@ -300,7 +333,7 @@ func _test_tokens() -> void:
 			[PackedVector2Array([Vector2(3, 3), Vector2(6, 3), Vector2(6, 6), Vector2(3, 6)])])
 	_check(tri.size() == 24, "tokens: a square with a square hole makes 8 triangles (%d)" % (tri.size() / 3))
 	for id: String in TokenDesigns.ids():
-		var d: Dictionary = TokenDesigns.design(id)
+		var d: Dictionary = TokenDesigns.design(id, 1.0, {})
 		var flat: Dictionary = TokenMesh.flat(d)
 		_check((d["marks"] as Array).size() >= 3 and int(flat["dropped"]) == 0,
 				"tokens: %s has its texts and pictures inside the token" % id)
@@ -320,8 +353,8 @@ func _test_tokens() -> void:
 			var r: float = Vector2(x - 59.5, y - 59.5).length()
 			roundel.set_pixel(x, y, Color(0.05, 0.15, 0.6) if r < 60 and r >= 40 else Color.WHITE if r < 40 and r >= 22
 					else Color(0.8, 0.05, 0.1) if r < 22 else Color(0, 0, 0, 0))
-	var analysis: Dictionary = TokenDesigns.leader_emblem(roundel)
-	var fils: Array = TokenEmblem.default_filaments(analysis)
+	var analysis: Dictionary = TokenDesigns.leader_emblem(roundel, 1.0)
+	var fils: Array = TokenEmblem.default_filaments(analysis, CardDefs.BACKGROUND_COLOUR, CardDefs.TEXT_COLOUR)
 	_check((analysis["colours"] as Array).size() == 3 and fils.has(1) and fils.has(3),
 			"tokens: the roundel has 3 colours, white on the background, blue on filament 3 (%s)" % str(fils))
 	var leader: Dictionary = TokenDesigns.design("leader", 1.0, {"emblem": roundel, "filaments": fils})
@@ -346,12 +379,12 @@ func _test_tokens() -> void:
 	var stl_count: int = 0
 	for f: String in res["files"]:
 		stl_count += 1 if f.ends_with(".stl") else 0
-	_check(str(res["error"]) == "" and stl_count >= 7 and FileAccess.file_exists(dir.path_join(TokenMesh.OUT_STL_DIR).path_join("Leader - filament 3.stl")),
+	_check(str(res["error"]) == "" and stl_count >= 7 and FileAccess.file_exists(dir.path_join(CardDefs.OUT_STL_DIR).path_join("Leader - filament 3.stl")),
 			"tokens: 3MF, STL files (Leader filament 3 too) and the how-to written (%s)" % res["error"])
-	_check(FileAccess.get_file_as_string(dir.path_join(TokenMesh.OUT_README)).contains("Filament 3"),
+	_check(FileAccess.get_file_as_string(dir.path_join(CardDefs.OUT_README)).contains("Filament 3"),
 			"tokens: the how-to names the Leader emblem's extra filament")
 	var zip: ZIPReader = ZIPReader.new()
-	if zip.open(dir.path_join(TokenMesh.OUT_3MF)) == OK:
+	if zip.open(dir.path_join(CardDefs.OUT_3MF)) == OK:
 		var cfg: String = zip.read_file("Metadata/model_settings.config").get_string_from_utf8()
 		var model: String = zip.read_file("3D/3dmodel.model").get_string_from_utf8()
 		_check(cfg.count("<object ") == 4 and cfg.count('key="extruder" value="2"') == 4 and model.count("<item ") == 4
@@ -360,17 +393,17 @@ func _test_tokens() -> void:
 		zip.close()
 	else:
 		_check(false, "tokens: the 3MF opens as a zip")
-	var stl: PackedByteArray = FileAccess.get_file_as_bytes(dir.path_join(TokenMesh.OUT_STL_DIR).path_join("HQ - marks.stl"))
+	var stl: PackedByteArray = FileAccess.get_file_as_bytes(dir.path_join(CardDefs.OUT_STL_DIR).path_join("HQ - marks.stl"))
 	_check(stl.size() > 84 and stl.size() == 84 + 50 * stl.decode_u32(80), "tokens: an STL file has the right size for its triangles")
 	for f: String in res["files"]:
 		DirAccess.remove_absolute(f)
-	DirAccess.remove_absolute(dir.path_join(TokenMesh.OUT_STL_DIR))
+	DirAccess.remove_absolute(dir.path_join(CardDefs.OUT_STL_DIR))
 	# a file name chosen by the user names the 3MF, the STL folder and the how-to
 	var named: Dictionary = TokenMesh.export_files(dir, [{"id": "hq", "copies": 1}], {"name": "My game"})
 	_check(str(named["error"]) == "" and FileAccess.file_exists(dir.path_join("My game.3mf"))
 			and FileAccess.file_exists(dir.path_join("My game STL").path_join("HQ - marks.stl"))
 			and FileAccess.get_file_as_string(dir.path_join("My game - how to print.txt")).contains("My game.3mf")
-			and not FileAccess.file_exists(dir.path_join(TokenMesh.OUT_3MF)),
+			and not FileAccess.file_exists(dir.path_join(CardDefs.OUT_3MF)),
 			"tokens: the files take the name the user chose")
 	for f: String in named["files"]:
 		DirAccess.remove_absolute(f)
@@ -402,10 +435,10 @@ func _test_tokens() -> void:
 			"tokens: a 0.2 mm line prints wider (%.2f mm)" % (w02 * 0.02))
 	_check(count_at.call(printed, 1.5, 3.5) == count_at.call(ras["labels"], 1.5, 3.5),
 			"tokens: a 1 mm line prints as drawn")
-	var dlg: TokenPrintDialog = TokenPrintDialog.new()
+	var dlg: TokenPrintDialog = TokenPrintDialog.make()
 	add_child(dlg)
 	dlg._build()
-	_check(dlg.picks().size() == TokenDesigns.TOKENS.size() and int(dlg.picks()[2]["copies"]) == 4
+	_check(dlg.picks().size() == CardDefs.TOKENS.size() and int(dlg.picks()[2]["copies"]) == 4
 			and is_equal_approx(float(dlg.options()["thickness"]), 0.6), "tokens: the dialog ticks every token with the sheet's copies")
 	dlg._on_action(&"none")
 	_check(dlg.picks().is_empty() and dlg.get_ok_button().disabled, "tokens: nothing ticked = nothing to save")
@@ -420,23 +453,23 @@ func _test_tokens() -> void:
 	var p_round: TokenPreview = dlg._previews["bailed_out"]
 	var p_wide: TokenPreview = dlg._previews["gone_to_ground"]
 	_check(is_equal_approx(p_round.px_per_mm, p_wide.px_per_mm) and p_round.size_mm().x < p_wide.size_mm().x
-			and p_wide.size_mm().x * p_wide.px_per_mm <= TokenPrintDialog.CARD_SIDE,
+			and p_wide.size_mm().x * p_wide.px_per_mm <= CardDefs.TOKEN_CARD_SIDE,
 			"tokens: the pictures share one mm scale and fit their cards (%.0f / %.0f mm)" % [p_round.size_mm().x, p_wide.size_mm().x])
 	dlg._scale.value = 150
-	dlg.refresh_previews()
-	_check(absf(p_round.size_mm().x - 36.0) < 0.5 and p_wide.size_mm().x * p_wide.px_per_mm <= TokenPrintDialog.CARD_SIDE,
+	dlg.refresh_previews([])
+	_check(absf(p_round.size_mm().x - 36.0) < 0.5 and p_wide.size_mm().x * p_wide.px_per_mm <= CardDefs.TOKEN_CARD_SIDE,
 			"tokens: Size 150 % makes the pictures from 36 mm tokens, still on their cards")
-	_check(dlg.filament_colours()[1] == TokenEmblem.BACKGROUND_COLOUR and dlg.filament_colours()[2] == TokenEmblem.TEXT_COLOUR
+	_check(dlg.filament_colours()[1] == CardDefs.BACKGROUND_COLOUR and dlg.filament_colours()[2] == CardDefs.TEXT_COLOUR
 			and dlg.filament_colours()[2].v > 0.9, "tokens: by default white text on a red background")
 	dlg._background_opt.select(1)
 	dlg._background_opt.item_selected.emit(1)
-	_check(dlg.filament_colours()[1] == TokenEmblem.BLUE_BACKGROUND, "tokens: Background > Blue sets filament 1 to blue")
+	_check(dlg.filament_colours()[1] == CardDefs.BLUE_BACKGROUND, "tokens: Background > Blue sets filament 1 to blue")
 	(dlg._pickers[1] as ColorPickerButton).color = Color.BLACK
 	_check(dlg.filament_colours()[1] == Color.BLACK and dlg.options()["colours"][1] == Color.BLACK,
 			"tokens: the chosen filament colours go to the pictures and the files")
 	dlg.queue_free()
 	# Export and print: the one window for every export (start menu, navigation bar, Armies overview)
-	var ex: ExportDialog = ExportDialog.new()
+	var ex: ExportDialog = ExportDialog.make()
 	add_child(ex)
 	var first: Army = ArmyManager.roster[0] if not ArmyManager.roster.is_empty() else null
 	ex._build(first)
@@ -452,7 +485,7 @@ func _test_tokens() -> void:
 	var listener: Node = Node.new()
 	listener.set_script(gs)
 	add_child(listener)
-	listener.add_to_group(ExportDialog.DATA_GROUP)
+	listener.add_to_group(CardDefs.DATA_GROUP)
 	ex._data_changed()
 	_check(int(listener.get("heard")) == 1, "export window: imports and new nations tell the pages to redraw")
 	listener.queue_free()
@@ -519,13 +552,13 @@ func _test_formations() -> void:
 	# exclusive slots (a test formation)
 	var tf: FormationData = FormationData.from_dict({"id": "smoke_exclusive", "name": "Test", "hq": "TS124a",
 			"slots": [{"id": "a", "units": ["TS138"]}, {"id": "b", "units": ["TS102"]}], "exclusive": [["a", "b"]]}, "Soviet")
-	FormationDB._ensure()
-	FormationDB._by_id[tf.id] = tf
+	FormationDB.ensure_loaded()
+	FormationDB.register_for_test(tf)
 	var k2: String = army.add_formation(tf.id)
 	army.set_slot(k2, "a", tank.id, 0)
 	_check(army.slot_problem(k2, "b", other_tank.id) != "" and army.set_slot(k2, "b", other_tank.id, 0) == null, "exclusive slots: only one may be filled")
 	army.remove_formation(k2)
-	FormationDB._by_id.erase(tf.id)
+	FormationDB.forget_for_test(tf.id)
 	army.remove_formation(key)
 	_check(army.formations.is_empty() and army.support_entries().size() == army.entries.size(), "removing a formation removes its units")
 
@@ -538,7 +571,7 @@ func _test_formations() -> void:
 	var keep_roster: Array[Army] = ArmyManager.roster.duplicate()
 	var only: Array[Army] = [army]
 	ArmyManager.roster = only
-	var screen: FormationScreen = FormationScreen.new()
+	var screen: FormationScreen = FormationScreen.make()
 	add_child(screen)
 	screen.open_player(0)
 	_check(screen._top_flow.get_child_count() == 3 and screen._bottom_flow.get_child_count() == 7,
@@ -583,7 +616,7 @@ func _test_formation_editor() -> void:
 			"formations: a blank formation is named after its HQ card without 'HQ'")
 	_check(FormationDB.name_from_hq("Challenger Armoured Squadron HQ (ROMOR)") == "Challenger Armoured Squadron (ROMOR)",
 			"formations: HQ is taken out of the middle of a name too")
-	var tab: FormationEditor = FormationEditor.new()
+	var tab: FormationEditor = FormationEditor.make()
 	add_child(tab)
 	var keep_hide: bool = AppSettings.hide_hq()
 	AppSettings.set_hide_hq(true, false)
@@ -598,9 +631,9 @@ func _test_formation_editor() -> void:
 	tab.free()                  # at once: a queued free would still let its card grid build 250 tiles first
 
 	var dir: String = "user://smoke_formations"
-	FormationDB.save_dir_override = dir
+	FormationDB.set_save_dir_override(dir)
 	var before: int = FormationDB.for_nation("Soviet").size()
-	var ed: FormationEditor = FormationEditor.new()
+	var ed: FormationEditor = FormationEditor.make()
 	add_child(ed)
 	_check(ed.nation() == "Soviet" and ed.current() != null, "formation editor: opens on the Soviet formations")
 	ed.open_formation(f.id)
@@ -645,10 +678,10 @@ func _test_formation_editor() -> void:
 			"formation editor: Delete removes the formation")
 	remove_child(ed)
 	ed.free()
-	FormationDB.save_dir_override = ""
+	FormationDB.set_save_dir_override("")
 	DirAccess.remove_absolute(path)
 	DirAccess.remove_absolute(dir)
-	FormationDB.reload()
+	FormationDB.forget_loaded()
 	_check(FormationDB.get_formation("ussr_btr60_motor_rifle_battalion") != null, "formations: real files read again after the test")
 
 
@@ -675,7 +708,7 @@ func _test_unit_editor() -> void:
 		return
 
 	# copy: a free id, the transport link kept
-	var ed: UnitEditor = UnitEditor.new().setup(rifle, UnitEditor.Mode.COPY)
+	var ed: UnitEditor = UnitEditor.make().setup(rifle, CardDefs.EditorMode.COPY, "")
 	_check(str(ed.card()["id"]) == "TS125ac" and ed.problem() == "", "card editor: a copy gets a free id (TS125a -> TS125ac)")
 	ed.card()["id"] = "TS125a"
 	_check(ed.problem() != "", "card editor: an id already used is refused")
@@ -688,7 +721,7 @@ func _test_unit_editor() -> void:
 			"card editor: the copy has every size and still rides in BTR-60s (TS126)")
 
 	# edit a card of the main files, then restore it
-	ed = UnitEditor.new().setup(shock, UnitEditor.Mode.EDIT)
+	ed = UnitEditor.make().setup(shock, CardDefs.EditorMode.EDIT, "")
 	ed.card()["name"] = "Changed Shock HQ"
 	ed.card()["armour_front"] = 21
 	_check(ed.save() == "", "card editor: a main card is changed")
@@ -701,7 +734,7 @@ func _test_unit_editor() -> void:
 			"card editor: Restore original brings the main card back")
 
 	# a new infantry card linked to a transport, then a new transport card linked to it
-	ed = UnitEditor.new().setup(null, UnitEditor.Mode.NEW, "Soviet")
+	ed = UnitEditor.make().setup(null, CardDefs.EditorMode.NEW, "Soviet")
 	_check(ed.problem() != "", "card editor: a new card needs an id")
 	ed.card()["id"] = "ZZ901"
 	ed.card()["name"] = "Smoke Rifle Company"
@@ -716,7 +749,7 @@ func _test_unit_editor() -> void:
 	_check(zz != null and zz.options[0].models == 6 and zz.options[0].transport_models == 3
 			and zz.transport_ids == PackedStringArray(["TS126"]) and zz.options[0].label == "6x AK-74 team + 3x BTR-60",
 			"card editor: models, transport count, label and transport link are filled in")
-	ed = UnitEditor.new().setup(null, UnitEditor.Mode.NEW, "Soviet")
+	ed = UnitEditor.make().setup(null, CardDefs.EditorMode.NEW, "Soviet")
 	ed.card()["id"] = "ZZ902"
 	ed.card()["name"] = "Smoke Truck Transport"
 	ed._on_attachment_toggled(true)
@@ -743,7 +776,7 @@ func _test_unit_editor() -> void:
 			"card editor: the custom file holds the new and copied cards, not the restored one (%s)" % ", ".join(ids))
 
 	# a card window with the edit buttons, and the grid follows the changes
-	var browser: CardBrowser = CardBrowser.new()
+	var browser: CardBrowser = CardBrowser.make()
 	browser.card_editing = true
 	add_child(browser)
 	browser.open_card(UnitDatabase.get_unit(&"ZZ901"))
@@ -864,13 +897,13 @@ func _test_upgrade_costs() -> void:
 ## Saved armies (ArmyFiles, SavedArmiesPage) and Settings > Use formations. Files go to user://smoke_saved.
 func _test_saved_armies() -> void:
 	var dir: String = "user://smoke_saved"
-	ArmyFiles.dir_override = dir
+	ArmyFiles.set_dir_override(dir)
 	var keep_roster: Array[Army] = ArmyManager.roster.duplicate()
 	var form: FormationData = FormationDB.get_formation("ussr_btr60_motor_rifle_battalion")
 	var tank: UnitData = UnitDatabase.get_unit(&"TS138")
 	if form == null or tank == null:
 		print("not tested: saved armies (example data missing)")
-		ArmyFiles.dir_override = ""
+		ArmyFiles.set_dir_override("")
 		return
 
 	# an army with a formation and an upgraded support unit
@@ -905,7 +938,7 @@ func _test_saved_armies() -> void:
 	var c: Army = Army.new()
 	c.army_name = "Smoke/Blue_Team"
 	c.nation = "American"
-	var us_tank: UnitData = UnitDatabase.query("American", UnitData.Category.ARMORED)[0]
+	var us_tank: UnitData = UnitDatabase.query("American", UnitDefs.Category.ARMORED, false)[0]
 	c.add_unit(us_tank.id, 0)
 	_check(ArmyFiles.file_name(c) == "Smoke-Blue-Team_American_army.json", "saved armies: characters a file name cannot hold become '-'")
 	ArmyFiles.save(c)
@@ -933,13 +966,13 @@ func _test_saved_armies() -> void:
 	friend["army_name"] = "Smoke Friend"
 	f.store_string(JSON.stringify(friend))
 	f.close()
-	var imp: Dictionary = ArmyFiles.import_file(src)
+	var imp: Dictionary = ArmyFiles.import_file(src, "", "")
 	_check(str(imp["error"]) == "" and str(imp["path"]).get_file() == "Smoke Friend_Soviet_army.json", "saved armies: a file from elsewhere is imported")
 
 	# the page: load as a new player
 	var only: Array[Army] = [Army.new(), Army.new()]
 	ArmyManager.roster = only
-	var page: SavedArmiesPage = SavedArmiesPage.new()
+	var page: SavedArmiesPage = SavedArmiesPage.make()
 	add_child(page)
 	page.refresh()
 	_check(page._list.get_child_count() == 3, "saved armies page: lists the 3 saved armies")
@@ -989,11 +1022,11 @@ func _test_saved_armies() -> void:
 
 	# repeated names: saved armies and players' armies, any case, any nation
 	_check(ArmyFiles.name_key("Smoke/Red") == ArmyFiles.name_key("smoke-red"), "army names: compared like file names, any case")
-	_check(ArmyFiles.name_use("smoke friend") != "" and ArmyFiles.name_use("Nobody Here 42") == "",
+	_check(ArmyFiles.name_use("smoke friend", null, "", []) != "" and ArmyFiles.name_use("Nobody Here 42", null, "", []) == "",
 			"army names: a saved army's name is taken, a new one is free")
-	_check(ArmyFiles.name_use("Smoke Red", loaded, loaded.saved_path) == "", "army names: an army's own name and file do not count")
-	var named_check: Callable = func(n: String) -> String: return ArmyFiles.name_use(n)
-	_check(ArmyFiles.free_name("Smoke Red", named_check) == "Smoke Red (2)" and ArmyFiles.free_name("Nobody Here 42", named_check) == "Nobody Here 42",
+	_check(ArmyFiles.name_use("Smoke Red", loaded, loaded.saved_path, []) == "", "army names: an army's own name and file do not count")
+	var named_check: Callable = func(n: String) -> String: return ArmyFiles.name_use(n, null, "", [])
+	_check(ArmyNames.free_name("Smoke Red", named_check) == "Smoke Red (2)" and ArmyNames.free_name("Nobody Here 42", named_check) == "Nobody Here 42",
 			"army names: a free name is suggested")
 	var dup_name: String = ArmyManager.roster[0].army_name
 	ArmyManager.roster[1].army_name = dup_name
@@ -1030,7 +1063,7 @@ func _test_saved_armies() -> void:
 	var all_free: bool = (ren["files"] as Dictionary).size() == (zr2["files"] as Dictionary).size()
 	for file: String in ren["files"]:
 		all_free = all_free and not FileAccess.file_exists(dir.path_join(file)) \
-				and ArmyFiles.name_use(str(JSON.parse_string((ren["files"][file] as PackedByteArray).get_string_from_utf8())["army_name"])) == ""
+				and ArmyFiles.name_use(str(JSON.parse_string((ren["files"][file] as PackedByteArray).get_string_from_utf8())["army_name"]), null, "", []) == ""
 	_check(all_free, "armies zip: renamed armies replace nothing and repeat no name")
 	DirAccess.remove_absolute(zip_path)
 
@@ -1064,7 +1097,7 @@ func _test_saved_armies() -> void:
 	remove_child(page)
 	page.free()
 	ArmyManager.roster = keep_roster
-	ArmyFiles.dir_override = ""
+	ArmyFiles.set_dir_override("")
 	for d: String in [dir, other]:
 		for fn in DirAccess.get_files_at(d):
 			DirAccess.remove_absolute(d.path_join(fn))
@@ -1167,15 +1200,15 @@ func _test_card_import() -> void:
 	# a new nation, its colour and label, then the cards imported into it
 	var ndir: String = "user://smoke_nations"
 	UnitDatabase.custom_dir_override = ndir          # also where NationDB keeps nations.json
-	NationDB.reload()
+	NationDB.forget_loaded()
 	var keep_custom: Dictionary = UnitDatabase.custom_ids.duplicate()
 	_check(NationDB.add_problem("Soviet", "x") != "", "nations: an existing nation cannot be added again")
 	_check(NationDB.add("Testland", "Republic of Testland", "testland", Color.html("#123456")) == "", "nations: a new nation is added")
 	_check(UnitDatabase.get_nations().has("Testland") and RulesDB.nation_label("Testland") == "Republic of Testland"
 			and CardTile.nation_color_for("Testland").to_html(false) == "123456", "nations: listed, with its label and colour")
-	NationDB.reload()
+	NationDB.forget_loaded()
 	_check(NationDB.is_added("Testland"), "nations: kept in nations.json")
-	var dlg: CardImportDialog = CardImportDialog.new()
+	var dlg: CardImportDialog = CardImportDialog.make()
 	add_child(dlg)
 	dlg.set_nation("Testland")
 	dlg.set_cards_text(SAMPLE_CARDS)
@@ -1190,7 +1223,7 @@ func _test_card_import() -> void:
 	_check(NationDB.remove("Testland") == "" and not UnitDatabase.get_nations().has("Testland"), "nations: removed once its cards are gone")
 	UnitDatabase.custom_ids = keep_custom
 	UnitDatabase.custom_dir_override = ""
-	NationDB.reload()
+	NationDB.forget_loaded()
 	UnitDatabase.nation_prefix.erase("Testland")
 	for f in DirAccess.get_files_at(ndir):
 		DirAccess.remove_absolute(ndir.path_join(f))
@@ -1199,7 +1232,7 @@ func _test_card_import() -> void:
 
 ## The Library's Formations tab: nation cards, formation cards, the preview with folded (compact) cards, the editor.
 func _test_formations_section() -> void:
-	var sec: FormationsSection = FormationsSection.new()
+	var sec: FormationsSection = FormationsSection.make()
 	add_child(sec)
 	sec.show_nations()
 	_check(sec.page() == "nations" and sec._nation_flow.get_child_count() == UnitDatabase.get_nations().size(),
@@ -1244,13 +1277,13 @@ func _test_formation_folding() -> void:
 			or UnitDatabase.get_unit(&"TS108") == null or UnitDatabase.get_unit(&"TS124a") == null:
 		print("not tested: formation folding (example cards missing)")
 		return
-	FormationDB._ensure()
-	FormationDB._by_id[tf.id] = tf
+	FormationDB.ensure_loaded()
+	FormationDB.register_for_test(tf)
 	var a: Army = Army.new()
 	a.nation = "Soviet"
 	a.use_formations = true
 	var key: String = a.add_formation(tf.id)
-	var scr: FormationScreen = FormationScreen.new()
+	var scr: FormationScreen = FormationScreen.make()
 	add_child(scr)
 	scr.open_army(a, true)
 	var cols: Array = scr._bottom_flow.get_children()          # slots a, b, c (all optional)
@@ -1269,7 +1302,7 @@ func _test_formation_folding() -> void:
 			"folding: in an exclusive group the slot last picked from shows its card")
 	remove_child(scr)
 	scr.free()
-	FormationDB._by_id.erase(tf.id)
+	FormationDB.forget_for_test(tf.id)
 
 
 ## Compulsory slots with several cards (OR) get their first card when the formation is chosen or its screen opens.
@@ -1281,8 +1314,8 @@ func _test_compulsory_preselect() -> void:
 			"slots": [{"id": "a", "compulsory": true, "units": ["TS138", "TS102"]},
 					{"id": "b", "compulsory": true, "units": ["NOPE1", "TS102"]},
 					{"id": "c", "compulsory": false, "units": ["TS138", "TS102"]}]}, "Soviet")
-	FormationDB._ensure()
-	FormationDB._by_id[tf.id] = tf
+	FormationDB.ensure_loaded()
+	FormationDB.register_for_test(tf)
 	var a: Army = Army.new()
 	a.nation = "Soviet"
 	a.use_formations = true
@@ -1297,14 +1330,14 @@ func _test_compulsory_preselect() -> void:
 	old.nation = "Soviet"
 	old.use_formations = true
 	var k2: String = old.add_formation(tf.id)
-	var scr: FormationScreen = FormationScreen.new()
+	var scr: FormationScreen = FormationScreen.make()
 	add_child(scr)
 	scr.open_army(old, false)
 	_check(old.slot_entry(k2, "hq") != null and old.slot_entry(k2, "a") != null and old.slot_entry(k2, "a").unit_id == &"TS138",
 			"opening the formation screen fills empty compulsory slots")
 	remove_child(scr)
 	scr.free()
-	FormationDB._by_id.erase(tf.id)
+	FormationDB.forget_for_test(tf.id)
 
 
 ## The card id of the full CardTile in a formation column ("" = none).
@@ -1329,15 +1362,15 @@ func _count_type(n: Node, cls: String) -> int:
 
 ## The start menu, the settings screen and the settings themselves.
 func _test_menu() -> void:
-	var menu: MainMenu = MainMenu.new()
+	var menu: CenterContainer = load("res://scenes/main_menu.tscn").instantiate()
 	add_child(menu)
 	var opened: Array = []
-	menu.open_requested.connect(func(s: String) -> void: opened.append(s))
-	menu._on_pressed("Settings")
+	menu.OpenRequested.connect(func(s: String) -> void: opened.append(s))
+	(menu.get_node("Column/Sections/Settings") as Button).pressed.emit()
 	_check(opened == ["Settings"], "menu: a button asks to open its section")
-	menu.refresh_title()
+	menu.RefreshTitle()
 	menu.queue_free()
-	var settings: SettingsScreen = SettingsScreen.new()
+	var settings: SettingsScreen = load("res://scenes/settings.tscn").instantiate()
 	add_child(settings)
 
 	# languages: one file per language in lang/; Spanish translates the interface, English is the text in the code
@@ -1351,14 +1384,16 @@ func _test_menu() -> void:
 	_check(n_es > 100 and tr("Cards") == "Cartas" and tr("Program settings") == "Ajustes del programa",
 			"language: Spanish translates the interface (%d texts)" % n_es)
 	_check(tr("Not a text of the program") == "Not a text of the program", "language: a text without a translation stays English")
-	_check(settings._lang_codes.has("es") and settings._lang_opt.item_count == settings._lang_codes.size(),
+	var lang_opt: OptionButton = settings.get_node("%Language")
+	var display_opt: OptionButton = settings.get_node("%WindowMode")
+	_check(settings.LanguageCodes().has("es") and lang_opt.item_count == settings.LanguageCodes().size(),
 			"language: the Settings drop-down lists the languages")
-	_check(settings._display_opt.item_count == AppSettings.DISPLAY_MODES.size()
-			and str(AppSettings.DISPLAY_MODES[settings._display_opt.selected][0]) == AppSettings.display_mode(),
+	_check(display_opt.item_count == AppSettings.display_modes().size()
+			and str(AppSettings.display_modes()[display_opt.selected][0]) == AppSettings.display_mode(),
 			"settings: the Window drop-down shows the stored mode (%s)" % AppSettings.display_mode())
 	var keep_mode: String = AppSettings.display_mode()
 	AppSettings.set_display_mode("nonsense", false)
-	_check(AppSettings.display_mode() == AppSettings.DEFAULT_DISPLAY, "settings: an unknown window mode falls back to the default")
+	_check(AppSettings.display_mode() == AppSettings.default_display(), "settings: an unknown window mode falls back to the default")
 	AppSettings.set_display_mode(keep_mode, false)
 	var dirs: Array = ProgramFolders.list()
 	var dirs_ok: bool = dirs.size() == 8
@@ -1372,25 +1407,26 @@ func _test_menu() -> void:
 	settings.queue_free()
 
 	# Library: two tabs, Cards and Formations, each its own submenu starting on nation cards
-	var lib: LibrarySection = LibrarySection.new()
+	var lib: LibrarySection = LibrarySection.make()
 	add_child(lib)
 	var cs: CardsSection = lib.cards
 	var n_nations: int = UnitDatabase.get_nations().size()
-	_check(lib.current_tab() == LibrarySection.TAB_CARDS and lib._tabs.get_tab_count() == 2
+	_check(lib.current_tab() == CardDefs.TAB_CARDS and lib._tabs.get_tab_count() == 2
 			and lib._tabs.get_tab_title(0) == "Cards" and lib._tabs.get_tab_title(1) == "Formations",
 			"library: two tabs, Cards and Formations, opening on Cards")
 	_check(cs.page() == "nations" and cs._nation_flow.get_child_count() == n_nations + 1,
 			"library cards: opens on the nation cards (%d for %d nations)" % [cs._nation_flow.get_child_count(), n_nations])
 	cs.show_cards("Soviet")
 	_check(cs.page() == "cards" and cs.browser._current_nation() == "Soviet", "library cards: a nation card opens its cards")
-	lib.show_tab(LibrarySection.TAB_FORMATIONS)
-	_check(lib.formations.visible and not cs.visible and lib.formations.page() == "nations",
+	lib.show_tab(CardDefs.TAB_FORMATIONS)
+	var fs = lib.formations                         # FormationsSection (GDScript; a Control to C#)
+	_check(fs.visible and not cs.visible and fs.page() == "nations",
 			"library: the Formations tab has its own nation cards")
-	lib.formations.show_nation("Soviet")
-	lib.show_tab(LibrarySection.TAB_CARDS)
-	lib.show_tab(LibrarySection.TAB_FORMATIONS)
-	_check(cs.page() == "cards" and lib.formations.page() == "nation", "library: each tab keeps its page while the other is shown")
-	lib.show_tab(LibrarySection.TAB_CARDS)
+	fs.show_nation("Soviet")
+	lib.show_tab(CardDefs.TAB_CARDS)
+	lib.show_tab(CardDefs.TAB_FORMATIONS)
+	_check(cs.page() == "cards" and fs.page() == "nation", "library: each tab keeps its page while the other is shown")
+	lib.show_tab(CardDefs.TAB_CARDS)
 	cs.browser.back_requested.emit()
 	_check(cs.page() == "nations", "library cards: '< Back to all nations' goes back to the nation cards")
 	cs.show_cards("")
@@ -1411,7 +1447,7 @@ func _test_menu() -> void:
 			plain += 1
 	_check(hq > 0 and plain > 0, "settings: HQ cards are recognised (%d HQ, %d other)" % [hq, plain])
 	var keep_hq: bool = AppSettings.hide_hq()
-	var browser: CardBrowser = CardBrowser.new()
+	var browser: CardBrowser = CardBrowser.make()
 	add_child(browser)
 	browser.set_nation("Soviet")                   # its cards are built first, the rest slotted in afterwards
 	if not browser._built:
@@ -1440,13 +1476,13 @@ func _test_menu() -> void:
 	AppSettings.set_use_formations(keep_form, false)
 	var keep_hide: bool = AppSettings.hide_battle()
 	AppSettings.set_hide_battle(true, false)
-	var hide_menu: MainMenu = MainMenu.new()
-	_check(MainMenu.is_hidden("Battle") and MainMenu.is_hidden("Test range") and not MainMenu.is_hidden("Armies")
-			and not (hide_menu._buttons["Battle"] as Button).visible and (hide_menu._buttons["Armies"] as Button).visible,
+	var hide_menu: CenterContainer = load("res://scenes/main_menu.tscn").instantiate()
+	_check(hide_menu.IsHidden("Battle") and hide_menu.IsHidden("Test range") and not hide_menu.IsHidden("Armies")
+			and not hide_menu.ShowsSection("Battle") and hide_menu.ShowsSection("Armies"),
 			"settings: Hide the Battle and Test range sections hides their menu buttons")
 	AppSettings.set_hide_battle(false, false)
-	hide_menu.refresh_sections()
-	_check((hide_menu._buttons["Test range"] as Button).visible, "settings: unticking it shows them again")
+	hide_menu.RefreshSections()
+	_check(hide_menu.ShowsSection("Test range"), "settings: unticking it shows them again")
 	hide_menu.free()
 	AppSettings.set_hide_battle(keep_hide, false)
 
@@ -1459,6 +1495,11 @@ func _test_menu() -> void:
 	ArmyManager.roster = keep_roster
 
 
+## CardImages.request_thumbnail callback of the card picture test.
+func _got_thumbnail(t: Texture2D) -> void:
+	_thumbs_got.append(t)
+
+
 func _check(cond: bool, msg: String) -> void:
 	_checks += 1
 	if not cond:
@@ -1469,7 +1510,7 @@ func _check(cond: bool, msg: String) -> void:
 
 ## The rulebook rules, on the two configurable units of the Test range.
 func _test_rulebook() -> void:
-	var lab: TestLab = TestLab.new()
+	var lab: TestLab = TestLab.make()
 	add_child(lab)
 	for preset in TestLab.PRESETS:
 		lab.apply_preset(0, preset)
@@ -1533,7 +1574,7 @@ func _test_rulebook() -> void:
 	var eff_i: Dictionary = Odds.hit_effect(odd_w, tank, inf, inf.teams[0], {"range_cm": 10})
 	_check(is_equal_approx(float(eff_i["destroy"]), 1.0 - Odds.pass_chance(inf.save_value())), "odds: Infantry Save without cover")
 	var est: Array = Odds.estimate([{"unit": inf, "model": inf.teams[0], "shots": 2, "p_hit": 0.5,
-			"eff": {"destroy": 1.0, "bail": 0.0, "from_bailed": 1.0}}])
+			"eff": {"destroy": 1.0, "bail": 0.0, "from_bailed": 1.0}}], false)
 	_check(est.size() == 1 and is_equal_approx(float(est[0]["all_dead"]), 0.75) and is_equal_approx(float(est[0]["pin"]), 0.0),
 			"odds: two shots at 4+ that always kill = 75%, no pin from 2 dice")
 	var mixed: Array = Odds.mix([est, est], [0.5, 0.25])
@@ -1544,7 +1585,7 @@ func _test_rulebook() -> void:
 	add_child(mp)
 	mp.setup(st)
 	var mover: TeamState = tank.teams[tank.teams.size() - 1]
-	_check(MovementPanel.has_fast_tactical(tank) and not MovementPanel.has_fast_tactical(inf), "Tactical over 25cm: offered to the stabilised tank only")
+	_check(MovementPanel.has_fast_tactical(tank, []) and not MovementPanel.has_fast_tactical(inf, []), "Tactical over 25cm: offered to the stabilised tank only")
 	var keep_w: Array = mover.weapons.duplicate()
 	var plain_only: Array = []
 	for wi in keep_w:
@@ -1552,13 +1593,13 @@ func _test_rulebook() -> void:
 		if not (TYRules.weapon_has(pw, "Stabiliser") or TYRules.weapon_has(pw, "Advanced Stabiliser")):
 			plain_only.append(wi)
 	mover.weapons = plain_only
-	_check(not MovementPanel.has_fast_tactical(tank, [mover]) and not MovementPanel.has_fast_tactical(tank)
+	_check(not MovementPanel.has_fast_tactical(tank, [mover]) and not MovementPanel.has_fast_tactical(tank, [])
 			and MovementPanel.has_fast_tactical(tank, [tank.teams[0]]),
 			"Tactical over 25cm: not for a model without a stabilised weapon (nor for All models then)")
 	mover.weapons = keep_w
-	mp.set_mode(tank, mover, MovementPanel.FAST_TACTICAL)
-	_check(mover.move_mode == UnitInstance.MoveMode.TACTICAL and mover.move_distance > TYRules.STAB_LIMIT_CM
-			and MovementPanel.choice_of(mover) == MovementPanel.FAST_TACTICAL, "Tactical over 25cm: Tactical at full distance")
+	mp.set_mode(tank, mover, BattleDefs.FAST_TACTICAL)
+	_check(mover.move_mode == UnitDefs.MoveMode.TACTICAL and mover.move_distance > TYRules.STAB_LIMIT_CM
+			and MovementPanel.choice_of(mover) == BattleDefs.FAST_TACTICAL, "Tactical over 25cm: Tactical at full distance")
 	var stab_w: int = -1
 	var plain_w: int = -1
 	for wi in mover.weapons:
@@ -1570,9 +1611,9 @@ func _test_rulebook() -> void:
 	var near: Dictionary = {"range_cm": 20, "facing": "front"}
 	_check(stab_w < 0 or Combat.plan_models(tank, [mover], stab_w, inf, [inf.teams[0]], near)["ok"], "Tactical over 25cm: the stabilised gun still shoots")
 	_check(plain_w < 0 or not Combat.plan_models(tank, [mover], plain_w, inf, [inf.teams[0]], near)["ok"], "Tactical over 25cm: an unstabilised weapon cannot shoot")
-	mp.set_mode(tank, mover, UnitInstance.MoveMode.TACTICAL)
-	_check(MovementPanel.choice_of(mover) == UnitInstance.MoveMode.TACTICAL and mover.move_distance <= TYRules.STAB_LIMIT_CM, "Tactical: back to 25cm or less")
-	mp.set_mode(tank, mover, UnitInstance.MoveMode.HALTED)
+	mp.set_mode(tank, mover, UnitDefs.MoveMode.TACTICAL)
+	_check(MovementPanel.choice_of(mover) == UnitDefs.MoveMode.TACTICAL and mover.move_distance <= TYRules.STAB_LIMIT_CM, "Tactical: back to 25cm or less")
+	mp.set_mode(tank, mover, UnitDefs.MoveMode.HALTED)
 	mp.queue_free()
 
 	# which weapons can fire
@@ -1592,16 +1633,16 @@ func _test_rulebook() -> void:
 
 	# Pinned Down
 	inf.pinned = true
-	inf.move_mode = UnitInstance.MoveMode.TACTICAL
+	inf.move_mode = UnitDefs.MoveMode.TACTICAL
 	_check(not Combat.plan_shot(inf, 0, 1, tank, {"range_cm": 10})["ok"], "Pinned Down infantry that moved cannot shoot")
-	inf.move_mode = UnitInstance.MoveMode.HALTED
+	inf.move_mode = UnitDefs.MoveMode.HALTED
 	var pinned_plan: Dictionary = Combat.plan_shot(inf, 0, 1, tank, {"range_cm": 10})
 	_check(pinned_plan["ok"] and int(pinned_plan["rof"]) == 1 and not (pinned_plan["notes"] as Array).is_empty(), "Pinned Down infantry shoots with Moving ROF and the rule is named")
 	_check(Combat.bombard_problem(inf) != "", "Pinned Down infantry cannot bombard")
 	inf.pinned = false
-	tank.move_mode = UnitInstance.MoveMode.TACTICAL
+	tank.move_mode = UnitDefs.MoveMode.TACTICAL
 	_check(Combat.bombard_problem(tank) != "", "a unit that moved cannot bombard")
-	tank.move_mode = UnitInstance.MoveMode.HALTED
+	tank.move_mode = UnitDefs.MoveMode.HALTED
 
 	# Bogged Down
 	gun.fired.clear()
@@ -1620,7 +1661,7 @@ func _test_rulebook() -> void:
 
 	# foxholes and cross here
 	inf.foxholes = true
-	inf.teams[0].move_mode = UnitInstance.MoveMode.TACTICAL
+	inf.teams[0].move_mode = UnitDefs.MoveMode.TACTICAL
 	inf.sync_movement()
 	_check(not inf.foxholes, "Foxholes are lost when the unit moves")
 	tank.order = "cross_here"
@@ -1630,9 +1671,9 @@ func _test_rulebook() -> void:
 	# passengers: riders are hit with their tank; passengers of a destroyed transport save or die
 	var c_data: UnitData = lab.make_unit(0)
 	var i_data: UnitData = lab.make_unit(1)
-	var carrier_unit: UnitInstance = UnitInstance.new(c_data, c_data.options[0], 0)
-	var riders: UnitInstance = UnitInstance.new(i_data, i_data.options[0], 0)
-	var enemy: UnitInstance = UnitInstance.new(lab.make_unit(0), c_data.options[0], 1)
+	var carrier_unit: UnitInstance = UnitInstance.create(c_data, c_data.options[0], 0)
+	var riders: UnitInstance = UnitInstance.create(i_data, i_data.options[0], 0)
+	var enemy: UnitInstance = UnitInstance.create(lab.make_unit(0), c_data.options[0], 1)
 	var st2: BattleState = BattleState.new()
 	st2.setup_units(["A", "B"], [0, 1], [[carrier_unit, riders], [enemy]])
 	var c: TeamState = carrier_unit.teams[0]
@@ -1645,7 +1686,7 @@ func _test_rulebook() -> void:
 	_check(riders.hits_taken == 2 * 3, "the three riders on top are each hit every time their tank is hit")
 	c.capacity = 2
 	riders.teams[4].carrier = c
-	c.status = TeamState.Status.DESTROYED
+	c.status = UnitDefs.Status.DESTROYED
 	await Combat._hit_passengers(st2, enemy.data.weapons[0], enemy, c, 1, {"facing": "front", "range_cm": 20})
 	_check(not riders.teams[4].mounted() and (not riders.teams[4].is_alive() or riders.pinned), "a passenger of a destroyed transport saves (and is Pinned Down) or is destroyed")
 	await _test_range_scenarios(lab)
@@ -1656,8 +1697,8 @@ func _test_rulebook() -> void:
 
 ## Every combat scenario of the Test range fills the form and starts at its step.
 func _test_range_scenarios(lab: TestLab) -> void:
-	for i in TestUnits.SCENARIOS.size():
-		var s: Dictionary = TestUnits.SCENARIOS[i]
+	for i in TestUnits.scenarios().size():
+		var s: Dictionary = TestUnits.scenarios()[i]
 		lab._on_scenario_selected(i)
 		_check(lab.use_scenario(), "scenario '%s' fills the unit form" % s["name"])
 		var a_cfg: Dictionary = lab.get_config(0)
@@ -1675,7 +1716,7 @@ func _test_range_scenarios(lab: TestLab) -> void:
 ## Steps the team playing has no unit for are skipped by BattleState.advance (the battle screen's button).
 func _test_step_skipping() -> void:
 	var test: Dictionary = {}
-	for t: Dictionary in RuleTests.TESTS:
+	for t: Dictionary in RuleTests.tests():
 		if str(t["rule"]) == "MLRS":                      # A = rocket launcher battery, B = infantry platoon
 			test = t
 	if test.is_empty():
@@ -1685,16 +1726,16 @@ func _test_step_skipping() -> void:
 	var state: BattleState = built[0]
 	while state.in_setup() or state.active_team() != state.team_of((built[1] as UnitInstance).owner_id):
 		state.next_phase()
-	_check(state.skip_reason(BattleState.Phase.ARTILLERY) == "", "skipping: a rocket battery's team keeps its Artillery step")
+	_check(state.skip_reason(BattleDefs.Phase.ARTILLERY) == "", "skipping: a rocket battery's team keeps its Artillery step")
 	while state.active_team() == state.team_of((built[1] as UnitInstance).owner_id):
 		state.next_phase()                                # to the infantry's turn
-	_check(state.skip_reason(BattleState.Phase.ARTILLERY) != "", "skipping: infantry alone has no Artillery step")
-	_check(state.skip_reason(BattleState.Phase.MOVEMENT) == "", "skipping: the Movement step is never skipped")
-	while state.phase != BattleState.Phase.SHOOTING:
+	_check(state.skip_reason(BattleDefs.Phase.ARTILLERY) != "", "skipping: infantry alone has no Artillery step")
+	_check(state.skip_reason(BattleDefs.Phase.MOVEMENT) == "", "skipping: the Movement step is never skipped")
+	while state.phase != BattleDefs.Phase.SHOOTING:
 		state.next_phase()
-	_check(state.next_stop() == BattleState.Phase.ASSAULT, "skipping: after Shooting the button leads to Assault")
+	_check(state.next_stop() == BattleDefs.Phase.ASSAULT, "skipping: after Shooting the button leads to Assault")
 	state.advance()
-	_check(state.phase == BattleState.Phase.ASSAULT, "skipping: advance() jumps over the Artillery step")
+	_check(state.phase == BattleDefs.Phase.ASSAULT, "skipping: advance() jumps over the Artillery step")
 	var saw: bool = false
 	for line in state.log_history:
 		saw = saw or str(line).contains("skipped")
@@ -1705,8 +1746,8 @@ func _test_step_skipping() -> void:
 
 
 func _test_rule_tests(lab: TestLab) -> void:
-	_check(RuleTests.all_rules().size() > RuleTests.TESTS.size(), "the rule list also has the rules that are only described")
-	for test: Dictionary in RuleTests.TESTS:
+	_check(RuleTests.all_rules().size() > RuleTests.tests().size(), "the rule list also has the rules that are only described")
+	for test: Dictionary in RuleTests.tests():
 		var rule: String = str(test["rule"])
 		var w: Array = RuleTests.build(test, true)
 		var wo: Array = RuleTests.build(test, false)
@@ -1747,11 +1788,11 @@ func _test_rule_tests(lab: TestLab) -> void:
 				armour.append(TYRules.armour_value(b, str(ctx["facing"]), a.data.weapons[0]) if b.uses_armour() else 0)
 			diff = plans[0] != plans[1] or armour[0] != armour[1] or int(test.get("volleys", 1)) > 1
 		_check(diff, "rule test '%s': the rule changes the numbers" % rule)
-		var res: Dictionary = await RuleTests.compare(test, 6)
+		var res: Dictionary = await TYRules.job_result(RuleTests.compare(test, 6))
 		_check(res["ok"] and int((res["with"] as Dictionary)["trials"]) == 6 and RuleTests.result_bbcode(test, res).contains(rule),
 				"rule test '%s': the comparison runs both ways" % rule)
 		await get_tree().process_frame
-	var one_shot: Dictionary = await RuleTests.compare(RuleTests.find_test("One Shot"), 4)
+	var one_shot: Dictionary = await TYRules.job_result(RuleTests.compare(RuleTests.find_test("One Shot"), 4))
 	_check(str((one_shot["with"] as Dictionary)["error"]) != "" and str((one_shot["without"] as Dictionary)["error"]) == "",
 			"One Shot: the second turn cannot fire only with the rule")
 	_check(not AppSettings.manual_dice(), "the rule comparison puts the dice setting back")
@@ -1762,17 +1803,17 @@ func _test_rule_tests(lab: TestLab) -> void:
 func _test_all_units() -> void:
 	var dummy_unit: UnitData = UnitDatabase.get_unit(&"TU102a")
 	if dummy_unit == null:
-		dummy_unit = UnitDatabase.query("", UnitData.Category.ARMORED)[0]
-	var dummy: UnitInstance = UnitInstance.new(dummy_unit, dummy_unit.options[0], 1)
+		dummy_unit = UnitDatabase.query("", UnitDefs.Category.ARMORED, false)[0]
+	var dummy: UnitInstance = UnitInstance.create(dummy_unit, dummy_unit.options[0], 1)
 	var cards: int = 0
 	for u: UnitData in UnitDatabase.units.values():
 		cards += 1
-		_check(CardView.build_bbcode(u).length() > 20, "card text for %s" % u.id)
+		_check(CardView.build_bbcode(u, false).length() > 20, "card text for %s" % u.id)
 		var tile: CardTile = CardTile.new()
-		tile.setup(u, CardBrowser.TILE_SIZE)
+		tile.setup(u, CardDefs.TILE_SIZE)
 		_check(tile.unit == u, "card tile for %s" % u.id)
 		tile.free()
-		var sheet: UnitSheet = UnitSheet.new().setup(u, u.id.hash() % 2 == 0)
+		var sheet: UnitSheet = UnitSheet.make().setup(u, u.id.hash() % 2 == 0, false, 0)
 		sheet.set_narrow(true)
 		sheet.set_narrow(false)
 		_check(sheet.find_children("*", "RichTextLabel", true, false).size() >= 1, "card sheet for %s has its rule labels" % u.id)
@@ -1780,12 +1821,12 @@ func _test_all_units() -> void:
 		for l in sheet.find_children("*", "Label", true, false):
 			if (l as Label).text.begins_with("ASSAULT"):
 				shows_assault = true
-		_check(shows_assault == (u.category != UnitData.Category.AIR), "%s: Assault / Counterattack shown only for ground units" % u.id)
-		if u.category != UnitData.Category.AIR:
-			_check(CardView.build_bbcode(u).contains("Counterattack"), "%s: legacy card text keeps Counterattack" % u.id)
+		_check(shows_assault == (u.category != UnitDefs.Category.AIR), "%s: Assault / Counterattack shown only for ground units" % u.id)
+		if u.category != UnitDefs.Category.AIR:
+			_check(CardView.build_bbcode(u, false).contains("Counterattack"), "%s: legacy card text keeps Counterattack" % u.id)
 		sheet.free()
 		if not u.options.is_empty():
-			var pick: UnitSheet = UnitSheet.new().setup(u, false, true, u.options.size() - 1)
+			var pick: UnitSheet = UnitSheet.make().setup(u, false, true, u.options.size() - 1)
 			_check(pick.selected_option() == u.options.size() - 1, "sheet of %s starts on the given size" % u.id)
 			pick.select_option(0)
 			_check(pick.selected_option() == 0, "sheet of %s changes size" % u.id)
@@ -1794,7 +1835,7 @@ func _test_all_units() -> void:
 			continue
 		_check(u.options.size() > 0, "%s has options" % u.id)
 		for o: UnitOption in u.options:
-			var inst: UnitInstance = UnitInstance.new(u, o, 0)
+			var inst: UnitInstance = UnitInstance.create(u, o, 0)
 			_check(inst.total_teams() > 0, "%s / %s has teams" % [u.id, o.label])
 			for wi in u.weapons.size():
 				Combat.plan_shot(inst, wi, 1, dummy, {"range_cm": 20})
@@ -1804,7 +1845,7 @@ func _test_all_units() -> void:
 
 ## The fowlist.com silhouettes of tools/fetch_icons.py: every card named in card_icons.json gets a picture.
 func _test_model_icons() -> void:
-	var path: String = "%s/%s/%s" % [ModelIcons.RES_DIR, ModelIcons.FOWLIST_DIR, ModelIcons.MAP_FILE]
+	var path: String = "%s/%s/%s" % [ModelIcons.res_dir(), ModelIcons.fowlist_dir(), ModelIcons.map_file()]
 	if not FileAccess.file_exists(path):
 		print("  model icons: no card_icons.json (tools/fetch_icons.py not run), not tested")
 		return
@@ -1830,7 +1871,7 @@ func _test_model_icons() -> void:
 	var strips: int = 0
 	var formations: Array = FormationDB.for_nation("Soviet")
 	for f: FormationData in formations:
-		var s: Texture2D = ModelIcons.formation_strip(f, 18)
+		var s: Texture2D = ModelIcons.formation_strip(f, 18, false, 0)
 		if s != null:
 			strips += 1
 			_check(s.get_height() == 18 and s.get_width() >= 18, "formation strip of %s is 18 px high" % f.id)
@@ -1854,7 +1895,7 @@ func _test_card_images() -> void:
 	var tex: Texture2D = CardImages.get_texture(id)
 	_check(tex != null and tex.get_width() == 900, "attached picture loads at full size")
 	var thumb: Texture2D = CardImages.get_thumbnail(id)
-	_check(thumb != null and thumb.get_width() == CardImages.THUMB_WIDTH, "thumbnail is shrunk")
+	_check(thumb != null and thumb.get_width() == CardImages.thumb_width(), "thumbnail is shrunk")
 	CardImages.clear_image(id)
 	_check(CardImages.get_texture(id) == null, "picture removed again")
 	# a file put in the folder by hand: found only after Reload pictures (forget_all), thumbnail made on a thread
@@ -1863,14 +1904,15 @@ func _test_card_images() -> void:
 	_check(not CardImages.has_image(id), "a picture added by hand is not seen before Reload pictures")
 	CardImages.forget_all()
 	_check(CardImages.has_image(id), "Reload pictures finds a picture added by hand")
-	var got: Array = []
-	var at_once: bool = CardImages.request_thumbnail(id, func(t: Texture2D) -> void: got.append(t))
+	_thumbs_got.clear()
+	var got: Array = _thumbs_got
+	var at_once: bool = CardImages.request_thumbnail(id, _got_thumbnail)   # a plain method: C# gets lambdas as null
 	for i in 200:                                  # up to 2 s for the worker thread
-		if CardImages._jobs.values().all(func(job: Array) -> bool: return WorkerThreadPool.is_task_completed(int(job[0]))):
+		if CardImages.jobs_done():
 			break
 		OS.delay_msec(10)
 	CardImages._collect()
-	_check(not at_once and got.size() == 1 and got[0] != null and (got[0] as Texture2D).get_width() == CardImages.THUMB_WIDTH,
+	_check(not at_once and got.size() == 1 and got[0] != null and (got[0] as Texture2D).get_width() == CardImages.thumb_width(),
 			"thumbnail made on a worker thread")
 	CardImages.clear_image(id)
 	_check(not CardImages.has_image(id), "picture added by hand removed again")
@@ -1937,11 +1979,11 @@ func _test_data_transfer() -> void:
 ## Printed cards: page layout (CardPrint), the PDF writer (PdfDocument), flags and emblems (PrintAssets, in
 ## user://smoke_print) and the text wrapping of CardFace. Drawing the faces needs a window, so it is not run here.
 func _test_card_print() -> void:
-	var pages: Array = CardPrint.layout(5, true)
+	var pages: Array = CardPrint.layout(5, true, false, Vector2.ZERO)
 	_check(pages.size() == 4 and (pages[0]["faces"] as Array).size() == 4 and (pages[3]["faces"] as Array).size() == 1,
 			"print: 5 cards double-sided = pages of 4 fronts, each followed by its backs")
 	for long_edge: bool in [false, true]:
-		var lp: Array = CardPrint.layout(4, true, long_edge)
+		var lp: Array = CardPrint.layout(4, true, long_edge, Vector2.ZERO)
 		var lined_up: bool = true
 		for i in 4:
 			var f: Dictionary = lp[0]["faces"][i]
@@ -1950,21 +1992,21 @@ func _test_card_print() -> void:
 			var br: Rect2 = b["rect"]
 			var want: Rect2 = fr
 			if long_edge:
-				want.position.y = CardPrint.PAGE_MM.y - fr.end.y
+				want.position.y = CardDefs.PAGE_MM.y - fr.end.y
 			else:
-				want.position.x = CardPrint.PAGE_MM.x - fr.end.x
+				want.position.x = CardDefs.PAGE_MM.x - fr.end.x
 			lined_up = lined_up and int(f["card"]) == int(b["card"]) and not bool(f["back"]) and bool(b["back"]) \
 					and br.is_equal_approx(want)
 		_check(lined_up, "print: every back sits behind its front (sheet turned over its %s edge)" % ("long" if long_edge else "short"))
 	var spots: Array = CardPrint.places()
 	var gap_x: float = (spots[1] as Rect2).position.x - (spots[0] as Rect2).end.x
 	var gap_y: float = (spots[2] as Rect2).position.y - (spots[0] as Rect2).end.y
-	_check(is_equal_approx(gap_x, 5.0) and is_equal_approx(gap_y, 5.0) and is_equal_approx(CardPrint.BLEED_MM * 2.0, 5.0)
-			and is_equal_approx(CardFace.BLEED, CardPrint.BLEED_MM * 10.0)
-			and Rect2(Vector2.ZERO, CardPrint.PAGE_MM).encloses((spots[3] as Rect2).grow(CardPrint.BLEED_MM)),
+	_check(is_equal_approx(gap_x, 5.0) and is_equal_approx(gap_y, 5.0) and is_equal_approx(CardDefs.BLEED_MM * 2.0, 5.0)
+			and is_equal_approx(CardDefs.FACE_BLEED, CardDefs.BLEED_MM * 10.0)
+			and Rect2(Vector2.ZERO, CardDefs.PAGE_MM).encloses((spots[3] as Rect2).grow(CardDefs.BLEED_MM)),
 			"print: cards 5 mm apart, their flags reach 2.5 mm past the cut lines and meet, all on the page")
 	# the back shift: backs move, fronts stay; as seen from the front the shift goes the way of the slider
-	var unshifted: Array = CardPrint.layout(4, true, false)
+	var unshifted: Array = CardPrint.layout(4, true, false, Vector2.ZERO)
 	var shifted: Array = CardPrint.layout(4, true, false, CardPrint.back_shift(Vector2(1.0, 0.5), false))
 	var fr0: Rect2 = unshifted[0]["faces"][0]["rect"]
 	var b_plain: Rect2 = unshifted[1]["faces"][0]["rect"]
@@ -1980,7 +2022,7 @@ func _test_card_print() -> void:
 			"print: the back page seen through the sheet is mirrored along the edge it is turned over")
 	var inside: bool = true
 	var no_overlap: bool = true
-	for p: Dictionary in pages + CardPrint.layout(3, false):
+	for p: Dictionary in pages + CardPrint.layout(3, false, false, Vector2.ZERO):
 		var seen: Array = []
 		for f: Dictionary in p["faces"]:
 			var r: Rect2 = f["rect"]
@@ -1989,7 +2031,7 @@ func _test_card_print() -> void:
 				no_overlap = no_overlap and not o.intersects(r)
 			seen.append(r)
 	_check(inside and no_overlap, "print: every card is 11 x 8 cm, inside the A4 page, none overlapping")
-	var single: Array = CardPrint.layout(3, false)
+	var single: Array = CardPrint.layout(3, false, false, Vector2.ZERO)
 	_check(single.size() == 2 and (single[0]["size"] as Vector2).x > (single[0]["size"] as Vector2).y and (single[0]["faces"] as Array).size() == 4
 			and (single[1]["faces"] as Array).size() == 2, "print: single-sided = landscape pages, 2 cards with front and back side by side")
 	var us: Array = CardPrint.cards_of_nation("American")
@@ -2046,7 +2088,7 @@ func _test_card_print() -> void:
 	for i in 2:
 		var p: int = pdf.add_page(595.276, 841.89)
 		pdf.draw_image(p, im, 127.56, 500, 340.16, 246.61)
-		pdf.stroke_rect(p, 127.56, 500, 340.16, 246.61)
+		pdf.stroke_rect(p, 127.56, 500, 340.16, 246.61, 0.6, 0.3)
 	var bytes: PackedByteArray = pdf.to_bytes()
 	for i in bytes.size():                     # the JPEG bytes: keep offsets, make them readable as text
 		if bytes[i] == 0 or bytes[i] >= 128:
@@ -2067,7 +2109,7 @@ func _test_card_print() -> void:
 
 	# flags and emblems
 	var dir: String = "user://smoke_print"
-	PrintAssets.dir_override = dir
+	PrintAssets.set_dir_override(dir)
 	PrintAssets.forget_loaded()
 	var pic: String = "user://smoke_print_pic.png"
 	img.save_png(pic)
@@ -2082,7 +2124,7 @@ func _test_card_print() -> void:
 	svg.close()
 	var vec: Dictionary = PrintAssets.add_emblem("American", svg_path, "Navy")
 	var vec_tex: Texture2D = PrintAssets.emblem_texture("American", "Navy")
-	_check(str(vec["error"]) == "" and vec_tex != null and absi(vec_tex.get_width() - PrintAssets.SVG_SIDE) <= 16 and absi(vec_tex.get_height() - PrintAssets.SVG_SIDE / 2) <= 16,
+	_check(str(vec["error"]) == "" and vec_tex != null and absi(vec_tex.get_width() - PrintAssets.svg_side()) <= 16 and absi(vec_tex.get_height() - PrintAssets.svg_side() / 2) <= 16,
 			"print assets: an SVG emblem is drawn sharp (%s)" % [vec_tex.get_size() if vec_tex != null else vec])
 	PrintAssets.remove_emblem("American", "Navy")
 	# files put in the folders by hand, named after the nation (name / prefix), SVG straight from the folder
@@ -2092,7 +2134,7 @@ func _test_card_print() -> void:
 	DirAccess.copy_absolute(pic, dir.path_join("flags").path_join("U-S.png"))
 	PrintAssets.forget_loaded()
 	var hand: Texture2D = PrintAssets.emblem_texture("American", "American")
-	_check(PrintAssets.emblems("American").has("American") and hand != null and absi(hand.get_width() - PrintAssets.SVG_SIDE) <= 16,
+	_check(PrintAssets.emblems("American").has("American") and hand != null and absi(hand.get_width() - PrintAssets.svg_side()) <= 16,
 			"print assets: an SVG put in assets/emblems by hand, named after the nation, is found and drawn sharp")
 	_check(PrintAssets.flag_texture("American") != null and PrintAssets.flag_path("American").get_file() == "U-S.png",
 			"print assets: a flag put in assets/flags by hand, named after the nation prefix, is found")
@@ -2105,7 +2147,7 @@ func _test_card_print() -> void:
 	var bf: FileAccess = FileAccess.open(bad_svg, FileAccess.WRITE)
 	bf.store_string("not an svg")
 	bf.close()
-	_check(str(PrintAssets.add_emblem("American", bad_svg)["error"]) != "", "print assets: a broken SVG is refused with a reason")
+	_check(str(PrintAssets.add_emblem("American", bad_svg, "")["error"]) != "", "print assets: a broken SVG is refused with a reason")
 	DirAccess.remove_absolute(bad_svg)
 	_check(str(e1["name"]) == "Army" and str(e2["name"]) == "Army-2" and PrintAssets.emblems("American").size() == 2,
 			"print assets: several emblems per nation, names kept apart (%s, %s, %s)" % [e1, e2, PrintAssets.emblems("American")])
@@ -2132,22 +2174,22 @@ func _test_card_print() -> void:
 				"card face: uses the card's picture size and place")
 		moved.free()
 		PrintAssets.set_picture_layout("TU112", 1.0, 0.0, 0.0)
-		_check(not FileAccess.get_file_as_string(dir.path_join(PrintAssets.CHOICES_FILE)).contains("\"pictures\": {\n    \"TU112\""),
+		_check(not FileAccess.get_file_as_string(dir.path_join(PrintAssets.choices_file())).contains("\"pictures\": {\n    \"TU112\""),
 				"print assets: back to the default removes the card's entry")
-		var review: CardReviewDialog = CardReviewDialog.open(self, [{"unit": a10}], [UIUtil.check("x", true)])
+		var review: CardReviewDialog = CardReviewDialog.open(self, [{"unit": a10}], [UIUtil.check("x", true)], Callable())
 		review._size.value = 1.4
 		review._close()
 		_check(is_equal_approx(float(PrintAssets.picture_layout("TU112")["scale"]), 1.4), "review window: the size slider is saved for the card")
 		PrintAssets.set_picture_layout("TU112", 1.0, 0.0, 0.0)
 		var face: CardFace = CardFace.new().setup(a10, true)
-		_check(face.flag != null and face.emblem != null and face.size == CardFace.SIZE, "card face: gets the flag and the emblem")
+		_check(face.flag != null and face.emblem != null and face.size == CardDefs.FACE_SIZE, "card face: gets the flag and the emblem")
 		face.free()
 		var rules: Array = CardFace.card_rules(a10)
-		_check(rules.has("HEAT") and rules.has("One Shot") and (not RulesDB.has("Strike Aircraft") or rules.has("Strike Aircraft")),
+		_check(rules.has("HEAT") and rules.has("One Shot") and (not RulesDB.has("Strike Aircraft", "") or rules.has("Strike Aircraft")),
 				"card face: the back lists the card's and its weapons' rules (%s)" % ", ".join(rules))
 	PrintAssets.clear_flag("American")
 	_check(PrintAssets.flag_texture("American") == null, "print assets: flag removed")
-	PrintAssets.dir_override = ""
+	PrintAssets.set_dir_override("")
 	PrintAssets.forget_loaded()
 	DirAccess.remove_absolute(pic)
 	_remove_tree(dir)
@@ -2178,14 +2220,14 @@ func _remove_tree(path: String) -> void:
 
 func _test_rules() -> void:
 	_check(RulesDB.count() >= 100, "special rules loaded from the PDF data (%d)" % RulesDB.count())
-	_check(RulesDB.has("Brutal"), "Brutal has a description")
+	_check(RulesDB.has("Brutal", ""), "Brutal has a description")
 	_check(RulesDB.has("Assault +1", "Soviet") and RulesDB.has("Assault 5+", "American"), "Assault +1 / 5+ find 'Assault #'")
 	_check(RulesDB.has("Passengers 2", "Soviet"), "Passengers 2 finds 'Passengers #'")
 	_check(RulesDB.has("ERA", "Soviet"), "ERA finds 'ERA Armour'")
-	_check(RulesDB.has("Advanced Stabiliser"), "Advanced Stabiliser finds 'Advanced Stabilisers'")
-	_check(RulesDB.has("Infra-Red (IR)") and RulesDB.has("Appliqué Armour", "American"), "brackets and accents are ignored")
-	_check(not RulesDB.has("No Such Rule 123"), "an unknown rule is reported as unknown")
-	_check(RulesDB.describe_bbcode("No Such Rule 123").contains("extra_rules.json"), "unknown rule text says how to add one")
+	_check(RulesDB.has("Advanced Stabiliser", ""), "Advanced Stabiliser finds 'Advanced Stabilisers'")
+	_check(RulesDB.has("Infra-Red (IR)", "") and RulesDB.has("Appliqué Armour", "American"), "brackets and accents are ignored")
+	_check(not RulesDB.has("No Such Rule 123", ""), "an unknown rule is reported as unknown")
+	_check(RulesDB.describe_bbcode("No Such Rule 123", "").contains("extra_rules.json"), "unknown rule text says how to add one")
 	var unresolved: Dictionary = {}
 	var seen: int = 0
 	for u: UnitData in UnitDatabase.units.values():
@@ -2213,7 +2255,7 @@ func _test_rules() -> void:
 
 ## The Special rules section: list of every rule, search by name / inside the texts, every national version shown.
 func _test_rule_library() -> void:
-	var lib: RuleLibrary = RuleLibrary.new()
+	var lib: RuleLibrary = load(RuleLibrary.SCENE_PATH).instantiate()
 	add_child(lib)
 	var all_n: int = RulesDB.names().size()
 	_check(lib.shown_names().size() == all_n and all_n > 50, "rule library: lists every rule (%d)" % all_n)
@@ -2278,8 +2320,8 @@ func _test_rule_library() -> void:
 	_check(lib.shown_names().size() >= n_name, "rule library: searching the texts never finds fewer (%d >= %d)" % [lib.shown_names().size(), n_name])
 	# where the code applies a rule (RuleCode)
 	var heat: Array = RuleCode.refs("HEAT")
-	_check(heat.any(func(r: Dictionary) -> bool: return String(r["path"]).ends_with("rules/combat.gd") and not bool(r["test"])),
-			"rule code: HEAT is found in combat.gd (%d places)" % heat.size())
+	_check(heat.any(func(r: Dictionary) -> bool: return String(r["path"]).ends_with("rules/CombatRolls.cs") and not bool(r["test"])),
+			"rule code: HEAT is found in CombatRolls.cs (%d places)" % heat.size())
 	_check(RuleCode.refs("Advanced Stabilisers").size() > 0 or RuleCode.refs("Advanced Stabiliser").size() > 0,
 			"rule code: the card spelling 'Advanced Stabiliser' meets the PDF's rule name")
 	var bad_line: bool = false
@@ -2290,7 +2332,7 @@ func _test_rule_library() -> void:
 	_check(not bad_line, "rule code: every HEAT place points at a line naming HEAT")
 	lib.search("heat")
 	lib.select_rule("HEAT")
-	_check(lib.shown_text().contains("In the program's code") and lib.shown_text().contains("scripts/rules/combat.gd:"),
+	_check(lib.shown_text().contains("In the program's code") and lib.shown_text().contains("csharp/rules/CombatRolls.cs:"),
 			"rule library: HEAT lists its places in the code")
 	lib.search("", false, true)
 	var applied: int = lib.shown_names().size()
@@ -2336,18 +2378,18 @@ func _test_army_screens() -> void:
 	var counts: Array = army.category_counts()
 	_check(int(counts[0]) + int(counts[1]) + int(counts[2]) == 4, "unit types add up to the number of units")
 	_check(army.total_models() > 0, "army has models")
-	var block: PlayerBlock = PlayerBlock.new().setup(0, army)
+	var block: PlayerBlock = PlayerBlock.make(0, army)
 	_check(block.get_child_count() > 0, "player block is built")
 	block.free()
 
-	var builder: ArmyBuilderScreen = ArmyBuilderScreen.new()
+	var builder: ArmyBuilderScreen = ArmyBuilderScreen.make()
 	add_child(builder)
 	var players: int = ArmyManager.roster.size()
 	builder._on_add_player()
 	_check(ArmyManager.roster.size() == players + 1, "plus button adds a player")
 	builder._on_remove_player()
 	_check(ArmyManager.roster.size() == players, "minus button removes a player")
-	var editor: ArmyEditor = ArmyEditor.new()
+	var editor: ArmyEditor = ArmyEditor.make()
 	add_child(editor)
 	army.entries.clear()
 	editor.open_player(0)
@@ -2399,7 +2441,7 @@ func _test_upgrades(army: Army, editor: ArmyEditor) -> void:
 		return
 	var base: int = paid.options[0].cost(ArmyManager.use_dynamic_points)
 	var cost: int = paid.upgrade_cost(idx, 1, paid.options[0])
-	var dlg: UnitEditDialog = UnitEditDialog.new().setup(paid, 0)
+	var dlg: UnitEditDialog = UnitEditDialog.make().setup(paid, 0, {}, 1, true)
 	add_child(dlg)
 	_check(dlg.price_each() == base, "card window: price without upgrades is the size price")
 	dlg._sheet._up_checks[idx].button_pressed = true
@@ -2467,7 +2509,7 @@ func _test_activations() -> void:
 	_make_army(0, nations[0], 4)
 	_make_army(1, nations[1 % nations.size()], 2)
 	var army0: Army = ArmyManager.armies.get(0)
-	for d: UnitData in UnitDatabase.query(nations[0]):
+	for d: UnitData in UnitDatabase.query(nations[0], -1, false):
 		if d.is_hq() and not d.options.is_empty():
 			army0.add_unit(d.id, 0)
 			break
@@ -2476,7 +2518,7 @@ func _test_activations() -> void:
 	st.setup(["P1", "P2"], [0, 1])
 	st.next_phase()
 	_check(st.round_number == 1 and st.active_unit == null and st.active_player == 0, "activations: round 1 starts with player 1 choosing a unit")
-	_check(st.friendly_living().is_empty() and st.skip_reason(BattleState.Phase.STARTING) == "", "activations: nothing acts before a unit is chosen")
+	_check(st.friendly_living().is_empty() and st.skip_reason(BattleDefs.Phase.STARTING) == "", "activations: nothing acts before a unit is chosen")
 	var total: int = st.waiting_units(0).size() + st.waiting_units(1).size()
 	var hq: UnitInstance = null
 	for u: UnitInstance in st.waiting_units(0):
@@ -2528,7 +2570,7 @@ func _test_activations() -> void:
 	_check(only_unit, "activations: only the chosen unit (and its transports) acts")
 	_check(st.active_unit == null and st.activated.is_empty() and st.active_player == 0, "activations: round 2 starts with player 1 choosing again")
 	# the battle screen: a picker while choosing, the Next button disabled until a unit is chosen
-	var scr: BattleScreen = BattleScreen.new()
+	var scr: BattleScreen = BattleScreen.make()
 	add_child(scr)
 	scr.start(st)
 	_check(scr._next_btn.disabled and scr._step_holder.get_child_count() > 0, "activations: the battle screen asks for a unit")
@@ -2573,7 +2615,7 @@ func _test_battle() -> BattleState:
 			_check(st.are_enemies(u.owner_id, int(st.active_players()[0])), "layout %s: enemies are in another team" % str(teams))
 		_check(st.in_setup(), "layout %s: the battle starts with round 0" % str(teams))
 		st.next_phase()
-		_check(st.round_number == 1 and st.phase == BattleState.Phase.STARTING, "layout %s: round 1 follows round 0" % str(teams))
+		_check(st.round_number == 1 and st.phase == BattleDefs.Phase.STARTING, "layout %s: round 1 follows round 0" % str(teams))
 		var first: int = st.active_team()
 		for i in 5 * st.turn_order.size():
 			st.next_phase()
@@ -2600,15 +2642,15 @@ func _test_battle() -> BattleState:
 		for phase in 5:
 			for u: UnitInstance in state.friendly_living():
 				match state.phase:
-					BattleState.Phase.MOVEMENT:
+					BattleDefs.Phase.MOVEMENT:
 						u.move_mode = randi() % 5
 						u.move_distance = randi() % 40
 						await TYRules.cross_test(u)
-					BattleState.Phase.SHOOTING:
+					BattleDefs.Phase.SHOOTING:
 						shots += await _random_shot(state, u)
-					BattleState.Phase.ARTILLERY:
+					BattleDefs.Phase.ARTILLERY:
 						await _random_bombardment(state, u)
-					BattleState.Phase.ASSAULT:
+					BattleDefs.Phase.ASSAULT:
 						await _random_assault(state, u)
 			state.next_phase()
 	print("random shots that were legal: %d, log lines: %d" % [shots, state.log_history.size()])
@@ -2652,7 +2694,7 @@ func _test_models(state: BattleState) -> void:
 	var kind0: String = ModelWeapons.kinds(card)[0]
 	ModelWeapons.set_override(card, kind0, [1])
 	_check(ModelWeapons.weapons_for(card, kind0) == [1], "weapons specified by hand are used")
-	var wd: ModelWeaponsDialog = ModelWeaponsDialog.new().setup(card)
+	var wd: ModelWeaponsDialog = ModelWeaponsDialog.make().setup(card)
 	_check(wd.chosen(kind0) == [1], "weapons window shows what was specified")
 	wd.free()
 	ModelWeapons.clear_override(card)
@@ -2673,7 +2715,7 @@ func _test_models(state: BattleState) -> void:
 				inside += 1
 			elif state.mount(m, carrier, true):
 				on_top += 1
-		_check(inside <= carrier.capacity and on_top <= TeamState.RIDERS_ON_TOP, "vehicle carries %d inside, %d on top" % [inside, on_top])
+		_check(inside <= carrier.capacity and on_top <= UnitDefs.RIDERS_ON_TOP, "vehicle carries %d inside, %d on top" % [inside, on_top])
 		_check(inside == mini(carrier.capacity, foot.size()), "inside places are filled first")
 		for m: TeamState in foot:
 			state.mount(m, null)
@@ -2684,7 +2726,7 @@ func _test_models(state: BattleState) -> void:
 
 ## Round 0: the screen shows the set-up panel; dropping infantry on a carrier mounts it.
 func _test_setup_round(state: BattleState) -> void:
-	var screen: BattleScreen = BattleScreen.new()
+	var screen: BattleScreen = BattleScreen.make()
 	add_child(screen)
 	screen.start(state)
 	var panel: DeployPanel = null
@@ -2726,7 +2768,7 @@ func _test_setup_round(state: BattleState) -> void:
 
 ## Movement is per model; the unit counts as its fastest model. No remounting, buildings.
 func _test_model_movement(state: BattleState) -> void:
-	while state.phase != BattleState.Phase.MOVEMENT:
+	while state.phase != BattleDefs.Phase.MOVEMENT:
 		state.next_phase()
 	var panel: MovementPanel = MovementPanel.new()
 	add_child(panel)
@@ -2739,37 +2781,37 @@ func _test_model_movement(state: BattleState) -> void:
 		if (b as Button).text == "Stationary":
 			stationary += 1
 	_check(stationary >= 1, "movement panel: a Stationary button per model")
-	_check(panel._distances_text(u).contains("Tactical") or u.movement_limit(UnitInstance.MoveMode.TACTICAL) == 0,
+	_check(panel._distances_text(u).contains("Tactical") or u.movement_limit(UnitDefs.MoveMode.TACTICAL) == 0,
 			"movement panel lists the unit's distances")
-	var tac: int = u.slider_limit(UnitInstance.MoveMode.TACTICAL)
-	panel.set_mode(u, m, UnitInstance.MoveMode.TACTICAL)
-	_check(m.move_mode == UnitInstance.MoveMode.TACTICAL and m.move_distance == mini(tac, TYRules.STAB_LIMIT_CM),
+	var tac: int = u.slider_limit(UnitDefs.MoveMode.TACTICAL)
+	panel.set_mode(u, m, UnitDefs.MoveMode.TACTICAL)
+	_check(m.move_mode == UnitDefs.MoveMode.TACTICAL and m.move_distance == mini(tac, TYRules.STAB_LIMIT_CM),
 			"Tactical: no more than the unstabilised shooting limit")
-	_check(u.move_mode == UnitInstance.MoveMode.TACTICAL, "the unit counts as its fastest model")
+	_check(u.move_mode == UnitDefs.MoveMode.TACTICAL, "the unit counts as its fastest model")
 	if u.teams.size() > 1:
-		_check(u.teams[1].move_mode == UnitInstance.MoveMode.HALTED, "the other models did not move")
-	if u.movement_limit(UnitInstance.MoveMode.ROAD_DASH) != 0:
-		panel.set_mode(u, m, UnitInstance.MoveMode.ROAD_DASH)
-		_check(u.is_dash() and m.move_distance == u.slider_limit(UnitInstance.MoveMode.ROAD_DASH), "Road Dash: the unit Dashed")
-	panel.set_mode(u, m, UnitInstance.MoveMode.HALTED)
+		_check(u.teams[1].move_mode == UnitDefs.MoveMode.HALTED, "the other models did not move")
+	if u.movement_limit(UnitDefs.MoveMode.ROAD_DASH) != 0:
+		panel.set_mode(u, m, UnitDefs.MoveMode.ROAD_DASH)
+		_check(u.is_dash() and m.move_distance == u.slider_limit(UnitDefs.MoveMode.ROAD_DASH), "Road Dash: the unit Dashed")
+	panel.set_mode(u, m, UnitDefs.MoveMode.HALTED)
 	_check(m.move_distance == 0 and not u.moved(), "Stationary = did not move")
-	panel.set_mode(u, m, UnitInstance.MoveMode.TACTICAL)
+	panel.set_mode(u, m, UnitDefs.MoveMode.TACTICAL)
 	# a Team cannot Mount and Dismount in the same turn; buildings stay possible
 	for list in state.units:
 		for unit: UnitInstance in list:
 			for foot in unit.foot_teams():
 				var carrier: TeamState = null
 				for c in panel.carriers_of(unit.owner_id):
-					if state.free_places(c, true) > 0 and c.move_mode == UnitInstance.MoveMode.HALTED:
+					if state.free_places(c, true) > 0 and c.move_mode == UnitDefs.MoveMode.HALTED:
 						carrier = c
 				if carrier == null or not unit.is_ground():
 					continue
 				_check(state.mount(foot, carrier, true), "%s mounts %s" % [foot.code, carrier.code])
 				_check(not state.mount(foot, null) and foot.mounted(), "%s cannot dismount in the turn it mounted" % foot.code)
 				foot.mounted_this_turn = false             # as if a turn went by
-				carrier.move_mode = UnitInstance.MoveMode.TACTICAL
+				carrier.move_mode = UnitDefs.MoveMode.TACTICAL
 				_check(state.mount_problem(foot, null) != "", "%s cannot dismount after its transport moved" % foot.code)
-				carrier.move_mode = UnitInstance.MoveMode.HALTED
+				carrier.move_mode = UnitDefs.MoveMode.HALTED
 				_check(state.mount(foot, null) and not foot.mounted(), "%s dismounts before its transport moves" % foot.code)
 				_check(not state.mount(foot, carrier, true), "%s cannot mount again in the turn it dismounted" % foot.code)
 				foot.dismounted_this_turn = false
@@ -2782,7 +2824,7 @@ func _test_model_movement(state: BattleState) -> void:
 
 ## Model against model: choose shooters, choose targets, fire.
 func _test_model_shooting(state: BattleState) -> void:
-	while state.phase != BattleState.Phase.SHOOTING:
+	while state.phase != BattleDefs.Phase.SHOOTING:
 		state.next_phase()
 	var panel: ShootingPanel = ShootingPanel.new()
 	add_child(panel)
@@ -2834,7 +2876,7 @@ func _test_model_shooting(state: BattleState) -> void:
 		_check(panel.explain(plan).length() > 10, "the shot is explained")
 		if plan["ok"]:
 			_check(panel.explain(plan).contains("Chances (estimate before rolling)"), "the shot shows its chances before rolling")
-			var res: Dictionary = await panel.fire()
+			var res: Dictionary = await TYRules.job_result(panel.fire())
 			_check(res["ok"] and m.fired.has(u.data.weapons.find(res["plan"]["w"])), "%s fired and is marked as fired" % m.code)
 			fired += 1
 		if fired >= 3:
@@ -2899,7 +2941,7 @@ func _test_volley_two_units(state: BattleState, panel: ShootingPanel) -> void:
 			_check((p["split"]["parts"] as Array).size() >= 2, "volley: split into one part per target unit")
 			var c1: Dictionary = Combat.part_ctx(panel._ctx_for(), p["split"]["parts"][0])
 			_check(not can_far or int(c1["range_cm"]) > TYRules.LONG_RANGE_CM, "volley: a part is planned at its targets' own range")
-			var res: Dictionary = await panel.fire()
+			var res: Dictionary = await TYRules.job_result(panel.fire())
 			_check(res["ok"] and m.fired.size() > 0, "volley: fired at two units%s" % (" with shooters of two units" if other_unit else ""))
 			return
 	print("not tested: volley at two enemy units (no shooter with 2+ shots)")
@@ -2926,7 +2968,7 @@ func _test_unit_picks(state: BattleState, panel: ShootingPanel) -> void:
 
 ## Artillery with models: choose the battery's models, range in, choose the models under the Template, fire.
 func _test_model_artillery(state: BattleState) -> void:
-	while state.phase != BattleState.Phase.ARTILLERY:
+	while state.phase != BattleDefs.Phase.ARTILLERY:
 		state.next_phase()
 	var panel: ArtilleryPanel = ArtilleryPanel.new()
 	add_child(panel)
@@ -2951,10 +2993,10 @@ func _test_model_artillery(state: BattleState) -> void:
 					panel._aim_spin.value = keep
 			var early: int = 0
 			if panel._weapon >= 0:
-				early = await panel.fire()
+				early = await TYRules.job_result(panel.fire())
 			_check(panel._weapon >= 0 and early == -1, "artillery: cannot fire before ranging in")
 			panel._chk_skip.button_pressed = true          # no ranging needed, so the test always gets to fire
-			await panel.range_in()
+			await TYRules.job_result(panel.range_in())
 			_check(panel.attempt() == 1, "artillery: ranged in")
 			_check(panel.range_problem() == "", "artillery: the starting distance is within the weapon's range")
 			var under: int = 0
@@ -2963,7 +3005,7 @@ func _test_model_artillery(state: BattleState) -> void:
 					under += 1
 			panel._refresh()
 			if not panel._is_smoke():
-				var fired_hits: int = await panel.fire()
+				var fired_hits: int = await TYRules.job_result(panel.fire())
 				_check(fired_hits >= 0 and m.fired.has(ArtilleryPanel.bombard_weapons(u, m)[0]), "artillery: %s bombarded %d unit(s)" % [m.code, under])
 			done = true
 	if not done:
@@ -2980,7 +3022,7 @@ func _test_model_artillery(state: BattleState) -> void:
 
 ## Assault with models: choose attackers and defenders, charge, defensive fire, roll, check.
 func _test_model_assault(state: BattleState) -> void:
-	while state.phase != BattleState.Phase.ASSAULT:
+	while state.phase != BattleDefs.Phase.ASSAULT:
 		state.next_phase()
 	var panel: AssaultPanel = AssaultPanel.new()
 	add_child(panel)
@@ -3009,16 +3051,16 @@ func _test_model_assault(state: BattleState) -> void:
 		_check(other == u or panel.pick_attacker(other, other.teams[0]) != "", "assault: attackers cannot be changed while choosing defenders")
 		_check(panel.charge(), "assault: %s charges %s" % [u.code, d.code])
 		panel._refresh()
-		await panel.defensive_fire(panel._def_weapons.keys())
+		await TYRules.job_result(panel.defensive_fire(panel._def_weapons.keys()))
 		if not panel._over:
-			var res: Dictionary = await panel.roll_hits()
+			var res: Dictionary = await TYRules.job_result(panel.roll_hits())
 			_check(res["ok"], "assault: the assaulting models roll")
-			var outcome: String = await panel.check_over()
+			var outcome: String = await TYRules.job_result(panel.check_over())
 			_check(outcome in ["won", "broke_off", "counterattack"], "assault: outcome %s" % outcome)
 			if outcome == "counterattack":
-				var counter_hits: int = await panel.defensive_fire([0])
+				var counter_hits: int = await TYRules.job_result(panel.defensive_fire([0]))
 				_check(panel._att == d and counter_hits == 0, "assault: roles swap, no Defensive Fire in a Counterattack")
-				await panel.roll_hits()
+				await TYRules.job_result(panel.roll_hits())
 		fought = true
 	if not fought:
 		print("  (nobody could assault in the random army: model assault not tested)")
@@ -3069,7 +3111,7 @@ func _test_admin(screen: BattleScreen, state: BattleState) -> void:
 	for list in state.units:
 		for cand: UnitInstance in list:
 			for t in cand.teams:
-				if u == null and t.status == TeamState.Status.OK and not t.weapons.is_empty() and not t.is_vehicle and not t.mounted():
+				if u == null and t.status == UnitDefs.Status.OK and not t.weapons.is_empty() and not t.is_vehicle and not t.mounted():
 					u = cand
 					m = t
 	if u == null:
@@ -3078,16 +3120,16 @@ func _test_admin(screen: BattleScreen, state: BattleState) -> void:
 	screen.toggle_admin()
 	_check(screen.admin_mode, "admin: the button turns admin mode on")
 	var one: Array[TeamState] = [m]
-	screen._admin_set_status(u, one, TeamState.Status.DESTROYED)
+	screen._admin_set_status(u, one, UnitDefs.Status.DESTROYED)
 	_check(not m.is_alive(), "admin: kill a model")
-	screen._admin_set_status(u, one, TeamState.Status.OK)
-	_check(m.status == TeamState.Status.OK, "admin: revive a model")
+	screen._admin_set_status(u, one, UnitDefs.Status.OK)
+	_check(m.status == UnitDefs.Status.OK, "admin: revive a model")
 	var was_mode: int = m.move_mode
 	var was_dist: int = m.move_distance
 	screen._admin_set_moved(u, one, true)
-	_check(m.move_mode != UnitInstance.MoveMode.HALTED and u.moved(), "admin: mark a model as moved")
+	_check(m.move_mode != UnitDefs.MoveMode.HALTED and u.moved(), "admin: mark a model as moved")
 	screen._admin_set_moved(u, one, false)
-	_check(m.move_mode == UnitInstance.MoveMode.HALTED, "admin: mark a model as not moved")
+	_check(m.move_mode == UnitDefs.MoveMode.HALTED, "admin: mark a model as not moved")
 	m.move_mode = was_mode
 	m.move_distance = was_dist
 	u.sync_movement()
@@ -3139,22 +3181,22 @@ func _test_tile_double_click(state: BattleState) -> void:
 
 
 func _test_screens(state: BattleState) -> void:
-	var screen: BattleScreen = BattleScreen.new()
+	var screen: BattleScreen = BattleScreen.make()
 	add_child(screen)
 	screen.start(state)
 	for i in 12:                                   # walks through every step panel
 		state.next_phase()
 	_check(true, "battle screen built every step panel")
-	_check(screen._tabs.get_tab_count() == 3 and screen._tabs.current_tab == BattleScreen.TAB_STEP,
+	_check(screen._tabs.get_tab_count() == 3 and screen._tabs.current_tab == BattleDefs.TAB_STEP,
 			"battle screen has the Armies / Current step / Event log tabs, the step shown first")
-	screen.show_tab(BattleScreen.TAB_LOG)
+	screen.show_tab(BattleDefs.TAB_LOG)
 	_check(screen._log.is_visible_in_tree() and screen._log.get_parsed_text().strip_edges() != "",
 			"Event log tab shows the battle's lines")
-	screen.show_tab(BattleScreen.TAB_STEP)
+	screen.show_tab(BattleDefs.TAB_STEP)
 	_test_tile_double_click(state)
 	_test_admin(screen, state)
 	screen.queue_free()
-	var browser: CardBrowser = CardBrowser.new()
+	var browser: CardBrowser = CardBrowser.make()
 	add_child(browser)
 	var first: UnitData = UnitDatabase.query("", -1, false)[0]
 	browser.select_unit(first)

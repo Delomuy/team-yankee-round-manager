@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://csharp/ui/PaperPanel.cs" id="paper"]
+
+[sub_resource type="FontVariation" id="bold"]
+variation_embolden = 0.9
+
+[node name="SheetOptionRow" type="PanelContainer"]
+script = ExtResource("paper")
+Radius = 7
+Border = 2
+MarginH = 4
+MarginV = 3
+
+[node name="Row" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Radio" type="CheckBox" parent="Row"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+
+[node name="Models" type="Label" parent="Row"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 0
+theme_override_fonts/font = SubResource("bold")
+custom_minimum_size = Vector2(120, 0)
+size_flags_horizontal = 3
+autowrap_mode = 3
+
+[node name="Badge" type="PanelContainer" parent="Row"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="Points" type="Label" parent="Row/Badge"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+theme_override_fonts/font = SubResource("bold")

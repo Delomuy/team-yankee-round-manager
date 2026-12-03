@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://csharp/ui/cards/TokenViewDialog.cs" id="script"]
+
+[node name="TokenViewDialog" type="AcceptDialog"]
+script = ExtResource("script")
+ok_button_text = "Close"
+
+[node name="Body" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Picture" type="TextureRect" parent="Body"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(620, 620)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+texture_filter = 2
+
+[node name="Mark" type="CheckBox" parent="Body"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Mark what the nozzle changes"
+tooltip_text = "Light blue: parts drawn in one colour that print in another (too thin to print, or widened to the narrowest line the nozzle makes)"
+
+[node name="Info" type="Label" parent="Body"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Working out the printed look..."
+custom_minimum_size = Vector2(620, 0)
+autowrap_mode = 3

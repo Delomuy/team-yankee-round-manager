@@ -2,38 +2,40 @@
 .godot/
 /android/
 
+# .NET build output
+.mono/
+bin/
+obj/
+
 # Exported builds of the program (Project > Export): share them as GitHub Releases, not in the code
 /export/
+/executables/
+/exacutables/
 *.pck
 
+# Card pictures: only the folder (with its README.txt) is shared, not the pictures
 /card_images/**
 !/card_images/README.txt
 
-
-/card_models/cammo/**
-/card_models/infantry/**
-/card_models/models/**
-/card_models/sky/**
-/card_models/textures/**
-/card_models/index.json
-/card_models/models.json
-
-/data
-
-/executables
-!
-/fowlist_cache
-
-
+# 3D card models (made by the Asset Explorer's export_models.py): only the folder layout is shared.
+# Every folder keeps a README.txt so it still exists after cloning.
+/card_models/**
+!/card_models/**/
+!/card_models/**/README.txt
+!/card_models/.gdignore
+/card_models/_backup*/
 
 # Rulebook, Quick Reference and Special Rules PDF: Battlefront's copyrighted material, kept on this computer only
-/relevant docs
+/relevant docs/
 
 # Personal: the armies saved in the program (remove this line to share them with the repository)
-/saved_army
+/saved_army/
 
 # Pages cached by tools/fetch_fowlist.py, its report and the backups it makes
-/fowlist_cache
+/fowlist_cache/
+
+# Scratch / debug files
+/_dump/
 
 # Python and system clutter
 __pycache__

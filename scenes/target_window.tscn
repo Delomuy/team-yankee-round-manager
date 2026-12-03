@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[sub_resource type="FontVariation" id="bold"]
+variation_embolden = 0.9
+
+[node name="TargetWindow" type="AcceptDialog"]
+ok_button_text = "Done"
+exclusive = false
+
+[node name="Body" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ArmyTitle" type="Label" parent="Body"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 0
+text = "1. Which army?"
+
+[node name="ArmyRow" type="HBoxContainer" parent="Body"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Intro" type="Label" parent="Body"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 0
+
+[node name="Hint" type="Label" parent="Body"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 0
+
+[node name="Error" type="Label" parent="Body"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74, 0.1, 0.1, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 0
+visible = false
+custom_minimum_size = Vector2(860, 0)
+autowrap_mode = 3
+
+[node name="Scroll" type="ScrollContainer" parent="Body"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+custom_minimum_size = Vector2(880, 420)
+
+[node name="Box" type="VBoxContainer" parent="Body/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+size_flags_horizontal = 3

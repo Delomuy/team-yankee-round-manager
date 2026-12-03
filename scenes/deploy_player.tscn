@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://csharp/ui/PaperPanel.cs" id="paper"]
+[ext_resource type="PackedScene" path="res://scenes/drop_box.tscn" id="drop"]
+
+[sub_resource type="FontVariation" id="bold"]
+variation_embolden = 0.9
+
+[node name="DeployPlayer" type="PanelContainer"]
+script = ExtResource("paper")
+Radius = 10
+Border = 2
+MarginH = 8
+MarginV = 6
+
+[node name="Body" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Note" type="Label" parent="Body"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+autowrap_mode = 3
+visible = false
+
+[node name="Columns" type="HBoxContainer" parent="Body"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Pool" parent="Body/Columns" instance=ExtResource("drop")]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(340, 120)
+size_flags_horizontal = 3
+
+[node name="Right" type="VBoxContainer" parent="Body/Columns"]
+layout_mode = 2
+theme_override_constants/separation = 3
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.6
+
+[node name="CarriersTitle" type="Label" parent="Body/Columns/Right"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.235, 0.153, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 11
+horizontal_alignment = 0
+text = "CARRIERS"
+
+[node name="Carriers" type="HFlowContainer" parent="Body/Columns/Right"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8

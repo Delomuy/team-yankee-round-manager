@@ -1,0 +1,129 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://csharp/ui/cards/CardBrowser.cs" id="script"]
+[ext_resource type="Script" path="res://csharp/ui/DropZone.cs" id="zone"]
+[ext_resource type="Script" path="res://csharp/ui/PaperPanel.cs" id="paper"]
+
+[node name="CardBrowser" type="HSplitContainer"]
+script = ExtResource("script")
+
+[node name="Left" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 4
+custom_minimum_size = Vector2(260, 0)
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 3.0
+
+[node name="Filters" type="HBoxContainer" parent="Left"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Back" type="Button" parent="Left/Filters"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "< Back to all nations"
+visible = false
+
+[node name="Nation" type="OptionButton" parent="Left/Filters"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(150, 0)
+
+[node name="Category" type="OptionButton" parent="Left/Filters"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Search" type="LineEdit" parent="Left/Filters"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(120, 0)
+size_flags_horizontal = 3
+placeholder_text = "Search name or id..."
+clear_button_enabled = true
+
+[node name="Tools" type="HBoxContainer" parent="Left"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+visible = false
+
+[node name="NewCard" type="Button" parent="Left/Tools"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "New card..."
+tooltip_text = "Make a new card from scratch (to make one from an existing card, open it and press Copy card)"
+
+[node name="DeletedCards" type="Button" parent="Left/Tools"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Deleted cards..."
+tooltip_text = "Bring back cards of the original files that were deleted (of the nation in the filter)"
+
+[node name="ReloadPictures" type="Button" parent="Left/Tools"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Reload pictures"
+tooltip_text = "Read the card pictures again from the card_images folder (after adding, changing or removing picture files there)"
+
+[node name="PictureFilter" type="OptionButton" parent="Left/Tools"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Show every card, only the cards that have a picture, or only the cards still without one"
+
+[node name="Ticks" type="HFlowContainer" parent="Left"]
+layout_mode = 2
+theme_override_constants/h_separation = 16
+
+[node name="Attachments" type="CheckBox" parent="Left/Ticks"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Show attachments (transports)"
+
+[node name="OnlyMine" type="CheckBox" parent="Left/Ticks"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Only my cards (made or changed here)"
+visible = false
+
+[node name="HideHq" type="CheckBox" parent="Left/Ticks"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Hide HQ units"
+visible = false
+tooltip_text = "Leave the HQ (commander) cards out of the card lists, here and in the army editor. HQ cards already in an army stay."
+
+[node name="GridBack" type="PanelContainer" parent="Left"]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("zone")
+size_flags_vertical = 3
+
+[node name="Paper" type="PanelContainer" parent="Left/GridBack"]
+layout_mode = 2
+script = ExtResource("paper")
+Radius = 10
+Border = 0
+MarginH = 6
+MarginV = 6
+Tint = Color(0.92, 0.91, 0.88, 1)
+mouse_filter = 1
+
+[node name="Scroll" type="ScrollContainer" parent="Left/GridBack/Paper"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_scroll_mode = 0
+size_flags_vertical = 3
+size_flags_horizontal = 3
+mouse_filter = 1
+
+[node name="Grid" type="HFlowContainer" parent="Left/GridBack/Paper/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+
+[node name="Count" type="Label" parent="Left"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)

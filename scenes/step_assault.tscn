@@ -1,0 +1,175 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/grid_frame.tscn" id="grid"]
+[ext_resource type="Script" path="res://csharp/ui/DiceTray.cs" id="dice"]
+[ext_resource type="Script" path="res://csharp/ui/PaperPanel.cs" id="paper"]
+
+[sub_resource type="FontVariation" id="bold"]
+variation_embolden = 0.9
+
+[node name="AssaultLayout" type="VBoxContainer"]
+
+[node name="Bar" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Attackers" type="Button" parent="Bar"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "1. Assaulting models"
+custom_minimum_size = Vector2(200, 38)
+
+[node name="Defenders" type="Button" parent="Bar"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "2. Defending models"
+custom_minimum_size = Vector2(200, 38)
+
+[node name="Reset" type="Button" parent="Bar"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Finish / start again"
+
+[node name="Hint" type="Label" parent="Bar"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 0
+size_flags_horizontal = 3
+autowrap_mode = 3
+
+[node name="Grids" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="OwnFrame" parent="Grids" instance=ExtResource("grid")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="EnemyFrame" parent="Grids" instance=ExtResource("grid")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Columns" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Charge" type="VBoxContainer" parent="Columns"]
+layout_mode = 2
+theme_override_constants/separation = 4
+custom_minimum_size = Vector2(320, 0)
+
+[node name="Sneak" type="CheckBox" parent="Columns/Charge"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_pressed_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_hover_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_focus_color = Color(0.07, 0.07, 0.07, 1)
+text = "Infantry sneaked up on Tanks: no Defensive Fire"
+tooltip_text = "The infantry was Concealed and did not Move or Shoot"
+
+[node name="ChargeButton" type="Button" parent="Columns/Charge"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "3. Charge into Contact"
+
+[node name="ChargeCross" type="Button" parent="Columns/Charge"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Roll Cross to charge across Difficult Terrain"
+
+[node name="Scoot" type="Button" parent="Columns/Charge"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Shoot and Scoot (instead of assaulting)"
+tooltip_text = "Movement Order for the unit of the chosen assaulting models: Skill test; on a pass the teams that did not Move in the Movement Step may Move up to 10cm."
+
+[node name="Defensive" type="VBoxContainer" parent="Columns"]
+layout_mode = 2
+theme_override_constants/separation = 4
+size_flags_horizontal = 3
+
+[node name="DefensiveTitle" type="Label" parent="Columns/Defensive"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 0
+text = "4. Defensive Fire: the defenders' weapons"
+
+[node name="DefWeapons" type="VBoxContainer" parent="Columns/Defensive"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="DefensiveFire" type="Button" parent="Columns/Defensive"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "4. Fire Defensive Fire"
+
+[node name="Fight" type="VBoxContainer" parent="Columns"]
+layout_mode = 2
+theme_override_constants/separation = 4
+custom_minimum_size = Vector2(340, 0)
+
+[node name="HitRow" type="HBoxContainer" parent="Columns/Fight"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="HitLabel" type="Label" parent="Columns/Fight/HitRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Assault to hit on:"
+
+[node name="HitOn" type="SpinBox" parent="Columns/Fight/HitRow"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 2.0
+max_value = 8.0
+value = 4.0
+
+[node name="TanksLabel" type="Label" parent="Columns/Fight"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Hits on tanks use:"
+
+[node name="AttackWeapon" type="OptionButton" parent="Columns/Fight"]
+unique_name_in_owner = true
+layout_mode = 2
+clip_text = true
+
+[node name="RollHits" type="Button" parent="Columns/Fight"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "5. Roll to hit and saves"
+
+[node name="Check" type="Button" parent="Columns/Fight"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "6. Is the Assault over? / Counterattack test"
+
+[node name="Dice" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("dice")
+
+[node name="StatusFrame" type="PanelContainer" parent="."]
+layout_mode = 2
+script = ExtResource("paper")
+Radius = 8
+Border = 2
+MarginH = 10
+MarginV = 8
+
+[node name="Status" type="RichTextLabel" parent="StatusFrame"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.07, 0.07, 0.07, 1)
+bbcode_enabled = true
+fit_content = true

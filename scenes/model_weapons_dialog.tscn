@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://csharp/ui/cards/ModelWeaponsDialog.cs" id="script"]
+[ext_resource type="Script" path="res://csharp/ui/PaperPanel.cs" id="paper"]
+
+[sub_resource type="FontVariation" id="bold"]
+variation_embolden = 0.9
+
+[node name="ModelWeaponsDialog" type="AcceptDialog"]
+script = ExtResource("script")
+
+[node name="Frame" type="PanelContainer" parent="."]
+layout_mode = 2
+script = ExtResource("paper")
+Radius = 6
+Border = 2
+MarginH = 12
+MarginV = 10
+
+[node name="Body" type="VBoxContainer" parent="Frame"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Heading" type="Label" parent="Frame/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.22, 0.12, 1)
+theme_override_font_sizes/font_size = 20
+
+[node name="Note" type="Label" parent="Frame/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+autowrap_mode = 3
+custom_minimum_size = Vector2(600, 0)
+
+[node name="Scroll" type="ScrollContainer" parent="Frame/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Grid" type="GridContainer" parent="Frame/Body/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 6
+
+[node name="ModelTitle" type="Label" parent="Frame/Body/Scroll/Grid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.235, 0.153, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 0
+text = "MODEL"
+
+[node name="NoWeapons" type="Label" parent="Frame/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+autowrap_mode = 3
+text = "This card has no weapons."
+visible = false

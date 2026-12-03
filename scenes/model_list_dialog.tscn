@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://csharp/ui/cards/ModelListDialog.cs" id="script"]
+
+[node name="ModelListDialog" type="AcceptDialog"]
+script = ExtResource("script")
+title = "Model list"
+ok_button_text = "Close"
+
+[node name="Body" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Text" type="TextEdit" parent="Body"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(640, 460)
+layout_mode = 2
+theme_override_colors/font_readonly_color = Color(0.07, 0.07, 0.07, 1)
+editable = false
+
+[node name="Status" type="Label" parent="Body"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+custom_minimum_size = Vector2(640, 0)
+autowrap_mode = 3

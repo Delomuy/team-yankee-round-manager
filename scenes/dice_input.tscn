@@ -1,0 +1,106 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://csharp/DiceInput.cs" id="1_dice"]
+[ext_resource type="Texture2D" path="res://assets/dice/die_1.svg" id="die_1"]
+[ext_resource type="Texture2D" path="res://assets/dice/die_2.svg" id="die_2"]
+[ext_resource type="Texture2D" path="res://assets/dice/die_3.svg" id="die_3"]
+[ext_resource type="Texture2D" path="res://assets/dice/die_4.svg" id="die_4"]
+[ext_resource type="Texture2D" path="res://assets/dice/die_5.svg" id="die_5"]
+[ext_resource type="Texture2D" path="res://assets/dice/die_6.svg" id="die_6"]
+
+[node name="DiceInput" type="Node"]
+script = ExtResource("1_dice")
+
+[node name="Dialog" type="AcceptDialog" parent="."]
+unique_name_in_owner = true
+title = "Enter the dice you rolled"
+exclusive = true
+visible = false
+ok_button_text = "Use these results"
+
+[node name="Column" type="VBoxContainer" parent="Dialog"]
+custom_minimum_size = Vector2(560, 0)
+theme_override_constants/separation = 8
+
+[node name="What" type="Label" parent="Dialog/Column"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+autowrap_mode = 3
+
+[node name="Keys" type="HBoxContainer" parent="Dialog/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="1" type="Button" parent="Dialog/Column/Keys"]
+custom_minimum_size = Vector2(56, 48)
+layout_mode = 2
+tooltip_text = "1"
+icon = ExtResource("die_1")
+icon_alignment = 1
+
+[node name="2" type="Button" parent="Dialog/Column/Keys"]
+custom_minimum_size = Vector2(56, 48)
+layout_mode = 2
+tooltip_text = "2"
+icon = ExtResource("die_2")
+icon_alignment = 1
+
+[node name="3" type="Button" parent="Dialog/Column/Keys"]
+custom_minimum_size = Vector2(56, 48)
+layout_mode = 2
+tooltip_text = "3"
+icon = ExtResource("die_3")
+icon_alignment = 1
+
+[node name="4" type="Button" parent="Dialog/Column/Keys"]
+custom_minimum_size = Vector2(56, 48)
+layout_mode = 2
+tooltip_text = "4"
+icon = ExtResource("die_4")
+icon_alignment = 1
+
+[node name="5" type="Button" parent="Dialog/Column/Keys"]
+custom_minimum_size = Vector2(56, 48)
+layout_mode = 2
+tooltip_text = "5"
+icon = ExtResource("die_5")
+icon_alignment = 1
+
+[node name="6" type="Button" parent="Dialog/Column/Keys"]
+custom_minimum_size = Vector2(56, 48)
+layout_mode = 2
+tooltip_text = "6"
+icon = ExtResource("die_6")
+icon_alignment = 1
+
+[node name="Field" type="LineEdit" parent="Dialog/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "or type the results, e.g. 6 5 3 1"
+
+[node name="Actions" type="HBoxContainer" parent="Dialog/Column"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Undo" type="Button" parent="Dialog/Column/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Undo last"
+
+[node name="Clear" type="Button" parent="Dialog/Column/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Clear"
+
+[node name="Roll" type="Button" parent="Dialog/Column/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Roll for me"
+
+[node name="Status" type="Label" parent="Dialog/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)

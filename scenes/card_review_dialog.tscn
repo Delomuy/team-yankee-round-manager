@@ -1,0 +1,157 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://csharp/ui/cards/CardReviewDialog.cs" id="script"]
+
+[sub_resource type="FontVariation" id="bold"]
+variation_embolden = 0.9
+
+[node name="CardReviewDialog" type="AcceptDialog"]
+script = ExtResource("script")
+title = "Review the cards"
+ok_button_text = "Done"
+
+[node name="SaveTimer" type="Timer" parent="."]
+unique_name_in_owner = true
+wait_time = 0.4
+one_shot = true
+
+[node name="Body" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Top" type="HBoxContainer" parent="Body"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Prev" type="Button" parent="Body/Top"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "< Previous"
+
+[node name="Title" type="Label" parent="Body/Top"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+size_flags_horizontal = 3
+clip_text = true
+
+[node name="Next" type="Button" parent="Body/Top"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Next >"
+
+[node name="Center" type="CenterContainer" parent="Body"]
+layout_mode = 2
+
+[node name="Holder" type="Control" parent="Body/Center"]
+unique_name_in_owner = true
+clip_contents = true
+custom_minimum_size = Vector2(660, 480)
+layout_mode = 2
+
+[node name="Ticks" type="HBoxContainer" parent="Body"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="PrintTick" type="CheckBox" parent="Body/Ticks"]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "Print this card"
+
+[node name="ShowBack" type="CheckBox" parent="Body/Ticks"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Show the back"
+
+[node name="NoPicture" type="Label" parent="Body/Ticks"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+autowrap_mode = 3
+text = "This card has no picture (attach one in Unit library > Cards)."
+
+[node name="Grid" type="GridContainer" parent="Body"]
+layout_mode = 2
+theme_override_constants/h_separation = 10
+columns = 3
+
+[node name="SizeLabel" type="Label" parent="Body/Grid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Picture size"
+
+[node name="Size" type="HSlider" parent="Body/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+size_flags_vertical = 4
+min_value = 0.3
+max_value = 2.0
+step = 0.01
+
+[node name="SizeValue" type="Label" parent="Body/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+custom_minimum_size = Vector2(70, 0)
+
+[node name="XLabel" type="Label" parent="Body/Grid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Left / right"
+
+[node name="X" type="HSlider" parent="Body/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+size_flags_vertical = 4
+min_value = -600.0
+max_value = 600.0
+step = 1.0
+
+[node name="XValue" type="Label" parent="Body/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+custom_minimum_size = Vector2(70, 0)
+
+[node name="YLabel" type="Label" parent="Body/Grid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Up / down"
+
+[node name="Y" type="HSlider" parent="Body/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+size_flags_vertical = 4
+min_value = -300.0
+max_value = 300.0
+step = 1.0
+
+[node name="YValue" type="Label" parent="Body/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+custom_minimum_size = Vector2(70, 0)
+
+[node name="Row" type="HBoxContainer" parent="Body"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Reset" type="Button" parent="Body/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Reset the picture"
+
+[node name="Note" type="Label" parent="Body/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+autowrap_mode = 3
+text = "Changes are kept for this card and used every time it is printed."

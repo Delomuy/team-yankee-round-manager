@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[node name="EditorCarried" type="VBoxContainer"]
+theme_override_constants/separation = 4
+
+[node name="UsedBy" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+
+[node name="Pending" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+visible = false
+
+[node name="Row" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="LinkLabel" type="Label" parent="Row"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Link to unit"
+
+[node name="Unit" type="OptionButton" parent="Row"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(400, 0)
+clip_text = true
+fit_to_longest_item = false
+
+[node name="Link" type="Button" parent="Row"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Link"
+
+[node name="Note" type="Label" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+autowrap_mode = 3
+text = "Linking adds one vehicle of this transport to every size of that unit (that unit's card is saved as changed). Set the right number of vehicles afterwards in that unit's card."

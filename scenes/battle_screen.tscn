@@ -1,0 +1,122 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://csharp/ui/battle/BattleScreen.cs" id="script"]
+[ext_resource type="PackedScene" path="res://scenes/battle_end_screen.tscn" id="end"]
+
+[node name="BattleScreen" type="VBoxContainer"]
+script = ExtResource("script")
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+
+[node name="Top" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="RichTextLabel" parent="Top"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.07, 0.07, 0.07, 1)
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+
+[node name="Back" type="Button" parent="Top"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Edit armies"
+
+[node name="Admin" type="Button" parent="Top"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Admin mode: change by hand whether units moved or shot, kill and revive models. Press again to leave it"
+text = "Admin"
+
+[node name="EndBattle" type="Button" parent="Top"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "End the battle: say who won, then see the statistics (they are saved with the other battles)"
+text = "End battle"
+
+[node name="Next" type="Button" parent="Top"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 38)
+layout_mode = 2
+text = "Next step"
+
+[node name="Strip" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Tabs" type="TabContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+current_tab = 1
+
+[node name="Armies" type="ScrollContainer" parent="Tabs"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+metadata/_tab_index = 0
+
+[node name="TeamsBox" type="VBoxContainer" parent="Tabs/Armies"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="Current step" type="ScrollContainer" parent="Tabs"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+metadata/_tab_index = 1
+
+[node name="StepHolder" type="VBoxContainer" parent="Tabs/Current step"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+
+[node name="Event log" type="VBoxContainer" parent="Tabs"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 4
+metadata/_tab_index = 2
+
+[node name="LogTop" type="HBoxContainer" parent="Tabs/Event log"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="LogTitle" type="Label" parent="Tabs/Event log/LogTop"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Every roll and every special rule applied is written here."
+
+[node name="ClearLog" type="Button" parent="Tabs/Event log/LogTop"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Clear log"
+
+[node name="Log" type="RichTextLabel" parent="Tabs/Event log"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+bbcode_enabled = true
+scroll_following = true
+
+[node name="EndPage" parent="." instance=ExtResource("end")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2

@@ -1,0 +1,108 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/saved_armies_page.gd" id="script"]
+[ext_resource type="Script" path="res://csharp/ui/PaperPanel.cs" id="paper"]
+
+[sub_resource type="FontVariation" id="bold"]
+variation_embolden = 0.9
+
+[node name="SavedArmies" type="VBoxContainer"]
+script = ExtResource("script")
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="Top" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Back" type="Button" parent="Top"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "< Back to armies"
+
+[node name="Heading" type="Label" parent="Top"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.22, 0.12, 1)
+theme_override_font_sizes/font_size = 20
+size_flags_horizontal = 3
+text = "Saved armies"
+
+[node name="OpenFolder" type="Button" parent="Top"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Open folder"
+
+[node name="FolderNote" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+size_flags_horizontal = 3
+autowrap_mode = 3
+
+[node name="Status" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+autowrap_mode = 3
+
+[node name="Body" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 16
+size_flags_vertical = 3
+
+[node name="PlayersBox" type="PanelContainer" parent="Body"]
+layout_mode = 2
+script = ExtResource("paper")
+Radius = 8
+Border = 2
+MarginH = 12
+MarginV = 10
+
+[node name="Rows" type="VBoxContainer" parent="Body/PlayersBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+custom_minimum_size = Vector2(470, 0)
+
+[node name="Caption" type="Label" parent="Body/PlayersBox/Rows"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.235, 0.153, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 18
+text = "THE PLAYERS' ARMIES"
+
+[node name="Players" type="VBoxContainer" parent="Body/PlayersBox/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SavedBox" type="PanelContainer" parent="Body"]
+layout_mode = 2
+script = ExtResource("paper")
+Radius = 8
+Border = 2
+MarginH = 12
+MarginV = 10
+size_flags_horizontal = 3
+
+[node name="Rows" type="VBoxContainer" parent="Body/SavedBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+size_flags_horizontal = 3
+
+[node name="Caption" type="Label" parent="Body/SavedBox/Rows"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.235, 0.153, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 18
+text = "SAVED ARMIES"
+
+[node name="Scroll" type="ScrollContainer" parent="Body/SavedBox/Rows"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+size_flags_vertical = 3
+
+[node name="List" type="VBoxContainer" parent="Body/SavedBox/Rows/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+size_flags_horizontal = 3

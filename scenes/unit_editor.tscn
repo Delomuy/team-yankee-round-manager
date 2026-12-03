@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://csharp/ui/cards/UnitEditor.cs" id="script"]
+
+[node name="UnitEditor" type="ConfirmationDialog"]
+script = ExtResource("script")
+ok_button_text = "Save card"
+dialog_hide_on_ok = false
+
+[node name="Paper" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+
+[node name="Content" type="VBoxContainer" parent="Paper"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Status" type="Label" parent="Paper/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74, 0.1, 0.1, 1)
+autowrap_mode = 3
+
+[node name="Scroll" type="ScrollContainer" parent="Paper/Content"]
+custom_minimum_size = Vector2(1420, 710)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Body" type="VBoxContainer" parent="Paper/Content/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+size_flags_horizontal = 3

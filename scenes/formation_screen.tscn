@@ -1,0 +1,127 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/formation_screen.gd" id="script"]
+
+[sub_resource type="FontVariation" id="bold"]
+variation_embolden = 0.9
+
+[node name="FormationScreen" type="VBoxContainer"]
+script = ExtResource("script")
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+
+[node name="Top" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Back" type="Button" parent="Top"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "< Back to armies"
+
+[node name="Title" type="Label" parent="Top"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.22, 0.12, 1)
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+
+[node name="ClearChoices" type="Button" parent="Top"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Clear choices"
+visible = false
+
+[node name="EditFormation" type="Button" parent="Top"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Edit formation"
+visible = false
+
+[node name="FormationLabel" type="Label" parent="Top"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Formation:"
+
+[node name="Formation" type="OptionButton" parent="Top"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+clip_text = true
+fit_to_longest_item = false
+
+[node name="Points" type="Label" parent="Top"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 2
+custom_minimum_size = Vector2(200, 0)
+
+[node name="Status" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+autowrap_mode = 3
+
+[node name="Problems" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74, 0.1, 0.1, 1)
+autowrap_mode = 3
+
+[node name="Scroll" type="ScrollContainer" parent="."]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Body" type="VBoxContainer" parent="Scroll"]
+layout_mode = 2
+theme_override_constants/separation = 10
+size_flags_horizontal = 3
+
+[node name="TopTitle" type="Label" parent="Scroll/Body"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.235, 0.153, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 0
+text = "HEADQUARTERS AND COMPULSORY UNITS"
+
+[node name="TopNote" type="Label" parent="Scroll/Body"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+autowrap_mode = 3
+text = "Always part of the formation. Click a card to set its size and upgrades; where a slot offers several cards (OR), click another card to swap."
+
+[node name="TopFlow" type="HFlowContainer" parent="Scroll/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+size_flags_horizontal = 3
+
+[node name="BottomTitle" type="Label" parent="Scroll/Body"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.235, 0.153, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 0
+text = "ADDITIONAL UNITS"
+
+[node name="BottomNote" type="Label" parent="Scroll/Body"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+autowrap_mode = 3
+text = "Optional units that scale the formation up. Click a card to take it (gold outline), click it again to change its size and upgrades or remove it. Greyed-out cards are exclusive with a chosen one."
+
+[node name="BottomFlow" type="HFlowContainer" parent="Scroll/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+size_flags_horizontal = 3

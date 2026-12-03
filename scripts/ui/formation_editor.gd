@@ -32,44 +32,38 @@ var _problems: Label
 var _back_btn: Button
 
 
-func _init() -> void:
-	size_flags_vertical = Control.SIZE_EXPAND_FILL
-	add_theme_constant_override("separation", 6)
+## A new one (scenes/formation_editor.tscn).
+static func make() -> FormationEditor:
+	return (load("res://scenes/formation_editor.tscn") as PackedScene).instantiate()
 
-	var top: HBoxContainer = UIUtil.hbox(8)
-	_back_btn = UIUtil.button("< Back", func() -> void:
+
+## The layout is the scene; the formation pane is moved into the card selector, beside its cards.
+func _notification(what: int) -> void:
+	if what != NOTIFICATION_SCENE_INSTANTIATED:
+		return
+	_back_btn = %Back
+	_nation_opt = %Nation
+	_form_opt = %Formation
+	_status = %Status
+	_browser = %Browser
+	_body = %Body
+	_save_timer = %SaveTimer
+	_back_btn.pressed.connect(func() -> void:
 		_flush()
 		back_requested.emit())
-	top.add_child(_back_btn)
-	top.add_child(UIUtil.heading("Edit formations"))
-	top.add_child(UIUtil.label("Nation:"))
-	_nation_opt = OptionButton.new()
-	_nation_opt.custom_minimum_size = Vector2(170, 0)
 	_nation_opt.item_selected.connect(_on_nation_chosen)
-	top.add_child(_nation_opt)
-	top.add_child(UIUtil.label("Formation:"))
-	_form_opt = UIUtil.narrow(OptionButton.new(), 400)
 	_form_opt.item_selected.connect(_on_formation_chosen)
-	top.add_child(_form_opt)
-	top.add_child(UIUtil.button("New", _on_new))
-	top.add_child(UIUtil.button("Duplicate", _on_duplicate))
-	top.add_child(UIUtil.button("Delete", _on_delete))
-	add_child(top)
-	_status = UIUtil.note("")
-	add_child(_status)
-
-	_browser = CardBrowser.new()
+	(%New as Button).pressed.connect(_on_new)
+	(%Duplicate as Button).pressed.connect(_on_duplicate)
+	(%Delete as Button).pressed.connect(_on_delete)
 	_browser.drag_cards = true
 	_browser.obey_hide_hq = false                      # HQ cards are always shown here: every formation needs one
-	_browser.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_browser.add_child(_build_pane())
-	add_child(_browser)
-
-	_save_timer = Timer.new()
-	_save_timer.one_shot = true
-	_save_timer.wait_time = 0.6
+	var pane: PanelContainer = %Pane
+	pane.add_theme_stylebox_override("panel", AppTheme.box(Color(0.30, 0.235, 0.153), UIDefs.CLEAR, 0, 8, 6, 6))
+	remove_child(pane)
+	pane.owner = null
+	_browser.add_child(pane)
 	_save_timer.timeout.connect(_save)
-	add_child(_save_timer)
 
 
 func _ready() -> void:
@@ -87,7 +81,7 @@ func _fill_nations(select: String) -> void:
 	_nations = Array(UnitDatabase.get_nations())
 	_nation_opt.clear()
 	for n: String in _nations:
-		UIUtil.add_nation_item(_nation_opt, n)
+		UIUtil.add_nation_item(_nation_opt, n, "")
 	var at: int = maxi(0, _nations.find(select))
 	if not _nations.is_empty():
 		_nation_opt.select(at)
@@ -118,25 +112,6 @@ func start_new(p_nation: String) -> void:
 ## The text of the back button ("< Back", "< Cards" ...).
 func set_back_text(text: String) -> void:
 	_back_btn.text = text
-
-
-func _build_pane() -> Control:
-	var pane: PanelContainer = PanelContainer.new()
-	pane.add_theme_stylebox_override("panel", AppTheme.box(Color(0.30, 0.235, 0.153), AppTheme.CLEAR, 0, 8, 6, 6))
-	pane.custom_minimum_size = Vector2(560, 0)
-	pane.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	pane.size_flags_stretch_ratio = 2.0
-	var paper: PanelContainer = PanelContainer.new()
-	var holder: MarginContainer = UIUtil.round_holder(paper, 8, 8, 8, Color(0.95, 0.94, 0.91))
-	paper.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	var scroll: ScrollContainer = ScrollContainer.new()
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_body = UIUtil.vbox(8)
-	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(_body)
-	holder.add_child(scroll)
-	pane.add_child(paper)
-	return pane
 
 
 ## The nation picked in the top bar ("" when there is none).
@@ -187,21 +162,21 @@ func refresh() -> void:
 	_name_edit = null
 	_div_edit = null
 	if _f == null:
-		_body.add_child(UIUtil.bold_label(Lang.t("No formations for %s yet.") % RulesDB.nation_label(nation()), 18, UIUtil.INK))
+		_body.add_child(UIUtil.bold_label(Lang.t("No formations for %s yet.") % RulesDB.nation_label(nation()), 18, UIDefs.INK, HORIZONTAL_ALIGNMENT_CENTER))
 		_body.add_child(UIUtil.note("Press New in the top bar to make one."))
 		return
 
 	var grid: GridContainer = GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 8)
-	grid.add_child(UIUtil.label("Name:"))
+	grid.add_child(UIUtil.label("Name:", UIDefs.INK))
 	_name_edit = LineEdit.new()
 	_name_edit.text = _f.name
 	_name_edit.placeholder_text = "BTR-60 Motor Rifle Battalion"
 	_name_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_name_edit.text_changed.connect(_on_name_changed)
 	grid.add_child(_name_edit)
-	grid.add_child(UIUtil.label("Division:"))
+	grid.add_child(UIUtil.label("Division:", UIDefs.INK))
 	var div_row: HBoxContainer = UIUtil.hbox(4)
 	_div_edit = LineEdit.new()
 	_div_edit.text = _f.division
@@ -221,21 +196,21 @@ func refresh() -> void:
 	grid.add_child(div_row)
 	_body.add_child(grid)
 	_body.add_child(UIUtil.note(Lang.t("Id: %s   (used inside saved armies; it does not change when the name changes)") % _f.id))
-	_problems = UIUtil.label("", UIUtil.BAD)
+	_problems = UIUtil.label("", UIDefs.BAD)
 	_problems.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_body.add_child(_problems)
 	_update_problems()
 
 	# ---- HQ
-	_body.add_child(UIUtil.bold_label("HEADQUARTERS", 18, AppTheme.BROWN, HORIZONTAL_ALIGNMENT_LEFT))
+	_body.add_child(UIUtil.bold_label("HEADQUARTERS", 18, UIDefs.BROWN, HORIZONTAL_ALIGNMENT_LEFT))
 	_body.add_child(_hq_box())
 
 	# ---- slots
 	var head: HBoxContainer = UIUtil.hbox(8)
-	var sl: Label = UIUtil.bold_label("SLOTS", 18, AppTheme.BROWN, HORIZONTAL_ALIGNMENT_LEFT)
+	var sl: Label = UIUtil.bold_label("SLOTS", 18, UIDefs.BROWN, HORIZONTAL_ALIGNMENT_LEFT)
 	sl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(sl)
-	head.add_child(UIUtil.button("+ Add slot", _on_add_slot))
+	head.add_child(UIActions.button("+ Add slot", _on_add_slot))
 	_body.add_child(head)
 	_body.add_child(UIUtil.note("One slot holds ONE unit. Several cards in a slot are the OR choices. A unit that may be taken "
 			+ "three times needs three slots. Black frame = compulsory, grey = optional (additional units)."))
@@ -251,10 +226,10 @@ func refresh() -> void:
 
 	# ---- exclusive groups
 	var ehead: HBoxContainer = UIUtil.hbox(8)
-	var el: Label = UIUtil.bold_label("ONLY ONE OF (exclusive slots)", 18, AppTheme.BROWN, HORIZONTAL_ALIGNMENT_LEFT)
+	var el: Label = UIUtil.bold_label("ONLY ONE OF (exclusive slots)", 18, UIDefs.BROWN, HORIZONTAL_ALIGNMENT_LEFT)
 	el.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ehead.add_child(el)
-	var add_ex: Button = UIUtil.button("+ Add group", _on_add_exclusive)
+	var add_ex: Button = UIActions.button("+ Add group", _on_add_exclusive)
 	add_ex.disabled = _f.slots.size() < 2
 	ehead.add_child(add_ex)
 	_body.add_child(ehead)
@@ -281,7 +256,7 @@ func _hq_box() -> Control:
 	var v: VBoxContainer = UIUtil.vbox(4)
 	v.mouse_filter = Control.MOUSE_FILTER_PASS
 	if _f.hq == "":
-		var l: Label = UIUtil.label("Drop the HQ card here", UIUtil.MUTED)
+		var l: Label = UIUtil.label("Drop the HQ card here", UIDefs.MUTED)
 		l.custom_minimum_size = Vector2(SLOT_CARD.x, 60)
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -289,8 +264,8 @@ func _hq_box() -> Control:
 		v.add_child(l)
 	else:
 		v.add_child(_card(_f.hq))
-		v.add_child(UIUtil.button("Remove", _on_hq_cleared))
-	var b: Button = UIUtil.button("+ Selected card", _on_hq_selected)
+		v.add_child(UIActions.button("Remove", _on_hq_cleared))
+	var b: Button = UIActions.button("+ Selected card", _on_hq_selected)
 	b.tooltip_text = "Make the card selected on the left the HQ"
 	v.add_child(b)
 	zone.add_child(v)
@@ -311,19 +286,19 @@ func _slot_box(i: int) -> Control:
 	v.custom_minimum_size = Vector2(SLOT_CARD.x, 0)
 
 	var bar: HBoxContainer = UIUtil.hbox(2)
-	bar.add_child(UIUtil.bold_label("%d." % (i + 1), 14, UIUtil.INK))
-	var left: Button = UIUtil.button("<", _on_move_slot.bind(i, -1))
+	bar.add_child(UIUtil.bold_label("%d." % (i + 1), 14, UIDefs.INK, HORIZONTAL_ALIGNMENT_CENTER))
+	var left: Button = UIActions.button("<", _on_move_slot.bind(i, -1))
 	left.tooltip_text = "Move this slot left"
 	left.disabled = i == 0
 	bar.add_child(left)
-	var right: Button = UIUtil.button(">", _on_move_slot.bind(i, 1))
+	var right: Button = UIActions.button(">", _on_move_slot.bind(i, 1))
 	right.tooltip_text = "Move this slot right"
 	right.disabled = i == _f.slots.size() - 1
 	bar.add_child(right)
 	var gap: Control = Control.new()
 	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bar.add_child(gap)
-	var del: Button = UIUtil.button("X", _on_delete_slot.bind(i))
+	var del: Button = UIActions.button("X", _on_delete_slot.bind(i))
 	del.tooltip_text = "Delete this slot"
 	bar.add_child(del)
 	v.add_child(bar)
@@ -353,15 +328,15 @@ func _slot_box(i: int) -> Control:
 		if k > 0:
 			v.add_child(_or_tag())
 		v.add_child(_card(units[k]))
-		var rm: Button = UIUtil.button("Remove", _on_remove_card.bind(i, k))
+		var rm: Button = UIActions.button("Remove", _on_remove_card.bind(i, k))
 		rm.tooltip_text = Lang.t("Take %s out of this slot") % units[k]
 		v.add_child(rm)
-	var hint: Label = UIUtil.label("Drop a card here" if units.is_empty() else "Drop another card here for OR", UIUtil.MUTED)
+	var hint: Label = UIUtil.label("Drop a card here" if units.is_empty() else "Drop another card here for OR", UIDefs.MUTED)
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	hint.custom_minimum_size = Vector2(SLOT_CARD.x, 40)
 	v.add_child(hint)
-	var add: Button = UIUtil.button("+ Selected card", _on_slot_selected.bind(i))
+	var add: Button = UIActions.button("+ Selected card", _on_slot_selected.bind(i))
 	add.tooltip_text = "Add the card selected on the left to this slot"
 	v.add_child(add)
 	zone.add_child(v)
@@ -375,7 +350,7 @@ func _card(uid: String) -> Control:
 		var p: PanelContainer = PanelContainer.new()
 		p.add_theme_stylebox_override("panel", AppTheme.box(Color(0.85, 0.84, 0.80), Color(0.6, 0.6, 0.6), 2, 9, 8, 8))
 		p.custom_minimum_size = SLOT_CARD
-		var l: Label = UIUtil.label(Lang.t("%s\n\nno card in the unit data") % uid, UIUtil.MUTED)
+		var l: Label = UIUtil.label(Lang.t("%s\n\nno card in the unit data") % uid, UIDefs.MUTED)
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -390,11 +365,11 @@ func _card(uid: String) -> Control:
 
 func _or_tag() -> Control:
 	var p: PanelContainer = PanelContainer.new()
-	p.add_theme_stylebox_override("panel", AppTheme.box(AppTheme.RED, Color.WHITE, 2, 6, 6, 1))
+	p.add_theme_stylebox_override("panel", AppTheme.box(UIDefs.RED, Color.WHITE, 2, 6, 6, 1))
 	p.custom_minimum_size = Vector2(70, 0)
 	p.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	p.mouse_filter = Control.MOUSE_FILTER_PASS
-	p.add_child(UIUtil.bold_label("OR", 13, Color.WHITE))
+	p.add_child(UIUtil.bold_label("OR", 13, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER))
 	return p
 
 
@@ -403,16 +378,16 @@ func _exclusive_row(gi: int) -> Control:
 	var g: PackedStringArray = _f.exclusive[gi]
 	var row: HFlowContainer = HFlowContainer.new()
 	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(UIUtil.bold_label(Lang.t("Group %d:") % (gi + 1), 14, UIUtil.INK))
+	row.add_child(UIUtil.bold_label(Lang.t("Group %d:") % (gi + 1), 14, UIDefs.INK, HORIZONTAL_ALIGNMENT_CENTER))
 	for i in _f.slots.size():
 		var sid: String = str(_f.slots[i]["id"])
 		var c: CheckBox = UIUtil.check(_slot_label(i), g.has(sid))
 		c.toggled.connect(_on_exclusive_toggled.bind(gi, sid))
 		row.add_child(c)
-	row.add_child(UIUtil.button("Delete group", _on_delete_exclusive.bind(gi)))
+	row.add_child(UIActions.button("Delete group", _on_delete_exclusive.bind(gi)))
 	if g.size() < 2:
-		row.add_child(UIUtil.label("tick at least two", UIUtil.WARN))
-	return UIUtil.paper_frame(row, AppTheme.EDGE, 6, 8, 4, 1)
+		row.add_child(UIUtil.label("tick at least two", UIDefs.WARN))
+	return UIUtil.paper_frame(row, UIDefs.EDGE, 6, 8, 4, 1, Color.WHITE, Color(0, 0, 0, 0))
 
 
 ## "3. Red Banner (TS111 / TS110)" - how a slot is named in the exclusive groups.
@@ -440,10 +415,10 @@ func _save() -> void:
 	FormationDB.put(_f)
 	var err: String = FormationDB.save_nation(_f.nation)
 	_status.text = err if err != "" else Lang.t("Saved to %s") % FormationDB.save_path(_f.nation)
-	UIUtil.set_color(_status, UIUtil.BAD if err != "" else UIUtil.MUTED)
+	UIUtil.set_color(_status, UIDefs.BAD if err != "" else UIDefs.MUTED)
 	var at: int = _form_ids.find(_f.id)          # the HQ or a compulsory slot may have changed: new pictures
 	if at >= 0:
-		_form_opt.set_item_icon(at, ModelIcons.formation_strip(_f, 18, true, UIUtil.FORMATION_ITEM_ICON_W))
+		_form_opt.set_item_icon(at, ModelIcons.formation_strip(_f, 18, true, UIDefs.FORMATION_ITEM_ICON_W))
 	formations_changed.emit()
 
 

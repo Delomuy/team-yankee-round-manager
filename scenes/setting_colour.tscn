@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[node name="SettingColour" type="HBoxContainer"]
+theme_override_constants/separation = 6
+
+[node name="SettingName" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+size_flags_horizontal = 3
+
+[node name="Picker" type="ColorPickerButton" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(70, 26)
+layout_mode = 2
+edit_alpha = false

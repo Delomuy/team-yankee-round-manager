@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://csharp/ui/PaperPanel.cs" id="paper"]
+
+[sub_resource type="FontVariation" id="bold"]
+variation_embolden = 0.9
+
+[node name="PlayerSetupRow" type="HBoxContainer"]
+
+[node name="Player" type="Label" parent="."]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 16
+
+[node name="Name" type="LineEdit" parent="."]
+layout_mode = 2
+custom_minimum_size = Vector2(220, 0)
+
+[node name="Nation" type="OptionButton" parent="."]
+layout_mode = 2
+custom_minimum_size = Vector2(190, 0)
+
+[node name="Limit" type="SpinBox" parent="."]
+layout_mode = 2
+max_value = 5000.0
+
+[node name="Formation" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Use" type="CheckBox" parent="Formation"]
+layout_mode = 2
+text = "Uses a formation"
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_pressed_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_hover_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_focus_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_disabled_color = Color(0.07, 0.07, 0.07, 1)
+
+[node name="Formations" type="OptionButton" parent="Formation"]
+layout_mode = 2
+custom_minimum_size = Vector2(400, 0)
+clip_text = true
+fit_to_longest_item = false

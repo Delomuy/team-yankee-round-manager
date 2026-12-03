@@ -7,7 +7,7 @@ extends MarginContainer
 ## the menus to what matches (names, optionally the texts), keeping the folders around each match. A rule printed in
 ## several national versions shows all of them. Opening the section (show_intro) shows what it is for.
 
-const LIST_WIDTH := 380
+const SCENE_PATH := "res://scenes/rule_library.tscn"
 
 var _search: LineEdit
 var _chk_texts: CheckBox
@@ -24,79 +24,32 @@ var _links: Array = []                  # TreeItems the text on the right links 
 var _current: Dictionary = {}           # the node shown on the right ({} = intro)
 
 
-func _init() -> void:
-	add_theme_constant_override("margin_left", 16)
-	add_theme_constant_override("margin_right", 16)
-	add_theme_constant_override("margin_top", 12)
-	add_theme_constant_override("margin_bottom", 12)
-	var row: HBoxContainer = UIUtil.hbox(12)
-	add_child(row)
-
-	# ---- left: search + menus
-	var left: VBoxContainer = UIUtil.vbox(6)
-	left.custom_minimum_size = Vector2(LIST_WIDTH, 0)
-	left.add_child(UIUtil.heading("Rule library"))
-	_search = LineEdit.new()
-	_search.placeholder_text = "Search rules..."
-	_search.clear_button_enabled = true
+## The layout is scenes/rule_library.tscn; this finds its nodes and fills the menus as soon as the scene exists.
+func _notification(what: int) -> void:
+	if what != NOTIFICATION_SCENE_INSTANTIATED:
+		return
+	_search = %Search
+	_chk_texts = %SearchTexts
+	_chk_code = %OnlyApplied
+	_status = %Status
+	_count = %Count
+	_tree = %Tree
+	_text = %Text
 	_search.text_changed.connect(func(_t: String) -> void: _refresh_list())
-	left.add_child(_search)
-	var ticks: HFlowContainer = HFlowContainer.new()
-	_chk_texts = UIUtil.check("Search the rule texts too", true)
-	UIUtil.ink_text(_chk_texts)
 	_chk_texts.toggled.connect(func(_on: bool) -> void: _refresh_list())
-	ticks.add_child(_chk_texts)
-	_chk_code = UIUtil.check("Only rules the program applies", false)
-	UIUtil.ink_text(_chk_code)
-	_chk_code.tooltip_text = "Show only the rules the program plays itself (core rules marked 'Played by the program', " \
-			+ "special rules its code names)."
 	_chk_code.toggled.connect(func(_on: bool) -> void: _refresh_list())
-	ticks.add_child(_chk_code)
-	left.add_child(ticks)
-	_count = UIUtil.label("")
-	left.add_child(_count)
-	_tree = Tree.new()
-	_tree.hide_root = true
-	_tree.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED     # titles are translated before they are set
-	_tree.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_tree.item_selected.connect(_on_selected)
 	_tree.item_activated.connect(func() -> void:
 		var it: TreeItem = _tree.get_selected()
 		if it != null and it.get_first_child() != null:
 			it.collapsed = not it.collapsed)
-	left.add_child(_tree)
-	var buttons: HBoxContainer = UIUtil.hbox(6)
-	buttons.add_child(UIUtil.button("Expand all", func() -> void: _set_all_collapsed(false)))
-	buttons.add_child(UIUtil.button("Collapse all", func() -> void: _set_all_collapsed(true)))
-	buttons.add_child(UIUtil.button("What is this page?", show_intro))
-	left.add_child(buttons)
-	row.add_child(left)
-
-	# ---- right: the explanation
-	_text = RichTextLabel.new()
-	_text.bbcode_enabled = true
-	_text.selection_enabled = true
-	_text.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED     # texts are translated before they are set
-	_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_text.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_text.add_theme_color_override("default_color", UIUtil.INK)
-	_text.meta_underlined = true
+	(%ExpandAll as Button).pressed.connect(func() -> void: _set_all_collapsed(false))
+	(%CollapseAll as Button).pressed.connect(func() -> void: _set_all_collapsed(true))
+	(%Intro as Button).pressed.connect(show_intro)
 	_text.meta_clicked.connect(_on_meta)
-	var right: VBoxContainer = UIUtil.vbox(4)
-	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	right.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	var frame: Control = UIUtil.paper_frame(_text, AppTheme.EDGE, 8, 16, 12, 2)
-	frame.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	frame.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	right.add_child(frame)
-	_status = UIUtil.label("")
-	right.add_child(_status)
-	row.add_child(right)
-
 	_model = build_model()
 	_refresh_list()
 	show_intro()
-
 
 # ------------------------------------------------------------------ the menus
 

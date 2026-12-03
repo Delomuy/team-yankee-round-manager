@@ -1,0 +1,130 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://csharp/ui/cards/CardImportDialog.cs" id="script"]
+
+[sub_resource type="StyleBoxFlat" id="field"]
+content_margin_left = 6.0
+content_margin_top = 4.0
+content_margin_right = 6.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.55)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.39, 0.32, 0.24, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="FontVariation" id="bold"]
+variation_embolden = 0.9
+
+[node name="CardImportDialog" type="ConfirmationDialog"]
+script = ExtResource("script")
+title = "Import cards from text"
+ok_button_text = "Import ticked cards"
+dialog_hide_on_ok = false
+
+[node name="Body" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+custom_minimum_size = Vector2(1100, 0)
+
+[node name="Top" type="HBoxContainer" parent="Body"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="NationLabel" type="Label" parent="Body/Top"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Nation of the cards:"
+
+[node name="Nation" type="OptionButton" parent="Body/Top"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(220, 0)
+clip_text = true
+fit_to_longest_item = false
+
+[node name="NewNation" type="Button" parent="Body/Top"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "New nation..."
+
+[node name="Gap" type="Control" parent="Body/Top"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="LoadFile" type="Button" parent="Body/Top"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Load text file..."
+
+[node name="Read" type="Button" parent="Body/Top"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Read the cards"
+
+[node name="How" type="Label" parent="Body"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+autowrap_mode = 3
+text = "Paste the cards as copied from FowList's list view: each card starts with 'Name ID' (e.g. 'T-80 Tank Company TS138'), then its type line, the TACT. line with the moves, the sizes with '(N points)', the options, the weapon lines and the ratings (COURAGE 4+, SKILL 5+, IS HIT ON 3+, FRONT 2 ...). A transport is written '(TS126)' after its size line. data/ussr/ussr_units.txt is a complete example."
+custom_minimum_size = Vector2(1080, 0)
+
+[node name="Main" type="HBoxContainer" parent="Body"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Text" type="TextEdit" parent="Body/Main"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(520, 380)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_styles/normal = SubResource("field")
+placeholder_text = "T-80 Tank Company TS138\nTank Unit, ERA, Infra-Red (IR)\nTACT. \tTERR. DASH \tCROSS C. DASH \tROAD DASH \tCROSS\n14\"/35cm \t18\"/45cm \t28\"/70cm \t32\"/80cm \t2+\n    3x T-80 (22 points)\n..."
+
+[node name="Right" type="VBoxContainer" parent="Body/Main"]
+layout_mode = 2
+theme_override_constants/separation = 6
+size_flags_horizontal = 3
+
+[node name="FoundTitle" type="Label" parent="Body/Main/Right"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.235, 0.153, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 0
+text = "CARDS FOUND"
+
+[node name="Scroll" type="ScrollContainer" parent="Body/Main/Right"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+size_flags_vertical = 3
+
+[node name="Inner" type="VBoxContainer" parent="Body/Main/Right/Scroll"]
+layout_mode = 2
+theme_override_constants/separation = 6
+size_flags_horizontal = 3
+
+[node name="List" type="VBoxContainer" parent="Body/Main/Right/Scroll/Inner"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Warn" type="Label" parent="Body/Main/Right/Scroll/Inner"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.42, 0, 1)
+custom_minimum_size = Vector2(400, 0)
+autowrap_mode = 3
+
+[node name="Status" type="Label" parent="Body"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74, 0.1, 0.1, 1)
+custom_minimum_size = Vector2(1080, 0)
+autowrap_mode = 3

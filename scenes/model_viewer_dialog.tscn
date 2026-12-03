@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://csharp/ui/model3d/ModelViewerDialog.cs" id="script"]
+
+[node name="ModelViewerDialog" type="AcceptDialog"]
+script = ExtResource("script")
+ok_button_text = "Close"
+
+[node name="Body" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Left" type="VBoxContainer" parent="Body"]
+layout_mode = 2
+theme_override_constants/separation = 4
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ViewHolder" type="Control" parent="Body/Left"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 150)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Hint" type="Label" parent="Body/Left"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+text = "Drag to turn, right-drag to move, wheel to zoom, double-click to centre. Click a soldier, then click him again to change his model or pose."
+custom_minimum_size = Vector2(200, 0)
+text_overrun_behavior = 3
+
+[node name="Scroll" type="ScrollContainer" parent="Body"]
+custom_minimum_size = Vector2(330, 0)
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Side" type="VBoxContainer" parent="Body/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+size_flags_horizontal = 3

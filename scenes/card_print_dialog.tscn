@@ -1,0 +1,173 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://csharp/ui/cards/CardPrintDialog.cs" id="script"]
+[ext_resource type="Script" path="res://csharp/ui/PaperPanel.cs" id="paper"]
+
+[sub_resource type="FontVariation" id="bold"]
+variation_embolden = 0.9
+
+[node name="CardPrintDialog" type="ConfirmationDialog"]
+script = ExtResource("script")
+title = "Print cards"
+ok_button_text = "Save PDF..."
+dialog_hide_on_ok = false
+
+[node name="Body" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+custom_minimum_size = Vector2(760, 0)
+
+[node name="Intro" type="Label" parent="Body"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Cards on A4 pages, 11 x 8 cm, 4 a page, each with its front (stats and weapons) and its back (sizes, points and special rules). Untick the cards you do not want."
+custom_minimum_size = Vector2(760, 0)
+autowrap_mode = 3
+
+[node name="SourceRow" type="HBoxContainer" parent="Body"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SourceLabel" type="Label" parent="Body/SourceRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Cards of"
+
+[node name="Source" type="OptionButton" parent="Body/SourceRow"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(420, 0)
+clip_text = true
+fit_to_longest_item = false
+
+[node name="TickRow" type="HBoxContainer" parent="Body"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TickAll" type="Button" parent="Body/TickRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Tick all"
+
+[node name="UntickAll" type="Button" parent="Body/TickRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Untick all"
+
+[node name="ListFrame" type="PanelContainer" parent="Body"]
+layout_mode = 2
+script = ExtResource("paper")
+Radius = 6
+Border = 1
+MarginH = 6
+MarginV = 4
+FrameColor = Color(0.39, 0.32, 0.24, 1)
+
+[node name="Scroll" type="ScrollContainer" parent="Body/ListFrame"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+custom_minimum_size = Vector2(0, 260)
+
+[node name="List" type="VBoxContainer" parent="Body/ListFrame/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 2
+size_flags_horizontal = 3
+
+[node name="Duplex" type="CheckBox" parent="Body"]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "Double-sided printing: every back is printed behind its front"
+tooltip_text = "On: a page of 4 fronts, then a page of their 4 backs. Off: front and back side by side (2 cards a page)."
+
+[node name="FlipRow" type="HBoxContainer" parent="Body"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="FlipLabel" type="Label" parent="Body/FlipRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "The printer turns the sheet over its"
+
+[node name="Flip" type="OptionButton" parent="Body/FlipRow"]
+unique_name_in_owner = true
+layout_mode = 2
+selected = 0
+item_count = 2
+popup/item_0/text = "Short edge (usual for landscape pages)"
+popup/item_0/id = 0
+popup/item_1/text = "Long edge"
+popup/item_1/id = 1
+tooltip_text = "Choose the same in the printer's double-sided setting. If the backs come out swapped, use the other one."
+
+[node name="AlignRow" type="HBoxContainer" parent="Body"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Align" type="Button" parent="Body/AlignRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Check front / back alignment..."
+tooltip_text = "See the fronts and backs of the first page laid over each other, and move the backs if your printer prints them a little off"
+
+[node name="AlignLabel" type="Label" parent="Body/AlignRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+
+[node name="Every" type="CheckBox" parent="Body"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "One card for every unit (a card taken twice is printed twice)"
+
+[node name="Png" type="CheckBox" parent="Body"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Also save every page as an A4 PNG picture (print it at actual size)"
+tooltip_text = "Next to the PDF: '<name> page 1.png', '<name> page 2.png' ... at 254 dpi. Useful if the PDF does not print well."
+
+[node name="Summary" type="Label" parent="Body"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 0
+
+[node name="Tip" type="Label" parent="Body"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+autowrap_mode = 3
+text = "Print at actual size (100%, not 'fit to page')."
+
+[node name="Row" type="HBoxContainer" parent="Body"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Review" type="Button" parent="Body/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Review cards one by one..."
+tooltip_text = "See every ticked card as it will be printed, change the size and place of its picture, or leave it out"
+
+[node name="Flags" type="Button" parent="Body/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Flags and emblems..."
+
+[node name="OpenPdf" type="Button" parent="Body/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Open the PDF"
+visible = false
+
+[node name="Status" type="Label" parent="Body"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+custom_minimum_size = Vector2(760, 0)
+autowrap_mode = 3

@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://csharp/ui/PaperPanel.cs" id="paper"]
+
+[node name="GridFrame" type="PanelContainer"]
+size_flags_horizontal = 3
+script = ExtResource("paper")
+Radius = 10
+Border = 2
+MarginH = 6
+MarginV = 6
+
+[node name="Body" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Box" type="VBoxContainer" parent="Body"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+custom_minimum_size = Vector2(0, 120)
+size_flags_horizontal = 3

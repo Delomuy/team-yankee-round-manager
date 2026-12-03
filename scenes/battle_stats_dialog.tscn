@@ -1,0 +1,81 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/battle_stats_dialog.gd" id="script"]
+[ext_resource type="Script" path="res://csharp/ui/PaperPanel.cs" id="paper"]
+
+[sub_resource type="FontVariation" id="bold"]
+variation_embolden = 0.9
+
+[node name="BattleStatsDialog" type="AcceptDialog"]
+script = ExtResource("script")
+title = "Battle statistics"
+ok_button_text = "Close"
+
+[node name="Tabs" type="TabContainer" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(1400, 700)
+current_tab = 0
+
+[node name="Past" type="HBoxContainer" parent="Tabs"]
+layout_mode = 2
+theme_override_constants/separation = 10
+metadata/_tab_index = 0
+
+[node name="Left" type="VBoxContainer" parent="Tabs/Past"]
+layout_mode = 2
+theme_override_constants/separation = 4
+custom_minimum_size = Vector2(400, 0)
+
+[node name="ListTitle" type="Label" parent="Tabs/Past/Left"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 0
+text = "Saved battles, newest first"
+
+[node name="List" type="ItemList" parent="Tabs/Past/Left"]
+unique_name_in_owner = true
+auto_translate_mode = 2
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ReportFrame" type="PanelContainer" parent="Tabs/Past"]
+layout_mode = 2
+script = ExtResource("paper")
+Radius = 8
+Border = 2
+MarginH = 12
+MarginV = 8
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Report" type="RichTextLabel" parent="Tabs/Past/ReportFrame"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.07, 0.07, 0.07, 1)
+bbcode_enabled = true
+selection_enabled = true
+size_flags_horizontal = 3
+
+[node name="Global" type="PanelContainer" parent="Tabs"]
+layout_mode = 2
+script = ExtResource("paper")
+Radius = 8
+Border = 2
+MarginH = 12
+MarginV = 8
+visible = false
+metadata/_tab_index = 1
+
+[node name="GlobalReport" type="RichTextLabel" parent="Tabs/Global"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.07, 0.07, 0.07, 1)
+bbcode_enabled = true
+selection_enabled = true
+size_flags_horizontal = 3

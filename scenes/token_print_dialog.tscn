@@ -1,0 +1,209 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://csharp/ui/cards/TokenPrintDialog.cs" id="script"]
+
+[node name="TokenPrintDialog" type="AcceptDialog"]
+script = ExtResource("script")
+title = "3D print tokens"
+ok_button_text = "Save files..."
+dialog_hide_on_ok = false
+
+[node name="RefreshTimer" type="Timer" parent="."]
+unique_name_in_owner = true
+wait_time = 0.4
+one_shot = true
+
+[node name="Scroll" type="ScrollContainer" parent="."]
+layout_mode = 2
+horizontal_scroll_mode = 0
+custom_minimum_size = Vector2(990, 640)
+
+[node name="Body" type="VBoxContainer" parent="Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Intro" type="Label" parent="Scroll/Body"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Tokens for a 3D printer in two colours: the background in filament 1, the text and pictures in filament 2, set into the face so it is flat. Made for a 0.4 mm nozzle and 0.2 mm layers. Tick the tokens, set how many of each, then save the files under a name of your choice and open the .3mf file in Bambu Studio. The Leader token can carry a nation's emblem: its colours go on filaments 3 and 4 (4 filaments at most), or share filament 1 or 2."
+custom_minimum_size = Vector2(960, 0)
+autowrap_mode = 3
+
+[node name="Tokens" type="HFlowContainer" parent="Scroll/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+custom_minimum_size = Vector2(960, 0)
+
+[node name="Options" type="HFlowContainer" parent="Scroll/Body"]
+layout_mode = 2
+theme_override_constants/h_separation = 14
+custom_minimum_size = Vector2(960, 0)
+
+[node name="SizeRow" type="HBoxContainer" parent="Scroll/Body/Options"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="SizeLabel" type="Label" parent="Scroll/Body/Options/SizeRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Size"
+
+[node name="Scale" type="SpinBox" parent="Scroll/Body/Options/SizeRow"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 50.0
+max_value = 200.0
+step = 5.0
+value = 100.0
+suffix = "%"
+tooltip_text = "Size compared with the original tokens (100 % = round tokens 24 mm across)"
+
+[node name="ThicknessRow" type="HBoxContainer" parent="Scroll/Body/Options"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="ThicknessLabel" type="Label" parent="Scroll/Body/Options/ThicknessRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Thickness"
+
+[node name="Thickness" type="SpinBox" parent="Scroll/Body/Options/ThicknessRow"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 0.4
+max_value = 3.0
+step = 0.1
+value = 0.6
+suffix = "mm"
+
+[node name="DepthRow" type="HBoxContainer" parent="Scroll/Body/Options"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="DepthLabel" type="Label" parent="Scroll/Body/Options/DepthRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Second colour depth"
+
+[node name="Depth" type="SpinBox" parent="Scroll/Body/Options/DepthRow"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 0.1
+max_value = 1.0
+step = 0.1
+value = 0.4
+suffix = "mm"
+tooltip_text = "How deep the second colour goes into the face (whole layers: 0.2 mm each)"
+
+[node name="FaceDown" type="CheckBox" parent="Scroll/Body/Options"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Coloured face on the plate (mirrored)"
+tooltip_text = "Prints the face against the build plate: smooth face, crisp letters. The drawing is mirrored so it reads right when turned over."
+
+[node name="Colours" type="HFlowContainer" parent="Scroll/Body"]
+layout_mode = 2
+theme_override_constants/h_separation = 10
+custom_minimum_size = Vector2(960, 0)
+
+[node name="BackgroundRow" type="HBoxContainer" parent="Scroll/Body/Colours"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="BackgroundLabel" type="Label" parent="Scroll/Body/Colours/BackgroundRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Background"
+
+[node name="Background" type="OptionButton" parent="Scroll/Body/Colours/BackgroundRow"]
+unique_name_in_owner = true
+layout_mode = 2
+selected = 0
+item_count = 3
+popup/item_0/text = "Red"
+popup/item_0/id = 0
+popup/item_1/text = "Blue"
+popup/item_1/id = 1
+popup/item_2/text = "Own colour"
+popup/item_2/id = 2
+tooltip_text = "Background colour (filament 1); the text and pictures are white (filament 2). Pick any colour with the boxes beside it."
+
+[node name="FilamentsLabel" type="Label" parent="Scroll/Body/Colours"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Filament colours"
+
+[node name="Filament1Row" type="HBoxContainer" parent="Scroll/Body/Colours"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Filament1Label" type="Label" parent="Scroll/Body/Colours/Filament1Row"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "1"
+
+[node name="Filament1" type="ColorPickerButton" parent="Scroll/Body/Colours/Filament1Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 26)
+layout_mode = 2
+edit_alpha = false
+
+[node name="Filament2Row" type="HBoxContainer" parent="Scroll/Body/Colours"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Filament2Label" type="Label" parent="Scroll/Body/Colours/Filament2Row"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "2"
+
+[node name="Filament2" type="ColorPickerButton" parent="Scroll/Body/Colours/Filament2Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 26)
+layout_mode = 2
+edit_alpha = false
+
+[node name="Filament3Row" type="HBoxContainer" parent="Scroll/Body/Colours"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Filament3Label" type="Label" parent="Scroll/Body/Colours/Filament3Row"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "3"
+
+[node name="Filament3" type="ColorPickerButton" parent="Scroll/Body/Colours/Filament3Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 26)
+layout_mode = 2
+edit_alpha = false
+
+[node name="Filament4Row" type="HBoxContainer" parent="Scroll/Body/Colours"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Filament4Label" type="Label" parent="Scroll/Body/Colours/Filament4Row"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "4"
+
+[node name="Filament4" type="ColorPickerButton" parent="Scroll/Body/Colours/Filament4Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 26)
+layout_mode = 2
+edit_alpha = false
+
+[node name="Summary" type="Label" parent="Scroll/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+
+[node name="Status" type="Label" parent="Scroll/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+custom_minimum_size = Vector2(960, 0)
+autowrap_mode = 3

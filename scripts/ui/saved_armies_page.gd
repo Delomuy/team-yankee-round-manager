@@ -20,47 +20,27 @@ var _list: VBoxContainer
 var _folder_note: Label
 
 
-func _init() -> void:
-	size_flags_vertical = Control.SIZE_EXPAND_FILL
-	add_theme_constant_override("separation", 8)
-	var top: HBoxContainer = UIUtil.hbox(10)
-	top.add_child(UIUtil.button("< Back to armies", func() -> void: back_requested.emit()))
-	var h: Label = UIUtil.heading("Saved armies")
-	h.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	top.add_child(h)
-	top.add_child(UIUtil.button("Open folder", func() -> void:
+const PLAYER_ROW := preload("res://scenes/player_save_row.tscn")
+const FILE_ROW := preload("res://scenes/saved_army_row.tscn")
+
+
+## A new page (scenes/saved_armies.tscn).
+static func make() -> SavedArmiesPage:
+	return (load("res://scenes/saved_armies.tscn") as PackedScene).instantiate()
+
+
+func _notification(what: int) -> void:
+	if what != NOTIFICATION_SCENE_INSTANTIATED:
+		return
+	_folder_note = %FolderNote
+	_status = %Status
+	_players = %Players
+	_list = %List
+	(%Back as Button).pressed.connect(func() -> void: back_requested.emit())
+	(%OpenFolder as Button).pressed.connect(func() -> void:
 		if not DirAccess.dir_exists_absolute(ArmyFiles.folder()):
 			DirAccess.make_dir_recursive_absolute(ArmyFiles.folder())
-		OS.shell_open(ArmyFiles.folder_global())))
-	add_child(top)
-	_folder_note = UIUtil.note("")
-	add_child(_folder_note)
-	_status = UIUtil.label("")
-	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	add_child(_status)
-
-	var body: HBoxContainer = UIUtil.hbox(16)
-	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	var left: VBoxContainer = UIUtil.vbox(6)
-	left.custom_minimum_size = Vector2(470, 0)
-	left.add_child(UIUtil.bold_label("THE PLAYERS' ARMIES", 18, AppTheme.BROWN, HORIZONTAL_ALIGNMENT_LEFT))
-	_players = UIUtil.vbox(6)
-	left.add_child(_players)
-	body.add_child(UIUtil.paper_frame(left, AppTheme.EDGE, 8, 12, 10, 2))
-	var right: VBoxContainer = UIUtil.vbox(6)
-	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	right.add_child(UIUtil.bold_label("SAVED ARMIES", 18, AppTheme.BROWN, HORIZONTAL_ALIGNMENT_LEFT))
-	var scroll: ScrollContainer = ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_list = UIUtil.vbox(6)
-	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(_list)
-	right.add_child(scroll)
-	var right_frame: Control = UIUtil.paper_frame(right, AppTheme.EDGE, 8, 12, 10, 2)
-	right_frame.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	body.add_child(right_frame)
-	add_child(body)
+		OS.shell_open(ArmyFiles.folder_global()))
 
 
 ## Redraws both lists.
@@ -69,7 +49,7 @@ func refresh() -> void:
 	UIUtil.clear_children(_players)
 	for i in ArmyManager.roster.size():
 		_players.add_child(_player_row(i))
-	var all: Button = UIUtil.button("Save all", _on_save_all)
+	var all: Button = UIActions.button("Save all", _on_save_all)
 	_players.add_child(all)
 	UIUtil.clear_children(_list)
 	var files: Array = ArmyFiles.list()
@@ -81,16 +61,12 @@ func refresh() -> void:
 
 func _player_row(i: int) -> Control:
 	var a: Army = ArmyManager.roster[i]
-	var v: VBoxContainer = UIUtil.vbox(2)
-	var row: HBoxContainer = UIUtil.hbox(8)
-	var lbl: Label = UIUtil.bold_label(Lang.t("Player %d: %s (%s)") % [i + 1, a.army_name, RulesDB.nation_label(a.nation)], 14,
-			UIUtil.INK, HORIZONTAL_ALIGNMENT_LEFT)
-	lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	lbl.clip_text = true
-	row.add_child(lbl)
-	row.add_child(UIUtil.button("Save", save_player.bind(i)))
-	v.add_child(row)
-	v.add_child(UIUtil.label(saved_text(a), UIUtil.GOOD if a.is_saved() else UIUtil.MUTED))
+	var v: Control = PLAYER_ROW.instantiate()
+	(v.get_node("Row/Name") as Label).text = Lang.t("Player %d: %s (%s)") % [i + 1, a.army_name, RulesDB.nation_label(a.nation)]
+	(v.get_node("Row/Save") as Button).pressed.connect(save_player.bind(i))
+	var state: Label = v.get_node("State")
+	state.text = saved_text(a)
+	state.add_theme_color_override("font_color", UIDefs.GOOD if a.is_saved() else UIDefs.MUTED)
 	return v
 
 
@@ -104,54 +80,40 @@ static func saved_text(a: Army) -> String:
 
 
 func _file_row(info: Dictionary) -> Control:
-	var v: VBoxContainer = UIUtil.vbox(2)
-	var row: HBoxContainer = UIUtil.hbox(8)
-	var head: Label = UIUtil.bold_label("%s  -  %s" % [str(info["name"]), RulesDB.nation_label(str(info["nation"]))], 15,
-			UIUtil.INK, HORIZONTAL_ALIGNMENT_LEFT)
-	head.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(head)
-	var target: OptionButton = OptionButton.new()
+	var row: Control = FILE_ROW.instantiate()
+	var bad: bool = str(info["error"]) != ""
+	(row.get_node("Rows/Top/Name") as Label).text = "%s  -  %s" % [str(info["name"]), RulesDB.nation_label(str(info["nation"]))]
+	var target: OptionButton = row.get_node("Rows/Top/Target")
 	for i in ArmyManager.roster.size():
 		target.add_item(Lang.t("as player %d (%s)") % [i + 1, (ArmyManager.roster[i] as Army).army_name])
 	if ArmyManager.roster.size() < ArmyManager.MAX_PLAYERS:
 		target.add_item("as a new player")
-	target.disabled = str(info["error"]) != ""
-	row.add_child(target)
-	var load_btn: Button = UIUtil.button("Load", func() -> void: load_into(str(info["path"]), target.selected))
-	load_btn.disabled = str(info["error"]) != ""
-	row.add_child(load_btn)
-	row.add_child(UIUtil.button("Delete", _on_delete.bind(info)))
-	v.add_child(row)
+	target.disabled = bad
+	var load_btn: Button = row.get_node("Rows/Top/Load")
+	load_btn.pressed.connect(func() -> void: load_into(str(info["path"]), target.selected))
+	load_btn.disabled = bad
+	(row.get_node("Rows/Top/Delete") as Button).pressed.connect(_on_delete.bind(info))
 	var when: String = Time.get_datetime_string_from_unix_time(int(info["modified"]), true)
-	var detail: String
-	if str(info["error"]) != "":
-		detail = "%s: %s" % [str(info["file"]), str(info["error"])]
+	var detail: Label = row.get_node("Rows/Detail")
+	if bad:
+		detail.text = "%s: %s" % [str(info["file"]), str(info["error"])]
+		detail.add_theme_color_override("font_color", UIDefs.BAD)
 	else:
-		detail = Lang.t("%d pts, %d units, %s   -   %s   -   saved %s") % [int(info["points"]), int(info["units"]),
+		detail.text = Lang.t("%d pts, %d units, %s   -   %s   -   saved %s") % [int(info["points"]), int(info["units"]),
 				(Lang.t("formation: ") + str(info["formation"])) if str(info["formation"]) != "" else "no formation",
 				str(info["file"]), when]
-	var d: Label = UIUtil.label(detail, UIUtil.BAD if str(info["error"]) != "" else UIUtil.MUTED)
-	d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	v.add_child(d)
-	if str(info["error"]) == "":
-		v.add_child(_description_box(str(info["path"]), str(info["description"])))
-	return UIUtil.paper_frame(v, AppTheme.EDGE, 6, 8, 6, 1)
+	var box: TextEdit = row.get_node("Rows/Description")
+	box.visible = not bad
+	if not bad:
+		_wire_description(box, str(info["path"]), str(info["description"]))
+	return row
 
 
 ## The description of a saved army: typed text is written into its file 0.6 s after the last key (and on leaving
 ## the box).
-func _description_box(path: String, text: String) -> TextEdit:
-	var box: TextEdit = TextEdit.new()
+func _wire_description(box: TextEdit, path: String, text: String) -> void:
 	box.text = text
-	box.placeholder_text = "Description (what this army is for, tactics, notes ...)"
-	box.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
-	box.scroll_fit_content_height = true
-	box.custom_minimum_size = Vector2(0, 40)
-	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var timer: Timer = Timer.new()
-	timer.one_shot = true
-	timer.wait_time = 0.6
-	box.add_child(timer)
+	var timer: Timer = box.get_node("SaveTimer")
 	var store: Callable = func() -> void:
 		timer.stop()
 		var err: String = ArmyFiles.set_description(path, box.text)
@@ -162,7 +124,6 @@ func _description_box(path: String, text: String) -> TextEdit:
 	box.focus_exited.connect(func() -> void:
 		if not timer.is_stopped():
 			store.call())
-	return box
 
 
 # ------------------------------------------------------------------ saving
@@ -173,7 +134,7 @@ func save_player(i: int) -> void:
 	var a: Army = ArmyManager.roster[i]
 	ArmyNameDialog.open(self, Lang.t("Save army"), Lang.t("Save"),
 			Lang.t("Player %d's army is saved under this name and description.") % (i + 1), a.army_name, a.description,
-			func(n: String) -> String: return ArmyFiles.name_use(n, a, a.saved_path),
+			func(n: String) -> String: return ArmyFiles.name_use(n, a, a.saved_path, []),
 			func(n: String, d: String) -> void: save_player_as(i, n, d))
 
 
@@ -206,7 +167,7 @@ func _on_save_all() -> void:
 	var done: PackedStringArray = []
 	var skipped: PackedStringArray = []
 	for a: Army in ArmyManager.roster:
-		if ArmyFiles.would_replace_other(a) or ArmyFiles.name_use(a.army_name, a, a.saved_path) != "":
+		if ArmyFiles.would_replace_other(a) or ArmyFiles.name_use(a.army_name, a, a.saved_path, []) != "":
 			skipped.append(a.army_name)
 			continue
 		var err: String = ArmyFiles.save(a)
@@ -276,8 +237,8 @@ func _on_delete(info: Dictionary) -> void:
 
 func _set_status(text: String, bad: bool) -> void:
 	_status.text = text
-	UIUtil.set_color(_status, UIUtil.BAD if bad else UIUtil.GOOD)
+	UIUtil.set_color(_status, UIDefs.BAD if bad else UIDefs.GOOD)
 
 
 func _confirm(title_text: String, text: String, ok: String, action: Callable) -> void:
-	UIUtil.confirm(self, title_text, text, ok, action)
+	UIActions.confirm(self, title_text, text, ok, action)

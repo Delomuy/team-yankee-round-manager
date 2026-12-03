@@ -1,3 +1,0 @@
-cd C:\Users\Public\Documents\Unai\GODOT\CLAUDE ASISTED\team-yankee-round-manager\team-yankee-round-manager
-python tools\convert_units.py --all
-python tools\convert_units.py sweden_units.txt --nation Swedish

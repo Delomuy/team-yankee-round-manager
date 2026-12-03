@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[node name="EditorRules" type="GridContainer"]
+theme_override_constants/h_separation = 10
+columns = 2
+
+[node name="RulesLabel" type="Label" parent="."]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Special rules:"
+
+[node name="Rules" type="LineEdit" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "Thermal Imaging, Chobham Armour  (comma separated)"
+size_flags_horizontal = 3
+
+[node name="ListLabel" type="Label" parent="."]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Army list:"
+
+[node name="Row" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CopiesLabel" type="Label" parent="Row"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Copies allowed"
+
+[node name="Copies" type="SpinBox" parent="Row"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 0.0
+max_value = 9.0
+value = 0.0
+
+[node name="ExclusiveLabel" type="Label" parent="Row"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Exclusive with ids"
+
+[node name="Exclusive" type="LineEdit" parent="Row"]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "TS102, TS138"
+custom_minimum_size = Vector2(220, 0)
+
+[node name="FormationOnly" type="CheckBox" parent="Row"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Formation only"
+
+[node name="Hq" type="CheckBox" parent="Row"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "HQ card"
+tooltip_text = "An HQ (commander) card: it leads a formation, shows the HQ emblem and acts after the army's other units."

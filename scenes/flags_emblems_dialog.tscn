@@ -1,0 +1,116 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://csharp/ui/cards/FlagsEmblemsDialog.cs" id="script"]
+[ext_resource type="Script" path="res://csharp/ui/PaperPanel.cs" id="paper"]
+
+[sub_resource type="FontVariation" id="bold"]
+variation_embolden = 0.9
+
+[node name="FlagsEmblemsDialog" type="AcceptDialog"]
+script = ExtResource("script")
+title = "Flags and emblems"
+ok_button_text = "Close"
+
+[node name="Body" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 10
+custom_minimum_size = Vector2(760, 0)
+
+[node name="Note" type="Label" parent="Body"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+autowrap_mode = 3
+text = "The flag fills the background of a nation's printed cards; an emblem is printed on both sides of the card name. A nation can have several emblems: the default one is used, and a card window ('Emblem when printed') can pick another one for that card. Pictures are kept in the assets folder."
+custom_minimum_size = Vector2(760, 0)
+
+[node name="Top" type="HBoxContainer" parent="Body"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="NationLabel" type="Label" parent="Body/Top"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Nation"
+
+[node name="Nation" type="OptionButton" parent="Body/Top"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(260, 0)
+clip_text = true
+fit_to_longest_item = false
+
+[node name="FlagTitle" type="Label" parent="Body"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.235, 0.153, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 0
+text = "FLAG"
+
+[node name="FlagRow" type="HBoxContainer" parent="Body"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="FlagFrame" type="PanelContainer" parent="Body/FlagRow"]
+layout_mode = 2
+script = ExtResource("paper")
+Radius = 6
+Border = 1
+MarginH = 4
+MarginV = 4
+FrameColor = Color(0.39, 0.32, 0.24, 1)
+
+[node name="Flag" type="TextureRect" parent="Body/FlagRow/FlagFrame"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 140)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="FlagButtons" type="VBoxContainer" parent="Body/FlagRow"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ChooseFlag" type="Button" parent="Body/FlagRow/FlagButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Choose flag..."
+
+[node name="RemoveFlag" type="Button" parent="Body/FlagRow/FlagButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Remove flag"
+
+[node name="FlagNote" type="Label" parent="Body/FlagRow/FlagButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+autowrap_mode = 3
+
+[node name="EmblemsTitle" type="Label" parent="Body"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.235, 0.153, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 0
+text = "EMBLEMS"
+
+[node name="Emblems" type="HFlowContainer" parent="Body"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+
+[node name="AddEmblems" type="Button" parent="Body"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Add emblems..."
+
+[node name="Status" type="Label" parent="Body"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+custom_minimum_size = Vector2(760, 0)
+autowrap_mode = 3

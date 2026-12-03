@@ -1,0 +1,517 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://csharp/ui/cards/ExportDialog.cs" id="script"]
+[ext_resource type="Script" path="res://csharp/ui/PaperPanel.cs" id="paper"]
+
+[sub_resource type="FontVariation" id="bold"]
+variation_embolden = 0.9
+
+[node name="ExportDialog" type="AcceptDialog"]
+script = ExtResource("script")
+title = "Import, export and print"
+ok_button_text = "Close"
+
+[node name="Body" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Intro" type="Label" parent="Body"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Everything the program prints, saves as a file or reads from one. Saving asks where and under which name; reading says what the file holds and asks before changing anything."
+custom_minimum_size = Vector2(900, 0)
+autowrap_mode = 3
+
+[node name="Tabs" type="TabContainer" parent="Body"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Print" type="VBoxContainer" parent="Body/Tabs"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Cards" type="PanelContainer" parent="Body/Tabs/Print"]
+layout_mode = 2
+script = ExtResource("paper")
+Radius = 6
+Border = 1
+MarginH = 10
+MarginV = 3
+FrameColor = Color(0.39, 0.32, 0.24, 1)
+
+[node name="Row" type="HBoxContainer" parent="Body/Tabs/Print/Cards"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Text" type="VBoxContainer" parent="Body/Tabs/Print/Cards/Row"]
+layout_mode = 2
+theme_override_constants/separation = 0
+size_flags_horizontal = 3
+
+[node name="Name" type="Label" parent="Body/Tabs/Print/Cards/Row/Text"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 0
+text = "Unit cards"
+
+[node name="What" type="Label" parent="Body/Tabs/Print/Cards/Row/Text"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+text = "The cards of an army or a whole nation as an A4 PDF, 4 cards a page, front and back."
+custom_minimum_size = Vector2(430, 0)
+autowrap_mode = 3
+
+[node name="Gap0" type="Control" parent="Body/Tabs/Print/Cards/Row"]
+custom_minimum_size = Vector2(210, 0)
+layout_mode = 2
+
+[node name="PrintCards" type="Button" parent="Body/Tabs/Print/Cards/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Print cards..."
+custom_minimum_size = Vector2(210, 0)
+size_flags_vertical = 4
+
+[node name="Tokens" type="PanelContainer" parent="Body/Tabs/Print"]
+layout_mode = 2
+script = ExtResource("paper")
+Radius = 6
+Border = 1
+MarginH = 10
+MarginV = 3
+FrameColor = Color(0.39, 0.32, 0.24, 1)
+
+[node name="Row" type="HBoxContainer" parent="Body/Tabs/Print/Tokens"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Text" type="VBoxContainer" parent="Body/Tabs/Print/Tokens/Row"]
+layout_mode = 2
+theme_override_constants/separation = 0
+size_flags_horizontal = 3
+
+[node name="Name" type="Label" parent="Body/Tabs/Print/Tokens/Row/Text"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 0
+text = "Game tokens"
+
+[node name="What" type="Label" parent="Body/Tabs/Print/Tokens/Row/Text"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+text = "Two-colour tokens (Bailed Out, Pinned Down ...) as files for a 3D printer."
+custom_minimum_size = Vector2(430, 0)
+autowrap_mode = 3
+
+[node name="Gap0" type="Control" parent="Body/Tabs/Print/Tokens/Row"]
+custom_minimum_size = Vector2(210, 0)
+layout_mode = 2
+
+[node name="PrintTokens" type="Button" parent="Body/Tabs/Print/Tokens/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "3D print tokens..."
+custom_minimum_size = Vector2(210, 0)
+size_flags_vertical = 4
+
+[node name="Armies" type="VBoxContainer" parent="Body/Tabs"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ArmyRow" type="HBoxContainer" parent="Body/Tabs/Armies"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ArmyLabel" type="Label" parent="Body/Tabs/Armies/ArmyRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Army"
+
+[node name="Army" type="OptionButton" parent="Body/Tabs/Armies/ArmyRow"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(420, 0)
+clip_text = true
+fit_to_longest_item = false
+tooltip_text = "The army whose cards are printed or whose models are listed"
+
+[node name="Models" type="PanelContainer" parent="Body/Tabs/Armies"]
+layout_mode = 2
+script = ExtResource("paper")
+Radius = 6
+Border = 1
+MarginH = 10
+MarginV = 3
+FrameColor = Color(0.39, 0.32, 0.24, 1)
+
+[node name="Row" type="HBoxContainer" parent="Body/Tabs/Armies/Models"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Text" type="VBoxContainer" parent="Body/Tabs/Armies/Models/Row"]
+layout_mode = 2
+theme_override_constants/separation = 0
+size_flags_horizontal = 3
+
+[node name="Name" type="Label" parent="Body/Tabs/Armies/Models/Row/Text"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 0
+text = "Model list"
+
+[node name="What" type="Label" parent="Body/Tabs/Armies/Models/Row/Text"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+text = "Every model of the army and how many of each, to copy or save as a text file."
+custom_minimum_size = Vector2(430, 0)
+autowrap_mode = 3
+
+[node name="Gap0" type="Control" parent="Body/Tabs/Armies/Models/Row"]
+custom_minimum_size = Vector2(210, 0)
+layout_mode = 2
+
+[node name="ModelList" type="Button" parent="Body/Tabs/Armies/Models/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Model list..."
+custom_minimum_size = Vector2(210, 0)
+size_flags_vertical = 4
+
+[node name="SavedArmies" type="PanelContainer" parent="Body/Tabs/Armies"]
+layout_mode = 2
+script = ExtResource("paper")
+Radius = 6
+Border = 1
+MarginH = 10
+MarginV = 3
+FrameColor = Color(0.39, 0.32, 0.24, 1)
+
+[node name="Row" type="HBoxContainer" parent="Body/Tabs/Armies/SavedArmies"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Text" type="VBoxContainer" parent="Body/Tabs/Armies/SavedArmies/Row"]
+layout_mode = 2
+theme_override_constants/separation = 0
+size_flags_horizontal = 3
+
+[node name="Name" type="Label" parent="Body/Tabs/Armies/SavedArmies/Row/Text"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 0
+text = "Saved armies"
+
+[node name="What" type="Label" parent="Body/Tabs/Armies/SavedArmies/Row/Text"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+text = "Every army in the saved_army folder as one .zip file. Importing asks before replacing an army."
+custom_minimum_size = Vector2(430, 0)
+autowrap_mode = 3
+
+[node name="ExportArmies" type="Button" parent="Body/Tabs/Armies/SavedArmies/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Export saved armies..."
+custom_minimum_size = Vector2(210, 0)
+size_flags_vertical = 4
+
+[node name="ImportArmies" type="Button" parent="Body/Tabs/Armies/SavedArmies/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Import saved armies..."
+custom_minimum_size = Vector2(210, 0)
+size_flags_vertical = 4
+
+[node name="OneArmy" type="PanelContainer" parent="Body/Tabs/Armies"]
+layout_mode = 2
+script = ExtResource("paper")
+Radius = 6
+Border = 1
+MarginH = 10
+MarginV = 3
+FrameColor = Color(0.39, 0.32, 0.24, 1)
+
+[node name="Row" type="HBoxContainer" parent="Body/Tabs/Armies/OneArmy"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Text" type="VBoxContainer" parent="Body/Tabs/Armies/OneArmy/Row"]
+layout_mode = 2
+theme_override_constants/separation = 0
+size_flags_horizontal = 3
+
+[node name="Name" type="Label" parent="Body/Tabs/Armies/OneArmy/Row/Text"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 0
+text = "Export one army"
+
+[node name="What" type="Label" parent="Body/Tabs/Armies/OneArmy/Row/Text"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+text = "The army in the drop-down as one army file, under a name and description you choose for the file (the army keeps its own)."
+custom_minimum_size = Vector2(430, 0)
+autowrap_mode = 3
+
+[node name="Gap0" type="Control" parent="Body/Tabs/Armies/OneArmy/Row"]
+custom_minimum_size = Vector2(210, 0)
+layout_mode = 2
+
+[node name="ExportArmyFile" type="Button" parent="Body/Tabs/Armies/OneArmy/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Export army file..."
+custom_minimum_size = Vector2(210, 0)
+size_flags_vertical = 4
+
+[node name="OneSaved" type="PanelContainer" parent="Body/Tabs/Armies"]
+layout_mode = 2
+script = ExtResource("paper")
+Radius = 6
+Border = 1
+MarginH = 10
+MarginV = 3
+FrameColor = Color(0.39, 0.32, 0.24, 1)
+
+[node name="Row" type="HBoxContainer" parent="Body/Tabs/Armies/OneSaved"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Text" type="VBoxContainer" parent="Body/Tabs/Armies/OneSaved/Row"]
+layout_mode = 2
+theme_override_constants/separation = 0
+size_flags_horizontal = 3
+
+[node name="Name" type="Label" parent="Body/Tabs/Armies/OneSaved/Row/Text"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 0
+text = "One saved army"
+
+[node name="What" type="Label" parent="Body/Tabs/Armies/OneSaved/Row/Text"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+text = "Copy a saved army file (from another computer, a friend ...) into the saved_army folder."
+custom_minimum_size = Vector2(430, 0)
+autowrap_mode = 3
+
+[node name="Gap0" type="Control" parent="Body/Tabs/Armies/OneSaved/Row"]
+custom_minimum_size = Vector2(210, 0)
+layout_mode = 2
+
+[node name="ImportArmyFile" type="Button" parent="Body/Tabs/Armies/OneSaved/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Import army file..."
+custom_minimum_size = Vector2(210, 0)
+size_flags_vertical = 4
+
+[node name="CardsAndNations" type="VBoxContainer" parent="Body/Tabs"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="UnitData" type="PanelContainer" parent="Body/Tabs/CardsAndNations"]
+layout_mode = 2
+script = ExtResource("paper")
+Radius = 6
+Border = 1
+MarginH = 10
+MarginV = 3
+FrameColor = Color(0.39, 0.32, 0.24, 1)
+
+[node name="Row" type="HBoxContainer" parent="Body/Tabs/CardsAndNations/UnitData"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Text" type="VBoxContainer" parent="Body/Tabs/CardsAndNations/UnitData/Row"]
+layout_mode = 2
+theme_override_constants/separation = 0
+size_flags_horizontal = 3
+
+[node name="Name" type="Label" parent="Body/Tabs/CardsAndNations/UnitData/Row/Text"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 0
+text = "Unit data"
+
+[node name="What" type="Label" parent="Body/Tabs/CardsAndNations/UnitData/Row/Text"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+text = "Every unit file, your own cards, formations, added nations and weapons-per-model settings, as one .zip file."
+custom_minimum_size = Vector2(430, 0)
+autowrap_mode = 3
+
+[node name="ExportData" type="Button" parent="Body/Tabs/CardsAndNations/UnitData/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Export unit data..."
+custom_minimum_size = Vector2(210, 0)
+size_flags_vertical = 4
+
+[node name="ImportData" type="Button" parent="Body/Tabs/CardsAndNations/UnitData/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Import unit data..."
+custom_minimum_size = Vector2(210, 0)
+size_flags_vertical = 4
+
+[node name="Pictures" type="PanelContainer" parent="Body/Tabs/CardsAndNations"]
+layout_mode = 2
+script = ExtResource("paper")
+Radius = 6
+Border = 1
+MarginH = 10
+MarginV = 3
+FrameColor = Color(0.39, 0.32, 0.24, 1)
+
+[node name="Row" type="HBoxContainer" parent="Body/Tabs/CardsAndNations/Pictures"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Text" type="VBoxContainer" parent="Body/Tabs/CardsAndNations/Pictures/Row"]
+layout_mode = 2
+theme_override_constants/separation = 0
+size_flags_horizontal = 3
+
+[node name="Name" type="Label" parent="Body/Tabs/CardsAndNations/Pictures/Row/Text"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 0
+text = "Card pictures"
+
+[node name="What" type="Label" parent="Body/Tabs/CardsAndNations/Pictures/Row/Text"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+text = "Every card picture as one .zip file (pictures named after the card id, like TU102.png)."
+custom_minimum_size = Vector2(430, 0)
+autowrap_mode = 3
+
+[node name="ExportImages" type="Button" parent="Body/Tabs/CardsAndNations/Pictures/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Export card pictures..."
+custom_minimum_size = Vector2(210, 0)
+size_flags_vertical = 4
+
+[node name="ImportImages" type="Button" parent="Body/Tabs/CardsAndNations/Pictures/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Import card pictures..."
+custom_minimum_size = Vector2(210, 0)
+size_flags_vertical = 4
+
+[node name="FowList" type="PanelContainer" parent="Body/Tabs/CardsAndNations"]
+layout_mode = 2
+script = ExtResource("paper")
+Radius = 6
+Border = 1
+MarginH = 10
+MarginV = 3
+FrameColor = Color(0.39, 0.32, 0.24, 1)
+
+[node name="Row" type="HBoxContainer" parent="Body/Tabs/CardsAndNations/FowList"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Text" type="VBoxContainer" parent="Body/Tabs/CardsAndNations/FowList/Row"]
+layout_mode = 2
+theme_override_constants/separation = 0
+size_flags_horizontal = 3
+
+[node name="Name" type="Label" parent="Body/Tabs/CardsAndNations/FowList/Row/Text"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 0
+text = "Cards from FowList"
+
+[node name="What" type="Label" parent="Body/Tabs/CardsAndNations/FowList/Row/Text"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+text = "Make cards from text copied from FowList's list view, for any nation."
+custom_minimum_size = Vector2(430, 0)
+autowrap_mode = 3
+
+[node name="Gap0" type="Control" parent="Body/Tabs/CardsAndNations/FowList/Row"]
+custom_minimum_size = Vector2(210, 0)
+layout_mode = 2
+
+[node name="ImportCards" type="Button" parent="Body/Tabs/CardsAndNations/FowList/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Import cards..."
+custom_minimum_size = Vector2(210, 0)
+size_flags_vertical = 4
+
+[node name="Nations" type="PanelContainer" parent="Body/Tabs/CardsAndNations"]
+layout_mode = 2
+script = ExtResource("paper")
+Radius = 6
+Border = 1
+MarginH = 10
+MarginV = 3
+FrameColor = Color(0.39, 0.32, 0.24, 1)
+
+[node name="Row" type="HBoxContainer" parent="Body/Tabs/CardsAndNations/Nations"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Text" type="VBoxContainer" parent="Body/Tabs/CardsAndNations/Nations/Row"]
+layout_mode = 2
+theme_override_constants/separation = 0
+size_flags_horizontal = 3
+
+[node name="Name" type="Label" parent="Body/Tabs/CardsAndNations/Nations/Row/Text"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 0
+text = "Nations"
+
+[node name="What" type="Label" parent="Body/Tabs/CardsAndNations/Nations/Row/Text"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+text = "Add a nation that has no cards yet (its name, colour and file prefix)."
+custom_minimum_size = Vector2(430, 0)
+autowrap_mode = 3
+
+[node name="Gap0" type="Control" parent="Body/Tabs/CardsAndNations/Nations/Row"]
+custom_minimum_size = Vector2(210, 0)
+layout_mode = 2
+
+[node name="NewNation" type="Button" parent="Body/Tabs/CardsAndNations/Nations/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "New nation..."
+custom_minimum_size = Vector2(210, 0)
+size_flags_vertical = 4
+
+[node name="Folders" type="VBoxContainer" parent="Body/Tabs"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Status" type="Label" parent="Body"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+custom_minimum_size = Vector2(900, 0)
+autowrap_mode = 3

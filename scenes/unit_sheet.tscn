@@ -1,0 +1,227 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://csharp/ui/cards/UnitSheet.cs" id="script"]
+[ext_resource type="Script" path="res://csharp/ui/PaperPanel.cs" id="paper"]
+[ext_resource type="PackedScene" path="res://scenes/sheet_pill.tscn" id="pill"]
+
+[sub_resource type="StyleBoxEmpty" id="empty"]
+
+[sub_resource type="FontVariation" id="bold"]
+variation_embolden = 0.9
+
+[node name="UnitSheet" type="PanelContainer"]
+script = ExtResource("script")
+theme_override_styles/panel = SubResource("empty")
+
+[node name="Page" type="PanelContainer" parent="."]
+layout_mode = 2
+script = ExtResource("paper")
+Radius = 10
+Border = 0
+MarginH = 10
+MarginV = 10
+Tint = Color(0.97, 0.96, 0.93, 1)
+
+[node name="Root" type="VBoxContainer" parent="Page"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Heading" type="PanelContainer" parent="Page/Root"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="HeadingRow" type="HBoxContainer" parent="Page/Root/Heading"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="LeftEmblem" type="TextureRect" parent="Page/Root/Heading/HeadingRow"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Titles" type="VBoxContainer" parent="Page/Root/Heading/HeadingRow"]
+layout_mode = 2
+theme_override_constants/separation = 0
+size_flags_horizontal = 3
+
+[node name="TeamYankee" type="Label" parent="Page/Root/Heading/HeadingRow/Titles"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.85)
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+text = "TEAM YANKEE"
+
+[node name="UnitName" type="Label" parent="Page/Root/Heading/HeadingRow/Titles"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+theme_override_fonts/font = SubResource("bold")
+
+[node name="UnitId" type="Label" parent="Page/Root/Heading/HeadingRow/Titles"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.7)
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+
+[node name="RightEmblem" type="TextureRect" parent="Page/Root/Heading/HeadingRow"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Body" type="BoxContainer" parent="Page/Root"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Options" type="PanelContainer" parent="Page/Root/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("paper")
+Radius = 10
+Border = 2
+MarginH = 4
+MarginV = 4
+size_flags_horizontal = 3
+size_flags_vertical = 0
+size_flags_stretch_ratio = 4.0
+
+[node name="Lines" type="VBoxContainer" parent="Page/Root/Body/Options"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="OptionsName" type="Label" parent="Page/Root/Body/Options/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+theme_override_fonts/font = SubResource("bold")
+
+[node name="AttachmentNote" type="Label" parent="Page/Root/Body/Options/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.3, 0, 1)
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+text = "Attachment: not bought on its own."
+visible = false
+custom_minimum_size = Vector2(80, 0)
+size_flags_horizontal = 3
+autowrap_mode = 3
+
+[node name="SelectHint" type="Label" parent="Page/Root/Body/Options/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.35, 0.35, 0.35, 1)
+theme_override_font_sizes/font_size = 11
+horizontal_alignment = 1
+text = "Click the size you want and tick the upgrades you want."
+visible = false
+custom_minimum_size = Vector2(80, 0)
+size_flags_horizontal = 3
+autowrap_mode = 3
+
+[node name="OptionRows" type="VBoxContainer" parent="Page/Root/Body/Options/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+visible = false
+
+[node name="UpgradesTitle" type="Label" parent="Page/Root/Body/Options/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 0
+theme_override_fonts/font = SubResource("bold")
+text = "OPTIONS"
+visible = false
+
+[node name="Upgrades" type="VBoxContainer" parent="Page/Root/Body/Options/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+visible = false
+
+[node name="NotesTitle" type="Label" parent="Page/Root/Body/Options/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 0
+theme_override_fonts/font = SubResource("bold")
+text = "NOTES"
+visible = false
+
+[node name="Notes" type="VBoxContainer" parent="Page/Root/Body/Options/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+visible = false
+
+[node name="Card" type="VBoxContainer" parent="Page/Root/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 6.0
+
+[node name="Types" type="RichTextLabel" parent="Page/Root/Body/Card"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.07, 0.07, 0.07, 1)
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 3
+theme_override_font_sizes/normal_font_size = 12
+theme_override_font_sizes/bold_font_size = 12
+theme_override_font_sizes/italics_font_size = 12
+theme_override_font_sizes/bold_italics_font_size = 12
+
+[node name="Top" type="HBoxContainer" parent="Page/Root/Body/Card"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Stats" type="VBoxContainer" parent="Page/Root/Body/Card/Top"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+size_flags_horizontal = 3
+
+[node name="Pills" type="PanelContainer" parent="Page/Root/Body/Card/Top/Stats"]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("paper")
+Radius = 8
+Border = 2
+MarginH = 2
+MarginV = 2
+
+[node name="PillRow" type="HBoxContainer" parent="Page/Root/Body/Card/Top/Stats/Pills"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Courage" parent="Page/Root/Body/Card/Top/Stats/Pills/PillRow" instance=ExtResource("pill")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Skill" parent="Page/Root/Body/Card/Top/Stats/Pills/PillRow" instance=ExtResource("pill")]
+unique_name_in_owner = true
+layout_mode = 2

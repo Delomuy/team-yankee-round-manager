@@ -1,0 +1,279 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/grid_frame.tscn" id="grid"]
+[ext_resource type="Script" path="res://csharp/ui/PaperPanel.cs" id="paper"]
+[ext_resource type="Script" path="res://csharp/ui/DiceTray.cs" id="dice"]
+
+[sub_resource type="FontVariation" id="bold"]
+variation_embolden = 0.9
+
+[node name="ArtilleryLayout" type="VBoxContainer"]
+
+[node name="Hint" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 0
+autowrap_mode = 3
+
+[node name="Error" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74, 0.1, 0.1, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 0
+visible = false
+autowrap_mode = 3
+
+[node name="Body" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 12
+size_flags_vertical = 3
+
+[node name="Left" type="VBoxContainer" parent="Body"]
+layout_mode = 2
+theme_override_constants/separation = 4
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.85
+
+[node name="OwnScroll" type="ScrollContainer" parent="Body/Left"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+size_flags_vertical = 3
+
+[node name="OwnFrame" parent="Body/Left/OwnScroll" instance=ExtResource("grid")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="WeaponTitle" type="Label" parent="Body/Left"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 0
+text = "Weapon"
+
+[node name="WeaponBox" type="VBoxContainer" parent="Body/Left"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Rules" type="RichTextLabel" parent="Body/Left"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.07, 0.07, 0.07, 1)
+bbcode_enabled = true
+fit_content = true
+
+[node name="Right" type="VBoxContainer" parent="Body"]
+layout_mode = 2
+theme_override_constants/separation = 6
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.15
+
+[node name="SpotRow" type="HBoxContainer" parent="Body/Right"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SpotLabel" type="Label" parent="Body/Right/SpotRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Spotting team from:"
+
+[node name="Spotter" type="OptionButton" parent="Body/Right/SpotRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+clip_text = true
+
+[node name="AimLabel" type="Label" parent="Body/Right/SpotRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Distance to the Aiming Point:"
+
+[node name="Aim" type="SpinBox" parent="Body/Right/SpotRow"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Distance from the bombarding models to the Aiming Point (the centre of the Template), in cm."
+max_value = 999.0
+value = 60.0
+suffix = "cm"
+
+[node name="AimReach" type="Label" parent="Body/Right/SpotRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+
+[node name="Checks" type="HFlowContainer" parent="Body/Right"]
+layout_mode = 2
+theme_override_constants/h_separation = 12
+
+[node name="Repeat" type="CheckBox" parent="Body/Right/Checks"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_pressed_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_hover_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_focus_color = Color(0.07, 0.07, 0.07, 1)
+text = "Repeat Bombardment on the Ranged In marker"
+tooltip_text = "Repeat Bombardment on the Ranged In marker: Ranges In at once, no penalty."
+
+[node name="NoRanging" type="CheckBox" parent="Body/Right/Checks"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_pressed_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_hover_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_focus_color = Color(0.07, 0.07, 0.07, 1)
+text = "No ranging needed (Aircraft)"
+
+[node name="NotSeen" type="CheckBox" parent="Body/Right/Checks"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_pressed_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_hover_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_focus_color = Color(0.07, 0.07, 0.07, 1)
+text = "Not in Line of Sight of the Spotting Team (+1)"
+
+[node name="Smoke" type="CheckBox" parent="Body/Right/Checks"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_pressed_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_hover_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_focus_color = Color(0.07, 0.07, 0.07, 1)
+text = "Through Smoke (+1)"
+
+[node name="Night" type="CheckBox" parent="Body/Right/Checks"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_pressed_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_hover_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_focus_color = Color(0.07, 0.07, 0.07, 1)
+text = "Night (+1)"
+
+[node name="RangeRow" type="HBoxContainer" parent="Body/Right"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="RangeIn" type="Button" parent="Body/Right/RangeRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Roll to Range In"
+
+[node name="RangeStatus" type="Label" parent="Body/Right/RangeRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 0
+text = "Not Ranged In yet"
+
+[node name="TargetsFrame" type="PanelContainer" parent="Body/Right"]
+layout_mode = 2
+script = ExtResource("paper")
+Radius = 8
+Border = 2
+MarginH = 8
+MarginV = 6
+FrameColor = Color(0.745, 0.122, 0.141, 1)
+size_flags_vertical = 3
+
+[node name="Targets" type="VBoxContainer" parent="Body/Right/TargetsFrame"]
+layout_mode = 2
+theme_override_constants/separation = 4
+size_flags_vertical = 3
+
+[node name="TargetsHead" type="HBoxContainer" parent="Body/Right/TargetsFrame/Targets"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TargetsTitle" type="Label" parent="Body/Right/TargetsFrame/Targets/TargetsHead"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 0
+text = "UNDER THE TEMPLATE: situation of each unit"
+size_flags_horizontal = 3
+
+[node name="ChooseTargets" type="Button" parent="Body/Right/TargetsFrame/Targets/TargetsHead"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Choose models under the Template..."
+tooltip_text = "Opens a window with the enemy models: choose the army (when there are several), then every model under the Template."
+
+[node name="SituScroll" type="ScrollContainer" parent="Body/Right/TargetsFrame/Targets"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+custom_minimum_size = Vector2(0, 70)
+size_flags_vertical = 3
+
+[node name="SituBox" type="VBoxContainer" parent="Body/Right/TargetsFrame/Targets/SituScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 3
+size_flags_horizontal = 3
+
+[node name="PreviewFrame" type="PanelContainer" parent="Body/Right"]
+layout_mode = 2
+script = ExtResource("paper")
+Radius = 8
+Border = 2
+MarginH = 10
+MarginV = 6
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.6
+
+[node name="Preview" type="RichTextLabel" parent="Body/Right/PreviewFrame"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.07, 0.07, 0.07, 1)
+bbcode_enabled = true
+size_flags_vertical = 3
+
+[node name="FireRow" type="HBoxContainer" parent="Body/Right"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Fire" type="Button" parent="Body/Right/FireRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "FIRE bombardment!"
+custom_minimum_size = Vector2(200, 44)
+size_flags_vertical = 0
+
+[node name="ResultBox" type="VBoxContainer" parent="Body/Right/FireRow"]
+layout_mode = 2
+theme_override_constants/separation = 2
+size_flags_horizontal = 3
+
+[node name="Result" type="Label" parent="Body/Right/FireRow/ResultBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 0
+autowrap_mode = 3
+
+[node name="Dice" type="VBoxContainer" parent="Body/Right/FireRow/ResultBox"]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("dice")

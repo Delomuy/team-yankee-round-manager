@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://csharp/ui/PaperPanel.cs" id="paper"]
+
+[node name="RulePopup" type="AcceptDialog"]
+ok_button_text = "Close"
+
+[node name="Frame" type="PanelContainer" parent="."]
+layout_mode = 2
+script = ExtResource("paper")
+Radius = 6
+Border = 2
+MarginH = 8
+MarginV = 6
+
+[node name="Text" type="RichTextLabel" parent="Frame"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(580, 320)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.07, 0.07, 0.07, 1)
+bbcode_enabled = true
+selection_enabled = true

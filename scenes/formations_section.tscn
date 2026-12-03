@@ -1,0 +1,85 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/formations_section.gd" id="script"]
+[ext_resource type="PackedScene" path="res://scenes/formation_editor.tscn" id="editor"]
+
+[node name="FormationsSection" type="VBoxContainer"]
+script = ExtResource("script")
+size_flags_vertical = 3
+
+[node name="NationsPage" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+size_flags_vertical = 3
+
+[node name="Heading" type="Label" parent="NationsPage"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.22, 0.12, 1)
+theme_override_font_sizes/font_size = 20
+text = "Formations of every nation"
+
+[node name="Note" type="Label" parent="NationsPage"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+size_flags_horizontal = 3
+autowrap_mode = 3
+text = "Click a nation to see its formations. Formations are made and changed with 'Edit formation'. New nations are added in Import, export and print (top right)."
+
+[node name="Scroll" type="ScrollContainer" parent="NationsPage"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+size_flags_vertical = 3
+
+[node name="Nations" type="HFlowContainer" parent="NationsPage/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 14
+
+[node name="NationPage" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+size_flags_vertical = 3
+visible = false
+
+[node name="Top" type="HBoxContainer" parent="NationPage"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BackToNations" type="Button" parent="NationPage/Top"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "< Back to all nations"
+
+[node name="NationTitle" type="Label" parent="NationPage/Top"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.22, 0.12, 1)
+theme_override_font_sizes/font_size = 20
+size_flags_horizontal = 3
+auto_translate_mode = 2
+
+[node name="NewFormation" type="Button" parent="NationPage/Top"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "+ New formation"
+
+[node name="Scroll" type="ScrollContainer" parent="NationPage"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+size_flags_vertical = 3
+
+[node name="Formations" type="HFlowContainer" parent="NationPage/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 14
+
+[node name="Editor" parent="." instance=ExtResource("editor")]
+unique_name_in_owner = true
+layout_mode = 2
+visible = false

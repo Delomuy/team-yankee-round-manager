@@ -1,0 +1,133 @@
+[gd_scene format=3]
+
+[sub_resource type="FontVariation" id="bold"]
+variation_embolden = 0.9
+
+[node name="ShootingTargetRow" type="HFlowContainer"]
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 2
+
+[node name="Name" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 0
+custom_minimum_size = Vector2(170, 0)
+mouse_filter = 1
+clip_text = true
+
+[node name="Shots" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Minus" type="Button" parent="Shots"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "-"
+tooltip_text = "One shot fewer at this model (none = it is no longer a target)"
+
+[node name="Count" type="Label" parent="Shots"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74, 0.1, 0.1, 1)
+theme_override_fonts/font = SubResource("bold")
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1
+custom_minimum_size = Vector2(28, 0)
+
+[node name="Plus" type="Button" parent="Shots"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "+"
+tooltip_text = "One more shot at this model"
+
+[node name="Distance" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="InRange" type="CheckBox" parent="Distance"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_pressed_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_hover_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_focus_color = Color(0.07, 0.07, 0.07, 1)
+text = "In range"
+tooltip_text = "The model is within the range of the chosen weapon (and not inside its minimum range)."
+
+[node name="Long" type="CheckBox" parent="Distance"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_pressed_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_hover_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_focus_color = Color(0.07, 0.07, 0.07, 1)
+text = "Over 40cm (+1)"
+tooltip_text = "The model is more than 40cm away: +1 to hit, and +1 armour unless the weapon is HEAT."
+
+[node name="Reach" type="Label" parent="Distance"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+
+[node name="Facing" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="FacingLabel" type="Label" parent="Facing"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+text = "Armour hit:"
+
+[node name="FacingOption" type="OptionButton" parent="Facing"]
+unique_name_in_owner = true
+layout_mode = 2
+item_count = 3
+popup/item_0/text = "Front"
+popup/item_0/id = 0
+popup/item_1/text = "Side"
+popup/item_1/id = 1
+popup/item_2/text = "Top"
+popup/item_2/id = 2
+
+[node name="Concealed" type="CheckBox" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_pressed_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_hover_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_focus_color = Color(0.07, 0.07, 0.07, 1)
+text = "Concealed (+1)"
+
+[node name="GoneToGround" type="CheckBox" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_pressed_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_hover_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_focus_color = Color(0.07, 0.07, 0.07, 1)
+text = "Gone to Ground"
+tooltip_text = "Gone to Ground: +2 to hit together with Concealed."
+
+[node name="Cover" type="CheckBox" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_pressed_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_hover_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_focus_color = Color(0.07, 0.07, 0.07, 1)
+text = "Bulletproof Cover"
+
+[node name="CopyToAll" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Copy to all"
+tooltip_text = "Give every chosen target this range and situation (armour hit only to armoured ones)."

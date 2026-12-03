@@ -1,4 +1,18 @@
 {
+ "TS106a": {
+  "AK-74 team with RPG-18 anti-tank": [
+   "AK-74 assault rife team",
+   "RPG-18 anti-tank",
+   "RPG-7VR anti-tank team"
+  ],
+  "PKM LMG team": [
+   "PKM LMG team"
+  ],
+  "RPG-7 anti-tank team": [
+   "RPG-7 anti-tank team",
+   "RPG-7VR anti-tank team"
+  ]
+ },
  "TU143a": {
   "HMMWV-M2": [
    ".50 cal AA MG"
